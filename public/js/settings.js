@@ -1,0 +1,177 @@
+// Settings panel for the TV. Changes are saved on the laptop and pushed live to every phone.
+window.Settings = (() => {
+  const { esc } = Look;
+  let el = null, tab = 'look', state = null, lastSig = '', onClose = null, voices = null, musicFiles = [], send = () => {};
+
+  const field = (label, control, help = '') => `<div class="field"><label>${label}</label><div>${control}</div>${help ? `<small>${help}</small>` : ''}</div>`;
+  const toggle = (key, on) => `<label class="switch"><input type="checkbox" data-k="${key}" ${on ? 'checked' : ''}><span></span></label>`;
+  const select = (key, val, opts) => `<select data-k="${key}">${opts.map(([v, l, style = '']) => `<option value="${esc(v)}" ${String(v) === String(val) ? 'selected' : ''} style="${style}">${esc(l)}</option>`).join('')}</select>`;
+  const range = (key, val, min, max, step, fmt) => `<div class="row"><input type="range" data-k="${key}" data-num min="${min}" max="${max}" step="${step}" value="${val}" style="flex:1"><b data-out="${key}" style="min-width:4em;text-align:right">${fmt(val)}</b></div>`;
+  const pct = (v) => Math.round(v * 100) + '%';
+
+  function tabs() {
+    const s = state.settings;
+    switch (tab) {
+      case 'look': return `
+        ${field('Quiz title', `<input type="text" data-k="title" value="${esc(s.title)}" maxlength="60">`)}
+        ${field('Theme', `<div class="theme-swatches">${Look.THEMES.map((t) => `<button class="swatch ${t.id === s.theme ? 'active' : ''}" data-theme-pick="${t.id}" style="background:${t.bg};${t.id === 'candy' ? 'color:#3a0d12;text-shadow:none' : ''}"><span style="position:absolute;top:.4rem;right:.5rem;width:14px;height:14px;border-radius:50%;background:${t.accent}"></span>${t.name}</button>`).join('')}</div>`)}
+        ${field('Heading font', select('headingFont', s.headingFont, Look.HEADING_FONTS.map((f) => [f, f, `font-family:${Look.fontStack(f)}`])), `<span style="font-family:${Look.fontStack(s.headingFont)};font-size:1.6rem">Merry Christmas!</span>`)}
+        ${field('Question & answer font', select('bodyFont', s.bodyFont, Look.BODY_FONTS.map((f) => [f, f, `font-family:${Look.fontStack(f)}`])), `<span style="font-family:${Look.fontStack(s.bodyFont)};font-size:1.1rem">What is the capital of Australia?</span> Lexend and Atkinson Hyperlegible are the easiest to read.`)}
+        ${field('TV text size', range('tvScale', s.tvScale, 0.7, 1.6, 0.05, pct))}
+        ${field('Phone text size', range('phoneScale', s.phoneScale, 0.8, 1.8, 0.05, pct), 'Default for every phone. Each person can also adjust their own size from the ⚙️ on their phone.')}
+        ${field('Falling snow', toggle('snow', s.snow))}
+        ${field('Fairy lights', toggle('lights', s.lights))}`;
+      case 'sound': {
+        const vOpts = voices ? [...voices.featured.map((v) => [v.id, v.label]), ...voices.others.map((v) => [v.id, v.label])] : [[s.voice, s.voice]];
+        return `
+        ${field('Background music', select('music', s.music, [...Music.TRACKS.map((t) => [t.id, t.name]), ...musicFiles.map((f) => ['file:' + f, '🎧 ' + f])]),
+          'Music only plays on the TV. To use your own songs, put MP3 files in the <b>music</b> folder inside the quiz folder.')}
+        ${field('Music volume', range('musicVolume', s.musicVolume, 0, 1, 0.05, pct))}
+        ${field('Read questions aloud', toggle('voiceEnabled', s.voiceEnabled))}
+        ${field('Quizmaster voice', `<div class="row">${select('voice', s.voice, vOpts)}<button class="btn ghost" data-act="test-voice">▶ Test</button></div>`, 'Microsoft neural voices, needs internet. If unavailable it falls back to the laptop’s built-in voice.')}
+        ${field('Speaking speed', select('voiceRate', s.voiceRate, [['-20%', 'Slow'], ['-10%', 'Relaxed'], ['-5%', 'Normal (a touch slower)'], ['+0%', 'Normal'], ['+10%', 'Brisk']]))}
+        ${field('Read out the options', toggle('readOptions', s.readOptions), '"Is it A: …, B: …, or C: …?"')}
+        ${field('Read fun facts after answers', toggle('readFacts', s.readFacts))}
+        ${field('Quizmaster banter', toggle('banter', s.banter), 'Fastest finger, "nobody got that one", winning streaks…')}`;
+      }
+      case 'game': return `
+        ${field('Questions per game', select('questionCount', s.questionCount, [5, 10, 15, 20, 25, 30, 40, 50, 75, 100].map((n) => [n, n + ' questions'])))}
+        ${field('Time to answer', select('timeLimit', s.timeLimit, [10, 15, 20, 25, 30, 45, 60].map((n) => [n, n + ' seconds'])), 'The timer starts once the question has been read out.')}
+        ${field('Show leaderboard', select('scoreboardEvery', s.scoreboardEvery, [[0, 'Only at the end'], [3, 'Every 3 questions'], [5, 'Every 5 questions'], [10, 'Every 10 questions']]))}
+        ${field('Auto-advance', toggle('autoAdvance', s.autoAdvance), 'On: the quiz runs itself. Off: press Space / ⏭ to move on after each answer.')}
+        ${field('Speed bonus', toggle('speedBonus', s.speedBonus), 'Correct answers score 500–1000 points depending on speed (+ streak bonus). Off: 1000 each.')}
+        ${field('Question history', `<div class="row"><span>${state.usedCount} questions already asked (they won’t repeat until all are used)</span><button class="btn ghost" data-act="reset-used">Reset</button></div>`)}
+        ${field('Scores', `<button class="btn ghost" data-act="reset-scores">Reset everyone’s scores</button>`)}`;
+      case 'packs': {
+        const sel = new Set(s.selectedPacks);
+        const total = state.packs.filter((p) => sel.has(p.id)).reduce((a, p) => a + p.count, 0);
+        return `
+        <p style="margin-top:0">Tick the packs to include. Questions are shuffled together. <b>${total}</b> questions selected.</p>
+        <div class="pack-list">${state.packs.map((p) => `
+          <label class="pack ${sel.has(p.id) ? 'on' : ''}">
+            <input type="checkbox" data-pack="${esc(p.id)}" ${sel.has(p.id) ? 'checked' : ''}>
+            <span class="pe">${esc(p.emoji)}</span>
+            <span class="pi"><b>${esc(p.name)}</b> <small>${p.count} questions${p.author ? ' · by ' + esc(p.author) : ''}</small><br><small>${esc(p.description || p.categories.slice(0, 8).join(' · '))}</small></span>
+            ${p.builtIn ? '' : `<button class="btn ghost" data-del-pack="${esc(p.id)}" title="Delete">🗑</button>`}
+          </label>`).join('')}
+        </div>
+        <div class="row" style="margin-top:1rem">
+          <label class="btn">📥 Import pack…<input type="file" accept=".json,.csv,.txt" multiple data-import hidden></label>
+          <a class="btn ghost" href="/packs-template.json" download>JSON template</a>
+          <a class="btn ghost" href="/packs-template.csv" download>CSV / Excel template</a>
+          <button class="btn ghost" data-act="reload-packs">↻ Reload packs folder</button>
+        </div>
+        <details style="margin-top:1rem"><summary><b>How do I make my own pack?</b></summary>
+          <p>Easiest: download the <b>CSV template</b>, open it in Excel or Google Sheets, add one question per row
+          (category, question, correct answer, then 1–5 wrong answers, optional fun fact), save as CSV and import it here.</p>
+          <p>Or write a JSON file like the template. <code>answer</code> can be the text of the right option, its letter (A–F) or its position (0 = first).
+          You can also drop files straight into the <code>packs/imported</code> folder and press Reload. Options are shuffled automatically.</p>
+          <p>Tip: ask an AI chatbot to “write 30 pub quiz questions about 80s music as CSV with columns category,question,correct,wrong1,wrong2,wrong3,fact”.</p>
+        </details>`;
+      }
+      case 'connect': return `
+        ${field('Phones join at', `<b style="font-size:1.3rem">${esc(state.joinUrl)}</b>`, 'Phones must be on the same Wi-Fi as this laptop. If Windows asked about the firewall when the quiz started, allow it on Private networks.')}
+        ${field('Network address', `<select data-k="lanHost" data-net><option value="">Automatic</option></select>`, 'If phones can’t connect, try a different address here (use the one for your Wi-Fi adapter).')}
+        ${field('Keyboard shortcuts', '<kbd>Space</kbd> next &nbsp; <kbd>P</kbd> pause &nbsp; <kbd>M</kbd> music &nbsp; <kbd>S</kbd> settings &nbsp; <kbd>F</kbd> full screen')}`;
+    }
+    return '';
+  }
+
+  function render() {
+    if (!el || !state) return;
+    const body = el.querySelector('.body');
+    const scroll = body ? body.scrollTop : 0;
+    el.innerHTML = `
+      <div class="modal">
+        <header><h2>⚙️ Settings</h2><button class="btn" data-act="close">Done</button></header>
+        <div class="tabs">${[['look', '🎨 Look & text'], ['sound', '🔊 Music & voice'], ['game', '🎮 Game'], ['packs', '📚 Question packs'], ['connect', '📶 Connection']]
+          .map(([id, l]) => `<button class="tab ${tab === id ? 'active' : ''}" data-tab="${id}">${l}</button>`).join('')}</div>
+        <div class="body">${tabs()}</div>
+      </div>`;
+    el.querySelector('.body').scrollTop = scroll;
+    if (tab === 'connect') fetch('/api/network').then((r) => r.json()).then((n) => {
+      const sel = el.querySelector('[data-net]');
+      if (!sel) return;
+      sel.innerHTML = '<option value="">Automatic</option>' + n.addresses.map((a) => `<option value="${a.address}" ${state.settings.lanHost === a.address ? 'selected' : ''}>${a.address} (${esc(a.name)})</option>`).join('');
+    });
+  }
+
+  function onInput(e) {
+    const t = e.target;
+    if (e.type === 'input' && t.type !== 'range') return; // text/checkbox/select are handled on "change"
+    if (t.dataset.k) {
+      let v = t.type === 'checkbox' ? t.checked : t.value;
+      if (t.dataset.num !== undefined || ['questionCount', 'timeLimit', 'scoreboardEvery'].includes(t.dataset.k)) v = Number(v);
+      const out = el.querySelector(`[data-out="${t.dataset.k}"]`);
+      if (out) out.textContent = pct(v);
+      if (e.type === 'input' && t.type === 'range') { preview(t.dataset.k, v); return; }
+      send({ [t.dataset.k]: v });
+    } else if (t.dataset.pack) {
+      const set = new Set(state.settings.selectedPacks);
+      t.checked ? set.add(t.dataset.pack) : set.delete(t.dataset.pack);
+      send({ selectedPacks: [...set] });
+    } else if (t.dataset.import !== undefined) importFiles(t.files);
+  }
+  // Live preview while dragging sliders (saved on release).
+  function preview(k, v) {
+    if (k === 'tvScale') document.body.style.setProperty('--scale', v);
+    if (k === 'musicVolume') Music.setVolume(v);
+  }
+
+  async function importFiles(files) {
+    for (const f of files) {
+      const content = await f.text();
+      const r = await fetch('/api/packs/import', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ filename: f.name, content }) }).then((r) => r.json());
+      if (r.ok) Look.toast(`Imported “${r.name}” – ${r.count} questions 🎉`, 3500);
+      else alert(`Couldn’t import ${f.name}:\n\n${r.error}`);
+    }
+  }
+
+  async function onClick(e) {
+    const b = e.target.closest('button, [data-tab]');
+    if (e.target === el) return close();
+    if (!b) return;
+    if (b.dataset.tab) { tab = b.dataset.tab; render(); return; }
+    if (b.dataset.themePick) { send({ theme: b.dataset.themePick }); return; }
+    if (b.dataset.delPack) {
+      e.preventDefault();
+      if (confirm('Delete this imported pack?')) await fetch('/api/packs/' + encodeURIComponent(b.dataset.delPack), { method: 'DELETE' });
+      return;
+    }
+    switch (b.dataset.act) {
+      case 'close': return close();
+      case 'test-voice': return window.Host?.speak(`Hello! I'm your quizmaster for ${state.settings.title}. Question one: what do you call a reindeer with no eyes? No idea!`);
+      case 'reset-used': await fetch('/api/used/reset', { method: 'POST' }); return Look.toast('Question history cleared');
+      case 'reset-scores': if (confirm('Reset all scores to zero?')) window.Host?.emit('host:resetScores'); return;
+      case 'reload-packs': await fetch('/api/packs/reload', { method: 'POST' }); return Look.toast('Packs reloaded');
+    }
+  }
+
+  function open() {
+    if (el) return;
+    el = document.createElement('div');
+    el.className = 'modal-back settings-modal';
+    el.addEventListener('change', onInput);
+    el.addEventListener('input', onInput);
+    el.addEventListener('click', onClick);
+    document.body.appendChild(el);
+    if (!voices) fetch('/api/voices').then((r) => r.json()).then((v) => { voices = v; if (tab === 'sound') render(); }).catch(() => {});
+    fetch('/api/music').then((r) => r.json()).then((f) => { musicFiles = f; if (tab === 'sound') render(); }).catch(() => {});
+    render();
+  }
+  function close() { if (!el) return; el.remove(); el = null; onClose?.(); }
+
+  return {
+    init(fn, closed) { send = fn; onClose = closed; },
+    open, close, toggle: () => (el ? close() : open()),
+    isOpen: () => !!el,
+    update(s) {
+      state = s;
+      // Only redraw when something shown here changed, and never while typing.
+      const sig = JSON.stringify([s.settings, s.packs, s.usedCount, s.joinUrl]);
+      if (sig === lastSig) return;
+      lastSig = sig;
+      if (el && !(document.activeElement && document.activeElement.type === 'text' && el.contains(document.activeElement))) render();
+    },
+  };
+})();

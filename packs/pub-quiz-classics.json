@@ -1,0 +1,1956 @@
+{
+  "id": "pub-quiz-classics",
+  "name": "Pub Quiz Classics",
+  "emoji": "🍺",
+  "description": "A proper pub quiz: geography, history, science, sport, film & TV, music, food, books and general knowledge.",
+  "author": "Quizmaster Claude",
+  "questions": [
+    {
+      "category": "Geography",
+      "question": "What is the capital of Australia?",
+      "options": [
+        "Canberra",
+        "Sydney",
+        "Melbourne",
+        "Perth"
+      ],
+      "answer": "Canberra",
+      "fact": "Canberra was purpose-built as a compromise between rivals Sydney and Melbourne."
+    },
+    {
+      "category": "Geography",
+      "question": "Which river is traditionally considered the longest in the world?",
+      "options": [
+        "The Nile",
+        "The Amazon",
+        "The Yangtze",
+        "The Mississippi"
+      ],
+      "answer": "The Nile",
+      "fact": "Some measurements put the Amazon slightly ahead – geographers still argue about it!"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the smallest country in the world by area?",
+      "options": [
+        "Vatican City",
+        "Monaco",
+        "San Marino",
+        "Liechtenstein"
+      ],
+      "answer": "Vatican City",
+      "fact": "Vatican City covers less than half a square kilometre."
+    },
+    {
+      "category": "Geography",
+      "question": "Mount Kilimanjaro is in which country?",
+      "options": [
+        "Tanzania",
+        "Kenya",
+        "Uganda",
+        "Ethiopia"
+      ],
+      "answer": "Tanzania"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Canada?",
+      "options": [
+        "Ottawa",
+        "Toronto",
+        "Vancouver",
+        "Montreal"
+      ],
+      "answer": "Ottawa"
+    },
+    {
+      "category": "Geography",
+      "question": "Which country has more natural lakes than the rest of the world combined?",
+      "options": [
+        "Canada",
+        "Finland",
+        "Russia",
+        "Sweden"
+      ],
+      "answer": "Canada"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the largest hot desert in the world?",
+      "options": [
+        "The Sahara",
+        "The Arabian Desert",
+        "The Gobi",
+        "The Kalahari"
+      ],
+      "answer": "The Sahara",
+      "fact": "If you count cold deserts, Antarctica is the biggest desert of all."
+    },
+    {
+      "category": "Geography",
+      "question": "Which Scottish city is known as 'the Granite City'?",
+      "options": [
+        "Aberdeen",
+        "Edinburgh",
+        "Dundee",
+        "Inverness"
+      ],
+      "answer": "Aberdeen"
+    },
+    {
+      "category": "Geography",
+      "question": "Which ocean lies between Africa and Australia?",
+      "options": [
+        "The Indian Ocean",
+        "The Pacific Ocean",
+        "The Atlantic Ocean",
+        "The Southern Ocean"
+      ],
+      "answer": "The Indian Ocean"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of New Zealand?",
+      "options": [
+        "Wellington",
+        "Auckland",
+        "Christchurch",
+        "Queenstown"
+      ],
+      "answer": "Wellington"
+    },
+    {
+      "category": "Geography",
+      "question": "In which country is the city of Marrakech?",
+      "options": [
+        "Morocco",
+        "Egypt",
+        "Tunisia",
+        "Algeria"
+      ],
+      "answer": "Morocco"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the highest mountain in the British Isles?",
+      "options": [
+        "Ben Nevis",
+        "Snowdon",
+        "Scafell Pike",
+        "Carrauntoohil"
+      ],
+      "answer": "Ben Nevis",
+      "fact": "Ben Nevis stands at 1,345 metres."
+    },
+    {
+      "category": "Geography",
+      "question": "How many states make up the United States of America?",
+      "options": [
+        "50",
+        "48",
+        "51",
+        "52"
+      ],
+      "answer": "50"
+    },
+    {
+      "category": "Geography",
+      "question": "Which river flows through Paris?",
+      "options": [
+        "The Seine",
+        "The Loire",
+        "The Rhône",
+        "The Garonne"
+      ],
+      "answer": "The Seine"
+    },
+    {
+      "category": "Geography",
+      "question": "In which country would you find the ancient city of Petra?",
+      "options": [
+        "Jordan",
+        "Egypt",
+        "Lebanon",
+        "Syria"
+      ],
+      "answer": "Jordan"
+    },
+    {
+      "category": "Geography",
+      "question": "Which is the most populous country in Africa?",
+      "options": [
+        "Nigeria",
+        "Egypt",
+        "Ethiopia",
+        "South Africa"
+      ],
+      "answer": "Nigeria"
+    },
+    {
+      "category": "Geography",
+      "question": "The Strait of Gibraltar separates Spain from which country?",
+      "options": [
+        "Morocco",
+        "Algeria",
+        "Portugal",
+        "Tunisia"
+      ],
+      "answer": "Morocco"
+    },
+    {
+      "category": "Geography",
+      "question": "Which is the largest of the Channel Islands?",
+      "options": [
+        "Jersey",
+        "Guernsey",
+        "Alderney",
+        "Sark"
+      ],
+      "answer": "Jersey"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Iceland?",
+      "options": [
+        "Reykjavik",
+        "Oslo",
+        "Helsinki",
+        "Nuuk"
+      ],
+      "answer": "Reykjavik"
+    },
+    {
+      "category": "Geography",
+      "question": "Excluding Australia, what is the largest island in the world?",
+      "options": [
+        "Greenland",
+        "Borneo",
+        "Madagascar",
+        "New Guinea"
+      ],
+      "answer": "Greenland"
+    },
+    {
+      "category": "Geography",
+      "question": "Which European country is shaped like a boot?",
+      "options": [
+        "Italy",
+        "Greece",
+        "Portugal",
+        "Croatia"
+      ],
+      "answer": "Italy"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital city of Wales?",
+      "options": [
+        "Cardiff",
+        "Swansea",
+        "Newport",
+        "Bangor"
+      ],
+      "answer": "Cardiff"
+    },
+    {
+      "category": "History",
+      "question": "In which year did the Titanic sink?",
+      "options": [
+        "1912",
+        "1905",
+        "1915",
+        "1920"
+      ],
+      "answer": "1912"
+    },
+    {
+      "category": "History",
+      "question": "Who was the first person to walk on the Moon?",
+      "options": [
+        "Neil Armstrong",
+        "Buzz Aldrin",
+        "Yuri Gagarin",
+        "Michael Collins"
+      ],
+      "answer": "Neil Armstrong",
+      "fact": "He stepped onto the Moon on 21 July 1969 (UK time)."
+    },
+    {
+      "category": "History",
+      "question": "In which year was the Battle of Hastings?",
+      "options": [
+        "1066",
+        "1086",
+        "1215",
+        "1415"
+      ],
+      "answer": "1066"
+    },
+    {
+      "category": "History",
+      "question": "Which English king had six wives?",
+      "options": [
+        "Henry VIII",
+        "Henry VII",
+        "Edward VI",
+        "Richard III"
+      ],
+      "answer": "Henry VIII"
+    },
+    {
+      "category": "History",
+      "question": "Who was British Prime Minister for most of the Second World War?",
+      "options": [
+        "Winston Churchill",
+        "Neville Chamberlain",
+        "Clement Attlee",
+        "Anthony Eden"
+      ],
+      "answer": "Winston Churchill"
+    },
+    {
+      "category": "History",
+      "question": "In which year did the Great Fire of London take place?",
+      "options": [
+        "1666",
+        "1566",
+        "1605",
+        "1766"
+      ],
+      "answer": "1666",
+      "fact": "It started in a bakery on Pudding Lane."
+    },
+    {
+      "category": "History",
+      "question": "Who was the UK's first female Prime Minister?",
+      "options": [
+        "Margaret Thatcher",
+        "Theresa May",
+        "Barbara Castle",
+        "Shirley Williams"
+      ],
+      "answer": "Margaret Thatcher"
+    },
+    {
+      "category": "History",
+      "question": "In which year did the Berlin Wall fall?",
+      "options": [
+        "1989",
+        "1991",
+        "1987",
+        "1985"
+      ],
+      "answer": "1989"
+    },
+    {
+      "category": "History",
+      "question": "Which ancient wonder of the world stood in Alexandria?",
+      "options": [
+        "The Lighthouse",
+        "The Hanging Gardens",
+        "The Colossus",
+        "The Temple of Artemis"
+      ],
+      "answer": "The Lighthouse"
+    },
+    {
+      "category": "History",
+      "question": "In which ship did Sir Francis Drake sail around the world?",
+      "options": [
+        "The Golden Hind",
+        "The Mary Rose",
+        "HMS Victory",
+        "HMS Endeavour"
+      ],
+      "answer": "The Golden Hind"
+    },
+    {
+      "category": "History",
+      "question": "In which year was the Magna Carta sealed?",
+      "options": [
+        "1215",
+        "1066",
+        "1314",
+        "1485"
+      ],
+      "answer": "1215"
+    },
+    {
+      "category": "History",
+      "question": "Who was the first President of the United States?",
+      "options": [
+        "George Washington",
+        "Thomas Jefferson",
+        "John Adams",
+        "Abraham Lincoln"
+      ],
+      "answer": "George Washington"
+    },
+    {
+      "category": "History",
+      "question": "Montezuma was the ruler of which empire?",
+      "options": [
+        "The Aztec Empire",
+        "The Inca Empire",
+        "The Maya",
+        "The Olmec"
+      ],
+      "answer": "The Aztec Empire"
+    },
+    {
+      "category": "History",
+      "question": "In which year did the UK switch to decimal currency?",
+      "options": [
+        "1971",
+        "1966",
+        "1969",
+        "1973"
+      ],
+      "answer": "1971",
+      "fact": "Decimal Day was the 15th of February 1971."
+    },
+    {
+      "category": "History",
+      "question": "In which year was the Gunpowder Plot?",
+      "options": [
+        "1605",
+        "1588",
+        "1642",
+        "1666"
+      ],
+      "answer": "1605"
+    },
+    {
+      "category": "History",
+      "question": "Who was the mother of Queen Elizabeth the First?",
+      "options": [
+        "Anne Boleyn",
+        "Catherine of Aragon",
+        "Jane Seymour",
+        "Catherine Parr"
+      ],
+      "answer": "Anne Boleyn"
+    },
+    {
+      "category": "History",
+      "question": "Which country gave the Statue of Liberty to the USA?",
+      "options": [
+        "France",
+        "Britain",
+        "Spain",
+        "The Netherlands"
+      ],
+      "answer": "France"
+    },
+    {
+      "category": "History",
+      "question": "What was the name of the first artificial satellite, launched in 1957?",
+      "options": [
+        "Sputnik 1",
+        "Explorer 1",
+        "Vostok 1",
+        "Telstar"
+      ],
+      "answer": "Sputnik 1"
+    },
+    {
+      "category": "History",
+      "question": "Which 1815 battle ended Napoleon's rule?",
+      "options": [
+        "Waterloo",
+        "Trafalgar",
+        "Austerlitz",
+        "Leipzig"
+      ],
+      "answer": "Waterloo"
+    },
+    {
+      "category": "History",
+      "question": "In which city was President John F. Kennedy assassinated?",
+      "options": [
+        "Dallas",
+        "Houston",
+        "Washington D.C.",
+        "Chicago"
+      ],
+      "answer": "Dallas"
+    },
+    {
+      "category": "History",
+      "question": "Which Roman emperor began building a wall across northern England in AD 122?",
+      "options": [
+        "Hadrian",
+        "Nero",
+        "Claudius",
+        "Augustus"
+      ],
+      "answer": "Hadrian"
+    },
+    {
+      "category": "History",
+      "question": "Which famous nurse was known as 'The Lady with the Lamp'?",
+      "options": [
+        "Florence Nightingale",
+        "Mary Seacole",
+        "Edith Cavell",
+        "Clara Barton"
+      ],
+      "answer": "Florence Nightingale"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What is the chemical symbol for gold?",
+      "options": [
+        "Au",
+        "Ag",
+        "Gd",
+        "Go"
+      ],
+      "answer": "Au",
+      "fact": "It comes from the Latin word for gold, 'aurum'."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "How many bones are there in the adult human body?",
+      "options": [
+        "206",
+        "186",
+        "212",
+        "256"
+      ],
+      "answer": "206"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which planet is known as the Red Planet?",
+      "options": [
+        "Mars",
+        "Jupiter",
+        "Venus",
+        "Mercury"
+      ],
+      "answer": "Mars"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What is the largest planet in our Solar System?",
+      "options": [
+        "Jupiter",
+        "Saturn",
+        "Neptune",
+        "Uranus"
+      ],
+      "answer": "Jupiter"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which gas do plants absorb from the air to make food?",
+      "options": [
+        "Carbon dioxide",
+        "Oxygen",
+        "Nitrogen",
+        "Hydrogen"
+      ],
+      "answer": "Carbon dioxide"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What is the hardest natural substance?",
+      "options": [
+        "Diamond",
+        "Quartz",
+        "Granite",
+        "Topaz"
+      ],
+      "answer": "Diamond"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "How many hearts does an octopus have?",
+      "options": [
+        "Three",
+        "One",
+        "Two",
+        "Four"
+      ],
+      "answer": "Three",
+      "fact": "Two pump blood through the gills and one pumps it around the body."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What is the largest mammal in the world?",
+      "options": [
+        "The blue whale",
+        "The African elephant",
+        "The sperm whale",
+        "The whale shark"
+      ],
+      "answer": "The blue whale",
+      "fact": "The whale shark is the largest fish – not a mammal at all!"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What is the chemical symbol for sodium?",
+      "options": [
+        "Na",
+        "So",
+        "Sd",
+        "Sn"
+      ],
+      "answer": "Na"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "At what temperature in Celsius does water boil at sea level?",
+      "options": [
+        "100 degrees",
+        "90 degrees",
+        "110 degrees",
+        "212 degrees"
+      ],
+      "answer": "100 degrees"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Who developed the theory of general relativity?",
+      "options": [
+        "Albert Einstein",
+        "Isaac Newton",
+        "Stephen Hawking",
+        "Niels Bohr"
+      ],
+      "answer": "Albert Einstein"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which planet is closest to the Sun?",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Earth"
+      ],
+      "answer": "Mercury"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What is the largest organ of the human body?",
+      "options": [
+        "The skin",
+        "The liver",
+        "The brain",
+        "The lungs"
+      ],
+      "answer": "The skin"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What kind of animal is a Komodo dragon?",
+      "options": [
+        "A lizard",
+        "A snake",
+        "A crocodile",
+        "A salamander"
+      ],
+      "answer": "A lizard"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which blood type is known as the universal donor?",
+      "options": [
+        "O negative",
+        "AB positive",
+        "A negative",
+        "O positive"
+      ],
+      "answer": "O negative"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Who discovered penicillin in 1928?",
+      "options": [
+        "Alexander Fleming",
+        "Louis Pasteur",
+        "Joseph Lister",
+        "Edward Jenner"
+      ],
+      "answer": "Alexander Fleming"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "How many legs does a spider have?",
+      "options": [
+        "Eight",
+        "Six",
+        "Ten",
+        "Twelve"
+      ],
+      "answer": "Eight"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What is the most common gas in the Earth's atmosphere?",
+      "options": [
+        "Nitrogen",
+        "Oxygen",
+        "Carbon dioxide",
+        "Argon"
+      ],
+      "answer": "Nitrogen",
+      "fact": "Nitrogen makes up about 78% of the air we breathe."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What is a baby kangaroo called?",
+      "options": [
+        "A joey",
+        "A kit",
+        "A cub",
+        "A pup"
+      ],
+      "answer": "A joey"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What do you call an animal that is active at night?",
+      "options": [
+        "Nocturnal",
+        "Diurnal",
+        "Crepuscular",
+        "Arboreal"
+      ],
+      "answer": "Nocturnal"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Roughly how long does it take light from the Sun to reach the Earth?",
+      "options": [
+        "8 minutes",
+        "8 seconds",
+        "8 hours",
+        "8 days"
+      ],
+      "answer": "8 minutes"
+    },
+    {
+      "category": "Sport",
+      "question": "How many players does a football team have on the pitch?",
+      "options": [
+        "11",
+        "10",
+        "9",
+        "12"
+      ],
+      "answer": "11"
+    },
+    {
+      "category": "Sport",
+      "question": "Which country won the 1966 FIFA World Cup?",
+      "options": [
+        "England",
+        "West Germany",
+        "Brazil",
+        "Italy"
+      ],
+      "answer": "England"
+    },
+    {
+      "category": "Sport",
+      "question": "In which sport would you perform a 'slam dunk'?",
+      "options": [
+        "Basketball",
+        "Volleyball",
+        "Netball",
+        "Tennis"
+      ],
+      "answer": "Basketball"
+    },
+    {
+      "category": "Sport",
+      "question": "What is the maximum break in snooker, without free balls?",
+      "options": [
+        "147",
+        "155",
+        "141",
+        "180"
+      ],
+      "answer": "147"
+    },
+    {
+      "category": "Sport",
+      "question": "Which tennis tournament is played at SW19?",
+      "options": [
+        "Wimbledon",
+        "The Australian Open",
+        "The French Open",
+        "The US Open"
+      ],
+      "answer": "Wimbledon"
+    },
+    {
+      "category": "Sport",
+      "question": "What is the highest score possible with three darts?",
+      "options": [
+        "180",
+        "150",
+        "170",
+        "200"
+      ],
+      "answer": "180",
+      "fact": "170 is the highest possible checkout."
+    },
+    {
+      "category": "Sport",
+      "question": "How many players are in a rugby union team?",
+      "options": [
+        "15",
+        "13",
+        "11",
+        "12"
+      ],
+      "answer": "15",
+      "fact": "Rugby league teams have 13."
+    },
+    {
+      "category": "Sport",
+      "question": "Which golfer was nicknamed 'the Golden Bear'?",
+      "options": [
+        "Jack Nicklaus",
+        "Arnold Palmer",
+        "Tiger Woods",
+        "Gary Player"
+      ],
+      "answer": "Jack Nicklaus"
+    },
+    {
+      "category": "Sport",
+      "question": "Which city hosted the 2012 Summer Olympics?",
+      "options": [
+        "London",
+        "Beijing",
+        "Rio de Janeiro",
+        "Athens"
+      ],
+      "answer": "London"
+    },
+    {
+      "category": "Sport",
+      "question": "How many rings are there on the Olympic flag?",
+      "options": [
+        "Five",
+        "Four",
+        "Six",
+        "Seven"
+      ],
+      "answer": "Five"
+    },
+    {
+      "category": "Sport",
+      "question": "Which sport uses the terms 'love', 'deuce' and 'advantage'?",
+      "options": [
+        "Tennis",
+        "Cricket",
+        "Golf",
+        "Bowls"
+      ],
+      "answer": "Tennis"
+    },
+    {
+      "category": "Sport",
+      "question": "What is the name of the men's golf competition played between Europe and the USA?",
+      "options": [
+        "The Ryder Cup",
+        "The Davis Cup",
+        "The Walker Cup",
+        "The Stanley Cup"
+      ],
+      "answer": "The Ryder Cup"
+    },
+    {
+      "category": "Sport",
+      "question": "At which racecourse is the Grand National run?",
+      "options": [
+        "Aintree",
+        "Cheltenham",
+        "Ascot",
+        "Epsom"
+      ],
+      "answer": "Aintree"
+    },
+    {
+      "category": "Sport",
+      "question": "Roughly how long is a marathon?",
+      "options": [
+        "26.2 miles",
+        "24 miles",
+        "25.5 miles",
+        "28 miles"
+      ],
+      "answer": "26.2 miles"
+    },
+    {
+      "category": "Sport",
+      "question": "How many balls are bowled in a standard over in cricket?",
+      "options": [
+        "Six",
+        "Five",
+        "Eight",
+        "Ten"
+      ],
+      "answer": "Six"
+    },
+    {
+      "category": "Sport",
+      "question": "Which boxer called himself 'The Greatest'?",
+      "options": [
+        "Muhammad Ali",
+        "Mike Tyson",
+        "Joe Frazier",
+        "George Foreman"
+      ],
+      "answer": "Muhammad Ali"
+    },
+    {
+      "category": "Sport",
+      "question": "What colour jersey does the overall leader wear in the Tour de France?",
+      "options": [
+        "Yellow",
+        "Green",
+        "Polka dot",
+        "White"
+      ],
+      "answer": "Yellow"
+    },
+    {
+      "category": "Sport",
+      "question": "Which football club is nicknamed 'the Toffees'?",
+      "options": [
+        "Everton",
+        "Liverpool",
+        "Tottenham Hotspur",
+        "Fulham"
+      ],
+      "answer": "Everton"
+    },
+    {
+      "category": "Sport",
+      "question": "Which country is sprinter Usain Bolt from?",
+      "options": [
+        "Jamaica",
+        "Trinidad and Tobago",
+        "The USA",
+        "The Bahamas"
+      ],
+      "answer": "Jamaica"
+    },
+    {
+      "category": "Sport",
+      "question": "Which sport is played at Twickenham Stadium?",
+      "options": [
+        "Rugby union",
+        "Cricket",
+        "Tennis",
+        "Football"
+      ],
+      "answer": "Rugby union"
+    },
+    {
+      "category": "Sport",
+      "question": "In which sport might you see a 'googly'?",
+      "options": [
+        "Cricket",
+        "Snooker",
+        "Golf",
+        "Baseball"
+      ],
+      "answer": "Cricket"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which film features the line 'Here's looking at you, kid'?",
+      "options": [
+        "Casablanca",
+        "Gone with the Wind",
+        "Citizen Kane",
+        "The Maltese Falcon"
+      ],
+      "answer": "Casablanca"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Who directed Jaws and E.T. the Extra-Terrestrial?",
+      "options": [
+        "Steven Spielberg",
+        "George Lucas",
+        "James Cameron",
+        "Ridley Scott"
+      ],
+      "answer": "Steven Spielberg"
+    },
+    {
+      "category": "Film & TV",
+      "question": "What is the name of the coffee shop in Friends?",
+      "options": [
+        "Central Perk",
+        "Monk's Café",
+        "The Grind",
+        "Java Joe's"
+      ],
+      "answer": "Central Perk"
+    },
+    {
+      "category": "Film & TV",
+      "question": "What is Del Boy's surname in Only Fools and Horses?",
+      "options": [
+        "Trotter",
+        "Tripper",
+        "Turner",
+        "Tanner"
+      ],
+      "answer": "Trotter"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which actor played James Bond in the most official Eon films?",
+      "options": [
+        "Roger Moore",
+        "Sean Connery",
+        "Daniel Craig",
+        "Pierce Brosnan"
+      ],
+      "answer": "Roger Moore",
+      "fact": "Roger Moore made seven official Bond films."
+    },
+    {
+      "category": "Film & TV",
+      "question": "In which 1994 film does the hero say life is like a box of chocolates?",
+      "options": [
+        "Forrest Gump",
+        "Pulp Fiction",
+        "The Shawshank Redemption",
+        "Four Weddings and a Funeral"
+      ],
+      "answer": "Forrest Gump"
+    },
+    {
+      "category": "Film & TV",
+      "question": "What is the name of Dorothy's dog in The Wizard of Oz?",
+      "options": [
+        "Toto",
+        "Rex",
+        "Benji",
+        "Sparky"
+      ],
+      "answer": "Toto"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which British soap is set in Walford?",
+      "options": [
+        "EastEnders",
+        "Coronation Street",
+        "Emmerdale",
+        "Hollyoaks"
+      ],
+      "answer": "EastEnders"
+    },
+    {
+      "category": "Film & TV",
+      "question": "What is the name of the pub in Coronation Street?",
+      "options": [
+        "The Rovers Return",
+        "The Queen Vic",
+        "The Woolpack",
+        "The Dog in the Pond"
+      ],
+      "answer": "The Rovers Return"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which actor plays Mr. Bean?",
+      "options": [
+        "Rowan Atkinson",
+        "Hugh Laurie",
+        "Stephen Fry",
+        "Ben Elton"
+      ],
+      "answer": "Rowan Atkinson"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which film won the very first Academy Award for Best Picture?",
+      "options": [
+        "Wings",
+        "The Jazz Singer",
+        "Metropolis",
+        "Sunrise"
+      ],
+      "answer": "Wings"
+    },
+    {
+      "category": "Film & TV",
+      "question": "'May the Force be with you' comes from which film series?",
+      "options": [
+        "Star Wars",
+        "Star Trek",
+        "Dune",
+        "Battlestar Galactica"
+      ],
+      "answer": "Star Wars"
+    },
+    {
+      "category": "Film & TV",
+      "question": "In which fictional town do The Simpsons live?",
+      "options": [
+        "Springfield",
+        "Shelbyville",
+        "Quahog",
+        "South Park"
+      ],
+      "answer": "Springfield"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which TV detective was famous for saying 'Just one more thing'?",
+      "options": [
+        "Columbo",
+        "Kojak",
+        "Magnum",
+        "Poirot"
+      ],
+      "answer": "Columbo"
+    },
+    {
+      "category": "Film & TV",
+      "question": "What is the name of Simba's father in The Lion King?",
+      "options": [
+        "Mufasa",
+        "Scar",
+        "Rafiki",
+        "Zazu"
+      ],
+      "answer": "Mufasa"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which Doctor Who villains shout 'Exterminate!'?",
+      "options": [
+        "The Daleks",
+        "The Cybermen",
+        "The Sontarans",
+        "The Weeping Angels"
+      ],
+      "answer": "The Daleks"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Who played Hermione Granger in the Harry Potter films?",
+      "options": [
+        "Emma Watson",
+        "Emma Stone",
+        "Keira Knightley",
+        "Bonnie Wright"
+      ],
+      "answer": "Emma Watson"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which presenter's catchphrase was 'Nice to see you, to see you nice'?",
+      "options": [
+        "Bruce Forsyth",
+        "Bob Monkhouse",
+        "Terry Wogan",
+        "Des O'Connor"
+      ],
+      "answer": "Bruce Forsyth"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which 1997 film starred Leonardo DiCaprio and Kate Winslet?",
+      "options": [
+        "Titanic",
+        "The Beach",
+        "Romeo + Juliet",
+        "Revolutionary Road"
+      ],
+      "answer": "Titanic"
+    },
+    {
+      "category": "Film & TV",
+      "question": "What is the name of the Spanish waiter in Fawlty Towers?",
+      "options": [
+        "Manuel",
+        "Miguel",
+        "Pedro",
+        "José"
+      ],
+      "answer": "Manuel"
+    },
+    {
+      "category": "Film & TV",
+      "question": "In Toy Story, what is the name of the space ranger toy?",
+      "options": [
+        "Buzz Lightyear",
+        "Zurg",
+        "Rocket Ranger",
+        "Captain Comet"
+      ],
+      "answer": "Buzz Lightyear"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which quiz show asks contestants to 'phone a friend'?",
+      "options": [
+        "Who Wants to Be a Millionaire?",
+        "The Chase",
+        "Mastermind",
+        "Pointless"
+      ],
+      "answer": "Who Wants to Be a Millionaire?"
+    },
+    {
+      "category": "Music",
+      "question": "Which band released the album Abbey Road?",
+      "options": [
+        "The Beatles",
+        "The Rolling Stones",
+        "The Kinks",
+        "The Who"
+      ],
+      "answer": "The Beatles"
+    },
+    {
+      "category": "Music",
+      "question": "Who had a hit with 'Like a Prayer'?",
+      "options": [
+        "Madonna",
+        "Cyndi Lauper",
+        "Whitney Houston",
+        "Kylie Minogue"
+      ],
+      "answer": "Madonna"
+    },
+    {
+      "category": "Music",
+      "question": "Freddie Mercury was the lead singer of which band?",
+      "options": [
+        "Queen",
+        "Genesis",
+        "Led Zeppelin",
+        "Deep Purple"
+      ],
+      "answer": "Queen"
+    },
+    {
+      "category": "Music",
+      "question": "Which country won Eurovision in 1974 with ABBA's 'Waterloo'?",
+      "options": [
+        "Sweden",
+        "Norway",
+        "Denmark",
+        "Finland"
+      ],
+      "answer": "Sweden"
+    },
+    {
+      "category": "Music",
+      "question": "How many strings does a standard guitar have?",
+      "options": [
+        "Six",
+        "Four",
+        "Five",
+        "Twelve"
+      ],
+      "answer": "Six"
+    },
+    {
+      "category": "Music",
+      "question": "Which singer was known as 'The King of Pop'?",
+      "options": [
+        "Michael Jackson",
+        "Elvis Presley",
+        "Prince",
+        "Justin Timberlake"
+      ],
+      "answer": "Michael Jackson",
+      "fact": "Elvis was 'The King of Rock and Roll'."
+    },
+    {
+      "category": "Music",
+      "question": "Which composer wrote The Four Seasons?",
+      "options": [
+        "Vivaldi",
+        "Bach",
+        "Mozart",
+        "Handel"
+      ],
+      "answer": "Vivaldi"
+    },
+    {
+      "category": "Music",
+      "question": "What was the name of Elvis Presley's home in Memphis?",
+      "options": [
+        "Graceland",
+        "Neverland",
+        "Paisley Park",
+        "Sunnyside"
+      ],
+      "answer": "Graceland"
+    },
+    {
+      "category": "Music",
+      "question": "Which band had a hit with 'Wonderwall'?",
+      "options": [
+        "Oasis",
+        "Blur",
+        "Pulp",
+        "The Verve"
+      ],
+      "answer": "Oasis"
+    },
+    {
+      "category": "Music",
+      "question": "Adele's first album was named after what?",
+      "options": [
+        "Her age",
+        "Her home town",
+        "Her dog",
+        "Her birthday"
+      ],
+      "answer": "Her age",
+      "fact": "It was called 19 – her age when she wrote most of it."
+    },
+    {
+      "category": "Music",
+      "question": "How many keys are there on a standard piano?",
+      "options": [
+        "88",
+        "76",
+        "92",
+        "100"
+      ],
+      "answer": "88"
+    },
+    {
+      "category": "Music",
+      "question": "Which Spice Girl was known as Posh Spice?",
+      "options": [
+        "Victoria Beckham",
+        "Geri Halliwell",
+        "Emma Bunton",
+        "Mel B"
+      ],
+      "answer": "Victoria Beckham"
+    },
+    {
+      "category": "Music",
+      "question": "Which singer was born Reginald Kenneth Dwight?",
+      "options": [
+        "Elton John",
+        "Cliff Richard",
+        "Rod Stewart",
+        "George Michael"
+      ],
+      "answer": "Elton John"
+    },
+    {
+      "category": "Music",
+      "question": "In which year was Queen's 'Bohemian Rhapsody' first released?",
+      "options": [
+        "1975",
+        "1971",
+        "1979",
+        "1983"
+      ],
+      "answer": "1975"
+    },
+    {
+      "category": "Music",
+      "question": "Which musical features the song 'Memory'?",
+      "options": [
+        "Cats",
+        "Les Misérables",
+        "Evita",
+        "The Phantom of the Opera"
+      ],
+      "answer": "Cats"
+    },
+    {
+      "category": "Music",
+      "question": "Which instrument did jazz legend Louis Armstrong famously play?",
+      "options": [
+        "Trumpet",
+        "Saxophone",
+        "Trombone",
+        "Clarinet"
+      ],
+      "answer": "Trumpet"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What is the main ingredient in guacamole?",
+      "options": [
+        "Avocado",
+        "Pea",
+        "Cucumber",
+        "Courgette"
+      ],
+      "answer": "Avocado"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Feta cheese originally comes from which country?",
+      "options": [
+        "Greece",
+        "Italy",
+        "Turkey",
+        "Cyprus"
+      ],
+      "answer": "Greece"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What type of pastry is used to make profiteroles?",
+      "options": [
+        "Choux",
+        "Filo",
+        "Puff",
+        "Shortcrust"
+      ],
+      "answer": "Choux"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which spirit is the base of a classic mojito?",
+      "options": [
+        "Rum",
+        "Gin",
+        "Vodka",
+        "Tequila"
+      ],
+      "answer": "Rum"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which nut is used to make marzipan?",
+      "options": [
+        "Almond",
+        "Hazelnut",
+        "Cashew",
+        "Walnut"
+      ],
+      "answer": "Almond"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Champagne comes from a region of which country?",
+      "options": [
+        "France",
+        "Italy",
+        "Spain",
+        "Germany"
+      ],
+      "answer": "France"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which vegetable gives borscht its deep red colour?",
+      "options": [
+        "Beetroot",
+        "Red cabbage",
+        "Red pepper",
+        "Tomato"
+      ],
+      "answer": "Beetroot"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which dish is traditionally eaten on Burns Night?",
+      "options": [
+        "Haggis",
+        "Cullen skink",
+        "Stovies",
+        "Black pudding"
+      ],
+      "answer": "Haggis"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which fruit is used in a classic Tarte Tatin?",
+      "options": [
+        "Apple",
+        "Pear",
+        "Plum",
+        "Peach"
+      ],
+      "answer": "Apple"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Paella is the national dish of which country?",
+      "options": [
+        "Spain",
+        "Portugal",
+        "Italy",
+        "Mexico"
+      ],
+      "answer": "Spain"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which herb is the main ingredient in traditional pesto?",
+      "options": [
+        "Basil",
+        "Parsley",
+        "Coriander",
+        "Mint"
+      ],
+      "answer": "Basil"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What is the most expensive spice in the world by weight?",
+      "options": [
+        "Saffron",
+        "Vanilla",
+        "Cardamom",
+        "Cinnamon"
+      ],
+      "answer": "Saffron",
+      "fact": "It takes around 150,000 crocus flowers to make one kilo of saffron."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "A Bellini cocktail mixes Prosecco with which fruit?",
+      "options": [
+        "Peach",
+        "Strawberry",
+        "Orange",
+        "Raspberry"
+      ],
+      "answer": "Peach"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What is Earl Grey tea flavoured with?",
+      "options": [
+        "Bergamot",
+        "Lemon",
+        "Lavender",
+        "Jasmine"
+      ],
+      "answer": "Bergamot"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which country does the dish 'pierogi' come from?",
+      "options": [
+        "Poland",
+        "Russia",
+        "Hungary",
+        "Greece"
+      ],
+      "answer": "Poland"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What is the main ingredient of hummus?",
+      "options": [
+        "Chickpeas",
+        "Lentils",
+        "Kidney beans",
+        "Butter beans"
+      ],
+      "answer": "Chickpeas"
+    },
+    {
+      "category": "Books & Art",
+      "question": "Who wrote Pride and Prejudice?",
+      "options": [
+        "Jane Austen",
+        "Charlotte Brontë",
+        "Emily Brontë",
+        "George Eliot"
+      ],
+      "answer": "Jane Austen"
+    },
+    {
+      "category": "Books & Art",
+      "question": "Who painted the Mona Lisa?",
+      "options": [
+        "Leonardo da Vinci",
+        "Michelangelo",
+        "Raphael",
+        "Botticelli"
+      ],
+      "answer": "Leonardo da Vinci"
+    },
+    {
+      "category": "Books & Art",
+      "question": "In which city is Shakespeare's Romeo and Juliet set?",
+      "options": [
+        "Verona",
+        "Venice",
+        "Florence",
+        "Padua"
+      ],
+      "answer": "Verona"
+    },
+    {
+      "category": "Books & Art",
+      "question": "Who wrote the novel 1984?",
+      "options": [
+        "George Orwell",
+        "Aldous Huxley",
+        "H. G. Wells",
+        "Ray Bradbury"
+      ],
+      "answer": "George Orwell"
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which artist famously cut off part of his own ear?",
+      "options": [
+        "Vincent van Gogh",
+        "Paul Gauguin",
+        "Pablo Picasso",
+        "Claude Monet"
+      ],
+      "answer": "Vincent van Gogh"
+    },
+    {
+      "category": "Books & Art",
+      "question": "What is the name of Sherlock Holmes's loyal companion?",
+      "options": [
+        "Dr Watson",
+        "Inspector Lestrade",
+        "Mycroft",
+        "Mrs Hudson"
+      ],
+      "answer": "Dr Watson"
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which Roald Dahl book features Willy Wonka?",
+      "options": [
+        "Charlie and the Chocolate Factory",
+        "Matilda",
+        "The BFG",
+        "James and the Giant Peach"
+      ],
+      "answer": "Charlie and the Chocolate Factory"
+    },
+    {
+      "category": "Books & Art",
+      "question": "Who painted the ceiling of the Sistine Chapel?",
+      "options": [
+        "Michelangelo",
+        "Leonardo da Vinci",
+        "Raphael",
+        "Caravaggio"
+      ],
+      "answer": "Michelangelo"
+    },
+    {
+      "category": "Books & Art",
+      "question": "'It was the best of times, it was the worst of times' opens which novel?",
+      "options": [
+        "A Tale of Two Cities",
+        "Great Expectations",
+        "Oliver Twist",
+        "Bleak House"
+      ],
+      "answer": "A Tale of Two Cities"
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which diarist famously wrote about the Great Fire of London?",
+      "options": [
+        "Samuel Pepys",
+        "Samuel Johnson",
+        "Daniel Defoe",
+        "Christopher Wren"
+      ],
+      "answer": "Samuel Pepys",
+      "fact": "He buried his parmesan cheese in the garden to save it from the fire!"
+    },
+    {
+      "category": "Books & Art",
+      "question": "In The Lion, the Witch and the Wardrobe, what is the lion called?",
+      "options": [
+        "Aslan",
+        "Simba",
+        "Leo",
+        "Elsa"
+      ],
+      "answer": "Aslan"
+    },
+    {
+      "category": "Books & Art",
+      "question": "Who wrote The Hobbit?",
+      "options": [
+        "J. R. R. Tolkien",
+        "C. S. Lewis",
+        "Terry Pratchett",
+        "Philip Pullman"
+      ],
+      "answer": "J. R. R. Tolkien"
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which artist is famous for paintings of Campbell's soup cans?",
+      "options": [
+        "Andy Warhol",
+        "Roy Lichtenstein",
+        "Jackson Pollock",
+        "Keith Haring"
+      ],
+      "answer": "Andy Warhol"
+    },
+    {
+      "category": "Books & Art",
+      "question": "How many lines are there in a sonnet?",
+      "options": [
+        "14",
+        "12",
+        "10",
+        "16"
+      ],
+      "answer": "14"
+    },
+    {
+      "category": "Books & Art",
+      "question": "Who wrote Frankenstein?",
+      "options": [
+        "Mary Shelley",
+        "Bram Stoker",
+        "Emily Brontë",
+        "Jane Austen"
+      ],
+      "answer": "Mary Shelley"
+    },
+    {
+      "category": "Books & Art",
+      "question": "In which city is the Louvre museum?",
+      "options": [
+        "Paris",
+        "Rome",
+        "Madrid",
+        "Vienna"
+      ],
+      "answer": "Paris"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the currency of Japan?",
+      "options": [
+        "Yen",
+        "Won",
+        "Yuan",
+        "Ringgit"
+      ],
+      "answer": "Yen"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many sides does a hexagon have?",
+      "options": [
+        "Six",
+        "Five",
+        "Seven",
+        "Eight"
+      ],
+      "answer": "Six"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the Roman numeral for 50?",
+      "options": [
+        "L",
+        "C",
+        "D",
+        "X"
+      ],
+      "answer": "L"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which letter doesn't appear in the name of any US state?",
+      "options": [
+        "Q",
+        "Z",
+        "X",
+        "J"
+      ],
+      "answer": "Q"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the collective noun for a group of crows?",
+      "options": [
+        "A murder",
+        "A parliament",
+        "A gaggle",
+        "A murmuration"
+      ],
+      "answer": "A murder",
+      "fact": "A parliament is a group of owls."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many minutes are there in a day?",
+      "options": [
+        "1,440",
+        "1,240",
+        "1,200",
+        "1,600"
+      ],
+      "answer": "1,440"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What colour is an aeroplane's 'black box' flight recorder?",
+      "options": [
+        "Orange",
+        "Black",
+        "Yellow",
+        "Red"
+      ],
+      "answer": "Orange",
+      "fact": "Bright orange makes it easier to find after a crash."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many squares are there on a chessboard?",
+      "options": [
+        "64",
+        "32",
+        "81",
+        "100"
+      ],
+      "answer": "64"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which wedding anniversary celebrates 25 years?",
+      "options": [
+        "Silver",
+        "Gold",
+        "Ruby",
+        "Pearl"
+      ],
+      "answer": "Silver"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In which year did the UK vote to leave the European Union?",
+      "options": [
+        "2016",
+        "2014",
+        "2017",
+        "2019"
+      ],
+      "answer": "2016"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the tallest building in the world?",
+      "options": [
+        "The Burj Khalifa",
+        "The Shanghai Tower",
+        "Taipei 101",
+        "One World Trade Center"
+      ],
+      "answer": "The Burj Khalifa"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many pieces does each player start with in chess?",
+      "options": [
+        "16",
+        "12",
+        "18",
+        "20"
+      ],
+      "answer": "16"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the official name of the tower that houses Big Ben?",
+      "options": [
+        "The Elizabeth Tower",
+        "The Victoria Tower",
+        "The Westminster Tower",
+        "The Jewel Tower"
+      ],
+      "answer": "The Elizabeth Tower",
+      "fact": "It was renamed in 2012 for Queen Elizabeth the Second's Diamond Jubilee."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is a word that reads the same backwards and forwards called?",
+      "options": [
+        "A palindrome",
+        "An anagram",
+        "A homophone",
+        "An acronym"
+      ],
+      "answer": "A palindrome"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In the NATO phonetic alphabet, which word stands for W?",
+      "options": [
+        "Whiskey",
+        "Walrus",
+        "Wednesday",
+        "Wolf"
+      ],
+      "answer": "Whiskey"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many days are there in a leap year?",
+      "options": [
+        "366",
+        "365",
+        "364",
+        "367"
+      ],
+      "answer": "366"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which planet has the most known moons?",
+      "options": [
+        "Saturn",
+        "Jupiter",
+        "Uranus",
+        "Neptune"
+      ],
+      "answer": "Saturn"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the name of the line of latitude at 0 degrees?",
+      "options": [
+        "The Equator",
+        "The Prime Meridian",
+        "The Tropic of Cancer",
+        "The Arctic Circle"
+      ],
+      "answer": "The Equator"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many years are there in a millennium?",
+      "options": [
+        "1,000",
+        "100",
+        "10,000",
+        "500"
+      ],
+      "answer": "1,000"
+    }
+  ]
+}

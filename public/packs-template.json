@@ -1,0 +1,27 @@
+{
+  "name": "My Quiz Pack",
+  "emoji": "🎁",
+  "description": "A short description shown in the pack list",
+  "author": "Your name",
+  "questions": [
+    {
+      "category": "Geography",
+      "question": "What is the capital of Australia?",
+      "options": ["Canberra", "Sydney", "Melbourne", "Perth"],
+      "answer": "Canberra",
+      "fact": "Optional: a fun fact read out after the answer."
+    },
+    {
+      "category": "True or False",
+      "question": "A group of crows is called a murder.",
+      "options": ["True", "False"],
+      "answer": "A"
+    },
+    {
+      "category": "Music",
+      "question": "How many strings does a standard guitar have?",
+      "options": ["Four", "Five", "Six", "Twelve"],
+      "answer": 2
+    }
+  ]
+}

@@ -1,0 +1,722 @@
+{
+  "id": "christmas-crackers",
+  "name": "Christmas Crackers",
+  "emoji": "🎄",
+  "description": "Festive songs, films, traditions, food and A Christmas Carol.",
+  "author": "Quizmaster Claude",
+  "questions": [
+    {
+      "category": "Christmas Songs",
+      "question": "In 'The Twelve Days of Christmas', how many lords are a-leaping?",
+      "options": [
+        "Ten",
+        "Nine",
+        "Eleven",
+        "Twelve"
+      ],
+      "answer": "Ten"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "In 'The Twelve Days of Christmas', what is given on the sixth day?",
+      "options": [
+        "Six geese a-laying",
+        "Six swans a-swimming",
+        "Six maids a-milking",
+        "Six ladies dancing"
+      ],
+      "answer": "Six geese a-laying"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "In total, how many gifts are given in 'The Twelve Days of Christmas'?",
+      "options": [
+        "364",
+        "78",
+        "144",
+        "365"
+      ],
+      "answer": "364",
+      "fact": "Almost one for every day of the year!"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Who had a huge 1994 hit with 'All I Want for Christmas Is You'?",
+      "options": [
+        "Mariah Carey",
+        "Whitney Houston",
+        "Celine Dion",
+        "Kylie Minogue"
+      ],
+      "answer": "Mariah Carey"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which duo released 'Last Christmas' in 1984?",
+      "options": [
+        "Wham!",
+        "Pet Shop Boys",
+        "Tears for Fears",
+        "Erasure"
+      ],
+      "answer": "Wham!"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which band had the 1973 hit 'Merry Xmas Everybody'?",
+      "options": [
+        "Slade",
+        "Wizzard",
+        "Mud",
+        "T. Rex"
+      ],
+      "answer": "Slade"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which band released 'I Wish It Could Be Christmas Everyday'?",
+      "options": [
+        "Wizzard",
+        "Slade",
+        "Mud",
+        "Roxy Music"
+      ],
+      "answer": "Wizzard"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Who recorded 'Fairytale of New York' with Kirsty MacColl?",
+      "options": [
+        "The Pogues",
+        "The Dubliners",
+        "The Waterboys",
+        "Dexys Midnight Runners"
+      ],
+      "answer": "The Pogues"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "In which year was Band Aid's 'Do They Know It's Christmas?' first released?",
+      "options": [
+        "1984",
+        "1982",
+        "1985",
+        "1987"
+      ],
+      "answer": "1984"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Who was the 1988 Christmas number one with 'Mistletoe and Wine'?",
+      "options": [
+        "Cliff Richard",
+        "Shakin' Stevens",
+        "Elton John",
+        "Chris Rea"
+      ],
+      "answer": "Cliff Richard"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Who sang 'Merry Christmas Everyone' in 1985?",
+      "options": [
+        "Shakin' Stevens",
+        "Cliff Richard",
+        "Slade",
+        "Wizzard"
+      ],
+      "answer": "Shakin' Stevens"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which song is Chris Rea's best-known festive hit?",
+      "options": [
+        "Driving Home for Christmas",
+        "Stop the Cavalry",
+        "Wonderful Christmastime",
+        "Step into Christmas"
+      ],
+      "answer": "Driving Home for Christmas"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "According to Guinness World Records, what is the best-selling single of all time?",
+      "options": [
+        "White Christmas",
+        "Candle in the Wind 1997",
+        "Last Christmas",
+        "Jingle Bell Rock"
+      ],
+      "answer": "White Christmas",
+      "fact": "Bing Crosby's recording is estimated to have sold over 50 million copies."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which carol was first performed in Austria on Christmas Eve 1818?",
+      "options": [
+        "Silent Night",
+        "O Holy Night",
+        "Hark! The Herald Angels Sing",
+        "Away in a Manger"
+      ],
+      "answer": "Silent Night",
+      "fact": "It was originally written in German as 'Stille Nacht'."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Who composed the music for the ballet The Nutcracker?",
+      "options": [
+        "Tchaikovsky",
+        "Mozart",
+        "Strauss",
+        "Beethoven"
+      ],
+      "answer": "Tchaikovsky"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "In Home Alone, where are the McCallister family flying to?",
+      "options": [
+        "Paris",
+        "London",
+        "Rome",
+        "New York"
+      ],
+      "answer": "Paris",
+      "fact": "New York is where Kevin ends up in Home Alone 2."
+    },
+    {
+      "category": "Christmas Films",
+      "question": "In Home Alone, what do the burglars call themselves?",
+      "options": [
+        "The Wet Bandits",
+        "The Sticky Bandits",
+        "The Slippery Twins",
+        "The Wild Bunch"
+      ],
+      "answer": "The Wet Bandits",
+      "fact": "In the sequel they rename themselves the Sticky Bandits."
+    },
+    {
+      "category": "Christmas Films",
+      "question": "What is the name of Will Ferrell's character in Elf?",
+      "options": [
+        "Buddy",
+        "Barry",
+        "Bobby",
+        "Benny"
+      ],
+      "answer": "Buddy"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "What is the name of the Grinch's dog?",
+      "options": [
+        "Max",
+        "Fido",
+        "Spot",
+        "Rex"
+      ],
+      "answer": "Max"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "In Miracle on 34th Street, which department store does Kris Kringle work at?",
+      "options": [
+        "Macy's",
+        "Gimbels",
+        "Bloomingdale's",
+        "Saks"
+      ],
+      "answer": "Macy's"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "Which film includes the line 'Every time a bell rings, an angel gets his wings'?",
+      "options": [
+        "It's a Wonderful Life",
+        "Miracle on 34th Street",
+        "White Christmas",
+        "Scrooged"
+      ],
+      "answer": "It's a Wonderful Life"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "What is the name of the skyscraper in Die Hard?",
+      "options": [
+        "Nakatomi Plaza",
+        "Gennero Tower",
+        "Wallace Building",
+        "Klaxxon Tower"
+      ],
+      "answer": "Nakatomi Plaza"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "In Love Actually, what job does Hugh Grant's character have?",
+      "options": [
+        "Prime Minister",
+        "Writer",
+        "Rock star",
+        "Teacher"
+      ],
+      "answer": "Prime Minister"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "In The Muppet Christmas Carol, who plays Bob Cratchit?",
+      "options": [
+        "Kermit the Frog",
+        "Fozzie Bear",
+        "Gonzo",
+        "Rizzo the Rat"
+      ],
+      "answer": "Kermit the Frog",
+      "fact": "Gonzo plays the narrator, Charles Dickens himself."
+    },
+    {
+      "category": "Christmas Films",
+      "question": "Who wrote and illustrated the book The Snowman?",
+      "options": [
+        "Raymond Briggs",
+        "Roald Dahl",
+        "Quentin Blake",
+        "Julia Donaldson"
+      ],
+      "answer": "Raymond Briggs"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "In the animated film The Snowman, where do the boy and the snowman fly to?",
+      "options": [
+        "The North Pole",
+        "Lapland",
+        "The Moon",
+        "Iceland"
+      ],
+      "answer": "The North Pole"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "In 'Frosty the Snowman', what brings Frosty to life?",
+      "options": [
+        "A magic hat",
+        "A corncob pipe",
+        "A scarf",
+        "A snowflake"
+      ],
+      "answer": "A magic hat"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "Who wrote How the Grinch Stole Christmas?",
+      "options": [
+        "Dr. Seuss",
+        "Roald Dahl",
+        "Charles Dickens",
+        "L. Frank Baum"
+      ],
+      "answer": "Dr. Seuss"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "Which reindeer has a very shiny red nose?",
+      "options": [
+        "Rudolph",
+        "Blitzen",
+        "Comet",
+        "Dasher"
+      ],
+      "answer": "Rudolph"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "Which of these is NOT one of Santa's reindeer?",
+      "options": [
+        "Twinkle",
+        "Cupid",
+        "Comet",
+        "Vixen"
+      ],
+      "answer": "Twinkle"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "Which of Santa's reindeer has a name meaning 'lightning' in German?",
+      "options": [
+        "Blitzen",
+        "Donner",
+        "Dasher",
+        "Comet"
+      ],
+      "answer": "Blitzen",
+      "fact": "Donner means 'thunder'."
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "Which country gives London a Christmas tree for Trafalgar Square every year?",
+      "options": [
+        "Norway",
+        "Sweden",
+        "Denmark",
+        "Finland"
+      ],
+      "answer": "Norway",
+      "fact": "It's a thank-you for Britain's help during the Second World War."
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "Which country is usually credited with starting the Christmas tree tradition?",
+      "options": [
+        "Germany",
+        "England",
+        "Norway",
+        "Austria"
+      ],
+      "answer": "Germany"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "Which saint is Santa Claus based on?",
+      "options": [
+        "Saint Nicholas",
+        "Saint Stephen",
+        "Saint Christopher",
+        "Saint Patrick"
+      ],
+      "answer": "Saint Nicholas"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "Saint Nicholas was born in a town in which modern-day country?",
+      "options": [
+        "Turkey",
+        "Greece",
+        "Italy",
+        "The Netherlands"
+      ],
+      "answer": "Turkey"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "What do the Dutch call Santa Claus?",
+      "options": [
+        "Sinterklaas",
+        "Kris Kringle",
+        "Père Noël",
+        "Julenisse"
+      ],
+      "answer": "Sinterklaas"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "What is traditionally hidden in a Christmas pudding for luck?",
+      "options": [
+        "A silver coin",
+        "A walnut",
+        "A key",
+        "A button"
+      ],
+      "answer": "A silver coin"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "What were mince pies originally filled with?",
+      "options": [
+        "Meat",
+        "Fish",
+        "Cheese",
+        "Chestnuts"
+      ],
+      "answer": "Meat"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "Which red and green Christmas plant is native to Mexico?",
+      "options": [
+        "Poinsettia",
+        "Holly",
+        "Mistletoe",
+        "Amaryllis"
+      ],
+      "answer": "Poinsettia"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "What colour are mistletoe berries?",
+      "options": [
+        "White",
+        "Red",
+        "Green",
+        "Purple"
+      ],
+      "answer": "White"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "On which date is Boxing Day?",
+      "options": [
+        "26th December",
+        "24th December",
+        "27th December",
+        "1st January"
+      ],
+      "answer": "26th December"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "In which year did a British monarch first give a Christmas broadcast?",
+      "options": [
+        "1932",
+        "1923",
+        "1947",
+        "1952"
+      ],
+      "answer": "1932",
+      "fact": "King George the Fifth gave the first one, on the radio."
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "In which country is it a Christmas tradition to eat KFC on Christmas Day?",
+      "options": [
+        "Japan",
+        "South Korea",
+        "Brazil",
+        "Australia"
+      ],
+      "answer": "Japan"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "Santa Claus Village in Rovaniemi is in which country?",
+      "options": [
+        "Finland",
+        "Norway",
+        "Sweden",
+        "Iceland"
+      ],
+      "answer": "Finland"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "Christmas Island is a territory of which country?",
+      "options": [
+        "Australia",
+        "New Zealand",
+        "The UK",
+        "The USA"
+      ],
+      "answer": "Australia"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "How many points does a snowflake usually have?",
+      "options": [
+        "Six",
+        "Four",
+        "Five",
+        "Eight"
+      ],
+      "answer": "Six"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "In which city is King's College, home of the famous Christmas Eve carol service?",
+      "options": [
+        "Cambridge",
+        "Oxford",
+        "London",
+        "Durham"
+      ],
+      "answer": "Cambridge"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "Which three gifts did the Wise Men bring?",
+      "options": [
+        "Gold, frankincense and myrrh",
+        "Gold, silver and myrrh",
+        "Gold, frankincense and spices",
+        "Silver, incense and oil"
+      ],
+      "answer": "Gold, frankincense and myrrh"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "Which pantomime features Widow Twankey?",
+      "options": [
+        "Aladdin",
+        "Cinderella",
+        "Jack and the Beanstalk",
+        "Dick Whittington"
+      ],
+      "answer": "Aladdin"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "'Feliz Navidad' means Happy Christmas in which language?",
+      "options": [
+        "Spanish",
+        "Italian",
+        "Portuguese",
+        "French"
+      ],
+      "answer": "Spanish"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "'Joyeux Noël' means Merry Christmas in which language?",
+      "options": [
+        "French",
+        "Spanish",
+        "Italian",
+        "German"
+      ],
+      "answer": "French"
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "What is the French Christmas cake shaped like a log called?",
+      "options": [
+        "Bûche de Noël",
+        "Galette des Rois",
+        "Croquembouche",
+        "Clafoutis"
+      ],
+      "answer": "Bûche de Noël"
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "Stollen is a traditional Christmas cake from which country?",
+      "options": [
+        "Germany",
+        "Italy",
+        "Switzerland",
+        "Belgium"
+      ],
+      "answer": "Germany"
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "Panettone is a traditional Christmas bread from which country?",
+      "options": [
+        "Italy",
+        "Spain",
+        "France",
+        "Austria"
+      ],
+      "answer": "Italy"
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "Which festive drink is made with eggs, milk, sugar and often brandy or rum?",
+      "options": [
+        "Eggnog",
+        "Mulled wine",
+        "Wassail",
+        "Glühwein"
+      ],
+      "answer": "Eggnog"
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "What is Glühwein?",
+      "options": [
+        "Mulled wine",
+        "Spiced beer",
+        "Hot chocolate",
+        "Apple brandy"
+      ],
+      "answer": "Mulled wine"
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "Brussels sprouts belong to the same plant family as which of these?",
+      "options": [
+        "Cabbage",
+        "Potato",
+        "Onion",
+        "Carrot"
+      ],
+      "answer": "Cabbage"
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "What is traditionally poured over a Christmas pudding and set alight?",
+      "options": [
+        "Brandy",
+        "Whisky",
+        "Port",
+        "Sherry"
+      ],
+      "answer": "Brandy"
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "Which spice gives gingerbread its name?",
+      "options": [
+        "Ginger",
+        "Cinnamon",
+        "Nutmeg",
+        "Cloves"
+      ],
+      "answer": "Ginger"
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "Who wrote A Christmas Carol?",
+      "options": [
+        "Charles Dickens",
+        "Thomas Hardy",
+        "Charles Kingsley",
+        "Lewis Carroll"
+      ],
+      "answer": "Charles Dickens"
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "What is the name of Scrooge's late business partner?",
+      "options": [
+        "Jacob Marley",
+        "Bob Cratchit",
+        "Mr Fezziwig",
+        "Fred"
+      ],
+      "answer": "Jacob Marley"
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "What is the name of Bob Cratchit's youngest son?",
+      "options": [
+        "Tiny Tim",
+        "Little Tom",
+        "Wee Willie",
+        "Small Sam"
+      ],
+      "answer": "Tiny Tim"
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "Including Marley, how many ghosts visit Scrooge?",
+      "options": [
+        "Four",
+        "Three",
+        "Five",
+        "Two"
+      ],
+      "answer": "Four"
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "What is Scrooge's famous dismissive phrase?",
+      "options": [
+        "Bah! Humbug!",
+        "Pish posh!",
+        "Stuff and nonsense!",
+        "Fiddlesticks!"
+      ],
+      "answer": "Bah! Humbug!"
+    }
+  ]
+}

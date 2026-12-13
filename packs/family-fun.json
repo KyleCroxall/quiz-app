@@ -1,0 +1,472 @@
+{
+  "id": "family-fun",
+  "name": "Family Fun (kids)",
+  "emoji": "🧸",
+  "description": "Easier questions for younger players: animals, films, colours and more.",
+  "author": "Quizmaster Claude",
+  "questions": [
+    {
+      "category": "Colours & Shapes",
+      "question": "What colour do you get when you mix blue and yellow?",
+      "options": [
+        "Green",
+        "Purple",
+        "Orange",
+        "Brown"
+      ],
+      "answer": "Green"
+    },
+    {
+      "category": "Colours & Shapes",
+      "question": "How many sides does a triangle have?",
+      "options": [
+        "Three",
+        "Four",
+        "Five",
+        "Six"
+      ],
+      "answer": "Three"
+    },
+    {
+      "category": "Colours & Shapes",
+      "question": "What do you call a shape with eight sides?",
+      "options": [
+        "Octagon",
+        "Hexagon",
+        "Pentagon",
+        "Decagon"
+      ],
+      "answer": "Octagon"
+    },
+    {
+      "category": "Colours & Shapes",
+      "question": "How many colours are in a rainbow?",
+      "options": [
+        "Seven",
+        "Five",
+        "Six",
+        "Eight"
+      ],
+      "answer": "Seven"
+    },
+    {
+      "category": "Animals",
+      "question": "How many legs does an insect have?",
+      "options": [
+        "Six",
+        "Eight",
+        "Four",
+        "Ten"
+      ],
+      "answer": "Six"
+    },
+    {
+      "category": "Animals",
+      "question": "What is the largest land animal?",
+      "options": [
+        "African elephant",
+        "Giraffe",
+        "Hippo",
+        "Rhino"
+      ],
+      "answer": "African elephant"
+    },
+    {
+      "category": "Animals",
+      "question": "What do caterpillars turn into?",
+      "options": [
+        "Butterflies or moths",
+        "Bees",
+        "Beetles",
+        "Dragonflies"
+      ],
+      "answer": "Butterflies or moths"
+    },
+    {
+      "category": "Animals",
+      "question": "What is the fastest land animal?",
+      "options": [
+        "Cheetah",
+        "Lion",
+        "Horse",
+        "Gazelle"
+      ],
+      "answer": "Cheetah"
+    },
+    {
+      "category": "Animals",
+      "question": "What does a herbivore eat?",
+      "options": [
+        "Plants",
+        "Meat",
+        "Fish",
+        "Insects"
+      ],
+      "answer": "Plants"
+    },
+    {
+      "category": "Animals",
+      "question": "What is a baby cat called?",
+      "options": [
+        "A kitten",
+        "A cub",
+        "A puppy",
+        "A foal"
+      ],
+      "answer": "A kitten"
+    },
+    {
+      "category": "Animals",
+      "question": "Which animal has the longest neck?",
+      "options": [
+        "Giraffe",
+        "Ostrich",
+        "Camel",
+        "Llama"
+      ],
+      "answer": "Giraffe"
+    },
+    {
+      "category": "Animals",
+      "question": "Which bird can't fly and lives in Antarctica?",
+      "options": [
+        "Penguin",
+        "Ostrich",
+        "Puffin",
+        "Seagull"
+      ],
+      "answer": "Penguin"
+    },
+    {
+      "category": "Animals",
+      "question": "Which animal has black and white stripes?",
+      "options": [
+        "Zebra",
+        "Tiger",
+        "Panda",
+        "Skunk"
+      ],
+      "answer": "Zebra"
+    },
+    {
+      "category": "Animals",
+      "question": "What do pandas mostly eat?",
+      "options": [
+        "Bamboo",
+        "Fish",
+        "Berries",
+        "Grass"
+      ],
+      "answer": "Bamboo"
+    },
+    {
+      "category": "Animals",
+      "question": "Which animal carries its baby in a pouch?",
+      "options": [
+        "Kangaroo",
+        "Squirrel",
+        "Monkey",
+        "Rabbit"
+      ],
+      "answer": "Kangaroo",
+      "fact": "Koalas and wombats have pouches too!"
+    },
+    {
+      "category": "Films & Books",
+      "question": "In Frozen, what is the name of the snowman?",
+      "options": [
+        "Olaf",
+        "Sven",
+        "Kristoff",
+        "Hans"
+      ],
+      "answer": "Olaf"
+    },
+    {
+      "category": "Films & Books",
+      "question": "What is Paddington Bear's favourite food?",
+      "options": [
+        "Marmalade sandwiches",
+        "Honey",
+        "Jam tarts",
+        "Fish fingers"
+      ],
+      "answer": "Marmalade sandwiches"
+    },
+    {
+      "category": "Films & Books",
+      "question": "Which country does Paddington Bear come from?",
+      "options": [
+        "Peru",
+        "Brazil",
+        "Spain",
+        "Canada"
+      ],
+      "answer": "Peru"
+    },
+    {
+      "category": "Films & Books",
+      "question": "What is the name of Harry Potter's owl?",
+      "options": [
+        "Hedwig",
+        "Errol",
+        "Hermes",
+        "Scabbers"
+      ],
+      "answer": "Hedwig"
+    },
+    {
+      "category": "Films & Books",
+      "question": "Which fairy tale character lost a glass slipper?",
+      "options": [
+        "Cinderella",
+        "Snow White",
+        "Rapunzel",
+        "Sleeping Beauty"
+      ],
+      "answer": "Cinderella"
+    },
+    {
+      "category": "Films & Books",
+      "question": "What is the name of the cowboy in Toy Story?",
+      "options": [
+        "Woody",
+        "Buzz",
+        "Rex",
+        "Hamm"
+      ],
+      "answer": "Woody"
+    },
+    {
+      "category": "Films & Books",
+      "question": "What is the name of the fairy in Peter Pan?",
+      "options": [
+        "Tinker Bell",
+        "Fairy Godmother",
+        "Silvermist",
+        "Twinkle"
+      ],
+      "answer": "Tinker Bell"
+    },
+    {
+      "category": "Films & Books",
+      "question": "What is the name of Mickey Mouse's girlfriend?",
+      "options": [
+        "Minnie Mouse",
+        "Daisy Duck",
+        "Clarabelle Cow",
+        "Polly Mouse"
+      ],
+      "answer": "Minnie Mouse"
+    },
+    {
+      "category": "Films & Books",
+      "question": "What is Spider-Man's real name?",
+      "options": [
+        "Peter Parker",
+        "Bruce Wayne",
+        "Clark Kent",
+        "Tony Stark"
+      ],
+      "answer": "Peter Parker"
+    },
+    {
+      "category": "Films & Books",
+      "question": "What kind of creature is Shrek?",
+      "options": [
+        "An ogre",
+        "A troll",
+        "A giant",
+        "A goblin"
+      ],
+      "answer": "An ogre"
+    },
+    {
+      "category": "Films & Books",
+      "question": "In The Gruffalo, what colour is the Gruffalo's tongue?",
+      "options": [
+        "Black",
+        "Purple",
+        "Red",
+        "Blue"
+      ],
+      "answer": "Black"
+    },
+    {
+      "category": "Films & Books",
+      "question": "Who lives in a pineapple under the sea?",
+      "options": [
+        "SpongeBob SquarePants",
+        "Patrick Star",
+        "Nemo",
+        "Ariel"
+      ],
+      "answer": "SpongeBob SquarePants"
+    },
+    {
+      "category": "Films & Books",
+      "question": "What colour is Thomas the Tank Engine?",
+      "options": [
+        "Blue",
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "answer": "Blue"
+    },
+    {
+      "category": "Films & Books",
+      "question": "What is Winnie the Pooh's favourite food?",
+      "options": [
+        "Honey",
+        "Porridge",
+        "Cake",
+        "Biscuits"
+      ],
+      "answer": "Honey"
+    },
+    {
+      "category": "Films & Books",
+      "question": "In Moana, what is the name of the demigod?",
+      "options": [
+        "Maui",
+        "Tamatoa",
+        "Heihei",
+        "Pua"
+      ],
+      "answer": "Maui"
+    },
+    {
+      "category": "Films & Books",
+      "question": "Which princess does Mario usually rescue?",
+      "options": [
+        "Princess Peach",
+        "Princess Zelda",
+        "Princess Elsa",
+        "Princess Leia"
+      ],
+      "answer": "Princess Peach"
+    },
+    {
+      "category": "Our World",
+      "question": "Which planet do we live on?",
+      "options": [
+        "Earth",
+        "Mars",
+        "Venus",
+        "Jupiter"
+      ],
+      "answer": "Earth"
+    },
+    {
+      "category": "Our World",
+      "question": "How many continents are there?",
+      "options": [
+        "Seven",
+        "Five",
+        "Six",
+        "Eight"
+      ],
+      "answer": "Seven"
+    },
+    {
+      "category": "Our World",
+      "question": "What is the biggest ocean?",
+      "options": [
+        "The Pacific",
+        "The Atlantic",
+        "The Indian",
+        "The Arctic"
+      ],
+      "answer": "The Pacific"
+    },
+    {
+      "category": "Our World",
+      "question": "What is the capital of England?",
+      "options": [
+        "London",
+        "Manchester",
+        "Birmingham",
+        "Liverpool"
+      ],
+      "answer": "London"
+    },
+    {
+      "category": "Our World",
+      "question": "Which month has the fewest days?",
+      "options": [
+        "February",
+        "January",
+        "April",
+        "November"
+      ],
+      "answer": "February"
+    },
+    {
+      "category": "Our World",
+      "question": "How many hours are there in a day?",
+      "options": [
+        "24",
+        "12",
+        "48",
+        "60"
+      ],
+      "answer": "24"
+    },
+    {
+      "category": "Numbers",
+      "question": "What is 7 times 8?",
+      "options": [
+        "56",
+        "54",
+        "63",
+        "48"
+      ],
+      "answer": "56"
+    },
+    {
+      "category": "Numbers",
+      "question": "What is half of 100?",
+      "options": [
+        "50",
+        "25",
+        "20",
+        "75"
+      ],
+      "answer": "50"
+    },
+    {
+      "category": "Christmas",
+      "question": "What does Santa say?",
+      "options": [
+        "Ho ho ho!",
+        "Ha ha ha!",
+        "Hee hee hee!",
+        "Hoo hoo hoo!"
+      ],
+      "answer": "Ho ho ho!"
+    },
+    {
+      "category": "Christmas",
+      "question": "What do we leave out for Santa's reindeer?",
+      "options": [
+        "Carrots",
+        "Cookies",
+        "Milk",
+        "Apples"
+      ],
+      "answer": "Carrots"
+    },
+    {
+      "category": "Christmas",
+      "question": "Cracker joke! What do snowmen call their children?",
+      "options": [
+        "Chill-dren",
+        "Snowlings",
+        "Icicles",
+        "Frosties"
+      ],
+      "answer": "Chill-dren"
+    }
+  ]
+}

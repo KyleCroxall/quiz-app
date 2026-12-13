@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2b0609">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Christmas Quiz</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/play.css">
+</head>
+<body data-theme="classic">
+  <canvas id="snow"></canvas>
+  <canvas id="confetti"></canvas>
+  <div class="phone app">
+    <header class="bar hidden" id="bar">
+      <span class="me"><span id="meAv"></span> <b id="meName"></b></span>
+      <span class="pill" id="meScore">0</span>
+      <button class="gear" id="gear" aria-label="Settings">⚙️</button>
+    </header>
+    <main id="view"></main>
+  </div>
+  <div id="pausedP" class="p-paused hidden"><div>⏸<br>Paused</div></div>
+  <div id="offline" class="offline hidden">Reconnecting… 📡</div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/look.js"></script>
+  <script src="/js/play.js"></script>
+</body>
+</html>

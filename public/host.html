@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Great Christmas Quiz – TV</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/host.css">
+</head>
+<body data-theme="classic">
+  <canvas id="snow"></canvas>
+  <div class="lights"></div>
+  <div class="scenery"></div>
+  <canvas id="confetti"></canvas>
+
+  <main class="app" id="app"></main>
+
+  <div id="paused" class="paused hidden"><div class="panel"><div class="big">⏸</div><h2>Paused</h2><p>Press <kbd>P</kbd> or the play button to carry on</p></div></div>
+
+  <nav id="controls" class="controls">
+    <button data-act="next" title="Next (Space)">⏭</button>
+    <button data-act="pause" title="Pause / resume (P)">⏯</button>
+    <button data-act="music" title="Music on/off (M)">🎵</button>
+    <button data-act="settings" title="Settings (S)">⚙️</button>
+    <button data-act="fullscreen" title="Full screen (F)">⛶</button>
+    <button data-act="end" title="End game, back to lobby">🏠</button>
+  </nav>
+
+  <div id="start" class="start-overlay">
+    <div class="start-card">
+      <div class="tree">🎄</div>
+      <h1>Ho ho ho!</h1>
+      <p>Click anywhere to switch on the sound &amp; go full screen</p>
+      <button class="btn">Let's go ✨</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/look.js"></script>
+  <script src="/js/music.js"></script>
+  <script src="/js/settings.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Dependencies (reinstalled automatically by start-quiz.bat)
+node_modules/
+
+# Local state: saved settings, question history, cached voice audio
+data/
+
+# Your own music files (large, and usually copyrighted)
+music/*
+!music/.gitkeep
+
+# Logs / OS clutter
+*.log
+.DS_Store
+Thumbs.db

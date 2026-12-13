@@ -1,0 +1,600 @@
+// The Great Christmas Quiz – game server.
+// TV (laptop) opens /host, phones scan the QR code and open /play.
+const express = require('express');
+const http = require('http');
+const path = require('path');
+const fs = require('fs');
+const os = require('os');
+const crypto = require('crypto');
+const { Server } = require('socket.io');
+const QRCode = require('qrcode');
+const tts = require('./lib/tts');
+const packs = require('./lib/packs');
+
+const PORT = Number(process.env.PORT) || 3000;
+const ROOT = __dirname;
+const DATA_DIR = path.join(ROOT, 'data');
+const MUSIC_DIR = path.join(ROOT, 'music');
+const SETTINGS_FILE = path.join(DATA_DIR, 'settings.json');
+const USED_FILE = path.join(DATA_DIR, 'used-questions.json');
+fs.mkdirSync(DATA_DIR, { recursive: true });
+fs.mkdirSync(MUSIC_DIR, { recursive: true });
+
+// ---------------------------------------------------------------- settings
+const DEFAULT_SETTINGS = {
+  title: 'The Great Christmas Quiz',
+  theme: 'classic',
+  headingFont: 'Mountains of Christmas',
+  bodyFont: 'Nunito',
+  tvScale: 1,
+  phoneScale: 1,
+  snow: true,
+  lights: true,
+  music: 'carols',
+  musicVolume: 0.35,
+  voiceEnabled: true,
+  voice: 'en-GB-RyanNeural',
+  voiceRate: '-5%',
+  readOptions: true,
+  readFacts: true,
+  banter: true,
+  timeLimit: 20,
+  questionCount: 20,
+  scoreboardEvery: 5,
+  autoAdvance: true,
+  speedBonus: true,
+  selectedPacks: ['pub-quiz-classics', 'christmas-crackers'],
+  lanHost: '',
+};
+
+function readJson(file, fallback) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; }
+}
+let settings = { ...DEFAULT_SETTINGS, ...readJson(SETTINGS_FILE, {}) };
+const saveSettings = () => fs.writeFileSync(SETTINGS_FILE, JSON.stringify(settings, null, 2));
+let usedIds = new Set(readJson(USED_FILE, []));
+const saveUsed = () => fs.writeFileSync(USED_FILE, JSON.stringify([...usedIds]));
+
+packs.reload();
+
+// ---------------------------------------------------------------- network
+function lanAddresses() {
+  const out = [];
+  for (const [name, list] of Object.entries(os.networkInterfaces())) {
+    for (const a of list || []) {
+      if (a.family !== 'IPv4' || a.internal) continue;
+      const virtual = /vEthernet|VirtualBox|VMware|WSL|Hyper-V|Loopback|Docker|vbox|Tailscale|ZeroTier/i.test(name);
+      const privateNet = /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(a.address);
+      out.push({ name, address: a.address, score: (virtual ? 0 : 2) + (privateNet ? 1 : 0) + (/wi-?fi|wlan|wireless/i.test(name) ? 1 : 0) });
+    }
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+function joinUrl() {
+  const host = settings.lanHost || lanAddresses()[0]?.address || 'localhost';
+  return `http://${host}${PORT === 80 ? '' : ':' + PORT}/play`;
+}
+let qrCache = { url: '', data: '' };
+async function qrFor(url) {
+  if (qrCache.url !== url) qrCache = { url, data: await QRCode.toDataURL(url, { margin: 1, width: 480, errorCorrectionLevel: 'M' }) };
+  return qrCache.data;
+}
+
+// ---------------------------------------------------------------- http
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server, { pingInterval: 10000, pingTimeout: 8000 });
+
+app.use(express.json({ limit: '10mb' }));
+app.get('/', (req, res) => {
+  const ip = req.socket.remoteAddress || '';
+  res.redirect(/^(::1|127\.|::ffff:127\.)/.test(ip) ? '/host' : '/play');
+});
+app.get('/host', (req, res) => res.sendFile(path.join(ROOT, 'public', 'host.html')));
+app.get('/play', (req, res) => res.sendFile(path.join(ROOT, 'public', 'play.html')));
+app.use(express.static(path.join(ROOT, 'public')));
+app.use('/music', express.static(MUSIC_DIR));
+
+app.get('/api/tts', async (req, res) => {
+  try {
+    const file = await tts.getSpeechFile(req.query.text, req.query.voice || settings.voice, req.query.rate || settings.voiceRate);
+    res.set('Cache-Control', 'public, max-age=86400');
+    res.sendFile(file);
+  } catch (e) {
+    res.status(503).json({ error: e.message });
+  }
+});
+app.get('/api/voices', async (req, res) => res.json(await tts.listVoices()));
+app.get('/api/music', (req, res) => {
+  const files = fs.readdirSync(MUSIC_DIR).filter((f) => /\.(mp3|ogg|m4a|wav|aac|flac)$/i.test(f));
+  res.json(files);
+});
+app.get('/api/packs', (req, res) => res.json(packs.summaries()));
+app.post('/api/packs/import', (req, res) => {
+  try {
+    const r = packs.importText(req.body.filename, req.body.content);
+    broadcast();
+    res.json({ ok: true, ...r });
+  } catch (e) {
+    res.status(400).json({ ok: false, error: e.message });
+  }
+});
+app.delete('/api/packs/:id', (req, res) => {
+  try {
+    packs.remove(req.params.id);
+    settings.selectedPacks = settings.selectedPacks.filter((id) => id !== req.params.id);
+    saveSettings();
+    broadcast();
+    res.json({ ok: true });
+  } catch (e) {
+    res.status(400).json({ ok: false, error: e.message });
+  }
+});
+app.post('/api/packs/reload', (req, res) => { packs.reload(); broadcast(); res.json({ ok: true }); });
+app.post('/api/used/reset', (req, res) => { usedIds = new Set(); saveUsed(); broadcast(); res.json({ ok: true }); });
+app.get('/api/network', (req, res) => res.json({ addresses: lanAddresses(), port: PORT, joinUrl: joinUrl() }));
+
+// ---------------------------------------------------------------- game state
+const players = new Map(); // token -> player
+const socketsByToken = new Map(); // token -> Set(socket)
+const game = {
+  phase: 'lobby', // lobby | intro | reading | answering | reveal | scores | final
+  questions: [],
+  qIndex: -1,
+  openAt: 0,
+  deadline: 0,
+  timeLimit: 20,
+  paused: false,
+  pausedAt: 0,
+  pausedRemaining: 0,
+  timer: null,
+  timerFn: null,
+  timerAt: 0,
+  reveal: null,
+  speech: null, // { key, text }
+  speechDone: new Set(),
+  podium: [],
+};
+
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const LETTERS = 'ABCDEF';
+
+function clearTimer() {
+  if (game.timer) clearTimeout(game.timer);
+  game.timer = null;
+  game.timerFn = null;
+}
+function schedule(fn, ms) {
+  clearTimer();
+  game.timerFn = fn;
+  game.timerAt = Date.now() + ms;
+  if (game.paused) { game.pausedRemaining = ms; return; }
+  game.timer = setTimeout(() => {
+    game.timer = null;
+    const f = game.timerFn;
+    game.timerFn = null;
+    if (f) f();
+  }, ms);
+}
+
+function sortedPlayers() {
+  return [...players.values()].sort((a, b) => b.score - a.score || a.joinedAt - b.joinedAt);
+}
+function rankOf(p) {
+  // Joint ranks for equal scores.
+  const list = sortedPlayers();
+  return list.findIndex((x) => x.score === p.score) + 1;
+}
+function connectedPlayers() {
+  return [...players.values()].filter((p) => p.connected);
+}
+const currentQ = () => game.questions[game.qIndex];
+
+function nameList(names) {
+  if (names.length <= 1) return names[0] || '';
+  return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+}
+
+function setSpeech(key, text) {
+  game.speech = text ? { key, text, voice: !!settings.voiceEnabled } : null;
+  if (text && settings.voiceEnabled) tts.prefetch(text, settings.voice, settings.voiceRate);
+}
+
+function questionSpeech(q, i, total) {
+  let s = `Question ${i + 1}${i + 1 === total ? ', the final question' : ''}. ${q.category}. [pause] ${q.question}`;
+  if (settings.readOptions) {
+    const opts = q.options.map((o, k) => `${k === q.options.length - 1 ? 'or ' : ''}${LETTERS[k]}: ${o}`);
+    s += ` [pause] Is it ${opts.join('. ')}?`;
+  }
+  return s;
+}
+
+function prefetchQuestion(i) {
+  const q = game.questions[i];
+  if (q && settings.voiceEnabled) tts.prefetch(questionSpeech(q, i, game.questions.length), settings.voice, settings.voiceRate);
+}
+
+// ---- transitions
+function startGame() {
+  const pool = packs.getQuestions(settings.selectedPacks);
+  if (!pool.length) return { error: 'Pick at least one question pack first.' };
+  const seen = new Set();
+  const unique = shuffle(pool).filter((q) => { const k = q.question.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+  const fresh = unique.filter((q) => !usedIds.has(q.id));
+  const old = unique.filter((q) => usedIds.has(q.id));
+  const count = Math.max(1, Math.min(Number(settings.questionCount) || 20, unique.length));
+  const chosen = [...fresh, ...old].slice(0, count);
+  game.questions = chosen.map((q) => {
+    // Keep True/False order and "All/None of the above" last; otherwise shuffle options.
+    const keepOrder = q.options.length === 2 || q.options.some((o) => /of the above/i.test(o));
+    const order = keepOrder ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i));
+    return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
+  });
+  for (const p of players.values()) Object.assign(p, { score: 0, streak: 0, correctCount: 0, answer: null, lastGain: 0, lastCorrect: null });
+  game.qIndex = -1;
+  game.paused = false;
+  game.speechDone = new Set();
+  game.phase = 'intro';
+  const names = connectedPlayers().map((p) => p.name);
+  setSpeech('intro', `Welcome everyone, to ${settings.title}! ${names.length ? `Tonight's contestants are ${nameList(names)}.` : ''} There are ${game.questions.length} questions. Answer on your phones, and the faster you answer, the more points you score. Good luck, and Merry Christmas! Here comes the first question.`);
+  prefetchQuestion(0);
+  schedule(nextQuestion, 45000); // fallback if the TV never reports the intro finished
+  broadcast();
+  return { ok: true };
+}
+
+function nextQuestion() {
+  clearTimer();
+  game.qIndex++;
+  if (game.qIndex >= game.questions.length) return finish();
+  const q = currentQ();
+  usedIds.add(q.id);
+  saveUsed();
+  for (const p of players.values()) { p.answer = null; p.answeredAt = 0; p.lastGain = 0; p.lastCorrect = null; }
+  game.reveal = null;
+  game.phase = 'reading';
+  game.timeLimit = Number(settings.timeLimit) || 20;
+  setSpeech(`q${game.qIndex}`, questionSpeech(q, game.qIndex, game.questions.length));
+  prefetchQuestion(game.qIndex + 1);
+  const words = (q.question + ' ' + q.options.join(' ')).split(/\s+/).length;
+  schedule(openAnswers, Math.min(60000, 8000 + words * 500)); // fallback
+  broadcast();
+}
+
+function openAnswers() {
+  clearTimer();
+  if (game.phase !== 'reading') return;
+  game.phase = 'answering';
+  game.openAt = Date.now();
+  game.deadline = game.openAt + game.timeLimit * 1000;
+  schedule(revealAnswer, game.timeLimit * 1000 + 300);
+  broadcast();
+}
+
+function revealAnswer() {
+  clearTimer();
+  if (game.phase !== 'answering') return;
+  const q = currentQ();
+  const counts = q.options.map(() => 0);
+  const right = [], wrong = [];
+  const limitMs = game.timeLimit * 1000;
+  for (const p of players.values()) {
+    if (p.answer == null) { p.streak = 0; p.lastCorrect = null; p.lastGain = 0; continue; }
+    counts[p.answer]++;
+    const ok = p.answer === q.answer;
+    p.lastCorrect = ok;
+    if (ok) {
+      p.streak++;
+      p.correctCount++;
+      const remaining = Math.max(0, 1 - (p.answeredAt - game.openAt) / limitMs);
+      let gain = settings.speedBonus ? 500 + Math.round(500 * remaining) : 1000;
+      if (p.streak >= 3) gain += Math.min(250, (p.streak - 2) * 50);
+      p.lastGain = gain;
+      p.score += gain;
+      right.push(p);
+    } else {
+      p.streak = 0;
+      p.lastGain = 0;
+      wrong.push(p);
+    }
+  }
+  right.sort((a, b) => a.answeredAt - b.answeredAt);
+  game.reveal = { counts, fastest: right[0]?.id || null };
+  game.phase = 'reveal';
+
+  let text = `The answer is ${LETTERS[q.answer]}: ${q.options[q.answer]}.`;
+  if (settings.banter) {
+    const total = right.length + wrong.length;
+    if (total > 1 && right.length === total) text += ' Everyone got that one, well done!';
+    else if (total > 0 && right.length === 0) text += ' Nobody got that one!';
+    else if (right.length === 1 && total > 2) text += ` Only ${right[0].name} got that right!`;
+    else if (right.length > 1 && right[0]) text += ` Fastest finger was ${right[0].name}.`;
+    const hot = right.filter((p) => p.streak >= 3).sort((a, b) => b.streak - a.streak)[0];
+    if (hot) text += ` ${hot.name} is on fire, with ${hot.streak} in a row!`;
+  }
+  if (settings.readFacts && q.fact) text += ` [pause] ${q.fact}`;
+  setSpeech(`r${game.qIndex}`, text);
+  if (settings.autoAdvance) schedule(afterReveal, settings.voiceEnabled ? 40000 : 9000);
+  broadcast();
+}
+
+function afterReveal() {
+  clearTimer();
+  const last = game.qIndex >= game.questions.length - 1;
+  const every = Number(settings.scoreboardEvery) || 0;
+  if (last) return finish();
+  if (every > 0 && (game.qIndex + 1) % every === 0) return showScores();
+  nextQuestion();
+}
+
+function showScores() {
+  clearTimer();
+  game.phase = 'scores';
+  const list = sortedPlayers();
+  let text = `Let's take a look at the scores after ${game.qIndex + 1} questions.`;
+  if (list.length && list[0].score > 0) {
+    const leaders = list.filter((p) => p.score === list[0].score);
+    text += leaders.length > 1 ? ` It's neck and neck at the top between ${nameList(leaders.map((p) => p.name))}!` : ` ${leaders[0].name} is in the lead with ${list[0].score} points.`;
+  }
+  setSpeech(`s${game.qIndex}`, text);
+  if (settings.autoAdvance) schedule(nextQuestion, settings.voiceEnabled ? 30000 : 9000);
+  broadcast();
+}
+
+function finish() {
+  clearTimer();
+  game.phase = 'final';
+  const list = sortedPlayers();
+  let text = `That's the end of the quiz!`;
+  if (list.length >= 3) text += ` In third place, with ${list[2].score} points, ${list[2].name}. [pause] In second place, with ${list[1].score} points, ${list[1].name}.`;
+  else if (list.length === 2) text += ` In second place, with ${list[1].score} points, ${list[1].name}.`;
+  if (list.length) {
+    const winners = list.filter((p) => p.score === list[0].score);
+    text += winners.length > 1
+      ? ` [pause] And it's a tie! Our joint champions are ${nameList(winners.map((p) => p.name))}!`
+      : ` [pause] And the winner of ${settings.title}, with ${list[0].score} points, is ... ${list[0].name}!`;
+  }
+  text += ' Merry Christmas everyone!';
+  setSpeech('final', text);
+  broadcast();
+}
+
+function backToLobby() {
+  clearTimer();
+  game.phase = 'lobby';
+  game.qIndex = -1;
+  game.questions = [];
+  game.paused = false;
+  game.speech = null;
+  for (const p of players.values()) { p.answer = null; }
+  broadcast();
+}
+
+function hostNext() {
+  if (game.paused) resume();
+  switch (game.phase) {
+    case 'lobby': return startGame();
+    case 'intro': return nextQuestion();
+    case 'reading': return openAnswers();
+    case 'answering': return revealAnswer();
+    case 'reveal': return afterReveal();
+    case 'scores': return nextQuestion();
+    case 'final': return backToLobby();
+  }
+}
+
+function pause() {
+  if (game.paused || game.phase === 'lobby' || game.phase === 'final') return;
+  game.paused = true;
+  game.pausedAt = Date.now();
+  if (game.timer) { clearTimeout(game.timer); game.timer = null; game.pausedRemaining = Math.max(0, game.timerAt - Date.now()); }
+  broadcast();
+}
+function resume() {
+  if (!game.paused) return;
+  const shift = Date.now() - game.pausedAt;
+  game.paused = false;
+  if (game.phase === 'answering') { game.deadline += shift; game.openAt += shift; }
+  if (game.timerFn) schedule(game.timerFn, game.pausedRemaining);
+  broadcast();
+}
+
+// Called when the TV finishes reading out something.
+function speechFinished(key) {
+  if (!game.speech || game.speech.key !== key || game.speechDone.has(key)) return;
+  game.speechDone.add(key);
+  if (key === 'intro' && game.phase === 'intro') schedule(nextQuestion, 1200);
+  else if (key === `q${game.qIndex}` && game.phase === 'reading') schedule(openAnswers, 400);
+  else if (key === `r${game.qIndex}` && game.phase === 'reveal' && settings.autoAdvance) schedule(afterReveal, 3500);
+  else if (key === `s${game.qIndex}` && game.phase === 'scores' && settings.autoAdvance) schedule(nextQuestion, 3500);
+}
+
+// ---------------------------------------------------------------- views
+function publicPlayer(p, includeAnswer) {
+  return {
+    id: p.id, name: p.name, avatar: p.avatar, score: p.score, streak: p.streak, connected: p.connected,
+    answered: p.answer != null, rank: rankOf(p), correctCount: p.correctCount,
+    ...(includeAnswer ? { answer: p.answer, correct: p.lastCorrect, gain: p.lastGain } : {}),
+  };
+}
+const showQuestion = () => ['reading', 'answering', 'reveal'].includes(game.phase);
+const lookSettings = () => ({
+  title: settings.title, theme: settings.theme, headingFont: settings.headingFont, bodyFont: settings.bodyFont,
+  phoneScale: settings.phoneScale, snow: settings.snow, lights: settings.lights,
+});
+
+function questionView() {
+  const q = currentQ();
+  if (!q || !showQuestion()) return null;
+  return { index: game.qIndex, total: game.questions.length, category: q.category, text: q.question, options: q.options, pack: q.pack };
+}
+
+async function hostView() {
+  const url = joinUrl();
+  const reveal = game.phase === 'reveal';
+  const q = currentQ();
+  return {
+    phase: game.phase, paused: game.paused, serverNow: Date.now(),
+    settings, joinUrl: url, qr: await qrFor(url),
+    players: sortedPlayers().map((p) => publicPlayer(p, reveal)),
+    question: questionView(),
+    correct: reveal && q ? q.answer : null,
+    fact: reveal && q ? q.fact : '',
+    reveal: reveal ? game.reveal : null,
+    deadline: game.deadline, timeLimit: game.timeLimit,
+    speech: game.speech,
+    total: game.questions.length,
+    usedCount: usedIds.size,
+    packs: packs.summaries(),
+  };
+}
+
+function playerView(p) {
+  const reveal = game.phase === 'reveal';
+  const q = currentQ();
+  const list = sortedPlayers();
+  return {
+    phase: game.phase, paused: game.paused, serverNow: Date.now(),
+    look: lookSettings(),
+    you: { ...publicPlayer(p, true), answer: p.answer },
+    playerCount: list.length,
+    question: questionView(),
+    correct: reveal && q ? q.answer : null,
+    fact: reveal && q ? q.fact : '',
+    deadline: game.deadline, timeLimit: game.timeLimit,
+    leaderboard: ['scores', 'final'].includes(game.phase) ? list.slice(0, 10).map((x) => publicPlayer(x)) : null,
+  };
+}
+
+let broadcastQueued = false;
+function broadcast() {
+  if (broadcastQueued) return;
+  broadcastQueued = true;
+  setImmediate(async () => {
+    broadcastQueued = false;
+    const hv = await hostView();
+    io.to('hosts').emit('state', hv);
+    for (const [token, set] of socketsByToken) {
+      const p = players.get(token);
+      if (!p) continue;
+      const pv = playerView(p);
+      for (const s of set) s.emit('state', pv);
+    }
+    io.to('lobbyless').emit('look', lookSettings());
+  });
+}
+
+// ---------------------------------------------------------------- sockets
+function attach(socket, token) {
+  socket.data.token = token;
+  if (!socketsByToken.has(token)) socketsByToken.set(token, new Set());
+  socketsByToken.get(token).add(socket);
+  socket.leave('lobbyless');
+  const p = players.get(token);
+  p.connected = true;
+}
+
+io.on('connection', (socket) => {
+  socket.on('host:hello', () => { socket.join('hosts'); socket.data.host = true; broadcast(); });
+  socket.on('player:hello', () => { socket.join('lobbyless'); socket.emit('look', lookSettings()); });
+
+  socket.on('player:resume', ({ token } = {}, ack) => {
+    if (token && players.has(token)) { attach(socket, token); broadcast(); ack?.({ ok: true }); }
+    else ack?.({ ok: false });
+  });
+
+  socket.on('player:join', ({ name, avatar } = {}, ack) => {
+    name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 16);
+    if (!name) return ack?.({ ok: false, error: 'Please enter a name' });
+    const taken = new Set([...players.values()].map((p) => p.name.toLowerCase()));
+    let finalName = name, n = 2;
+    while (taken.has(finalName.toLowerCase())) finalName = `${name} ${n++}`;
+    const token = crypto.randomBytes(16).toString('hex');
+    players.set(token, {
+      token, id: crypto.randomBytes(4).toString('hex'), name: finalName, avatar: String(avatar || '🎅').slice(0, 8),
+      score: 0, streak: 0, correctCount: 0, answer: null, answeredAt: 0, lastGain: 0, lastCorrect: null,
+      connected: true, joinedAt: Date.now(),
+    });
+    attach(socket, token);
+    io.to('hosts').emit('fx', { type: 'join', name: finalName, avatar });
+    broadcast();
+    ack?.({ ok: true, token });
+  });
+
+  socket.on('player:update', ({ name, avatar } = {}) => {
+    const p = players.get(socket.data.token);
+    if (!p) return;
+    if (avatar) p.avatar = String(avatar).slice(0, 8);
+    if (name) p.name = String(name).replace(/\s+/g, ' ').trim().slice(0, 16) || p.name;
+    broadcast();
+  });
+
+  socket.on('player:answer', ({ qIndex, choice } = {}, ack) => {
+    const p = players.get(socket.data.token);
+    const q = currentQ();
+    if (!p || !q || game.phase !== 'answering' || game.paused || qIndex !== game.qIndex) return ack?.({ ok: false });
+    if (p.answer != null) return ack?.({ ok: false });
+    if (!Number.isInteger(choice) || choice < 0 || choice >= q.options.length) return ack?.({ ok: false });
+    p.answer = choice;
+    p.answeredAt = Date.now();
+    ack?.({ ok: true });
+    io.to('hosts').emit('fx', { type: 'answered', id: p.id });
+    const live = connectedPlayers();
+    if (live.length && live.every((x) => x.answer != null)) schedule(revealAnswer, 900);
+    broadcast();
+  });
+
+  socket.on('player:leave', () => {
+    const token = socket.data.token;
+    if (token) { players.delete(token); socketsByToken.delete(token); broadcast(); }
+  });
+
+  // --- host controls
+  const hostOnly = (fn) => (...args) => { if (socket.data.host) fn(...args); };
+  socket.on('host:start', hostOnly((_, ack) => ack?.(startGame())));
+  socket.on('host:next', hostOnly(() => hostNext()));
+  socket.on('host:pause', hostOnly(() => (game.paused ? resume() : pause())));
+  socket.on('host:end', hostOnly(() => backToLobby()));
+  socket.on('host:speechDone', hostOnly(({ key } = {}) => speechFinished(key)));
+  socket.on('host:kick', hostOnly(({ id } = {}) => {
+    for (const [token, p] of players) {
+      if (p.id === id) {
+        players.delete(token);
+        for (const s of socketsByToken.get(token) || []) s.emit('kicked');
+        socketsByToken.delete(token);
+      }
+    }
+    broadcast();
+  }));
+  socket.on('host:resetScores', hostOnly(() => { for (const p of players.values()) { p.score = 0; p.streak = 0; p.correctCount = 0; } broadcast(); }));
+  socket.on('host:settings', hostOnly((patch = {}) => {
+    for (const k of Object.keys(patch)) if (k in DEFAULT_SETTINGS) settings[k] = patch[k];
+    saveSettings();
+    broadcast();
+  }));
+
+  socket.on('disconnect', () => {
+    const token = socket.data.token;
+    if (!token) return;
+    const set = socketsByToken.get(token);
+    set?.delete(socket);
+    if (set && set.size === 0) {
+      const p = players.get(token);
+      if (p) p.connected = false;
+      // Last remaining answer may now complete the round.
+      if (game.phase === 'answering') {
+        const live = connectedPlayers();
+        if (live.length && live.every((x) => x.answer != null)) schedule(revealAnswer, 900);
+      }
+      broadcast();
+    }
+  });
+});
+
+server.listen(PORT, '0.0.0.0', () => {
+  const url = joinUrl();
+  console.log('\n  🎄  The Great Christmas Quiz is running!\n');
+  console.log(`  TV screen (this laptop):  http://localhost:${PORT}/host`);
+  console.log(`  Phones join at:           ${url}\n`);
+  console.log(`  Packs loaded: ${packs.summaries().map((p) => `${p.name} (${p.count})`).join(', ')}\n`);
+});
