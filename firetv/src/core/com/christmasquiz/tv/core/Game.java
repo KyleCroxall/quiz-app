@@ -70,6 +70,7 @@ public final class Game {
             "questionCount", 20,
             "scoreboardEvery", 5,
             "autoAdvance", true,
+            "scoring", "speed", // "speed": 500–1000 by speed + streak bonus; "simple": 1 point per right answer
             "speedBonus", true,
             "answerDuringReading", false,
             "selectedPacks", Js.arr(java.util.Arrays.asList("pub-quiz-classics", "christmas-crackers")),
@@ -339,7 +340,7 @@ public final class Game {
         phase = "intro";
         List<String> ns = names(connectedPlayers());
         setSpeech("intro", "Welcome everyone, to " + str("title") + "! " + (ns.isEmpty() ? "" : "Tonight's contestants are " + nameList(ns) + ".")
-                + " There are " + questions.size() + " questions. Answer on your phones, and the faster you answer, the more points you score. Good luck, and Merry Christmas! Here comes the first question.");
+                + " There are " + questions.size() + " questions. Answer on your phones" + ("simple".equals(str("scoring")) ? ", and you score one point for every right answer" : ", and the faster you answer, the more points you score") + ". Good luck, and Merry Christmas! Here comes the first question.");
         prefetchQuestion(0);
         schedule(this::nextQuestion, 45000); // fallback if the TV never reports the intro finished
         broadcast();
@@ -402,6 +403,7 @@ public final class Game {
                 double remaining = Math.min(1, Math.max(0, 1 - (p.answeredAt - start) / windowMs));
                 int gain = on("speedBonus") ? 500 + (int) Math.round(500 * remaining) : 1000;
                 if (p.streak >= 3) gain += Math.min(250, (p.streak - 2) * 50);
+                if ("simple".equals(str("scoring"))) gain = 1;
                 p.lastGain = gain;
                 p.score += gain;
                 right.add(p);
@@ -454,7 +456,7 @@ public final class Game {
             List<Player> leaders = new ArrayList<>();
             for (Player p : list) if (p.score == list.get(0).score) leaders.add(p);
             if (leaders.size() > 1) text.append(" It's neck and neck at the top between ").append(nameList(names(leaders))).append("!");
-            else text.append(" ").append(leaders.get(0).name).append(" is in the lead with ").append(list.get(0).score).append(" points.");
+            else text.append(" ").append(leaders.get(0).name).append(" is in the lead with ").append(pts(list.get(0).score)).append(".");
         }
         setSpeech("s" + qIndex, text.toString());
         if (on("autoAdvance")) schedule(this::nextQuestion, on("voiceEnabled") ? 30000 : 9000);
@@ -466,14 +468,14 @@ public final class Game {
         phase = "final";
         List<Player> list = sortedPlayers();
         StringBuilder text = new StringBuilder("That's the end of the quiz!");
-        if (list.size() >= 3) text.append(" In third place, with ").append(list.get(2).score).append(" points, ").append(list.get(2).name)
-                .append(". [pause] In second place, with ").append(list.get(1).score).append(" points, ").append(list.get(1).name).append(".");
-        else if (list.size() == 2) text.append(" In second place, with ").append(list.get(1).score).append(" points, ").append(list.get(1).name).append(".");
+        if (list.size() >= 3) text.append(" In third place, with ").append(pts(list.get(2).score)).append(", ").append(list.get(2).name)
+                .append(". [pause] In second place, with ").append(pts(list.get(1).score)).append(", ").append(list.get(1).name).append(".");
+        else if (list.size() == 2) text.append(" In second place, with ").append(pts(list.get(1).score)).append(", ").append(list.get(1).name).append(".");
         if (!list.isEmpty()) {
             List<Player> winners = new ArrayList<>();
             for (Player p : list) if (p.score == list.get(0).score) winners.add(p);
             if (winners.size() > 1) text.append(" [pause] And it's a tie! Our joint champions are ").append(nameList(names(winners))).append("!");
-            else text.append(" [pause] And the winner of ").append(str("title")).append(", with ").append(list.get(0).score).append(" points, is ... ").append(list.get(0).name).append("!");
+            else text.append(" [pause] And the winner of ").append(str("title")).append(", with ").append(pts(list.get(0).score)).append(", is ... ").append(list.get(0).name).append("!");
         }
         text.append(" Merry Christmas everyone!");
         setSpeech("final", text.toString());
@@ -551,7 +553,9 @@ public final class Game {
 
     private JSONObject lookSettings() {
         return Js.o("title", s("title"), "theme", s("theme"), "headingFont", s("headingFont"), "bodyFont", s("bodyFont"),
-                "phoneScale", s("phoneScale"), "snow", s("snow"), "lights", s("lights"));
+                "phoneScale", s("phoneScale"), "snow", s("snow"), "lights", s("lights"),
+                // Quick game settings on the phone join screen (changeable only before a game starts).
+                "quick", Js.o("scoring", s("scoring"), "questionCount", s("questionCount"), "timeLimit", s("timeLimit"), "open", "lobby".equals(phase)));
     }
 
     private JSONObject questionView() {
@@ -732,6 +736,24 @@ public final class Game {
                 if (token != null) { players.remove(token); socketsByToken.remove(token); broadcast(); }
                 return;
             }
+            case "player:quickSettings": {
+                // Quick settings from the phone join screen: only these, only valid values, only before a game starts.
+                if (!"lobby".equals(phase)) { reply(ack, Js.o("ok", false, "error", "A game is running – change these once it finishes.")); return; }
+                for (Iterator<String> it = d.keys(); it.hasNext(); ) {
+                    String k = it.next();
+                    Object v = d.opt(k);
+                    java.util.List<Object> allowed = QUICK_SETTINGS.get(k);
+                    if (allowed == null) continue;
+                    for (Object a : allowed) {
+                        boolean same = (a instanceof String) ? a.equals(v) : (v instanceof Number && ((Number) v).doubleValue() == ((Number) a).doubleValue());
+                        if (same) { Js.put(settings, k, a); break; }
+                    }
+                }
+                saveSettings();
+                broadcast();
+                reply(ack, Js.o("ok", true));
+                return;
+            }
         }
 
         // --- host controls
@@ -770,6 +792,17 @@ public final class Game {
                 break;
         }
     }
+
+    /** Settings anyone can change from the phone join screen, and the values allowed. */
+    private static final java.util.Map<String, java.util.List<Object>> QUICK_SETTINGS = new java.util.HashMap<>();
+    static {
+        QUICK_SETTINGS.put("scoring", java.util.Arrays.<Object>asList("speed", "simple"));
+        QUICK_SETTINGS.put("questionCount", java.util.Arrays.<Object>asList(5, 10, 15, 20, 25, 30, 40, 50, 75, 100));
+        QUICK_SETTINGS.put("timeLimit", java.util.Arrays.<Object>asList(10, 15, 20, 25, 30, 45, 60));
+    }
+
+    /** "1 point" or "N points", for the spoken scores. */
+    private static String pts(int n) { return n == 1 ? "1 point" : n + " points"; }
 
     /** Settings the phone admin page can't change while a game is running (the look and music are fine). */
     private static final java.util.List<String> LOCKED_IN_GAME = java.util.Arrays.asList("selectedPacks", "questionCount", "lanHost", "adminPassword");

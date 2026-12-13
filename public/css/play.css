@@ -110,3 +110,16 @@ h1.ph { font-size: min(2.4em, 12vw); margin: 0; color: var(--accent); line-heigh
 .pq { font-size: min(1.35em, 7.5vw); }
 .answers button { font-size: min(1.2em, 6.5vw); }
 .locked, .listen { font-size: min(1em, 5.5vw); }
+
+/* Quick game settings on the join screen */
+.quick { margin-top: 1.4em; padding: 1em; border-radius: 18px; background: var(--panel); border: 1px solid var(--panel-border); }
+.quick h3 { margin: 0 0 .6em; font-size: 1.1em; }
+.quick .qrow { display: flex; align-items: center; justify-content: space-between; gap: .6em; margin: .5em 0; flex-wrap: wrap; }
+.quick .qrow > span { font-weight: 800; }
+.quick select { font: inherit; font-size: .95em; padding: .45em .6em; border-radius: 10px; border: 1px solid var(--panel-border); background: var(--panel-strong); color: var(--text); }
+.quick select option { color: #222; }
+.quick .seg { display: flex; border-radius: 12px; overflow: hidden; border: 1px solid var(--panel-border); }
+.quick .seg button { font: inherit; font-size: .85em; font-weight: 800; border: 0; padding: .5em .7em; background: var(--panel-strong); color: var(--muted); }
+.quick .seg button.sel { background: var(--accent); color: #2b0609; }
+.quick .qhelp { margin: .2em 0 .4em; font-size: .85em; }
+.quick > p.muted:only-child { margin: 0; text-align: center; }

@@ -36,7 +36,7 @@
     else showJoin();
   });
   socket.on('disconnect', () => document.getElementById('offline').classList.remove('hidden'));
-  socket.on('look', (l) => { look = l; applyLook(); if (!joined && viewKey === 'join') { /* keep form */ } });
+  socket.on('look', (l) => { look = l; applyLook(); if (!joined && viewKey === 'join') renderQuick(); });
   socket.on('kicked', () => { token = null; store.set('token', null); joined = false; S = null; Look.toast('You were removed from the game'); showJoin(); });
   socket.on('state', (s) => {
     offset = s.serverNow - Date.now();
@@ -68,7 +68,9 @@
         <input type="text" id="name" maxlength="16" placeholder="Your name" value="${esc(lastName)}" autocomplete="nickname" enterkeyhint="go">
         <div class="avatars" id="avs">${Look.AVATARS.map((a) => `<button type="button" class="${a === avatar ? 'sel' : ''}" data-av="${a}">${a}</button>`).join('')}</div>
         <button class="btn" type="submit">Join the game 🎁</button>
-      </form>`;
+      </form>
+      <div class="quick view-in" id="quick"></div>`;
+    renderQuick();
     view.querySelector('#avs').onclick = (e) => {
       const b = e.target.closest('[data-av]');
       if (!b) return;
@@ -92,6 +94,26 @@
         keepAwake();
       });
     };
+  }
+
+  // Quick game settings under the join form. Anyone can change them, but only before the game starts.
+  function renderQuick() {
+    const box = view.querySelector('#quick');
+    const q = look && look.quick;
+    if (!box || !q) return;
+    if (!q.open) { box.innerHTML = '<p class="muted">🎮 A game is running – join now and you’ll jump straight in.</p>'; return; }
+    const seg = (key, opts) => `<div class="seg">${opts.map(([v, l]) => `<button type="button" class="${String(q[key]) === String(v) ? 'sel' : ''}" data-q="${key}" data-v="${v}">${l}</button>`).join('')}</div>`;
+    const sel = (key, vals, unit) => `<select data-q="${key}">${vals.map((v) => `<option value="${v}" ${q[key] === v ? 'selected' : ''}>${v} ${unit}</option>`).join('')}</select>`;
+    box.innerHTML = `
+      <h3>⚙️ Game settings</h3>
+      <div class="qrow"><span>Scoring</span>${seg('scoring', [['speed', '⚡ Speed &amp; streaks'], ['simple', '✅ 1 point each']])}</div>
+      <p class="muted qhelp">${q.scoring === 'simple' ? 'Every right answer scores 1 point. Speed doesn’t matter.' : 'Right answers score 500–1000 points – faster answers score more, plus a bonus for 3 in a row.'}</p>
+      <div class="qrow"><span>Questions</span>${sel('questionCount', [5, 10, 15, 20, 25, 30, 40, 50, 75, 100], 'questions')}</div>
+      <div class="qrow"><span>Time to answer</span>${sel('timeLimit', [10, 15, 20, 25, 30, 45, 60], 'seconds')}</div>
+      <p class="muted qhelp">These change the game for everyone.</p>`;
+    const send = (k, v) => socket.emit('player:quickSettings', { [k]: v }, (r) => { if (r && !r.ok) Look.toast(r.error || 'Couldn’t change that'); else buzz(10); });
+    box.querySelectorAll('button[data-q]').forEach((b) => (b.onclick = () => send(b.dataset.q, b.dataset.v)));
+    box.querySelectorAll('select[data-q]').forEach((s) => (s.onchange = () => send(s.dataset.q, Number(s.value))));
   }
 
   // ---------------------------------------------------------------- views
@@ -216,13 +238,13 @@
     return `<div class="lb">${(S.leaderboard || []).map((p, i) => `<div class="${p.id === S.you.id ? 'me' : ''}" style="animation-delay:${i * .07}s"><span class="r">${p.rank}</span><span>${esc(p.avatar)}</span><span class="n">${esc(p.name)}</span><span>${p.score.toLocaleString()}</span></div>`).join('')}</div>`;
   }
   function scores() {
-    view.innerHTML = `<div class="center view-in"><div class="huge">🏆</div><h1 class="ph">You're ${ordinal(S.you.rank)}</h1><p class="muted">${S.you.score.toLocaleString()} points · ${S.you.correctCount} correct</p>${board()}</div>`;
+    view.innerHTML = `<div class="center view-in"><div class="huge">🏆</div><h1 class="ph">You're ${ordinal(S.you.rank)}</h1><p class="muted">${S.you.score.toLocaleString()} ${S.you.score === 1 ? 'point' : 'points'} · ${S.you.correctCount} correct</p>${board()}</div>`;
   }
   function final() {
     const r = S.you.rank;
     const medal = r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : '🎄';
     const msg = r === 1 ? 'You won! Merry Christmas, champ!' : r <= 3 ? 'On the podium – brilliant!' : 'Well played – Merry Christmas!';
-    view.innerHTML = `<div class="center view-in"><div class="huge">${medal}</div><div class="place">${ordinal(r)}</div><h1 class="ph" style="font-size:1.6em">${msg}</h1><p class="muted">${S.you.score.toLocaleString()} points · ${S.you.correctCount} correct</p>${board()}</div>`;
+    view.innerHTML = `<div class="center view-in"><div class="huge">${medal}</div><div class="place">${ordinal(r)}</div><h1 class="ph" style="font-size:1.6em">${msg}</h1><p class="muted">${S.you.score.toLocaleString()} ${S.you.score === 1 ? 'point' : 'points'} · ${S.you.correctCount} correct</p>${board()}</div>`;
     if (r <= 3) { setTimeout(() => Look.Confetti.burst({ x: .5, y: .25, count: 200 }), 14000); setTimeout(() => buzz([100, 80, 100, 80, 300]), 14000); }
   }
   const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');

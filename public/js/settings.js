@@ -48,7 +48,8 @@ window.Settings = (() => {
         ${field('Show leaderboard', select('scoreboardEvery', s.scoreboardEvery, [[0, 'Only at the end'], [3, 'Every 3 questions'], [5, 'Every 5 questions'], [10, 'Every 10 questions']]))}
         ${field('Answer while it’s read out', toggle('answerDuringReading', s.answerDuringReading), 'On: phones unlock as soon as the question appears, and if everyone answers before it’s finished being read, it skips straight to the answer. Off: phones unlock after the options are read out.')}
         ${field('Auto-advance', toggle('autoAdvance', s.autoAdvance), 'On: the quiz runs itself. Off: press Space / ⏭ to move on after each answer.')}
-        ${field('Speed bonus', toggle('speedBonus', s.speedBonus), 'Correct answers score 500–1000 points depending on speed (+ streak bonus). Off: 1000 each.')}
+        ${field('Scoring', select('scoring', s.scoring || 'speed', [['speed', '⚡ Speed & streaks'], ['simple', '✅ 1 point per right answer']]), 'Speed & streaks: right answers score 500–1000 points (faster = more), plus a bonus for 3 or more in a row. 1 point per right answer: classic pub-quiz scoring, speed doesn’t matter. Players can also change this on their phone before joining.')}
+        ${(s.scoring || 'speed') === 'speed' ? field('Speed bonus', toggle('speedBonus', s.speedBonus), 'On: 500–1000 points depending on speed. Off: 1000 for every right answer (the streak bonus still applies).') : ''}
         ${field('Question history', `<div class="row"><span>${state.usedCount} questions already asked (they won’t repeat until all are used)</span><button class="btn ghost" data-act="reset-used">Reset</button></div>`)}
         ${field('Scores', `<button class="btn ghost" data-act="reset-scores">Reset everyone’s scores</button>`)}`;
       case 'packs': {

@@ -22,6 +22,12 @@ fs.mkdirSync(MUSIC_DIR, { recursive: true });
 
 // ---------------------------------------------------------------- settings
 // Settings the phone admin page can't change while a game is running.
+// Settings anyone can change from the phone join screen, and the values allowed.
+const QUICK_SETTINGS = {
+  scoring: ['speed', 'simple'],
+  questionCount: [5, 10, 15, 20, 25, 30, 40, 50, 75, 100],
+  timeLimit: [10, 15, 20, 25, 30, 45, 60],
+};
 const LOCKED_IN_GAME = ['selectedPacks', 'questionCount', 'lanHost', 'adminPassword'];
 
 const DEFAULT_SETTINGS = {
@@ -48,6 +54,7 @@ const DEFAULT_SETTINGS = {
   questionCount: 20,
   scoreboardEvery: 5,
   autoAdvance: true,
+  scoring: 'speed', // 'speed': 500–1000 by speed + streak bonus; 'simple': 1 point per right answer
   speedBonus: true,
   answerDuringReading: false,
   selectedPacks: ['pub-quiz-classics', 'christmas-crackers'],
@@ -245,7 +252,7 @@ function startGame() {
   game.speechDone = new Set();
   game.phase = 'intro';
   const names = connectedPlayers().map((p) => p.name);
-  setSpeech('intro', `Welcome everyone, to ${settings.title}! ${names.length ? `Tonight's contestants are ${nameList(names)}.` : ''} There are ${game.questions.length} questions. Answer on your phones, and the faster you answer, the more points you score. Good luck, and Merry Christmas! Here comes the first question.`);
+  setSpeech('intro', `Welcome everyone, to ${settings.title}! ${names.length ? `Tonight's contestants are ${nameList(names)}.` : ''} There are ${game.questions.length} questions. Answer on your phones${settings.scoring === 'simple' ? ', and you score one point for every right answer' : ', and the faster you answer, the more points you score'}. Good luck, and Merry Christmas! Here comes the first question.`);
   prefetchQuestion(0);
   schedule(nextQuestion, 45000); // fallback if the TV never reports the intro finished
   broadcast();
@@ -306,6 +313,7 @@ function revealAnswer() {
       const remaining = Math.min(1, Math.max(0, 1 - (p.answeredAt - start) / windowMs));
       let gain = settings.speedBonus ? 500 + Math.round(500 * remaining) : 1000;
       if (p.streak >= 3) gain += Math.min(250, (p.streak - 2) * 50);
+      if (settings.scoring === 'simple') gain = 1;
       p.lastGain = gain;
       p.score += gain;
       right.push(p);
@@ -351,7 +359,7 @@ function showScores() {
   let text = `Let's take a look at the scores after ${game.qIndex + 1} questions.`;
   if (list.length && list[0].score > 0) {
     const leaders = list.filter((p) => p.score === list[0].score);
-    text += leaders.length > 1 ? ` It's neck and neck at the top between ${nameList(leaders.map((p) => p.name))}!` : ` ${leaders[0].name} is in the lead with ${list[0].score} points.`;
+    text += leaders.length > 1 ? ` It's neck and neck at the top between ${nameList(leaders.map((p) => p.name))}!` : ` ${leaders[0].name} is in the lead with ${pts(list[0].score)}.`;
   }
   setSpeech(`s${game.qIndex}`, text);
   if (settings.autoAdvance) schedule(nextQuestion, settings.voiceEnabled ? 30000 : 9000);
@@ -363,13 +371,13 @@ function finish() {
   game.phase = 'final';
   const list = sortedPlayers();
   let text = `That's the end of the quiz!`;
-  if (list.length >= 3) text += ` In third place, with ${list[2].score} points, ${list[2].name}. [pause] In second place, with ${list[1].score} points, ${list[1].name}.`;
-  else if (list.length === 2) text += ` In second place, with ${list[1].score} points, ${list[1].name}.`;
+  if (list.length >= 3) text += ` In third place, with ${pts(list[2].score)}, ${list[2].name}. [pause] In second place, with ${pts(list[1].score)}, ${list[1].name}.`;
+  else if (list.length === 2) text += ` In second place, with ${pts(list[1].score)}, ${list[1].name}.`;
   if (list.length) {
     const winners = list.filter((p) => p.score === list[0].score);
     text += winners.length > 1
       ? ` [pause] And it's a tie! Our joint champions are ${nameList(winners.map((p) => p.name))}!`
-      : ` [pause] And the winner of ${settings.title}, with ${list[0].score} points, is ... ${list[0].name}!`;
+      : ` [pause] And the winner of ${settings.title}, with ${pts(list[0].score)}, is ... ${list[0].name}!`;
   }
   text += ' Merry Christmas everyone!';
   setSpeech('final', text);
@@ -436,9 +444,12 @@ function publicPlayer(p, includeAnswer) {
   };
 }
 const showQuestion = () => ['reading', 'answering', 'reveal'].includes(game.phase);
+const pts = (n) => (n === 1 ? '1 point' : `${n} points`);
 const lookSettings = () => ({
   title: settings.title, theme: settings.theme, headingFont: settings.headingFont, bodyFont: settings.bodyFont,
   phoneScale: settings.phoneScale, snow: settings.snow, lights: settings.lights,
+  // Quick game settings on the phone join screen (changeable only before a game starts).
+  quick: { scoring: settings.scoring, questionCount: settings.questionCount, timeLimit: settings.timeLimit, open: game.phase === 'lobby' },
 });
 
 function questionView() {
@@ -569,6 +580,18 @@ io.on('connection', (socket) => {
   });
 
   // --- host controls
+  // Quick settings from the phone join screen: only these, only valid values, only before a game starts.
+  socket.on('player:quickSettings', (patch = {}, ack) => {
+    if (game.phase !== 'lobby') return ack?.({ ok: false, error: 'A game is running – change these once it finishes.' });
+    for (const [k, v] of Object.entries(patch)) {
+      const allowed = QUICK_SETTINGS[k];
+      if (allowed && allowed.includes(v)) settings[k] = v;
+    }
+    saveSettings();
+    broadcast();
+    ack?.({ ok: true });
+  });
+
   const hostOnly = (fn) => (...args) => { if (socket.data.host) fn(...args); };
   // Admin page on a phone: a simple password, then the same settings as the TV.
   socket.on('admin:login', ({ password } = {}, ack) => {

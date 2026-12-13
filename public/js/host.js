@@ -182,6 +182,7 @@
     app.querySelector('[data-chips]').innerHTML = [
       ...chosen.map((p) => `${esc(p.emoji)} ${esc(p.name)}`),
       `❓ ${st.questionCount} questions`, `⏱ ${st.timeLimit}s each`,
+      st.scoring === 'simple' ? '✅ 1 point per right answer' : '⚡ Speed scoring',
       `${Music.TRACKS.find((t) => t.id === st.music)?.name || '🎧 ' + esc(st.music.replace(/^file:/, ''))}`,
     ].map((c) => `<span class="chip">${c}</span>`).join('') || '<span class="chip">⚠️ No packs selected</span>';
     app.querySelector('[data-count]').textContent = S.players.length;
