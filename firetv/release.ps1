@@ -26,8 +26,15 @@ $Tag = "v$Version"
 $Token = $env:GITHUB_TOKEN
 if (-not $Token -and (Get-Command gh -ErrorAction SilentlyContinue)) { $Token = (& gh auth token 2>$null) }
 if (-not $Token) {
-    $cred = "protocol=https`nhost=github.com`n`n" | git credential fill 2>$null
-    $line = $cred | Where-Object { $_ -like 'password=*' } | Select-Object -First 1
+    # Ask git for the GitHub login it already uses. Windows PowerShell would add a byte-order mark if this
+    # text were piped, which git rejects, so it is written to a temporary file without one.
+    $req = [IO.Path]::GetTempFileName()
+    [IO.File]::WriteAllText($req, "protocol=https`nhost=github.com`n`n", (New-Object Text.UTF8Encoding $false))
+    $psi = New-Object Diagnostics.ProcessStartInfo 'cmd.exe', "/c git credential fill < `"$req`""
+    $psi.RedirectStandardOutput = $true; $psi.UseShellExecute = $false; $psi.CreateNoWindow = $true
+    $proc = [Diagnostics.Process]::Start($psi); $out = $proc.StandardOutput.ReadToEnd(); $proc.WaitForExit()
+    Remove-Item $req -ErrorAction SilentlyContinue
+    $line = ($out -split "`r?`n") | Where-Object { $_ -like 'password=*' } | Select-Object -First 1
     if ($line) { $Token = $line.Substring(9) }
 }
 if (-not $Token) { throw 'No GitHub login found. Set $env:GITHUB_TOKEN or install the GitHub CLI and run "gh auth login".' }
