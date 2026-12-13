@@ -33,28 +33,35 @@ window.Look = (() => {
     b.style.setProperty('--body-font', fontStack(opts.bodyFont || look.bodyFont || BODY_FONTS[0]));
     b.style.setProperty('--scale', String(opts.scale ?? 1));
     Snow.enable(opts.snow ?? look.snow !== false);
+    Snow.themeChanged();
     Lights.enable(look.lights !== false);
   }
 
+  // Pixel ratio for canvases. Low-power devices (Fire TV) cap it, since a TV page scaled to
+  // 1920 wide can otherwise report 2 and draw 4x the pixels the screen shows.
+  const ENV = window.QuizEnv || {};
+  const dpr = () => Math.min(devicePixelRatio || 1, ENV.maxDpr || 4);
+
   // ---------- snow
   const Snow = (() => {
-    let canvas, ctx, flakes = [], on = false, raf, w, h, density = 1;
-    function resize() { w = canvas.width = innerWidth * devicePixelRatio; h = canvas.height = innerHeight * devicePixelRatio; }
+    let canvas, ctx, flakes = [], on = false, raf, w, h, density = ENV.snowDensity || 1, rgb = '255,255,255', d = 1;
+    function resize() { d = dpr(); w = canvas.width = Math.round(innerWidth * d); h = canvas.height = Math.round(innerHeight * d); ctx.fillStyle = `rgb(${rgb})`; }
     function make(initial) {
-      const r = (Math.random() * 2.6 + .8) * devicePixelRatio;
-      return { x: Math.random() * w, y: initial ? Math.random() * h : -10, r, vy: r * .35 + Math.random() * .6, phase: Math.random() * 6.28, sway: Math.random() * .8 + .2, o: Math.random() * .6 + .35 };
+      const r = (Math.random() * 2.6 + .8) * d;
+      return { x: Math.random() * w, y: initial ? Math.random() * h : -10, r, vy: (r * .35 + Math.random() * .6) * (ENV.snowSpeed || 1), phase: Math.random() * 6.28, sway: Math.random() * .8 + .2, o: Math.random() * .6 + .35 };
     }
+    function recolour() { rgb = getComputedStyle(document.body).getPropertyValue('--snow').trim() || '255,255,255'; }
     function frame() {
       ctx.clearRect(0, 0, w, h);
-      const rgb = getComputedStyle(document.body).getPropertyValue('--snow').trim() || '255,255,255';
       for (const f of flakes) {
         f.y += f.vy; f.phase += .01; f.x += Math.sin(f.phase) * f.sway;
         if (f.y > h + 10) Object.assign(f, make(false));
+        ctx.globalAlpha = f.o;
         ctx.beginPath();
-        ctx.fillStyle = `rgba(${rgb},${f.o})`;
         ctx.arc(f.x, f.y, f.r, 0, 6.283);
         ctx.fill();
       }
+      ctx.globalAlpha = 1;
       raf = requestAnimationFrame(frame);
     }
     function enable(v) {
@@ -62,14 +69,15 @@ window.Look = (() => {
       on = v;
       if (!canvas) { canvas = document.getElementById('snow'); if (!canvas) return; ctx = canvas.getContext('2d'); addEventListener('resize', resize); }
       if (on) {
-        resize();
+        recolour(); resize();
         const n = Math.round((innerWidth * innerHeight) / 9000 * density);
         flakes = Array.from({ length: Math.min(260, n) }, () => make(true));
         canvas.style.display = '';
         frame();
       } else { cancelAnimationFrame(raf); canvas.style.display = 'none'; }
     }
-    return { enable, setDensity: (d) => (density = d) };
+    function themeChanged() { if (!ctx) return; recolour(); ctx.fillStyle = `rgb(${rgb})`; }
+    return { enable, themeChanged, setDensity: (v) => (density = v) };
   })();
 
   // ---------- fairy lights garland
@@ -125,11 +133,13 @@ window.Look = (() => {
     }
     function burst({ x = .5, y = .4, count = 160, spread = 1, shapes = ['rect', 'circle', 'star'] } = {}) {
       ensure();
-      canvas.width = innerWidth * devicePixelRatio; canvas.height = innerHeight * devicePixelRatio;
+      const D = dpr();
+      canvas.width = Math.round(innerWidth * D); canvas.height = Math.round(innerHeight * D);
+      count = Math.round(count * (ENV.confettiAmount || 1));
       const cx = x * canvas.width, cy = y * canvas.height;
       for (let i = 0; i < count; i++) {
-        const a = Math.random() * Math.PI * 2, v = (Math.random() * 14 + 6) * devicePixelRatio * spread;
-        parts.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 8 * devicePixelRatio, r: (Math.random() * 6 + 4) * devicePixelRatio,
+        const a = Math.random() * Math.PI * 2, v = (Math.random() * 14 + 6) * D * spread;
+        parts.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 8 * D, r: (Math.random() * 6 + 4) * D, g: .35 * D,
           c: COLORS[i % COLORS.length], rot: Math.random() * 6, vr: (Math.random() - .5) * .3, life: 1, shape: shapes[i % shapes.length] });
       }
       if (!raf) loop();
@@ -143,7 +153,7 @@ window.Look = (() => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       parts = parts.filter((p) => p.life > 0 && p.y < canvas.height + 50);
       for (const p of parts) {
-        p.vy += .35 * devicePixelRatio; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= .004;
+        p.vy += p.g; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= .004;
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = Math.min(1, p.life * 2); ctx.fillStyle = p.c;
         if (p.shape === 'circle') { ctx.beginPath(); ctx.arc(0, 0, p.r / 2, 0, 6.28); ctx.fill(); }
         else if (p.shape === 'star') star(ctx, p.r * .7);

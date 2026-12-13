@@ -1,7 +1,13 @@
 // Settings panel for the TV. Changes are saved on the laptop and pushed live to every phone.
 window.Settings = (() => {
   const { esc } = Look;
-  let el = null, tab = 'look', state = null, lastSig = '', onClose = null, voices = null, musicFiles = [], send = () => {};
+  // Differences when the quiz runs somewhere other than a laptop (e.g. the Fire TV app sets window.QuizEnv).
+  const ENV = window.QuizEnv || {};
+  const DEV = ENV.device || 'laptop';
+  let el = null, tab = 'look', state = null, lastSig = '', onClose = null, voices = null, musicFiles = [], send = () => {}, admin = false;
+  // On the phone admin page, these can't change while a game is running (the server enforces it too).
+  const LOCKED_KEYS = ['selectedPacks', 'questionCount', 'lanHost', 'adminPassword'];
+  const locked = () => admin && state && state.phase && state.phase !== 'lobby';
 
   const field = (label, control, help = '') => `<div class="field"><label>${label}</label><div>${control}</div>${help ? `<small>${help}</small>` : ''}</div>`;
   const toggle = (key, on) => `<label class="switch"><input type="checkbox" data-k="${key}" ${on ? 'checked' : ''}><span></span></label>`;
@@ -15,9 +21,11 @@ window.Settings = (() => {
       case 'look': return `
         ${field('Quiz title', `<input type="text" data-k="title" value="${esc(s.title)}" maxlength="60">`)}
         ${field('Theme', `<div class="theme-swatches">${Look.THEMES.map((t) => `<button class="swatch ${t.id === s.theme ? 'active' : ''}" data-theme-pick="${t.id}" style="background:${t.bg};${t.id === 'candy' ? 'color:#3a0d12;text-shadow:none' : ''}"><span style="position:absolute;top:.4rem;right:.5rem;width:14px;height:14px;border-radius:50%;background:${t.accent}"></span>${t.name}</button>`).join('')}</div>`)}
-        ${field('Heading font', select('headingFont', s.headingFont, Look.HEADING_FONTS.map((f) => [f, f, `font-family:${Look.fontStack(f)}`])), `<span style="font-family:${Look.fontStack(s.headingFont)};font-size:1.6rem">Merry Christmas!</span>`)}
-        ${field('Question & answer font', select('bodyFont', s.bodyFont, Look.BODY_FONTS.map((f) => [f, f, `font-family:${Look.fontStack(f)}`])), `<span style="font-family:${Look.fontStack(s.bodyFont)};font-size:1.1rem">What is the capital of Australia?</span> Lexend and Atkinson Hyperlegible are the easiest to read.`)}
+        ${field('Heading font', select('headingFont', s.headingFont, Look.HEADING_FONTS.map((f) => [f, f, `font-family:${Look.fontStack(f)}`])), `<span style="font-family:${Look.fontStack(s.headingFont)};font-size:1.6em">Merry Christmas!</span>`)}
+        ${field('Question & answer font', select('bodyFont', s.bodyFont, Look.BODY_FONTS.map((f) => [f, f, `font-family:${Look.fontStack(f)}`])), `<span style="font-family:${Look.fontStack(s.bodyFont)};font-size:1.1em">What is the capital of Australia?</span> Lexend and Atkinson Hyperlegible are the easiest to read.`)}
         ${field('TV text size', range('tvScale', s.tvScale, 0.7, 1.6, 0.05, pct))}
+        ${field('Settings screen text size', range('menuScale', s.menuScale ?? 1, 0.7, 2.5, 0.05, pct), 'The size of this settings screen.')}
+        ${field('Corner buttons size', range('controlsScale', s.controlsScale ?? 1, 0.7, 3, 0.05, pct), 'The round buttons in the bottom-right corner (next, pause, music, settings). Move the mouse to show them.')}
         ${field('Phone text size', range('phoneScale', s.phoneScale, 0.8, 1.8, 0.05, pct), 'Default for every phone. Each person can also adjust their own size from the ⚙️ on their phone.')}
         ${field('Falling snow', toggle('snow', s.snow))}
         ${field('Fairy lights', toggle('lights', s.lights))}`;
@@ -25,10 +33,10 @@ window.Settings = (() => {
         const vOpts = voices ? [...voices.featured.map((v) => [v.id, v.label]), ...voices.others.map((v) => [v.id, v.label])] : [[s.voice, s.voice]];
         return `
         ${field('Background music', select('music', s.music, [...Music.TRACKS.map((t) => [t.id, t.name]), ...musicFiles.map((f) => ['file:' + f, '🎧 ' + f])]),
-          'Music only plays on the TV. To use your own songs, put MP3 files in the <b>music</b> folder inside the quiz folder.')}
+          ENV.musicHelp || 'Music only plays on the TV. To use your own songs, put MP3 files in the <b>music</b> folder inside the quiz folder.')}
         ${field('Music volume', range('musicVolume', s.musicVolume, 0, 1, 0.05, pct))}
         ${field('Read questions aloud', toggle('voiceEnabled', s.voiceEnabled))}
-        ${field('Quizmaster voice', `<div class="row">${select('voice', s.voice, vOpts)}<button class="btn ghost" data-act="test-voice">▶ Test</button></div>`, 'Microsoft neural voices, needs internet. If unavailable it falls back to the laptop’s built-in voice.')}
+        ${field('Quizmaster voice', `<div class="row">${select('voice', s.voice, vOpts)}<button class="btn ghost" data-act="test-voice">▶ Test</button></div>`, `Microsoft neural voices, needs internet. If unavailable it falls back to the ${DEV}’s built-in voice.`)}
         ${field('Speaking speed', select('voiceRate', s.voiceRate, [['-20%', 'Slow'], ['-10%', 'Relaxed'], ['-5%', 'Normal (a touch slower)'], ['+0%', 'Normal'], ['+10%', 'Brisk']]))}
         ${field('Read out the options', toggle('readOptions', s.readOptions), '"Is it A: …, B: …, or C: …?"')}
         ${field('Read fun facts after answers', toggle('readFacts', s.readFacts))}
@@ -56,26 +64,27 @@ window.Settings = (() => {
             ${p.builtIn ? '' : `<button class="btn ghost" data-del-pack="${esc(p.id)}" title="Delete">🗑</button>`}
           </label>`).join('')}
         </div>
-        <div class="row" style="margin-top:1rem">
+        ${ENV.importHint ? ENV.importHint(state) : `<div class="row" style="margin-top:1rem">
           <label class="btn">📥 Import pack…<input type="file" accept=".json,.csv,.txt" multiple data-import hidden></label>
           <a class="btn ghost" href="/packs-template.json" download>JSON template</a>
           <a class="btn ghost" href="/packs-template.csv" download>CSV / Excel template</a>
           <button class="btn ghost" data-act="reload-packs">↻ Reload packs folder</button>
-        </div>
+        </div>`}
         <details style="margin-top:1rem"><summary><b>How do I make my own pack?</b></summary>
           <p>Easiest: download the <b>CSV template</b>, open it in Excel or Google Sheets, add one question per row
           (category, question, correct answer, then 1–5 wrong answers, optional fun fact), save as CSV and import it here.</p>
           <p>Or write a JSON file like the template. <code>answer</code> can be the text of the right option, its letter (A–F) or its position (0 = first).
-          You can also drop files straight into the <code>packs/imported</code> folder and press Reload. Options are shuffled automatically.</p>
+          ${ENV.importHint ? '' : 'You can also drop files straight into the <code>packs/imported</code> folder and press Reload. '}Options are shuffled automatically.</p>
           <p>Tip: ask an AI chatbot to “write 30 pub quiz questions about 80s music as CSV with columns category,question,correct,wrong1,wrong2,wrong3,fact”.</p>
         </details>`;
       }
       case 'connect': return `
-        ${field('Phones join at', `<b style="font-size:1.3rem">${esc(state.joinUrl)}</b>`, 'Phones must be on the same Wi-Fi as this laptop. If Windows asked about the firewall when the quiz started, allow it on Private networks.')}
+        ${field('Phones join at', `<b style="font-size:1.3em">${esc(state.joinUrl)}</b>`, ENV.connectHelp || 'Phones must be on the same Wi-Fi as this laptop. If Windows asked about the firewall when the quiz started, allow it on Private networks.')}
         ${field('Network address', `<select data-k="lanHost" data-net><option value="">Automatic</option></select>`, 'If phones can’t connect, try a different address here (use the one for your Wi-Fi adapter).')}
-        ${field('Keyboard shortcuts', '<kbd>Space</kbd> next &nbsp; <kbd>P</kbd> pause &nbsp; <kbd>M</kbd> music &nbsp; <kbd>S</kbd> settings &nbsp; <kbd>F</kbd> full screen')}`;
+        ${field('Admin password', `<input type="text" data-k="adminPassword" value="${esc(s.adminPassword ?? '')}" maxlength="40" autocomplete="off">`, `Lets someone change these settings from their phone at <b>${esc((state.joinUrl || '').replace(/\/play$/, '/admin'))}</b> (or ⚙️ on their phone, then 🔐 Quiz settings). Leave it blank to let anyone in. During a game, phones can still change the look and music, but not the questions.`)}
+        ${admin ? '' : field(ENV.shortcutsLabel || 'Keyboard shortcuts', ENV.shortcuts || '<kbd>Space</kbd> next &nbsp; <kbd>P</kbd> pause &nbsp; <kbd>M</kbd> music &nbsp; <kbd>S</kbd> settings &nbsp; <kbd>F</kbd> full screen')}`;
     }
-    return '';
+    return ENV.renderTab ? ENV.renderTab(tab, state) || '' : '';
   }
 
   function render() {
@@ -84,12 +93,19 @@ window.Settings = (() => {
     const scroll = body ? body.scrollTop : 0;
     el.innerHTML = `
       <div class="modal">
-        <header><h2>⚙️ Settings</h2><button class="btn" data-act="close">Done</button></header>
-        <div class="tabs">${[['look', '🎨 Look & text'], ['sound', '🔊 Music & voice'], ['game', '🎮 Game'], ['packs', '📚 Question packs'], ['connect', '📶 Connection']]
+        <header><h2>${admin ? '🔐 Quiz settings' : '⚙️ Settings'}</h2><button class="btn" data-act="close">Done</button></header>
+        <div class="tabs">${[['look', '🎨 Look & text'], ['sound', '🔊 Music & voice'], ['game', '🎮 Game'], ['packs', '📚 Question packs'], ['connect', '📶 Connection'], ...(ENV.tabs || [])]
           .map(([id, l]) => `<button class="tab ${tab === id ? 'active' : ''}" data-tab="${id}">${l}</button>`).join('')}</div>
         <div class="body">${tabs()}</div>
       </div>`;
+    if (locked() && ['game', 'packs', 'connect'].includes(tab)) {
+      const b = el.querySelector('.body');
+      b.insertAdjacentHTML('afterbegin', '<div class="lock-note">🔒 A game is running, so the questions can’t be changed from a phone until it finishes. The look, music and voice can still be changed.</div>');
+      b.querySelectorAll(LOCKED_KEYS.map((k) => `[data-k="${k}"]`).concat(['[data-pack]', '[data-del-pack]', '[data-import]', '[data-act="reset-used"]', '[data-act="reset-scores"]', '[data-act="reload-packs"]']).join(','))
+        .forEach((x) => { x.disabled = true; x.closest('.field, .pack, label.btn')?.classList.add('locked'); });
+    }
     el.querySelector('.body').scrollTop = scroll;
+    ENV.afterRender?.(tab, el);
     if (tab === 'connect') fetch('/api/network').then((r) => r.json()).then((n) => {
       const sel = el.querySelector('[data-net]');
       if (!sel) return;
@@ -116,6 +132,8 @@ window.Settings = (() => {
   // Live preview while dragging sliders (saved on release).
   function preview(k, v) {
     if (k === 'tvScale') document.body.style.setProperty('--scale', v);
+    if (k === 'menuScale') document.body.style.setProperty('--menu-scale', v);
+    if (k === 'controlsScale') { document.body.style.setProperty('--controls-scale', v); document.querySelector('.controls')?.classList.remove('idle'); }
     if (k === 'musicVolume') Music.setVolume(v);
   }
 
@@ -145,6 +163,7 @@ window.Settings = (() => {
       case 'reset-used': await fetch('/api/used/reset', { method: 'POST' }); return Look.toast('Question history cleared');
       case 'reset-scores': if (confirm('Reset all scores to zero?')) window.Host?.emit('host:resetScores'); return;
       case 'reload-packs': await fetch('/api/packs/reload', { method: 'POST' }); return Look.toast('Packs reloaded');
+      default: ENV.onAct?.(b.dataset.act, b);
     }
   }
 
@@ -163,13 +182,13 @@ window.Settings = (() => {
   function close() { if (!el) return; el.remove(); el = null; onClose?.(); }
 
   return {
-    init(fn, closed) { send = fn; onClose = closed; },
+    init(fn, closed, opts = {}) { send = fn; onClose = closed; admin = !!opts.admin; },
     open, close, toggle: () => (el ? close() : open()),
     isOpen: () => !!el,
     update(s) {
       state = s;
       // Only redraw when something shown here changed, and never while typing.
-      const sig = JSON.stringify([s.settings, s.packs, s.usedCount, s.joinUrl]);
+      const sig = JSON.stringify([s.settings, s.packs, s.usedCount, s.joinUrl, admin && s.phase !== 'lobby']);
       if (sig === lastSig) return;
       lastSig = sig;
       if (el && !(document.activeElement && document.activeElement.type === 'text' && el.contains(document.activeElement))) render();

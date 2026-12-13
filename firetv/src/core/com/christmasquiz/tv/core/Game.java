@@ -1,0 +1,820 @@
+package com.christmasquiz.tv.core;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.File;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Enumeration;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
+
+/**
+ * The quiz game: a line-by-line port of the laptop version's server.js.
+ * Everything runs on one thread (like Node), so no locking is needed inside.
+ */
+public final class Game {
+    private static final String LETTERS = "ABCDEF";
+    private static final Pattern OF_THE_ABOVE = Pattern.compile("of the above", Pattern.CASE_INSENSITIVE);
+
+    final ScheduledExecutorService exec = Executors.newSingleThreadScheduledExecutor();
+    private final Env env;
+    private final Packs packs;
+    private final Tts tts;
+    private final int port;
+    private final File settingsFile, usedFile;
+    private final Random rnd = new Random();
+    private final SecureRandom secure = new SecureRandom();
+
+    static JSONObject defaults() {
+        return Js.o(
+            "title", "The Great Christmas Quiz",
+            "theme", "classic",
+            "headingFont", "Mountains of Christmas",
+            "bodyFont", "Nunito",
+            "tvScale", 1,
+            "phoneScale", 1,
+            "menuScale", 1,
+            "controlsScale", 1,
+            "adminPassword", "santa",
+            "snow", true,
+            "lights", true,
+            "music", "carols",
+            "musicVolume", 0.35,
+            "voiceEnabled", true,
+            "voice", "en-GB-RyanNeural",
+            "voiceRate", "-5%",
+            "readOptions", true,
+            "readFacts", true,
+            "banter", true,
+            "timeLimit", 20,
+            "questionCount", 20,
+            "scoreboardEvery", 5,
+            "autoAdvance", true,
+            "speedBonus", true,
+            "answerDuringReading", false,
+            "selectedPacks", Js.arr(java.util.Arrays.asList("pub-quiz-classics", "christmas-crackers")),
+            "lanHost", "");
+    }
+
+    private final JSONObject defaults = defaults();
+    private JSONObject settings;
+    private Set<String> usedIds = new LinkedHashSet<>();
+
+    // ---------------------------------------------------------------- players & connections
+    static final class Player {
+        String token, id, name, avatar;
+        int score, streak, correctCount, lastGain;
+        Integer answer;
+        long answeredAt, joinedAt;
+        Boolean lastCorrect;
+        boolean connected;
+    }
+
+    static final class GQ {
+        String id, pack, category, question, fact;
+        List<String> options;
+        int answer;
+    }
+
+    private final Map<String, Player> players = new LinkedHashMap<>();
+    private final Map<String, Set<Conn>> socketsByToken = new LinkedHashMap<>();
+    private final Set<Conn> hosts = new LinkedHashSet<>();
+    private final Set<Conn> lobbyless = new LinkedHashSet<>();
+
+    // ---------------------------------------------------------------- game state
+    private String phase = "lobby"; // lobby | intro | reading | answering | reveal | scores | final
+    private List<GQ> questions = new ArrayList<>();
+    private int qIndex = -1;
+    private long openAt, shownAt, deadline;
+    private int timeLimit = 20;
+    private boolean paused;
+    private long pausedAt, pausedRemaining;
+    private ScheduledFuture<?> timer;
+    private Runnable timerFn;
+    private long timerAt;
+    private int timerGen;
+    private JSONObject reveal;
+    private JSONObject speech; // { key, text, voice }
+    private Set<String> speechDone = new HashSet<>();
+    private String qrUrl = "", qrData = "";
+
+    public Game(Env env, Packs packs, Tts tts, int port) {
+        this.env = env;
+        this.packs = packs;
+        this.tts = tts;
+        this.port = port;
+        File data = env.dataDir();
+        data.mkdirs();
+        settingsFile = new File(data, "settings.json");
+        usedFile = new File(data, "used-questions.json");
+        settings = Js.copy(defaults);
+        try {
+            JSONObject saved = Js.parseObject(Js.readText(settingsFile));
+            for (Iterator<String> it = saved.keys(); it.hasNext(); ) { String k = it.next(); Js.put(settings, k, saved.opt(k)); }
+        } catch (Exception ignored) {}
+        try {
+            usedIds = new LinkedHashSet<>(Js.strings(new JSONArray(Js.readText(usedFile))));
+        } catch (Exception ignored) {}
+    }
+
+    // ---------------------------------------------------------------- threading
+    /** Runs fn on the game thread and waits for its result. */
+    public <T> T call(Callable<T> fn) throws Exception {
+        try {
+            return exec.submit(fn).get(20, TimeUnit.SECONDS);
+        } catch (java.util.concurrent.ExecutionException e) {
+            Throwable c = e.getCause();
+            throw c instanceof Exception ? (Exception) c : new Exception(c);
+        }
+    }
+
+    public void post(Runnable fn) {
+        exec.execute(() -> {
+            try { fn.run(); } catch (Throwable t) { env.log("Game error: " + t); t.printStackTrace(); }
+        });
+    }
+
+    private static long now() {
+        return System.currentTimeMillis();
+    }
+
+    // ---------------------------------------------------------------- settings helpers
+    private Object s(String k) { return settings.opt(k); }
+    private boolean on(String k) { return Js.truthy(s(k)); }
+    private String str(String k) { return Js.str(s(k)); }
+    private List<String> selectedPacks() { return Js.strings(settings.optJSONArray("selectedPacks")); }
+
+    private void saveSettings() {
+        try { Js.writeText(settingsFile, Js.pretty(settings)); } catch (Exception e) { env.log("Couldn't save settings: " + e); }
+    }
+
+    private void saveUsed() {
+        try { Js.writeText(usedFile, Js.arr(usedIds).toString()); } catch (Exception e) { env.log("Couldn't save history: " + e); }
+    }
+
+    // ---------------------------------------------------------------- network
+    public static List<JSONObject> lanAddresses() {
+        List<JSONObject> out = new ArrayList<>();
+        try {
+            Enumeration<NetworkInterface> ifs = NetworkInterface.getNetworkInterfaces();
+            while (ifs != null && ifs.hasMoreElements()) {
+                NetworkInterface ni = ifs.nextElement();
+                try { if (!ni.isUp() || ni.isLoopback()) continue; } catch (Exception e) { continue; }
+                String name = ni.getDisplayName() != null ? ni.getDisplayName() : ni.getName();
+                for (Enumeration<InetAddress> as = ni.getInetAddresses(); as.hasMoreElements(); ) {
+                    InetAddress a = as.nextElement();
+                    if (!(a instanceof Inet4Address) || a.isLoopbackAddress()) continue;
+                    String addr = a.getHostAddress();
+                    boolean virtual = Pattern.compile("vEthernet|VirtualBox|VMware|WSL|Hyper-V|Loopback|Docker|vbox|Tailscale|ZeroTier|tun|p2p|rmnet", Pattern.CASE_INSENSITIVE).matcher(name).find();
+                    boolean privateNet = addr.matches("^(192\\.168\\.|10\\.|172\\.(1[6-9]|2\\d|3[01])\\.).*");
+                    boolean wifi = Pattern.compile("wi-?fi|wlan|wireless|eth", Pattern.CASE_INSENSITIVE).matcher(name).find();
+                    out.add(Js.o("name", name, "address", addr, "score", (virtual ? 0 : 2) + (privateNet ? 1 : 0) + (wifi ? 1 : 0)));
+                }
+            }
+        } catch (Exception ignored) {}
+        Collections.sort(out, new Comparator<JSONObject>() {
+            @Override public int compare(JSONObject a, JSONObject b) { return b.optInt("score") - a.optInt("score"); }
+        });
+        return out;
+    }
+
+    public String joinUrl() {
+        String host = str("lanHost");
+        if (host.isEmpty()) {
+            List<JSONObject> a = lanAddresses();
+            host = a.isEmpty() ? "localhost" : a.get(0).optString("address");
+        }
+        return "http://" + host + (port == 80 ? "" : ":" + port) + "/play";
+    }
+
+    private String qrFor(String url) {
+        if (!url.equals(qrUrl)) { qrUrl = url; qrData = Qr.dataUrl(url); }
+        return qrData;
+    }
+
+    // ---------------------------------------------------------------- timers
+    private void clearTimer() {
+        if (timer != null) timer.cancel(false);
+        timer = null;
+        timerFn = null;
+        timerGen++;
+    }
+
+    private void schedule(final Runnable fn, long ms) {
+        clearTimer();
+        timerFn = fn;
+        timerAt = now() + ms;
+        if (paused) { pausedRemaining = ms; return; }
+        final int gen = timerGen;
+        timer = exec.schedule(() -> {
+            if (gen != timerGen) return;
+            timer = null;
+            Runnable f = timerFn;
+            timerFn = null;
+            if (f != null) {
+                try { f.run(); } catch (Throwable t) { env.log("Game error: " + t); t.printStackTrace(); }
+            }
+        }, Math.max(0, ms), TimeUnit.MILLISECONDS);
+    }
+
+    // ---------------------------------------------------------------- helpers
+    private List<Player> sortedPlayers() {
+        List<Player> list = new ArrayList<>(players.values());
+        Collections.sort(list, new Comparator<Player>() {
+            @Override public int compare(Player a, Player b) {
+                if (a.score != b.score) return b.score - a.score;
+                return Long.compare(a.joinedAt, b.joinedAt);
+            }
+        });
+        return list;
+    }
+
+    private int rankOf(Player p, List<Player> sorted) {
+        // Joint ranks for equal scores.
+        for (int i = 0; i < sorted.size(); i++) if (sorted.get(i).score == p.score) return i + 1;
+        return 0;
+    }
+
+    private List<Player> connectedPlayers() {
+        List<Player> out = new ArrayList<>();
+        for (Player p : players.values()) if (p.connected) out.add(p);
+        return out;
+    }
+
+    private GQ currentQ() {
+        return qIndex >= 0 && qIndex < questions.size() ? questions.get(qIndex) : null;
+    }
+
+    private static String nameList(List<String> names) {
+        if (names.size() <= 1) return names.isEmpty() ? "" : names.get(0);
+        return Js.join(names.subList(0, names.size() - 1), ", ") + " and " + names.get(names.size() - 1);
+    }
+
+    private static List<String> names(List<Player> ps) {
+        List<String> out = new ArrayList<>();
+        for (Player p : ps) out.add(p.name);
+        return out;
+    }
+
+    private <T> void shuffle(List<T> a) {
+        Collections.shuffle(a, rnd);
+    }
+
+    private String randomHex(int bytes) {
+        byte[] b = new byte[bytes];
+        secure.nextBytes(b);
+        return Js.hex(b);
+    }
+
+    private void setSpeech(String key, String text) {
+        speech = text != null ? Js.o("key", key, "text", text, "voice", on("voiceEnabled")) : null;
+        if (text != null && on("voiceEnabled")) tts.prefetch(text, str("voice"), str("voiceRate"));
+    }
+
+    private String questionSpeech(GQ q, int i, int total) {
+        StringBuilder s = new StringBuilder("Question " + (i + 1) + (i + 1 == total ? ", the final question" : "") + ". " + q.category + ". [pause] " + q.question);
+        if (on("readOptions")) {
+            List<String> opts = new ArrayList<>();
+            for (int k = 0; k < q.options.size(); k++) opts.add((k == q.options.size() - 1 ? "or " : "") + LETTERS.charAt(k) + ": " + q.options.get(k));
+            s.append(" [pause] Is it ").append(Js.join(opts, ". ")).append("?");
+        }
+        return s.toString();
+    }
+
+    private void prefetchQuestion(int i) {
+        if (i >= 0 && i < questions.size() && on("voiceEnabled")) tts.prefetch(questionSpeech(questions.get(i), i, questions.size()), str("voice"), str("voiceRate"));
+    }
+
+    // ---------------------------------------------------------------- transitions
+    private JSONObject startGame() {
+        List<Packs.Ref> pool = packs.getQuestions(selectedPacks());
+        if (pool.isEmpty()) return Js.o("error", "Pick at least one question pack first.");
+        shuffle(pool);
+        Set<String> seen = new HashSet<>();
+        List<Packs.Ref> unique = new ArrayList<>();
+        for (Packs.Ref r : pool) if (seen.add(r.q.question.toLowerCase(Locale.ROOT))) unique.add(r);
+        List<Packs.Ref> ordered = new ArrayList<>();
+        for (Packs.Ref r : unique) if (!usedIds.contains(r.id)) ordered.add(r);
+        for (Packs.Ref r : unique) if (usedIds.contains(r.id)) ordered.add(r);
+        int count = Math.max(1, Math.min(Js.intOr(s("questionCount"), 20), unique.size()));
+        questions = new ArrayList<>();
+        for (Packs.Ref r : ordered.subList(0, count)) {
+            // Keep True/False order and "All/None of the above" last; otherwise shuffle options.
+            boolean keepOrder = r.q.options.size() == 2;
+            for (String o : r.q.options) if (OF_THE_ABOVE.matcher(o).find()) keepOrder = true;
+            List<Integer> order = new ArrayList<>();
+            for (int i = 0; i < r.q.options.size(); i++) order.add(i);
+            if (!keepOrder) shuffle(order);
+            GQ g = new GQ();
+            g.id = r.id; g.pack = r.pack; g.category = r.q.category; g.question = r.q.question; g.fact = r.q.fact;
+            g.options = new ArrayList<>();
+            for (int i : order) g.options.add(r.q.options.get(i));
+            g.answer = order.indexOf(r.q.answer);
+            questions.add(g);
+        }
+        for (Player p : players.values()) { p.score = 0; p.streak = 0; p.correctCount = 0; p.answer = null; p.lastGain = 0; p.lastCorrect = null; }
+        qIndex = -1;
+        paused = false;
+        speechDone = new HashSet<>();
+        phase = "intro";
+        List<String> ns = names(connectedPlayers());
+        setSpeech("intro", "Welcome everyone, to " + str("title") + "! " + (ns.isEmpty() ? "" : "Tonight's contestants are " + nameList(ns) + ".")
+                + " There are " + questions.size() + " questions. Answer on your phones, and the faster you answer, the more points you score. Good luck, and Merry Christmas! Here comes the first question.");
+        prefetchQuestion(0);
+        schedule(this::nextQuestion, 45000); // fallback if the TV never reports the intro finished
+        broadcast();
+        return Js.o("ok", true);
+    }
+
+    private void nextQuestion() {
+        clearTimer();
+        qIndex++;
+        if (qIndex >= questions.size()) { finish(); return; }
+        GQ q = currentQ();
+        usedIds.add(q.id);
+        saveUsed();
+        for (Player p : players.values()) { p.answer = null; p.answeredAt = 0; p.lastGain = 0; p.lastCorrect = null; }
+        reveal = null;
+        phase = "reading";
+        shownAt = now();
+        openAt = 0;
+        timeLimit = Js.intOr(s("timeLimit"), 20);
+        setSpeech("q" + qIndex, questionSpeech(q, qIndex, questions.size()));
+        prefetchQuestion(qIndex + 1);
+        int words = (q.question + " " + Js.join(q.options, " ")).trim().split("\\s+").length;
+        schedule(this::openAnswers, Math.min(60000, 8000 + words * 500)); // fallback
+        broadcast();
+    }
+
+    private void openAnswers() {
+        clearTimer();
+        if (!"reading".equals(phase)) return;
+        phase = "answering";
+        openAt = now();
+        deadline = openAt + timeLimit * 1000L;
+        schedule(this::revealAnswer, timeLimit * 1000L + 300);
+        broadcast();
+    }
+
+    private boolean acceptingAnswers() {
+        return "answering".equals(phase) || ("reading".equals(phase) && on("answerDuringReading"));
+    }
+
+    private void revealAnswer() {
+        clearTimer();
+        if (!"answering".equals(phase) && !"reading".equals(phase)) return;
+        GQ q = currentQ();
+        // Speed is judged from when the question appeared. With early answers allowed the
+        // window is the reading time plus the answer time; otherwise just the answer time.
+        boolean early = on("answerDuringReading");
+        long start = early ? shownAt : openAt;
+        double windowMs = (openAt != 0 ? openAt : now()) - start + timeLimit * 1000.0;
+        int[] counts = new int[q.options.size()];
+        List<Player> right = new ArrayList<>(), wrong = new ArrayList<>();
+        for (Player p : players.values()) {
+            if (p.answer == null) { p.streak = 0; p.lastCorrect = null; p.lastGain = 0; continue; }
+            counts[p.answer]++;
+            boolean ok = p.answer == q.answer;
+            p.lastCorrect = ok;
+            if (ok) {
+                p.streak++;
+                p.correctCount++;
+                double remaining = Math.min(1, Math.max(0, 1 - (p.answeredAt - start) / windowMs));
+                int gain = on("speedBonus") ? 500 + (int) Math.round(500 * remaining) : 1000;
+                if (p.streak >= 3) gain += Math.min(250, (p.streak - 2) * 50);
+                p.lastGain = gain;
+                p.score += gain;
+                right.add(p);
+            } else {
+                p.streak = 0;
+                p.lastGain = 0;
+                wrong.add(p);
+            }
+        }
+        Collections.sort(right, new Comparator<Player>() {
+            @Override public int compare(Player a, Player b) { return Long.compare(a.answeredAt, b.answeredAt); }
+        });
+        JSONArray c = new JSONArray();
+        for (int n : counts) c.put(n);
+        reveal = Js.o("counts", c, "fastest", right.isEmpty() ? null : right.get(0).id);
+        phase = "reveal";
+
+        StringBuilder text = new StringBuilder("The answer is " + LETTERS.charAt(q.answer) + ": " + q.options.get(q.answer) + ".");
+        if (on("banter")) {
+            int total = right.size() + wrong.size();
+            if (total > 1 && right.size() == total) text.append(" Everyone got that one, well done!");
+            else if (total > 0 && right.isEmpty()) text.append(" Nobody got that one!");
+            else if (right.size() == 1 && total > 2) text.append(" Only ").append(right.get(0).name).append(" got that right!");
+            else if (right.size() > 1) text.append(" Fastest finger was ").append(right.get(0).name).append(".");
+            Player hot = null;
+            for (Player p : right) if (p.streak >= 3 && (hot == null || p.streak > hot.streak)) hot = p;
+            if (hot != null) text.append(" ").append(hot.name).append(" is on fire, with ").append(hot.streak).append(" in a row!");
+        }
+        if (on("readFacts") && q.fact != null && !q.fact.isEmpty()) text.append(" [pause] ").append(q.fact);
+        setSpeech("r" + qIndex, text.toString());
+        if (on("autoAdvance")) schedule(this::afterReveal, on("voiceEnabled") ? 40000 : 9000);
+        broadcast();
+    }
+
+    private void afterReveal() {
+        clearTimer();
+        boolean last = qIndex >= questions.size() - 1;
+        int every = Js.intOr(s("scoreboardEvery"), 0);
+        if (last) { finish(); return; }
+        if (every > 0 && (qIndex + 1) % every == 0) { showScores(); return; }
+        nextQuestion();
+    }
+
+    private void showScores() {
+        clearTimer();
+        phase = "scores";
+        List<Player> list = sortedPlayers();
+        StringBuilder text = new StringBuilder("Let's take a look at the scores after " + (qIndex + 1) + " questions.");
+        if (!list.isEmpty() && list.get(0).score > 0) {
+            List<Player> leaders = new ArrayList<>();
+            for (Player p : list) if (p.score == list.get(0).score) leaders.add(p);
+            if (leaders.size() > 1) text.append(" It's neck and neck at the top between ").append(nameList(names(leaders))).append("!");
+            else text.append(" ").append(leaders.get(0).name).append(" is in the lead with ").append(list.get(0).score).append(" points.");
+        }
+        setSpeech("s" + qIndex, text.toString());
+        if (on("autoAdvance")) schedule(this::nextQuestion, on("voiceEnabled") ? 30000 : 9000);
+        broadcast();
+    }
+
+    private void finish() {
+        clearTimer();
+        phase = "final";
+        List<Player> list = sortedPlayers();
+        StringBuilder text = new StringBuilder("That's the end of the quiz!");
+        if (list.size() >= 3) text.append(" In third place, with ").append(list.get(2).score).append(" points, ").append(list.get(2).name)
+                .append(". [pause] In second place, with ").append(list.get(1).score).append(" points, ").append(list.get(1).name).append(".");
+        else if (list.size() == 2) text.append(" In second place, with ").append(list.get(1).score).append(" points, ").append(list.get(1).name).append(".");
+        if (!list.isEmpty()) {
+            List<Player> winners = new ArrayList<>();
+            for (Player p : list) if (p.score == list.get(0).score) winners.add(p);
+            if (winners.size() > 1) text.append(" [pause] And it's a tie! Our joint champions are ").append(nameList(names(winners))).append("!");
+            else text.append(" [pause] And the winner of ").append(str("title")).append(", with ").append(list.get(0).score).append(" points, is ... ").append(list.get(0).name).append("!");
+        }
+        text.append(" Merry Christmas everyone!");
+        setSpeech("final", text.toString());
+        broadcast();
+    }
+
+    private void backToLobby() {
+        clearTimer();
+        phase = "lobby";
+        qIndex = -1;
+        questions = new ArrayList<>();
+        paused = false;
+        speech = null;
+        for (Player p : players.values()) p.answer = null;
+        broadcast();
+    }
+
+    private void hostNext() {
+        if (paused) resume();
+        switch (phase) {
+            case "lobby": startGame(); break;
+            case "intro": nextQuestion(); break;
+            case "reading": openAnswers(); break;
+            case "answering": revealAnswer(); break;
+            case "reveal": afterReveal(); break;
+            case "scores": nextQuestion(); break;
+            case "final": backToLobby(); break;
+        }
+    }
+
+    private void pause() {
+        if (paused || "lobby".equals(phase) || "final".equals(phase)) return;
+        paused = true;
+        pausedAt = now();
+        if (timer != null) {
+            timer.cancel(false);
+            timer = null;
+            timerGen++;
+            pausedRemaining = Math.max(0, timerAt - now());
+        }
+        broadcast();
+    }
+
+    private void resume() {
+        if (!paused) return;
+        long shift = now() - pausedAt;
+        paused = false;
+        if ("answering".equals(phase)) { deadline += shift; openAt += shift; }
+        if ("answering".equals(phase) || "reading".equals(phase)) shownAt += shift;
+        if (timerFn != null) schedule(timerFn, pausedRemaining);
+        broadcast();
+    }
+
+    // Called when the TV finishes reading out something.
+    private void speechFinished(String key) {
+        if (speech == null || key == null || !key.equals(speech.optString("key")) || speechDone.contains(key)) return;
+        speechDone.add(key);
+        if (key.equals("intro") && "intro".equals(phase)) schedule(this::nextQuestion, 1200);
+        else if (key.equals("q" + qIndex) && "reading".equals(phase)) schedule(this::openAnswers, 400);
+        else if (key.equals("r" + qIndex) && "reveal".equals(phase) && on("autoAdvance")) schedule(this::afterReveal, 3500);
+        else if (key.equals("s" + qIndex) && "scores".equals(phase) && on("autoAdvance")) schedule(this::nextQuestion, 3500);
+    }
+
+    // ---------------------------------------------------------------- views
+    private JSONObject publicPlayer(Player p, boolean includeAnswer, List<Player> sorted) {
+        JSONObject j = Js.o("id", p.id, "name", p.name, "avatar", p.avatar, "score", p.score, "streak", p.streak, "connected", p.connected,
+                "answered", p.answer != null, "rank", rankOf(p, sorted), "correctCount", p.correctCount);
+        if (includeAnswer) { Js.put(j, "answer", p.answer); Js.put(j, "correct", p.lastCorrect); Js.put(j, "gain", p.lastGain); }
+        return j;
+    }
+
+    private boolean showQuestion() {
+        return "reading".equals(phase) || "answering".equals(phase) || "reveal".equals(phase);
+    }
+
+    private JSONObject lookSettings() {
+        return Js.o("title", s("title"), "theme", s("theme"), "headingFont", s("headingFont"), "bodyFont", s("bodyFont"),
+                "phoneScale", s("phoneScale"), "snow", s("snow"), "lights", s("lights"));
+    }
+
+    private JSONObject questionView() {
+        GQ q = currentQ();
+        if (q == null || !showQuestion()) return null;
+        return Js.o("index", qIndex, "total", questions.size(), "category", q.category, "text", q.question, "options", Js.arr(q.options), "pack", q.pack);
+    }
+
+    private JSONObject hostView() {
+        String url = joinUrl();
+        boolean rev = "reveal".equals(phase);
+        GQ q = currentQ();
+        List<Player> sorted = sortedPlayers();
+        JSONArray ps = new JSONArray();
+        for (Player p : sorted) ps.put(publicPlayer(p, rev, sorted));
+        return Js.o(
+            "phase", phase, "paused", paused, "serverNow", now(),
+            "settings", settings, "joinUrl", url, "qr", qrFor(url),
+            "players", ps,
+            "question", questionView(),
+            "correct", rev && q != null ? (Object) q.answer : null,
+            "fact", rev && q != null ? q.fact : "",
+            "reveal", rev ? reveal : null,
+            "deadline", deadline, "timeLimit", timeLimit,
+            "speech", speech,
+            "total", questions.size(),
+            "usedCount", usedIds.size(),
+            "packs", packs.summaries());
+    }
+
+    private JSONObject playerView(Player p, List<Player> sorted) {
+        boolean rev = "reveal".equals(phase);
+        GQ q = currentQ();
+        JSONObject you = publicPlayer(p, true, sorted);
+        Js.put(you, "answer", p.answer);
+        JSONArray board = null;
+        if ("scores".equals(phase) || "final".equals(phase)) {
+            board = new JSONArray();
+            for (int i = 0; i < Math.min(10, sorted.size()); i++) board.put(publicPlayer(sorted.get(i), false, sorted));
+        }
+        return Js.o(
+            "phase", phase, "paused", paused, "serverNow", now(),
+            "look", lookSettings(),
+            "canAnswer", acceptingAnswers() && !paused,
+            "you", you,
+            "playerCount", sorted.size(),
+            "question", questionView(),
+            "correct", rev && q != null ? (Object) q.answer : null,
+            "fact", rev && q != null ? q.fact : "",
+            "deadline", deadline, "timeLimit", timeLimit,
+            "leaderboard", board);
+    }
+
+    private boolean broadcastQueued;
+
+    /** Sends fresh state to everyone, once per batch of changes. Safe to call from any thread. */
+    public void broadcast() {
+        post(() -> {
+            if (broadcastQueued) return;
+            broadcastQueued = true;
+            post(this::doBroadcast);
+        });
+    }
+
+    private void doBroadcast() {
+        broadcastQueued = false;
+        String hv = Js.o("t", "ev", "e", "state", "d", hostView()).toString();
+        for (Conn c : hosts) c.sendRaw(hv);
+        List<Player> sorted = sortedPlayers();
+        for (Map.Entry<String, Set<Conn>> e : socketsByToken.entrySet()) {
+            Player p = players.get(e.getKey());
+            if (p == null) continue;
+            String pv = Js.o("t", "ev", "e", "state", "d", playerView(p, sorted)).toString();
+            for (Conn c : e.getValue()) c.sendRaw(pv);
+        }
+        JSONObject look = lookSettings();
+        for (Conn c : lobbyless) c.emit("look", look);
+    }
+
+    private void toHosts(String event, Object data) {
+        for (Conn c : hosts) c.emit(event, data);
+    }
+
+    // ---------------------------------------------------------------- connections
+    private void attach(Conn conn, String token) {
+        conn.token = token;
+        Set<Conn> set = socketsByToken.get(token);
+        if (set == null) socketsByToken.put(token, set = new LinkedHashSet<>());
+        set.add(conn);
+        lobbyless.remove(conn);
+        conn.lobbyless = false;
+        Player p = players.get(token);
+        p.connected = true;
+    }
+
+    private void checkAllAnswered() {
+        List<Player> live = connectedPlayers();
+        if (live.isEmpty()) return;
+        for (Player x : live) if (x.answer == null) return;
+        schedule(this::revealAnswer, 900);
+    }
+
+    /** Handles a message from a browser. Runs on the game thread. */
+    public void handle(Conn conn, String event, Object rawData, Conn.Ack ack) {
+        JSONObject d = rawData instanceof JSONObject ? (JSONObject) rawData : new JSONObject();
+        switch (event) {
+            case "host:hello": conn.host = true; hosts.add(conn); broadcast(); return;
+            case "admin:login": {
+                // Admin page on a phone: a simple password, then the same settings as the TV.
+                String want = Js.str(settings.opt("adminPassword")).trim().toLowerCase(java.util.Locale.ROOT);
+                String got = Js.str(d.opt("password")).trim().toLowerCase(java.util.Locale.ROOT);
+                if (!want.isEmpty() && !want.equals(got)) { reply(ack, Js.o("ok", false)); return; }
+                conn.host = true; conn.admin = true; hosts.add(conn);
+                reply(ack, Js.o("ok", true));
+                broadcast();
+                return;
+            }
+            case "player:hello": lobbyless.add(conn); conn.lobbyless = true; conn.emit("look", lookSettings()); return;
+
+            case "player:resume": {
+                String token = Js.str(d.opt("token"));
+                if (!token.isEmpty() && players.containsKey(token)) { attach(conn, token); broadcast(); reply(ack, Js.o("ok", true)); }
+                else reply(ack, Js.o("ok", false));
+                return;
+            }
+            case "player:join": {
+                String name = Js.str(d.opt("name")).replaceAll("\\s+", " ").trim();
+                if (name.length() > 16) name = name.substring(0, 16);
+                if (name.isEmpty()) { reply(ack, Js.o("ok", false, "error", "Please enter a name")); return; }
+                Set<String> taken = new HashSet<>();
+                for (Player p : players.values()) taken.add(p.name.toLowerCase(Locale.ROOT));
+                String finalName = name;
+                int n = 2;
+                while (taken.contains(finalName.toLowerCase(Locale.ROOT))) finalName = name + " " + n++;
+                String token = randomHex(16);
+                Player p = new Player();
+                p.token = token; p.id = randomHex(4); p.name = finalName;
+                String av = Js.truthy(d.opt("avatar")) ? Js.str(d.opt("avatar")) : "🎅";
+                p.avatar = av.length() > 8 ? av.substring(0, 8) : av;
+                p.connected = true; p.joinedAt = now();
+                players.put(token, p);
+                attach(conn, token);
+                toHosts("fx", Js.o("type", "join", "name", finalName, "avatar", d.opt("avatar")));
+                broadcast();
+                reply(ack, Js.o("ok", true, "token", token));
+                return;
+            }
+            case "player:update": {
+                Player p = conn.token == null ? null : players.get(conn.token);
+                if (p == null) return;
+                if (Js.truthy(d.opt("avatar"))) { String av = Js.str(d.opt("avatar")); p.avatar = av.length() > 8 ? av.substring(0, 8) : av; }
+                if (Js.truthy(d.opt("name"))) {
+                    String nm = Js.str(d.opt("name")).replaceAll("\\s+", " ").trim();
+                    if (nm.length() > 16) nm = nm.substring(0, 16);
+                    if (!nm.isEmpty()) p.name = nm;
+                }
+                broadcast();
+                return;
+            }
+            case "player:answer": {
+                Player p = conn.token == null ? null : players.get(conn.token);
+                GQ q = currentQ();
+                Integer qi = Js.wholeNumber(d.opt("qIndex"));
+                if (p == null || q == null || !acceptingAnswers() || paused || qi == null || qi != qIndex) { reply(ack, Js.o("ok", false)); return; }
+                if (p.answer != null) { reply(ack, Js.o("ok", false)); return; }
+                Integer choice = Js.wholeNumber(d.opt("choice"));
+                if (choice == null || choice < 0 || choice >= q.options.size()) { reply(ack, Js.o("ok", false)); return; }
+                p.answer = choice;
+                p.answeredAt = now();
+                reply(ack, Js.o("ok", true));
+                toHosts("fx", Js.o("type", "answered", "id", p.id));
+                checkAllAnswered();
+                broadcast();
+                return;
+            }
+            case "player:leave": {
+                String token = conn.token;
+                if (token != null) { players.remove(token); socketsByToken.remove(token); broadcast(); }
+                return;
+            }
+        }
+
+        // --- host controls
+        if (!conn.host) return;
+        switch (event) {
+            case "host:start": reply(ack, startGame()); break;
+            case "host:next": hostNext(); break;
+            case "host:pause": if (paused) resume(); else pause(); break;
+            case "host:end": backToLobby(); break;
+            case "host:speechDone": speechFinished(Js.str(d.opt("key"))); break;
+            case "host:kick": {
+                String id = Js.str(d.opt("id"));
+                for (Iterator<Map.Entry<String, Player>> it = players.entrySet().iterator(); it.hasNext(); ) {
+                    Map.Entry<String, Player> e = it.next();
+                    if (!e.getValue().id.equals(id)) continue;
+                    it.remove();
+                    Set<Conn> set = socketsByToken.remove(e.getKey());
+                    if (set != null) for (Conn c : set) c.emit("kicked", null);
+                }
+                broadcast();
+                break;
+            }
+            case "host:resetScores":
+                if (adminLocked(conn)) break;
+                for (Player p : players.values()) { p.score = 0; p.streak = 0; p.correctCount = 0; }
+                broadcast();
+                break;
+            case "host:settings":
+                for (Iterator<String> it = d.keys(); it.hasNext(); ) {
+                    String k = it.next();
+                    if (!defaults.has(k) || (adminLocked(conn) && LOCKED_IN_GAME.contains(k))) continue;
+                    Js.put(settings, k, d.opt(k));
+                }
+                saveSettings();
+                broadcast();
+                break;
+        }
+    }
+
+    /** Settings the phone admin page can't change while a game is running (the look and music are fine). */
+    private static final java.util.List<String> LOCKED_IN_GAME = java.util.Arrays.asList("selectedPacks", "questionCount", "lanHost", "adminPassword");
+    private boolean adminLocked(Conn conn) { return conn.admin && !"lobby".equals(phase); }
+
+    private static void reply(Conn.Ack ack, Object payload) {
+        if (ack != null) ack.reply(payload);
+    }
+
+    /** A browser went away. Runs on the game thread. */
+    public void disconnected(Conn conn) {
+        hosts.remove(conn);
+        lobbyless.remove(conn);
+        String token = conn.token;
+        if (token == null) return;
+        Set<Conn> set = socketsByToken.get(token);
+        if (set != null) set.remove(conn);
+        if (set != null && set.isEmpty()) {
+            Player p = players.get(token);
+            if (p != null) p.connected = false;
+            // Last remaining answer may now complete the round.
+            if (acceptingAnswers()) checkAllAnswered();
+            broadcast();
+        }
+    }
+
+    // ---------------------------------------------------------------- used by the HTTP API (game thread)
+    JSONObject network() {
+        return Js.o("addresses", Js.arr(lanAddresses()), "port", port, "joinUrl", joinUrl());
+    }
+
+    void packDeleted(String id) {
+        List<String> sel = selectedPacks();
+        sel.remove(id);
+        Js.put(settings, "selectedPacks", Js.arr(sel));
+        saveSettings();
+        broadcast();
+    }
+
+    void resetUsed() {
+        usedIds = new LinkedHashSet<>();
+        saveUsed();
+        broadcast();
+    }
+
+    String voice() { return str("voice"); }
+    String voiceRate() { return str("voiceRate"); }
+}

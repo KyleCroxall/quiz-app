@@ -21,6 +21,9 @@ fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(MUSIC_DIR, { recursive: true });
 
 // ---------------------------------------------------------------- settings
+// Settings the phone admin page can't change while a game is running.
+const LOCKED_IN_GAME = ['selectedPacks', 'questionCount', 'lanHost', 'adminPassword'];
+
 const DEFAULT_SETTINGS = {
   title: 'The Great Christmas Quiz',
   theme: 'classic',
@@ -28,6 +31,9 @@ const DEFAULT_SETTINGS = {
   bodyFont: 'Nunito',
   tvScale: 1,
   phoneScale: 1,
+  menuScale: 1,
+  controlsScale: 1,
+  adminPassword: 'santa', // soft gate for /admin (change settings from a phone)
   snow: true,
   lights: true,
   music: 'carols',
@@ -93,6 +99,7 @@ app.get('/', (req, res) => {
 });
 app.get('/host', (req, res) => res.sendFile(path.join(ROOT, 'public', 'host.html')));
 app.get('/play', (req, res) => res.sendFile(path.join(ROOT, 'public', 'play.html')));
+app.get('/admin', (req, res) => res.sendFile(path.join(ROOT, 'public', 'admin.html')));
 app.use(express.static(path.join(ROOT, 'public')));
 app.use('/music', express.static(MUSIC_DIR));
 
@@ -563,6 +570,16 @@ io.on('connection', (socket) => {
 
   // --- host controls
   const hostOnly = (fn) => (...args) => { if (socket.data.host) fn(...args); };
+  // Admin page on a phone: a simple password, then the same settings as the TV.
+  socket.on('admin:login', ({ password } = {}, ack) => {
+    const want = String(settings.adminPassword || '').trim().toLowerCase();
+    if (want && String(password || '').trim().toLowerCase() !== want) return ack?.({ ok: false });
+    socket.data.host = true; socket.data.admin = true; socket.join('hosts');
+    ack?.({ ok: true });
+    broadcast();
+  });
+  // Phones can change the look and music any time, but not what the game is made of while one is running.
+  const adminLocked = () => socket.data.admin && game.phase !== 'lobby';
   socket.on('host:start', hostOnly((_, ack) => ack?.(startGame())));
   socket.on('host:next', hostOnly(() => hostNext()));
   socket.on('host:pause', hostOnly(() => (game.paused ? resume() : pause())));
@@ -578,9 +595,14 @@ io.on('connection', (socket) => {
     }
     broadcast();
   }));
-  socket.on('host:resetScores', hostOnly(() => { for (const p of players.values()) { p.score = 0; p.streak = 0; p.correctCount = 0; } broadcast(); }));
+  socket.on('host:resetScores', hostOnly(() => {
+    if (adminLocked()) return; for (const p of players.values()) { p.score = 0; p.streak = 0; p.correctCount = 0; } broadcast(); }));
   socket.on('host:settings', hostOnly((patch = {}) => {
-    for (const k of Object.keys(patch)) if (k in DEFAULT_SETTINGS) settings[k] = patch[k];
+    for (const k of Object.keys(patch)) {
+      if (!(k in DEFAULT_SETTINGS)) continue;
+      if (adminLocked() && LOCKED_IN_GAME.includes(k)) continue;
+      settings[k] = patch[k];
+    }
     saveSettings();
     broadcast();
   }));

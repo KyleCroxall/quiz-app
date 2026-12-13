@@ -249,6 +249,7 @@
           <div class="field"><label class="row" style="justify-content:space-between">Vibrate <span class="switch"><input type="checkbox" id="buzzT" ${p.buzz ? 'checked' : ''}><span></span></span></label></div>
           <div class="field"><label>Name</label><div class="row"><input type="text" id="rename" maxlength="16" value="${esc(S?.you.name || store.get('name', ''))}" style="flex:1"><button class="btn ghost" data-rename>Save</button></div></div>
           <div class="field"><button class="btn ghost" data-reset>Reset to TV defaults</button> <button class="btn danger" data-leave>Leave game</button></div>
+          <div class="field"><a class="btn ghost" href="/admin">🔐 Quiz settings (admin)</a><small>Change the TV's settings from this phone. Needs the admin password.</small></div>
         </div>
       </div>`;
     document.body.appendChild(el);

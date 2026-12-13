@@ -51,6 +51,8 @@
   function applyLook() {
     const st = S.settings;
     Look.apply({ theme: st.theme, headingFont: st.headingFont, bodyFont: st.bodyFont, snow: st.snow, lights: st.lights }, { scale: st.tvScale });
+    document.body.style.setProperty('--menu-scale', st.menuScale ?? 1);
+    document.body.style.setProperty('--controls-scale', st.controlsScale ?? 1);
     document.title = `${st.title} – TV`;
   }
   function applyMusic() {
@@ -258,18 +260,16 @@
       const frac = left / (S.timeLimit * 1000);
       bar.setAttribute('stroke-dashoffset', String(276.5 * (1 - frac)));
       const secs = Math.ceil(left / 1000);
-      num.textContent = secs;
+      if (num.textContent !== String(secs)) num.textContent = secs;
       el.classList.toggle('low', secs <= 5);
       el.classList.remove('listen');
       if (secs <= 5 && secs > 0 && secs !== lastTick && !S.paused) { lastTick = secs; Music.sfx('tick'); }
     } else if (S.phase === 'reading') {
       el.classList.add('listen');
-      num.textContent = '🔊';
-      bar.setAttribute('stroke-dashoffset', '0');
+      if (num.textContent !== '🔊') { num.textContent = '🔊'; bar.setAttribute('stroke-dashoffset', '0'); }
     } else {
       el.classList.remove('low', 'listen');
-      num.textContent = '✓';
-      bar.setAttribute('stroke-dashoffset', '276.5');
+      if (num.textContent !== '✓') { num.textContent = '✓'; bar.setAttribute('stroke-dashoffset', '276.5'); }
     }
     timerRaf = requestAnimationFrame(timerLoop);
   }

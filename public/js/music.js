@@ -6,6 +6,9 @@ window.Music = (() => {
   // were already scheduled seconds ahead, instead of letting them ring on.
   let ctx, out, sfxOut, duck, reverbBuf, bus, busRev, current = null, volume = 0.35, ducked = false, fileAudio = null;
 
+  // Fewer oscillators per note on slow devices (Fire TV); sounds nearly the same.
+  const LITE = !!(window.QuizEnv && window.QuizEnv.liteSynth);
+
   const TRACKS = [
     { id: 'off', name: 'Off' },
     { id: 'carols', name: '🎵 Music-box carols' },
@@ -16,15 +19,18 @@ window.Music = (() => {
 
   function ensure() {
     if (ctx) return;
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const ENV = window.QuizEnv || {};
+    // Background music needs no low latency; a bigger buffer stops glitches on slow devices.
+    const AC = window.AudioContext || window.webkitAudioContext;
+    try { ctx = new AC({ latencyHint: ENV.audioLatency || 'interactive' }); } catch (_) { ctx = new AC(); }
     out = ctx.createGain(); out.gain.value = volume;
     duck = ctx.createGain(); duck.gain.value = 1;
     const comp = ctx.createDynamicsCompressor();
     out.connect(duck).connect(comp).connect(ctx.destination);
     sfxOut = ctx.createGain(); sfxOut.gain.value = 0.6; sfxOut.connect(comp);
     // Simple algorithmic reverb impulse, shared by every track's bus.
-    const len = ctx.sampleRate * 3.5, buf = ctx.createBuffer(2, len, ctx.sampleRate);
-    for (let ch = 0; ch < 2; ch++) {
+    const len = Math.round(ctx.sampleRate * (ENV.reverbSeconds || 3.5)), chans = ENV.reverbSeconds ? 1 : 2, buf = ctx.createBuffer(chans, len, ctx.sampleRate);
+    for (let ch = 0; ch < chans; ch++) {
       const d = buf.getChannelData(ch);
       for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
     }
@@ -69,11 +75,12 @@ window.Music = (() => {
     const g = ctx.createGain();
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(vel, t + 0.004);
-    g.gain.exponentialRampToValueAtTime(0.0008, t + 2.4);
-    [[1, 1], [2, 0.32], [3.01, 0.12], [5.4, 0.05]].forEach(([mult, amp]) => {
+    const ring = LITE ? 1.6 : 2.4;
+    g.gain.exponentialRampToValueAtTime(0.0008, t + ring);
+    (LITE ? [[1, 1], [2, 0.36]] : [[1, 1], [2, 0.32], [3.01, 0.12], [5.4, 0.05]]).forEach(([mult, amp]) => {
       const o = ctx.createOscillator(), og = ctx.createGain();
       o.type = 'sine'; o.frequency.value = f * mult; og.gain.value = amp;
-      o.connect(og).connect(g); o.start(t); o.stop(t + 2.5);
+      o.connect(og).connect(g); o.start(t); o.stop(t + ring + 0.1);
     });
     g.connect(dest); if (dest !== sfxOut) g.connect(busRev);
   }
@@ -104,7 +111,7 @@ window.Music = (() => {
     const att = Math.min(1.5, dur * .35), rel = 1.8;
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + att);
     g.gain.setValueAtTime(vel, t + dur); g.gain.linearRampToValueAtTime(0, t + dur + rel);
-    for (const m of midis) for (const det of [-7, 7]) {
+    for (const m of midis) for (const det of (LITE ? [0] : [-7, 7])) {
       const o = ctx.createOscillator();
       o.type = 'sawtooth'; o.frequency.value = midiToHz(m); o.detune.value = det;
       o.connect(lp); o.start(t); o.stop(t + dur + rel + .1);
@@ -151,11 +158,14 @@ window.Music = (() => {
   // ---------- players (each returns a stop function)
   function scheduler(step) {
     // step(t) schedules audio starting at time t and returns seconds consumed.
+    // Schedules further ahead on slow devices, so a busy moment on screen can't starve the music.
+    const ahead = (window.QuizEnv && QuizEnv.musicAhead) || 1.2;
     let next = ctx.currentTime + 0.3, alive = true;
     const id = setInterval(() => {
       if (!alive) return;
-      while (next < ctx.currentTime + 1.2) next += step(next);
-    }, 200);
+      if (next < ctx.currentTime) next = ctx.currentTime + 0.05;
+      while (next < ctx.currentTime + ahead) next += step(next);
+    }, 250);
     return () => { alive = false; clearInterval(id); };
   }
 

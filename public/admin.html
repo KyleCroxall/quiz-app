@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b0609">
+  <title>Quiz settings</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/host.css">
+  <style>
+    html, body { overflow: auto; }
+    .gate { min-height: 100%; display: grid; place-items: center; padding: 1.2rem; box-sizing: border-box; }
+    .gate .panel { width: min(420px, 100%); padding: 1.6rem; text-align: center; box-sizing: border-box; }
+    .gate h1 { margin: 0 0 .3em; font-size: 1.8rem; color: var(--accent); }
+    .gate input { width: 100%; box-sizing: border-box; font-size: 1.2rem; padding: .7rem .9rem; border-radius: 12px; border: 1px solid var(--panel-border); background: var(--panel-strong); color: var(--text); margin: .8rem 0; text-align: center; }
+    .gate .btn { width: 100%; font-size: 1.1rem; }
+    .gate .err { color: #ff8a8a; font-weight: 800; min-height: 1.4em; }
+    .gate .row { justify-content: center; margin-top: .8rem; }
+    .hidden { display: none !important; }
+    /* Settings fill the phone screen */
+    .settings-modal { padding: 0; background: transparent; animation: none; }
+    .settings-modal .modal { width: 100%; max-width: 60em; max-height: 100vh; max-height: 100dvh; border-radius: 0; }
+    @media (max-width: 700px) {
+      .settings-modal .field { grid-template-columns: 1fr; }
+      .settings-modal .field small { grid-column: 1; }
+      .settings-modal .tabs { flex-wrap: nowrap; overflow-x: auto; }
+      .settings-modal .tab { white-space: nowrap; }
+      .settings-modal header h2 { font-size: 1.5em; }
+    }
+    .lock-note { background: rgba(255, 200, 80, .15); border: 1px solid rgba(255, 200, 80, .45); border-radius: 12px; padding: .7em .9em; margin-bottom: .8em; font-weight: 700; }
+    .locked { opacity: .45; }
+  </style>
+</head>
+<body data-theme="classic">
+  <div class="gate" id="login">
+    <div class="panel">
+      <h1>🔐 Quiz settings</h1>
+      <p>Enter the admin password to change the quiz settings from this phone.</p>
+      <form id="form" autocomplete="off">
+        <input id="pw" type="password" placeholder="Password" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button class="btn" type="submit">Unlock</button>
+      </form>
+      <div class="err" id="err"></div>
+      <div class="row"><a class="btn ghost" href="/play">⬅ Back to the game</a></div>
+    </div>
+  </div>
+  <div class="gate hidden" id="closed">
+    <div class="panel">
+      <h1>🔐 Quiz settings</h1>
+      <p>Changes are saved on the TV straight away.</p>
+      <button class="btn" id="reopen">⚙️ Open settings</button>
+      <div class="row"><a class="btn ghost" href="/play">⬅ Back to the game</a> <button class="btn ghost" id="lock">🔒 Lock</button></div>
+    </div>
+  </div>
+  <div id="offline" class="toast hidden" style="position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:200">Reconnecting… 📡</div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/look.js"></script>
+  <script src="/js/music.js"></script>
+  <script src="/js/settings.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

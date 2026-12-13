@@ -31,6 +31,10 @@ With **Auto-advance** on (the default), the quiz runs itself and nobody needs to
 
 Each phone also has its own ⚙️ for text size, font, high contrast, snow and vibration. Phones never play music.
 
+## Changing settings from a phone
+
+On a phone, tap ⚙️ and then **🔐 Quiz settings**, or open `http://<laptop-address>:3000/admin`. It asks for the admin password: `santa` until you change it in ⚙️ Settings → Connection. You then get the same settings as the TV. While a game is running, phones can change the look, music and voice, but not the question packs or the number of questions. The password is only meant to stop accidental changes; it isn't secure.
+
 ## Your own music
 
 Put `.mp3` files in the **`music`** folder. Then pick "My music folder" or a single song in Settings → Music & voice.
@@ -65,3 +69,7 @@ Geography,What is the capital of Australia?,Canberra,Sydney,Melbourne,Perth,Opti
 ## Voice
 
 Questions are read aloud by Microsoft's free neural voices, which sound very natural. This needs an internet connection. Each line is cached in `data/tts-cache` after it's first generated. If the voice service is unreachable, it falls back to the laptop's built-in voice.
+
+## Fire TV version
+
+There's also a version that runs entirely on an Amazon Fire TV Stick, so the laptop isn't needed. Phones join it the same way, and the TV is controlled with the Fire TV remote. It can update itself from inside the app. See [firetv/README.md](firetv/README.md) for how to install it.

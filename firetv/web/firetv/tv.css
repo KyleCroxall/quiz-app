@@ -1,0 +1,41 @@
+/* Fire TV edition: remote-control highlight and hints. */
+body.tv :focus { outline: none; }
+body.tv .tv-focus {
+  outline: .2em solid #ffd54a !important;
+  outline-offset: .15em;
+  box-shadow: 0 0 0 .45em rgba(255, 213, 74, .3), 0 0 1.4em rgba(255, 213, 74, .55) !important;
+  border-radius: .5em;
+}
+body.tv .controls button.tv-focus { transform: scale(1.15); border-radius: 50%; }
+body.tv label.switch.tv-focus { border-radius: 999px; }
+body.tv .settings-modal .tab.tv-focus { transform: translateY(-2px); }
+body.tv .settings-modal select.tv-focus, body.tv .settings-modal input.tv-focus { border-color: #ffd54a; }
+
+.tv-hint {
+  display: none;
+  position: fixed; left: 1.2em; bottom: 1em; z-index: 5;
+  padding: .45em .9em; border-radius: 999px;
+  background: rgba(0, 0, 0, .35); color: rgba(255, 255, 255, .85);
+  font-size: .8em; pointer-events: none;
+}
+body[data-screen="lobby"] .tv-hint { display: block; }
+body.tv .start-overlay button.tv-focus { transform: scale(1.06); }
+
+/* ---------- Performance on the Fire TV stick ----------
+   Blur behind panels, animated glows and filters force a full repaint every frame,
+   which the stick's GPU can't keep up with. Swap them for cheap look-alikes. */
+body.tv *, body.tv *::before, body.tv *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+body.tv .panel { background: var(--panel-strong); box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+body.tv .paused { background: rgba(0, 0, 0, .65); }
+/* fairy lights: fade only (opacity runs on the GPU), glow is static */
+body.tv .bulb { box-shadow: 0 0 8px 2px var(--c); animation-name: twinkle-lite; will-change: opacity; }
+@keyframes twinkle-lite { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+/* correct answer: pulse with scale instead of an animated shadow */
+body.tv .options.revealed .option.correct { animation: glow-lite 1.6s ease-in-out infinite; box-shadow: 0 0 0 6px #fff, 0 0 40px var(--good); }
+@keyframes glow-lite { 0%, 100% { transform: scale(1.03); } 50% { transform: scale(1.06); } }
+body.tv .options.revealed .option:not(.correct) { filter: none; }
+body.tv .pcard.off { filter: none; opacity: .4; }
+body.tv .sleigh { filter: none; }
+body.tv .btn:hover { filter: none; }
+body.tv .btn, body.tv .option { transition: none; }
+body.tv .options .option { transition: opacity .4s, transform .4s; }

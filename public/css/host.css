@@ -138,6 +138,8 @@
 
 /* ---------- Overlays & controls ---------- */
 .controls {
+  /* Sized off the screen width, so the buttons stay a sensible size on a 4K TV; plus the setting. */
+  font-size: calc(clamp(14px, .55vw + .35vh, 44px) * var(--controls-scale, 1));
   position: fixed; right: 1.2em; bottom: 1.2em; z-index: 60; display: flex; gap: .4em; padding: .4em;
   background: rgba(0, 0, 0, .35); border-radius: 999px; backdrop-filter: blur(6px); transition: opacity .5s, transform .5s;
 }
@@ -178,8 +180,15 @@ kbd { background: var(--panel-strong); border: 1px solid var(--panel-border); bo
 .pack .pe { font-size: 1.8rem; }
 .pack .pi { flex: 1; }
 .pack small { color: var(--muted); }
-.settings-modal { font-size: clamp(15px, .95vw, 26px); }
-.settings-modal .modal { width: min(1200px, 100%); }
+/* Sized off the screen width (so it isn't tiny on a 4K TV), times the settings-screen text size setting. */
+.settings-modal { font-size: calc(clamp(15px, .95vw, 48px) * var(--menu-scale, 1)); }
+.settings-modal .modal { width: min(48em, 100%); }
+.settings-modal header { padding: .7em 1em; gap: .7em; }
+.settings-modal header h2 { font-size: 1.9em; }
+.settings-modal .tabs { padding: .5em 1em 0; gap: .3em; }
+.settings-modal .tab { padding: .45em .8em; }
+.settings-modal .body { padding: .9em 1.1em 1.2em; }
+.settings-modal .swatch span { width: .9em !important; height: .9em !important; }
 .settings-modal .field { grid-template-columns: 14em 1fr; }
 .settings-modal .field select, .settings-modal .field input[type="text"], .settings-modal .modal .tab, .settings-modal .btn { font-size: 1em; }
 .settings-modal .swatch { width: 7.5em; height: 4.6em; font-size: .85em; }
@@ -188,3 +197,12 @@ kbd { background: var(--panel-strong); border: 1px solid var(--panel-border); bo
 
 body[data-screen="q"] .scenery, body[data-screen="scores"] .scenery { height: 7vh; opacity: .4; }
 .scenery { transition: height .8s, opacity .8s; }
+/* Switches and sliders sized in em, so they grow with the settings-screen text size. */
+.settings-modal .switch { width: 2.9em; height: 1.65em; }
+.settings-modal .switch span::after { top: .16em; left: .16em; width: 1.2em; height: 1.2em; }
+.settings-modal .switch input:checked + span::after { transform: translateX(1.25em); }
+.settings-modal .field input[type="range"] { -webkit-appearance: none; appearance: none; height: 1.5em; background: transparent; }
+.settings-modal .field input[type="range"]::-webkit-slider-runnable-track { height: .35em; border-radius: 999px; background: var(--panel-border); }
+.settings-modal .field input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.15em; height: 1.15em; margin-top: -.4em; border-radius: 50%; background: var(--accent); border: .12em solid #fff; }
+.settings-modal .field input[type="range"]::-moz-range-track { height: .35em; border-radius: 999px; background: var(--panel-border); }
+.settings-modal .field input[type="range"]::-moz-range-thumb { width: 1.15em; height: 1.15em; border-radius: 50%; background: var(--accent); border: .12em solid #fff; }
