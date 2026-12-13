@@ -185,7 +185,8 @@ kbd { background: var(--panel-strong); border: 1px solid var(--panel-border); bo
 .settings-modal .modal { width: min(48em, 100%); }
 .settings-modal header { padding: .7em 1em; gap: .7em; }
 .settings-modal header h2 { font-size: 1.9em; }
-.settings-modal .tabs { padding: .5em 1em 0; gap: .3em; }
+/* flex: none stops the tabs row being squashed under the body when the screen is short (seen on iPhone Safari) */
+.settings-modal .tabs { padding: .5em 1em 0; gap: .3em; flex: none; }
 .settings-modal .tab { padding: .45em .8em; }
 .settings-modal .body { padding: .9em 1.1em 1.2em; }
 .settings-modal .swatch span { width: .9em !important; height: .9em !important; }

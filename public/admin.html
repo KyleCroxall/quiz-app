@@ -24,8 +24,9 @@
     @media (max-width: 700px) {
       .settings-modal .field { grid-template-columns: 1fr; }
       .settings-modal .field small { grid-column: 1; }
-      .settings-modal .tabs { flex-wrap: nowrap; overflow-x: auto; }
-      .settings-modal .tab { white-space: nowrap; }
+      /* All five tabs visible: wrap onto two lines rather than scrolling sideways */
+      .settings-modal .tabs { flex-wrap: wrap; padding: .5em .7em .4em; gap: .3em; border-bottom: 1px solid var(--panel-border); }
+      .settings-modal .tab { white-space: nowrap; padding: .45em .7em; border-radius: 10px; font-size: .95em; }
       .settings-modal header h2 { font-size: 1.5em; }
     }
     .lock-note { background: rgba(255, 200, 80, .15); border: 1px solid rgba(255, 200, 80, .45); border-radius: 12px; padding: .7em .9em; margin-bottom: .8em; font-weight: 700; }
