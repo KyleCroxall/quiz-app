@@ -2,7 +2,9 @@
 // (public-domain carols on a music box, ambient snowfall, fireside), or plays your own
 // files from the /music folder. Music ducks automatically while the quizmaster speaks.
 window.Music = (() => {
-  let ctx, out, sfxOut, duck, reverb, reverbIn, current = null, volume = 0.35, ducked = false, fileAudio = null;
+  // Each track plays through its own bus (+ reverb) so switching off can silence notes that
+  // were already scheduled seconds ahead, instead of letting them ring on.
+  let ctx, out, sfxOut, duck, reverbBuf, bus, busRev, current = null, volume = 0.35, ducked = false, fileAudio = null;
 
   const TRACKS = [
     { id: 'off', name: 'Off' },
@@ -20,16 +22,30 @@ window.Music = (() => {
     const comp = ctx.createDynamicsCompressor();
     out.connect(duck).connect(comp).connect(ctx.destination);
     sfxOut = ctx.createGain(); sfxOut.gain.value = 0.6; sfxOut.connect(comp);
-    // Simple algorithmic reverb.
-    reverb = ctx.createConvolver();
+    // Simple algorithmic reverb impulse, shared by every track's bus.
     const len = ctx.sampleRate * 3.5, buf = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let ch = 0; ch < 2; ch++) {
       const d = buf.getChannelData(ch);
       for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
     }
-    reverb.buffer = buf;
-    reverbIn = ctx.createGain(); reverbIn.gain.value = 0.45;
-    reverbIn.connect(reverb).connect(out);
+    reverbBuf = buf;
+  }
+
+  function newBus() {
+    const b = { bus: ctx.createGain(), rev: ctx.createGain() };
+    const cv = ctx.createConvolver();
+    cv.buffer = reverbBuf;
+    b.rev.gain.value = 0.45;
+    b.rev.connect(cv).connect(b.bus);
+    b.bus.connect(out);
+    bus = b.bus; busRev = b.rev;
+    return b;
+  }
+  function silence(b) {
+    if (!b) return;
+    b.bus.gain.cancelScheduledValues(ctx.currentTime);
+    b.bus.gain.setTargetAtTime(0, ctx.currentTime, 0.06);
+    setTimeout(() => { try { b.bus.disconnect(); } catch (_) {} }, 700);
   }
 
   const midiToHz = (m) => 440 * Math.pow(2, (m - 69) / 12);
@@ -48,7 +64,7 @@ window.Music = (() => {
   }
 
   // ---------- instruments
-  function musicBox(midi, t, vel = 0.22, dest = out) {
+  function musicBox(midi, t, vel = 0.22, dest = bus) {
     const f = midiToHz(midi);
     const g = ctx.createGain();
     g.gain.setValueAtTime(0, t);
@@ -59,15 +75,15 @@ window.Music = (() => {
       o.type = 'sine'; o.frequency.value = f * mult; og.gain.value = amp;
       o.connect(og).connect(g); o.start(t); o.stop(t + 2.5);
     });
-    g.connect(dest); g.connect(reverbIn);
+    g.connect(dest); if (dest !== sfxOut) g.connect(busRev);
   }
-  function bell(midi, t, vel = 0.12, dest = out) {
+  function bell(midi, t, vel = 0.12, dest = bus) {
     const f = midiToHz(midi);
     const car = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain();
     car.frequency.value = f; mod.frequency.value = f * 3.5; mg.gain.setValueAtTime(f * 2, t); mg.gain.exponentialRampToValueAtTime(1, t + 3);
     mod.connect(mg).connect(car.frequency);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t + 4.5);
-    car.connect(g); g.connect(reverbIn); g.connect(dest);
+    car.connect(g); if (dest !== sfxOut) g.connect(busRev); g.connect(dest);
     car.start(t); mod.start(t); car.stop(t + 4.6); mod.stop(t + 4.6);
   }
   function piano(midi, t, vel = 0.14, len = 3) {
@@ -80,7 +96,7 @@ window.Music = (() => {
       o.type = type; o.frequency.value = f * m; o.detune.value = (Math.random() - .5) * 6; og.gain.value = a;
       o.connect(og).connect(lp); o.start(t); o.stop(t + len + .1);
     });
-    lp.connect(g); g.connect(out); g.connect(reverbIn);
+    lp.connect(g); g.connect(bus); g.connect(busRev);
   }
   function pad(midis, t, dur, vel = 0.035, cutoff = 900) {
     const g = ctx.createGain(), lp = ctx.createBiquadFilter();
@@ -93,13 +109,13 @@ window.Music = (() => {
       o.type = 'sawtooth'; o.frequency.value = midiToHz(m); o.detune.value = det;
       o.connect(lp); o.start(t); o.stop(t + dur + rel + .1);
     }
-    lp.connect(g); g.connect(out); g.connect(reverbIn);
+    lp.connect(g); g.connect(bus); g.connect(busRev);
   }
   function softBass(midi, t, dur, vel = 0.09) {
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = 'sine'; o.frequency.value = midiToHz(midi);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + .05); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    o.connect(g).connect(out); o.start(t); o.stop(t + dur + .05);
+    o.connect(g).connect(bus); o.start(t); o.stop(t + dur + .05);
   }
 
   // ---------- public-domain carols. Each bar: "notes | chords" (durations in beats).
@@ -188,7 +204,7 @@ window.Music = (() => {
     for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
     const src = ctx.createBufferSource(); src.buffer = nb; src.loop = true;
     const fg = ctx.createGain(); fg.gain.value = 0.18; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500;
-    src.connect(lp).connect(fg).connect(out); src.start();
+    src.connect(lp).connect(fg).connect(bus); src.start();
     const popTimer = setInterval(() => {
       const n = Math.random() < .5 ? 1 : 2 + Math.floor(Math.random() * 3);
       for (let k = 0; k < n; k++) {
@@ -197,7 +213,7 @@ window.Music = (() => {
         for (let i = 0; i < bd.length; i++) bd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bd.length, 3);
         const s = ctx.createBufferSource(), g = ctx.createGain(), bp = ctx.createBiquadFilter();
         s.buffer = b; bp.type = 'bandpass'; bp.frequency.value = 1500 + Math.random() * 3000; g.gain.value = 0.08 + Math.random() * .12;
-        s.connect(bp).connect(g).connect(out); s.start(t);
+        s.connect(bp).connect(g).connect(bus); s.start(t);
       }
     }, 260);
     const melody = [72, 71, 69, 67, 64, 67, 69, 72, 74, 72, 71, 67];
@@ -235,14 +251,14 @@ window.Music = (() => {
 
   function setTrack(id) {
     if (current?.id === id) return;
-    current?.stop();
+    if (current) { current.stop(); silence(current.b); }
     current = null;
     if (!id || id === 'off') return;
     ensure();
     if (ctx.state === 'suspended') ctx.resume();
     if (id.startsWith('file:')) { current = { id, stop: playFiles(id.slice(5)) }; return; }
     const fn = { carols: playCarols, snowfall: playSnowfall, fireside: playFireside, myfiles: () => playFiles() }[id];
-    if (fn) current = { id, stop: fn() };
+    if (fn) { const b = newBus(); current = { id, b, stop: fn() }; }
   }
 
   function setVolume(v) {
