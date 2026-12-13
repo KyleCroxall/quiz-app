@@ -467,6 +467,348 @@
         "Frosties"
       ],
       "answer": "Chill-dren"
+    },
+    {
+      "category": "Animals",
+      "question": "What do bees make?",
+      "options": [
+        "Honey",
+        "Jam",
+        "Milk",
+        "Butter"
+      ],
+      "answer": "Honey"
+    },
+    {
+      "category": "Animals",
+      "question": "Which animal can change colour to match its surroundings?",
+      "options": [
+        "Chameleon",
+        "Frog",
+        "Snake",
+        "Rabbit"
+      ],
+      "answer": "Chameleon"
+    },
+    {
+      "category": "Animals",
+      "question": "How many legs does an octopus have?",
+      "options": [
+        "Eight",
+        "Six",
+        "Ten",
+        "Four"
+      ],
+      "answer": "Eight"
+    },
+    {
+      "category": "Animals",
+      "question": "What is a baby dog called?",
+      "options": [
+        "A puppy",
+        "A kitten",
+        "A calf",
+        "A cub"
+      ],
+      "answer": "A puppy"
+    },
+    {
+      "category": "Animals",
+      "question": "What is a baby sheep called?",
+      "options": [
+        "A lamb",
+        "A kid",
+        "A foal",
+        "A piglet"
+      ],
+      "answer": "A lamb"
+    },
+    {
+      "category": "Animals",
+      "question": "Which animal is known as the 'ship of the desert'?",
+      "options": [
+        "Camel",
+        "Horse",
+        "Elephant",
+        "Lizard"
+      ],
+      "answer": "Camel"
+    },
+    {
+      "category": "Animals",
+      "question": "What do you call a group of fish swimming together?",
+      "options": [
+        "A school",
+        "A herd",
+        "A pack",
+        "A flock"
+      ],
+      "answer": "A school"
+    },
+    {
+      "category": "Films & TV",
+      "question": "Who is Peppa Pig's little brother?",
+      "options": [
+        "George",
+        "Danny",
+        "Richard",
+        "Pedro"
+      ],
+      "answer": "George"
+    },
+    {
+      "category": "Films & TV",
+      "question": "In Frozen, what is the name of Elsa's sister?",
+      "options": [
+        "Anna",
+        "Ariel",
+        "Belle",
+        "Rapunzel"
+      ],
+      "answer": "Anna"
+    },
+    {
+      "category": "Films & TV",
+      "question": "In The Lion King, who is Simba's warthog friend?",
+      "options": [
+        "Pumbaa",
+        "Timon",
+        "Zazu",
+        "Rafiki"
+      ],
+      "answer": "Pumbaa",
+      "fact": "Timon is the meerkat!"
+    },
+    {
+      "category": "Films & TV",
+      "question": "What kind of animal is Bluey?",
+      "options": [
+        "A dog",
+        "A cat",
+        "A fox",
+        "A koala"
+      ],
+      "answer": "A dog"
+    },
+    {
+      "category": "Films & TV",
+      "question": "What is the name of Bluey's little sister?",
+      "options": [
+        "Bingo",
+        "Bella",
+        "Bonnie",
+        "Betty"
+      ],
+      "answer": "Bingo"
+    },
+    {
+      "category": "Films & TV",
+      "question": "Which superhero carries a round shield with a star on it?",
+      "options": [
+        "Captain America",
+        "Iron Man",
+        "Thor",
+        "Batman"
+      ],
+      "answer": "Captain America"
+    },
+    {
+      "category": "Films & TV",
+      "question": "What is the name of the toy dinosaur in Toy Story?",
+      "options": [
+        "Rex",
+        "Dino",
+        "Spike",
+        "Rexy"
+      ],
+      "answer": "Rex"
+    },
+    {
+      "category": "Films & Books",
+      "question": "Who is Harry Potter's red-haired best friend?",
+      "options": [
+        "Ron Weasley",
+        "Neville Longbottom",
+        "Draco Malfoy",
+        "Seamus Finnigan"
+      ],
+      "answer": "Ron Weasley"
+    },
+    {
+      "category": "Films & Books",
+      "question": "Who wrote Matilda and The BFG?",
+      "options": [
+        "Roald Dahl",
+        "David Walliams",
+        "J. K. Rowling",
+        "Enid Blyton"
+      ],
+      "answer": "Roald Dahl"
+    },
+    {
+      "category": "Our World",
+      "question": "Which planet is famous for its beautiful rings?",
+      "options": [
+        "Saturn",
+        "Mars",
+        "Earth",
+        "Mercury"
+      ],
+      "answer": "Saturn"
+    },
+    {
+      "category": "Our World",
+      "question": "What is the name of the galaxy we live in?",
+      "options": [
+        "The Milky Way",
+        "Andromeda",
+        "The Starry Way",
+        "The Sun Belt"
+      ],
+      "answer": "The Milky Way"
+    },
+    {
+      "category": "Our World",
+      "question": "How many days are there in a year that isn't a leap year?",
+      "options": [
+        "365",
+        "366",
+        "360",
+        "356"
+      ],
+      "answer": "365"
+    },
+    {
+      "category": "Our World",
+      "question": "What does a thermometer measure?",
+      "options": [
+        "Temperature",
+        "Weight",
+        "Time",
+        "Speed"
+      ],
+      "answer": "Temperature"
+    },
+    {
+      "category": "Our World",
+      "question": "Which fruit grows in bunches and can be dried to make raisins?",
+      "options": [
+        "Grapes",
+        "Cherries",
+        "Plums",
+        "Apples"
+      ],
+      "answer": "Grapes"
+    },
+    {
+      "category": "Colours & Shapes",
+      "question": "What colour do you get when you mix red and white?",
+      "options": [
+        "Pink",
+        "Orange",
+        "Purple",
+        "Brown"
+      ],
+      "answer": "Pink"
+    },
+    {
+      "category": "Colours & Shapes",
+      "question": "How many wheels does a tricycle have?",
+      "options": [
+        "Three",
+        "Two",
+        "Four",
+        "Five"
+      ],
+      "answer": "Three"
+    },
+    {
+      "category": "Colours & Shapes",
+      "question": "What colour is a ripe banana?",
+      "options": [
+        "Yellow",
+        "Red",
+        "Blue",
+        "Purple"
+      ],
+      "answer": "Yellow"
+    },
+    {
+      "category": "Numbers",
+      "question": "What is 10 + 15?",
+      "options": [
+        "25",
+        "20",
+        "30",
+        "35"
+      ],
+      "answer": "25"
+    },
+    {
+      "category": "Numbers",
+      "question": "What is 9 times 9?",
+      "options": [
+        "81",
+        "72",
+        "99",
+        "90"
+      ],
+      "answer": "81"
+    },
+    {
+      "category": "Numbers",
+      "question": "What is 100 take away 1?",
+      "options": [
+        "99",
+        "90",
+        "101",
+        "98"
+      ],
+      "answer": "99"
+    },
+    {
+      "category": "Christmas",
+      "question": "What do children hang up on Christmas Eve for Santa to fill?",
+      "options": [
+        "A stocking",
+        "A hat",
+        "A scarf",
+        "A glove"
+      ],
+      "answer": "A stocking"
+    },
+    {
+      "category": "Christmas",
+      "question": "What colour is Rudolph's nose?",
+      "options": [
+        "Red",
+        "Blue",
+        "Green",
+        "Yellow"
+      ],
+      "answer": "Red"
+    },
+    {
+      "category": "Christmas",
+      "question": "What does a snowman usually have for a nose?",
+      "options": [
+        "A carrot",
+        "A banana",
+        "A pine cone",
+        "A sausage"
+      ],
+      "answer": "A carrot"
+    },
+    {
+      "category": "Christmas",
+      "question": "What do we call the little helpers who make toys with Santa?",
+      "options": [
+        "Elves",
+        "Goblins",
+        "Pixies",
+        "Gnomes"
+      ],
+      "answer": "Elves"
     }
   ]
 }

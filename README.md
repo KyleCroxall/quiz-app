@@ -37,7 +37,7 @@ Put `.mp3` files in the **`music`** folder. Then pick "My music folder" or a sin
 
 ## Question packs
 
-Built-in packs are in `packs/`: **Pub Quiz Classics** (175), **Christmas Crackers** (64) and **Family Fun** (42). Questions aren't repeated across games until you've used them all. You can reset this in Settings → Game.
+Built-in packs are in `packs/`: **Pub Quiz Classics** (306), **Christmas Crackers** (103) and **Family Fun** (73). Questions aren't repeated across games until you've used them all. You can reset this in Settings → Game.
 
 To add more, use Settings → Question packs → **Import pack…** or drop files into `packs/imported/` and press Reload.
 

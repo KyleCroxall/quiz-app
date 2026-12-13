@@ -717,6 +717,438 @@
         "Fiddlesticks!"
       ],
       "answer": "Bah! Humbug!"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "In 'The Twelve Days of Christmas', what are there four of?",
+      "options": [
+        "Calling birds",
+        "French hens",
+        "Gold rings",
+        "Turtle doves"
+      ],
+      "answer": "Calling birds"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Who released 'Wonderful Christmastime' in 1979?",
+      "options": [
+        "Paul McCartney",
+        "John Lennon",
+        "Elton John",
+        "George Harrison"
+      ],
+      "answer": "Paul McCartney"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Who recorded 'Happy Xmas (War Is Over)' with the Plastic Ono Band?",
+      "options": [
+        "John Lennon and Yoko Ono",
+        "Paul and Linda McCartney",
+        "Sonny and Cher",
+        "Simon and Garfunkel"
+      ],
+      "answer": "John Lennon and Yoko Ono"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Who had a 1980 hit with 'Stop the Cavalry'?",
+      "options": [
+        "Jona Lewie",
+        "Chris Rea",
+        "Mud",
+        "Wizzard"
+      ],
+      "answer": "Jona Lewie"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which band had the 1974 Christmas number one 'Lonely This Christmas'?",
+      "options": [
+        "Mud",
+        "Slade",
+        "Wizzard",
+        "The Sweet"
+      ],
+      "answer": "Mud"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which X Factor winner lost the 2009 Christmas number one to Rage Against the Machine?",
+      "options": [
+        "Joe McElderry",
+        "Matt Cardle",
+        "Leona Lewis",
+        "Alexandra Burke"
+      ],
+      "answer": "Joe McElderry"
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "LadBaby's run of Christmas number ones were all songs about which food?",
+      "options": [
+        "Sausage rolls",
+        "Mince pies",
+        "Pigs in blankets",
+        "Brussels sprouts"
+      ],
+      "answer": "Sausage rolls"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "Who plays the Grinch in the 2000 live-action film?",
+      "options": [
+        "Jim Carrey",
+        "Robin Williams",
+        "Steve Martin",
+        "Eddie Murphy"
+      ],
+      "answer": "Jim Carrey"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "In Elf, what is the name of Buddy's real father, played by James Caan?",
+      "options": [
+        "Walter Hobbs",
+        "Walter Banks",
+        "Walter Gibbs",
+        "Walter Brooks"
+      ],
+      "answer": "Walter Hobbs"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "Which film's hero is Jack Skellington, the Pumpkin King?",
+      "options": [
+        "The Nightmare Before Christmas",
+        "Corpse Bride",
+        "Coraline",
+        "Frankenweenie"
+      ],
+      "answer": "The Nightmare Before Christmas"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "Who played Kevin in Home Alone?",
+      "options": [
+        "Macaulay Culkin",
+        "Elijah Wood",
+        "Haley Joel Osment",
+        "Jonathan Taylor Thomas"
+      ],
+      "answer": "Macaulay Culkin"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "In The Polar Express, what is the first gift of Christmas?",
+      "options": [
+        "A sleigh bell",
+        "A train ticket",
+        "A snow globe",
+        "A toy reindeer"
+      ],
+      "answer": "A sleigh bell"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "Who plays ageing rock star Billy Mack in Love Actually?",
+      "options": [
+        "Bill Nighy",
+        "Hugh Grant",
+        "Alan Rickman",
+        "Colin Firth"
+      ],
+      "answer": "Bill Nighy"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "In which fictional town is It's a Wonderful Life set?",
+      "options": [
+        "Bedford Falls",
+        "Pottersville",
+        "Hill Valley",
+        "Whoville"
+      ],
+      "answer": "Bedford Falls",
+      "fact": "Pottersville is what the town becomes in the nightmare where George was never born."
+    },
+    {
+      "category": "Christmas Films",
+      "question": "Who plays the Scrooge-like TV boss in the 1988 film Scrooged?",
+      "options": [
+        "Bill Murray",
+        "Steve Martin",
+        "Chevy Chase",
+        "Michael Caine"
+      ],
+      "answer": "Bill Murray"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "Who played Scrooge in The Muppet Christmas Carol?",
+      "options": [
+        "Michael Caine",
+        "Patrick Stewart",
+        "Albert Finney",
+        "Alastair Sim"
+      ],
+      "answer": "Michael Caine"
+    },
+    {
+      "category": "Christmas Films",
+      "question": "In which year was the film Elf released?",
+      "options": [
+        "2003",
+        "2001",
+        "2005",
+        "1999"
+      ],
+      "answer": "2003"
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "What is Scrooge's first name?",
+      "options": [
+        "Ebenezer",
+        "Ezekiel",
+        "Edmund",
+        "Eustace"
+      ],
+      "answer": "Ebenezer"
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "What is the name of Scrooge's cheerful nephew?",
+      "options": [
+        "Fred",
+        "Tim",
+        "Jacob",
+        "Peter"
+      ],
+      "answer": "Fred"
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "Who was Scrooge's kind and jolly first employer?",
+      "options": [
+        "Mr Fezziwig",
+        "Mr Marley",
+        "Mr Cratchit",
+        "Mr Bumble"
+      ],
+      "answer": "Mr Fezziwig"
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "In which year was A Christmas Carol first published?",
+      "options": [
+        "1843",
+        "1812",
+        "1870",
+        "1901"
+      ],
+      "answer": "1843"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "Before turkey became popular, which bird was the traditional British Christmas dinner?",
+      "options": [
+        "Goose",
+        "Swan",
+        "Duck",
+        "Pheasant"
+      ],
+      "answer": "Goose"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "St Lucy's Day, with its crowns of candles, is most famously celebrated in which country?",
+      "options": [
+        "Sweden",
+        "Italy",
+        "Iceland",
+        "Poland"
+      ],
+      "answer": "Sweden"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "In Iceland, how many mischievous Yule Lads visit children before Christmas?",
+      "options": [
+        "13",
+        "12",
+        "9",
+        "24"
+      ],
+      "answer": "13"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "On which date is St Nicholas Day celebrated?",
+      "options": [
+        "6th December",
+        "24th December",
+        "1st December",
+        "6th January"
+      ],
+      "answer": "6th December"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "In Italy, which kindly witch brings presents on 6th January?",
+      "options": [
+        "La Befana",
+        "La Strega",
+        "La Nonna",
+        "La Fata"
+      ],
+      "answer": "La Befana"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "In which country is a giant straw goat built in the town of Gävle every Christmas?",
+      "options": [
+        "Sweden",
+        "Norway",
+        "Denmark",
+        "Finland"
+      ],
+      "answer": "Sweden",
+      "fact": "It has been set on fire dozens of times over the years!"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "In Australia, which season is it at Christmas?",
+      "options": [
+        "Summer",
+        "Winter",
+        "Spring",
+        "Autumn"
+      ],
+      "answer": "Summer"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "The French word 'Noël' comes from a Latin word meaning what?",
+      "options": [
+        "Birth",
+        "Light",
+        "Star",
+        "Snow"
+      ],
+      "answer": "Birth"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "A Christingle is traditionally made from which fruit?",
+      "options": [
+        "An orange",
+        "An apple",
+        "A lemon",
+        "A pomegranate"
+      ],
+      "answer": "An orange"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "In which year was the first commercial Christmas card sent?",
+      "options": [
+        "1843",
+        "1801",
+        "1870",
+        "1900"
+      ],
+      "answer": "1843",
+      "fact": "Sir Henry Cole commissioned it – the same year A Christmas Carol came out."
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "Which German-born prince is credited with making Christmas trees popular in Victorian Britain?",
+      "options": [
+        "Prince Albert",
+        "King Edward VII",
+        "King William IV",
+        "Prince Philip"
+      ],
+      "answer": "Prince Albert"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "In the Nativity story, in which town was Jesus born?",
+      "options": [
+        "Bethlehem",
+        "Nazareth",
+        "Jerusalem",
+        "Galilee"
+      ],
+      "answer": "Bethlehem"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "What does the word 'Advent' mean?",
+      "options": [
+        "Arrival",
+        "Waiting",
+        "Candle",
+        "Light"
+      ],
+      "answer": "Arrival"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "How many candles usually go around the edge of an Advent wreath?",
+      "options": [
+        "Four",
+        "Five",
+        "Seven",
+        "Twelve"
+      ],
+      "answer": "Four"
+    },
+    {
+      "category": "Christmas Traditions",
+      "question": "Which of Santa's reindeer shares a name with the Roman god of love?",
+      "options": [
+        "Cupid",
+        "Comet",
+        "Vixen",
+        "Prancer"
+      ],
+      "answer": "Cupid"
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "Pigs in blankets are sausages wrapped in what?",
+      "options": [
+        "Bacon",
+        "Pastry",
+        "Ham",
+        "Cabbage"
+      ],
+      "answer": "Bacon"
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "What is the main fruit in a traditional Christmas sauce served with turkey?",
+      "options": [
+        "Cranberry",
+        "Cherry",
+        "Redcurrant",
+        "Plum"
+      ],
+      "answer": "Cranberry"
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "What is the main alcoholic ingredient of a Snowball cocktail?",
+      "options": [
+        "Advocaat",
+        "Baileys",
+        "Brandy",
+        "Rum"
+      ],
+      "answer": "Advocaat"
     }
   ]
 }
