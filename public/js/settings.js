@@ -38,6 +38,7 @@ window.Settings = (() => {
         ${field('Questions per game', select('questionCount', s.questionCount, [5, 10, 15, 20, 25, 30, 40, 50, 75, 100].map((n) => [n, n + ' questions'])))}
         ${field('Time to answer', select('timeLimit', s.timeLimit, [10, 15, 20, 25, 30, 45, 60].map((n) => [n, n + ' seconds'])), 'The timer starts once the question has been read out.')}
         ${field('Show leaderboard', select('scoreboardEvery', s.scoreboardEvery, [[0, 'Only at the end'], [3, 'Every 3 questions'], [5, 'Every 5 questions'], [10, 'Every 10 questions']]))}
+        ${field('Answer while it’s read out', toggle('answerDuringReading', s.answerDuringReading), 'On: phones unlock as soon as the question appears, and if everyone answers before it’s finished being read, it skips straight to the answer. Off: phones unlock after the options are read out.')}
         ${field('Auto-advance', toggle('autoAdvance', s.autoAdvance), 'On: the quiz runs itself. Off: press Space / ⏭ to move on after each answer.')}
         ${field('Speed bonus', toggle('speedBonus', s.speedBonus), 'Correct answers score 500–1000 points depending on speed (+ streak bonus). Off: 1000 each.')}
         ${field('Question history', `<div class="row"><span>${state.usedCount} questions already asked (they won’t repeat until all are used)</span><button class="btn ghost" data-act="reset-used">Reset</button></div>`)}

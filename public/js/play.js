@@ -100,7 +100,7 @@
     const you = S.you;
     let key = S.phase;
     if (q) key += ':' + q.index;
-    if (S.phase === 'answering') key += you.answered ? ':locked' : ':open';
+    if (S.phase === 'answering' || S.phase === 'reading') key += you.answered ? ':locked' : S.canAnswer ? ':open' : ':wait';
     if (S.phase === 'lobby') key += ':' + you.avatar + you.name + S.playerCount;
     if (key === viewKey) return;
     const prevKey = viewKey;
@@ -109,8 +109,8 @@
     switch (S.phase) {
       case 'lobby': return lobby();
       case 'intro': return center('🎉', 'Get ready!', 'The quiz is starting – eyes on the TV!');
-      case 'reading': return question(false);
-      case 'answering': return question(true);
+      case 'reading':
+      case 'answering': return question(!!S.canAnswer);
       case 'reveal': return reveal(prevKey);
       case 'scores': return scores();
       case 'final': return final();
@@ -152,7 +152,7 @@
       <div class="qmeta view-in"><span>Q${q.index + 1} / ${q.total}</span><span class="cat">${esc(q.category)}</span></div>
       <div class="ptimer" id="pt"><div></div></div>
       <div class="panel pq view-in">${esc(q.text)}</div>
-      ${open ? '' : '<div class="listen">🔊 Listen to the question…</div>'}
+      ${S.phase !== 'reading' ? '' : open ? '<div class="listen">🔊 Being read out – answer whenever you’re ready!</div>' : '<div class="listen">🔊 Listen to the question…</div>'}
       ${locked ? `<div class="locked">🔒 Locked in! Waiting for everyone…</div>` : ''}
       <div class="answers ${open ? '' : 'wait'} ${locked ? 'chosen' : ''}" id="ans">
         ${q.options.map((o, i) => `<button class="o${i} ${choice === i ? 'mine' : ''}" data-i="${i}" style="animation-delay:${i * 0.06}s" ${!open || locked ? 'disabled' : ''}><span class="letter">${LETTERS[i]}</span><span>${esc(o)}</span></button>`).join('')}

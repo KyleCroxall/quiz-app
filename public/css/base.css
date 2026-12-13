@@ -60,6 +60,7 @@
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   --scale: 1;
   --heading-font: 'Mountains of Christmas', cursive;
@@ -111,8 +112,9 @@ input, select, textarea { font-family: inherit; }
 }
 
 /* ---------- Effects layers ---------- */
-#snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
-#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+/* Canvases must be sized by CSS too, or high-DPI phones render them 2-3x the screen width. */
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
 .app { position: relative; z-index: 2; height: 100%; }
 
 .lights { position: fixed; top: 0; left: 0; right: 0; height: 70px; pointer-events: none; z-index: 3; }
@@ -147,7 +149,7 @@ input, select, textarea { font-family: inherit; }
   display: grid; place-items: center; padding: 2vh 2vw; animation: rise-in .2s;
 }
 .modal {
-  width: min(980px, 100%); max-height: 94vh; display: flex; flex-direction: column;
+  width: min(980px, 100%); max-height: 94vh; max-height: 94dvh; display: flex; flex-direction: column;
   background: var(--bg2); border: 1px solid var(--panel-border); border-radius: 24px; overflow: hidden;
   box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
 }
@@ -156,7 +158,8 @@ input, select, textarea { font-family: inherit; }
 .modal .tabs { display: flex; gap: .4rem; padding: .8rem 1.4rem 0; flex-wrap: wrap; }
 .modal .tab { border: 0; background: transparent; color: var(--muted); font-weight: 800; padding: .6rem 1rem; border-radius: 12px 12px 0 0; font-size: 1rem; }
 .modal .tab.active { background: var(--panel-strong); color: var(--text); }
-.modal .body { overflow: auto; padding: 1.2rem 1.4rem 1.6rem; background: var(--panel); }
+.modal header { flex: none; }
+.modal .body { flex: 1 1 auto; min-height: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; overflow: auto; padding: 1.2rem 1.4rem 1.6rem; background: var(--panel); }
 .field { display: grid; grid-template-columns: 220px 1fr; gap: .4rem 1rem; align-items: center; padding: .65rem 0; border-bottom: 1px dashed var(--panel-border); }
 .field:last-child { border-bottom: 0; }
 .field label { font-weight: 800; }

@@ -43,6 +43,7 @@ const DEFAULT_SETTINGS = {
   scoreboardEvery: 5,
   autoAdvance: true,
   speedBonus: true,
+  answerDuringReading: false,
   selectedPacks: ['pub-quiz-classics', 'christmas-crackers'],
   lanHost: '',
 };
@@ -142,6 +143,7 @@ const game = {
   questions: [],
   qIndex: -1,
   openAt: 0,
+  shownAt: 0,
   deadline: 0,
   timeLimit: 20,
   paused: false,
@@ -253,6 +255,8 @@ function nextQuestion() {
   for (const p of players.values()) { p.answer = null; p.answeredAt = 0; p.lastGain = 0; p.lastCorrect = null; }
   game.reveal = null;
   game.phase = 'reading';
+  game.shownAt = Date.now();
+  game.openAt = 0;
   game.timeLimit = Number(settings.timeLimit) || 20;
   setSpeech(`q${game.qIndex}`, questionSpeech(q, game.qIndex, game.questions.length));
   prefetchQuestion(game.qIndex + 1);
@@ -271,13 +275,19 @@ function openAnswers() {
   broadcast();
 }
 
+const acceptingAnswers = () => game.phase === 'answering' || (game.phase === 'reading' && settings.answerDuringReading);
+
 function revealAnswer() {
   clearTimer();
-  if (game.phase !== 'answering') return;
+  if (game.phase !== 'answering' && game.phase !== 'reading') return;
   const q = currentQ();
+  // Speed is judged from when the question appeared. With early answers allowed the
+  // window is the reading time plus the answer time; otherwise just the answer time.
+  const early = settings.answerDuringReading;
+  const start = early ? game.shownAt : game.openAt;
+  const windowMs = (game.openAt || Date.now()) - start + game.timeLimit * 1000;
   const counts = q.options.map(() => 0);
   const right = [], wrong = [];
-  const limitMs = game.timeLimit * 1000;
   for (const p of players.values()) {
     if (p.answer == null) { p.streak = 0; p.lastCorrect = null; p.lastGain = 0; continue; }
     counts[p.answer]++;
@@ -286,7 +296,7 @@ function revealAnswer() {
     if (ok) {
       p.streak++;
       p.correctCount++;
-      const remaining = Math.max(0, 1 - (p.answeredAt - game.openAt) / limitMs);
+      const remaining = Math.min(1, Math.max(0, 1 - (p.answeredAt - start) / windowMs));
       let gain = settings.speedBonus ? 500 + Math.round(500 * remaining) : 1000;
       if (p.streak >= 3) gain += Math.min(250, (p.streak - 2) * 50);
       p.lastGain = gain;
@@ -395,6 +405,7 @@ function resume() {
   const shift = Date.now() - game.pausedAt;
   game.paused = false;
   if (game.phase === 'answering') { game.deadline += shift; game.openAt += shift; }
+  if (game.phase === 'answering' || game.phase === 'reading') game.shownAt += shift;
   if (game.timerFn) schedule(game.timerFn, game.pausedRemaining);
   broadcast();
 }
@@ -456,6 +467,7 @@ function playerView(p) {
   return {
     phase: game.phase, paused: game.paused, serverNow: Date.now(),
     look: lookSettings(),
+    canAnswer: acceptingAnswers() && !game.paused,
     you: { ...publicPlayer(p, true), answer: p.answer },
     playerCount: list.length,
     question: questionView(),
@@ -532,7 +544,7 @@ io.on('connection', (socket) => {
   socket.on('player:answer', ({ qIndex, choice } = {}, ack) => {
     const p = players.get(socket.data.token);
     const q = currentQ();
-    if (!p || !q || game.phase !== 'answering' || game.paused || qIndex !== game.qIndex) return ack?.({ ok: false });
+    if (!p || !q || !acceptingAnswers() || game.paused || qIndex !== game.qIndex) return ack?.({ ok: false });
     if (p.answer != null) return ack?.({ ok: false });
     if (!Number.isInteger(choice) || choice < 0 || choice >= q.options.length) return ack?.({ ok: false });
     p.answer = choice;
@@ -582,7 +594,7 @@ io.on('connection', (socket) => {
       const p = players.get(token);
       if (p) p.connected = false;
       // Last remaining answer may now complete the round.
-      if (game.phase === 'answering') {
+      if (acceptingAnswers()) {
         const live = connectedPlayers();
         if (live.length && live.every((x) => x.answer != null)) schedule(revealAnswer, 900);
       }
