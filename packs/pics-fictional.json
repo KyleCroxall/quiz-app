@@ -1,0 +1,293 @@
+{
+ "name": "Fictional Characters",
+ "emoji": "🧚",
+ "type": "pictures",
+ "question": "Which character is this?",
+ "description": "Which character is this? Storybook, film and TV favourites.",
+ "author": "Quizmaster Claude",
+ "lookalikes": [
+  [
+   "Alice",
+   "The Mad Hatter",
+   "The Cheshire Cat",
+   "The White Rabbit",
+   "The Queen of Hearts",
+   "Tweedledum and Tweedledee",
+   "Humpty Dumpty"
+  ],
+  [
+   "Dorothy Gale",
+   "The Scarecrow",
+   "The Tin Man",
+   "The Cowardly Lion",
+   "Glinda"
+  ],
+  [
+   "Kermit the Frog",
+   "Miss Piggy",
+   "Gonzo",
+   "Fozzie Bear",
+   "Big Bird",
+   "Elmo",
+   "Oscar the Grouch",
+   "Cookie Monster"
+  ],
+  [
+   "Little Red Riding Hood",
+   "Cinderella",
+   "Snow White",
+   "Goldilocks",
+   "Rapunzel"
+  ],
+  [
+   "Pinocchio",
+   "Puss in Boots",
+   "The Gingerbread Man",
+   "Peter Rabbit"
+  ],
+  [
+   "Long John Silver",
+   "Captain Hook",
+   "Blackbeard",
+   "Captain Nemo"
+  ],
+  [
+   "Peter Rabbit",
+   "Winnie-the-Pooh",
+   "Paddington Bear",
+   "Rupert Bear",
+   "Benjamin Bunny"
+  ],
+  [
+   "Mickey Mouse",
+   "Felix the Cat",
+   "Popeye",
+   "Oswald the Lucky Rabbit",
+   "Bugs Bunny"
+  ],
+  [
+   "Father Christmas",
+   "Krampus",
+   "Jack Frost",
+   "Ebenezer Scrooge"
+  ],
+  [
+   "Ebenezer Scrooge",
+   "Tiny Tim",
+   "Fagin",
+   "The Artful Dodger",
+   "Oliver Twist"
+  ],
+  [
+   "Sherlock Holmes",
+   "Dr Watson",
+   "Professor Moriarty",
+   "Hercule Poirot"
+  ],
+  [
+   "Count Dracula",
+   "The Phantom of the Opera",
+   "Nosferatu",
+   "Van Helsing"
+  ],
+  [
+   "Mr Punch",
+   "Uncle Sam",
+   "Ronald McDonald",
+   "Smokey Bear"
+  ],
+  [
+   "Harry Potter",
+   "Ron Weasley",
+   "Draco Malfoy",
+   "Neville Longbottom"
+  ],
+  [
+   "Mary Poppins",
+   "Maria von Trapp",
+   "Nanny McPhee",
+   "Mrs Doubtfire"
+  ],
+  [
+   "Buzz Lightyear",
+   "Woody",
+   "Zurg",
+   "Captain Kirk"
+  ],
+  [
+   "Aladdin",
+   "Sinbad",
+   "Ali Baba",
+   "Prince Ali"
+  ]
+ ],
+ "items": [
+  {
+   "name": "Sherlock Holmes"
+  },
+  {
+   "name": "Alice",
+   "wiki": "Alice (Alice's Adventures in Wonderland)"
+  },
+  {
+   "name": "The Mad Hatter",
+   "wiki": "Mad Hatter"
+  },
+  {
+   "name": "The Cheshire Cat",
+   "wiki": "Cheshire Cat"
+  },
+  {
+   "name": "The White Rabbit",
+   "wiki": "White Rabbit"
+  },
+  {
+   "name": "The Queen of Hearts",
+   "wiki": "Queen of Hearts (Alice's Adventures in Wonderland)"
+  },
+  {
+   "name": "Tweedledum and Tweedledee"
+  },
+  {
+   "name": "Little Red Riding Hood"
+  },
+  {
+   "name": "Cinderella"
+  },
+  {
+   "name": "Snow White"
+  },
+  {
+   "name": "Pinocchio"
+  },
+  {
+   "name": "Puss in Boots"
+  },
+  {
+   "name": "Long John Silver"
+  },
+  {
+   "name": "Captain Hook"
+  },
+  {
+   "name": "Peter Rabbit"
+  },
+  {
+   "name": "Winnie-the-Pooh"
+  },
+  {
+   "name": "Mickey Mouse"
+  },
+  {
+   "name": "Popeye"
+  },
+  {
+   "name": "Dorothy Gale"
+  },
+  {
+   "name": "The Scarecrow",
+   "wiki": "Scarecrow (Oz)"
+  },
+  {
+   "name": "The Tin Man",
+   "wiki": "Tin Woodman"
+  },
+  {
+   "name": "The Cowardly Lion",
+   "wiki": "Cowardly Lion"
+  },
+  {
+   "name": "Father Christmas"
+  },
+  {
+   "name": "Kermit the Frog"
+  },
+  {
+   "name": "Miss Piggy"
+  },
+  {
+   "name": "Felix the Cat"
+  },
+  {
+   "name": "Harry Potter",
+   "wiki": "Harry Potter (character)"
+  },
+  {
+   "name": "Mary Poppins",
+   "wiki": "Mary Poppins (character)"
+  },
+  {
+   "name": "Ronald McDonald"
+  },
+  {
+   "name": "Buzz Lightyear"
+  },
+  {
+   "name": "Paddington Bear"
+  },
+  {
+   "name": "Ebenezer Scrooge"
+  },
+  {
+   "name": "Tiny Tim",
+   "wiki": "Tiny Tim (A Christmas Carol)"
+  },
+  {
+   "name": "The Phantom of the Opera",
+   "wiki": "Erik (The Phantom of the Opera)"
+  },
+  {
+   "name": "Mr Punch"
+  },
+  {
+   "name": "Uncle Sam"
+  },
+  {
+   "name": "Smokey Bear"
+  },
+  {
+   "name": "The Gingerbread Man",
+   "wiki": "Gingerbread man"
+  },
+  {
+   "name": "Krampus"
+  },
+  {
+   "name": "Goldilocks",
+   "wiki": "Goldilocks and the Three Bears"
+  },
+  {
+   "name": "Aladdin"
+  },
+  {
+   "name": "The Pied Piper",
+   "wiki": "Pied Piper of Hamelin"
+  },
+  {
+   "name": "Count Dracula"
+  },
+  {
+   "name": "Big Bird"
+  },
+  {
+   "name": "Elmo"
+  },
+  {
+   "name": "Gonzo",
+   "wiki": "Gonzo (Muppet)"
+  },
+  {
+   "name": "Fozzie Bear"
+  },
+  {
+   "name": "Oscar the Grouch"
+  },
+  {
+   "name": "Fagin"
+  },
+  {
+   "name": "The Artful Dodger",
+   "wiki": "Artful Dodger"
+  }
+ ]
+}

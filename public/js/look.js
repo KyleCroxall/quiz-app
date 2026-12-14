@@ -14,23 +14,34 @@ window.Look = (() => {
   const fontStack = (f) => `'${f}', ${FALLBACK[f] || 'system-ui, sans-serif'}`;
 
   // ---------- fonts (Google Fonts, falls back to system fonts when offline)
-  (function loadFonts() {
-    const fams = ['Mountains+of+Christmas:wght@400;700', 'Berkshire+Swash', 'Lobster', 'Pacifico', 'Fredoka:wght@400;600;700',
-      'Playfair+Display:wght@700;900', 'Nunito:wght@400;600;800;900', 'Lexend:wght@400;600;800', 'Atkinson+Hyperlegible:wght@400;700',
-      'Poppins:wght@400;600;800', 'Merriweather:wght@400;700;900', 'Comic+Neue:wght@400;700'];
+  const FONT_QUERY = { 'Mountains of Christmas': 'Mountains+of+Christmas:wght@400;700', 'Berkshire Swash': 'Berkshire+Swash', Lobster: 'Lobster', Pacifico: 'Pacifico',
+    Fredoka: 'Fredoka:wght@400;600;700', 'Playfair Display': 'Playfair+Display:wght@700;900', Nunito: 'Nunito:wght@400;600;800;900', Lexend: 'Lexend:wght@400;600;800',
+    'Atkinson Hyperlegible': 'Atkinson+Hyperlegible:wght@400;700', Poppins: 'Poppins:wght@400;600;800', Merriweather: 'Merriweather:wght@400;700;900', 'Comic Neue': 'Comic+Neue:wght@400;700' };
+  const fontLoaded = new Set();
+  function loadFont(f) { // one <link> per family, only ever added once (used on TV, where loading all 12 is slow)
+    if (!FONT_QUERY[f] || fontLoaded.has(f)) return;
+    fontLoaded.add(f);
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = `https://fonts.googleapis.com/css2?${fams.map((f) => 'family=' + f).join('&')}&display=swap`;
+    l.href = `https://fonts.googleapis.com/css2?family=${FONT_QUERY[f]}&display=swap`;
     document.head.appendChild(l);
-  })();
+  }
+  if (!(window.QuizEnv && window.QuizEnv.tv)) {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = `https://fonts.googleapis.com/css2?${Object.values(FONT_QUERY).map((f) => 'family=' + f).join('&')}&display=swap`;
+    document.head.appendChild(l);
+  }
 
   function apply(look, opts = {}) {
     if (!look) return;
     const b = document.body;
     b.dataset.theme = look.theme || 'classic';
     if (opts.contrast) b.dataset.contrast = opts.contrast; else delete b.dataset.contrast;
-    b.style.setProperty('--heading-font', fontStack(opts.headingFont || look.headingFont || HEADING_FONTS[0]));
-    b.style.setProperty('--body-font', fontStack(opts.bodyFont || look.bodyFont || BODY_FONTS[0]));
+    const hf = opts.headingFont || look.headingFont || HEADING_FONTS[0], bf = opts.bodyFont || look.bodyFont || BODY_FONTS[0];
+    if (window.QuizEnv && window.QuizEnv.tv) { loadFont(hf); loadFont(bf); }
+    b.style.setProperty('--heading-font', fontStack(hf));
+    b.style.setProperty('--body-font', fontStack(bf));
     b.style.setProperty('--scale', String(opts.scale ?? 1));
     Snow.enable(opts.snow ?? look.snow !== false);
     Snow.themeChanged();
@@ -44,26 +55,27 @@ window.Look = (() => {
 
   // ---------- snow
   const Snow = (() => {
-    let canvas, ctx, flakes = [], on = false, raf, w, h, density = ENV.snowDensity || 1, rgb = '255,255,255', d = 1;
-    function resize() { d = dpr(); w = canvas.width = Math.round(innerWidth * d); h = canvas.height = Math.round(innerHeight * d); ctx.fillStyle = `rgb(${rgb})`; }
+    let canvas, ctx, flakes = [], on = false, raf, w, h, density = ENV.snowDensity || 1, rgb = '255,255,255', d = 1, sc = 1;
+    function resize() { sc = ENV.snowScale || 1; d = dpr() * sc; canvas.style.width = canvas.style.height = '100%'; w = canvas.width = Math.round(innerWidth * d); h = canvas.height = Math.round(innerHeight * d); ctx.fillStyle = `rgb(${rgb})`; }
     function make(initial) {
       const r = (Math.random() * 2.6 + .8) * d;
-      return { x: Math.random() * w, y: initial ? Math.random() * h : -10, r, vy: (r * .35 + Math.random() * .6) * (ENV.snowSpeed || 1), phase: Math.random() * 6.28, sway: Math.random() * .8 + .2, o: Math.random() * .6 + .35 };
+      return { x: Math.random() * w, y: initial ? Math.random() * h : -10 * sc, r, vy: (r * .35 + Math.random() * .6 * sc) * (ENV.snowSpeed || 1), phase: Math.random() * 6.28, sway: (Math.random() * .8 + .2) * sc, o: Math.random() * .6 + .35 };
     }
     function recolour() { rgb = getComputedStyle(document.body).getPropertyValue('--snow').trim() || '255,255,255'; }
     function frame() {
       ctx.clearRect(0, 0, w, h);
       for (const f of flakes) {
         f.y += f.vy; f.phase += .01; f.x += Math.sin(f.phase) * f.sway;
-        if (f.y > h + 10) Object.assign(f, make(false));
+        if (f.y > h + 10 * sc) Object.assign(f, make(false));
         ctx.globalAlpha = f.o;
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, 6.283);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
-      raf = requestAnimationFrame(frame);
+      raf = document.hidden ? 0 : requestAnimationFrame(frame);
     }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && on && !raf && ctx) frame(); });
     function enable(v) {
       if (v === on) return;
       on = v;
@@ -73,8 +85,8 @@ window.Look = (() => {
         const n = Math.round((innerWidth * innerHeight) / 9000 * density);
         flakes = Array.from({ length: Math.min(260, n) }, () => make(true));
         canvas.style.display = '';
-        frame();
-      } else { cancelAnimationFrame(raf); canvas.style.display = 'none'; }
+        cancelAnimationFrame(raf); raf = 0; frame();
+      } else { cancelAnimationFrame(raf); raf = 0; canvas.style.display = 'none'; }
     }
     function themeChanged() { if (!ctx) return; recolour(); ctx.fillStyle = `rgb(${rgb})`; }
     return { enable, themeChanged, setDensity: (v) => (density = v) };
@@ -111,7 +123,7 @@ window.Look = (() => {
   function scenery(target) {
     const trees = [];
     for (let i = 0; i < 26; i++) {
-      const x = (i / 26) * 1600 + Math.random() * 40, s = 0.6 + Math.random() * 0.9, base = 210 - Math.random() * 30;
+      const x = (i / 26) * 1600 + Math.random() * 40, s = 0.55 + Math.random() * 0.4, base = 210 - Math.random() * 30; // kept short enough to fit the strip on a widescreen TV
       trees.push(`<g transform="translate(${x},${base}) scale(${s})"><polygon points="0,-120 -34,-50 -18,-50 -46,0 46,0 18,-50 34,-50" fill="var(--trees)"/><polygon points="0,-120 -14,-92 14,-92" fill="var(--hills)" opacity=".85"/><rect x="-6" y="0" width="12" height="16" fill="var(--trees)"/></g>`);
     }
     target.innerHTML = `<svg viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice">

@@ -1,0 +1,442 @@
+{
+ "name": "Sportspeople",
+ "emoji": "🏆",
+ "type": "pictures",
+ "question": "Who is this?",
+ "description": "Who is this? Sporting legends.",
+ "author": "Quizmaster Claude",
+ "lookalikes": [
+  [
+   "David Beckham",
+   "Gary Neville",
+   "Michael Owen",
+   "Frank Lampard"
+  ],
+  [
+   "Lionel Messi",
+   "Cristiano Ronaldo",
+   "Neymar",
+   "Luis Suárez"
+  ],
+  [
+   "Wayne Rooney",
+   "Harry Kane",
+   "Jamie Vardy",
+   "Paul Scholes"
+  ],
+  [
+   "Marcus Rashford",
+   "Raheem Sterling",
+   "Bukayo Saka",
+   "Jadon Sancho"
+  ],
+  [
+   "Mohamed Salah",
+   "Sadio Mané",
+   "Riyad Mahrez",
+   "Roberto Firmino"
+  ],
+  [
+   "Jude Bellingham",
+   "Declan Rice",
+   "Phil Foden",
+   "Trent Alexander-Arnold"
+  ],
+  [
+   "Erling Haaland",
+   "Kevin De Bruyne",
+   "Martin Ødegaard",
+   "Ole Gunnar Solskjær"
+  ],
+  [
+   "Kylian Mbappé",
+   "Vinícius Júnior",
+   "Thierry Henry",
+   "Paul Pogba"
+  ],
+  [
+   "Pelé",
+   "Diego Maradona",
+   "Ronaldinho",
+   "Garrincha"
+  ],
+  [
+   "Gary Lineker",
+   "Alan Shearer",
+   "Ian Wright",
+   "Kevin Keegan"
+  ],
+  [
+   "Usain Bolt",
+   "Mo Farah",
+   "Linford Christie",
+   "Carl Lewis"
+  ],
+  [
+   "Lewis Hamilton",
+   "Michael Schumacher",
+   "Max Verstappen",
+   "Sebastian Vettel",
+   "Jenson Button"
+  ],
+  [
+   "Roger Federer",
+   "Rafael Nadal",
+   "Novak Djokovic",
+   "Andy Murray",
+   "Tim Henman"
+  ],
+  [
+   "Tiger Woods",
+   "Rory McIlroy",
+   "Justin Rose",
+   "Phil Mickelson"
+  ],
+  [
+   "Muhammad Ali",
+   "Mike Tyson",
+   "Anthony Joshua",
+   "Frank Bruno",
+   "Lennox Lewis"
+  ],
+  [
+   "Tyson Fury",
+   "Anthony Joshua",
+   "Lennox Lewis",
+   "Deontay Wilder"
+  ],
+  [
+   "Michael Phelps",
+   "Adam Peaty",
+   "Ian Thorpe",
+   "Tom Daley"
+  ],
+  [
+   "Chris Hoy",
+   "Bradley Wiggins",
+   "Mark Cavendish",
+   "Jason Kenny"
+  ],
+  [
+   "Jonny Wilkinson",
+   "Martin Johnson",
+   "Owen Farrell",
+   "Brian O'Driscoll"
+  ],
+  [
+   "LeBron James",
+   "Michael Jordan",
+   "Kobe Bryant",
+   "Shaquille O'Neal"
+  ],
+  [
+   "Ronnie O'Sullivan",
+   "Steve Davis",
+   "Judd Trump",
+   "Stephen Hendry"
+  ],
+  [
+   "Luke Littler",
+   "Phil Taylor",
+   "Michael van Gerwen",
+   "Luke Humphries"
+  ],
+  [
+   "Serena Williams",
+   "Venus Williams",
+   "Naomi Osaka",
+   "Coco Gauff"
+  ],
+  [
+   "Emma Raducanu",
+   "Johanna Konta",
+   "Maria Sharapova",
+   "Katie Boulter"
+  ],
+  [
+   "Jessica Ennis-Hill",
+   "Katarina Johnson-Thompson",
+   "Denise Lewis",
+   "Dina Asher-Smith"
+  ],
+  [
+   "Paula Radcliffe",
+   "Kelly Holmes",
+   "Sally Gunnell",
+   "Laura Muir"
+  ],
+  [
+   "Simone Biles",
+   "Gabby Douglas",
+   "Beth Tweddle",
+   "Dina Asher-Smith"
+  ],
+  [
+   "Laura Kenny",
+   "Victoria Pendleton",
+   "Lizzie Deignan",
+   "Laura Muir"
+  ],
+  [
+   "Beth Mead",
+   "Leah Williamson",
+   "Alessia Russo",
+   "Ella Toone",
+   "Chloe Kelly",
+   "Mary Earps"
+  ]
+ ],
+ "items": [
+  {
+   "name": "David Beckham",
+   "g": "m",
+   "y": 1975
+  },
+  {
+   "name": "Lionel Messi",
+   "g": "m",
+   "y": 1987
+  },
+  {
+   "name": "Cristiano Ronaldo",
+   "g": "m",
+   "y": 1985
+  },
+  {
+   "name": "Wayne Rooney",
+   "g": "m",
+   "y": 1985
+  },
+  {
+   "name": "Harry Kane",
+   "g": "m",
+   "y": 1993
+  },
+  {
+   "name": "Marcus Rashford",
+   "g": "m",
+   "y": 1997
+  },
+  {
+   "name": "Mohamed Salah",
+   "g": "m",
+   "y": 1992
+  },
+  {
+   "name": "Jude Bellingham",
+   "g": "m",
+   "y": 2003
+  },
+  {
+   "name": "Erling Haaland",
+   "g": "m",
+   "y": 2000
+  },
+  {
+   "name": "Kylian Mbappé",
+   "g": "m",
+   "y": 1998
+  },
+  {
+   "name": "Pelé",
+   "g": "m",
+   "y": 1940
+  },
+  {
+   "name": "Diego Maradona",
+   "g": "m",
+   "y": 1960
+  },
+  {
+   "name": "Gary Lineker",
+   "g": "m",
+   "y": 1960
+  },
+  {
+   "name": "Alan Shearer",
+   "g": "m",
+   "y": 1970
+  },
+  {
+   "name": "Usain Bolt",
+   "g": "m",
+   "y": 1986
+  },
+  {
+   "name": "Mo Farah",
+   "g": "m",
+   "y": 1983
+  },
+  {
+   "name": "Lewis Hamilton",
+   "g": "m",
+   "y": 1985
+  },
+  {
+   "name": "Michael Schumacher",
+   "g": "m",
+   "y": 1969
+  },
+  {
+   "name": "Max Verstappen",
+   "g": "m",
+   "y": 1997
+  },
+  {
+   "name": "Andy Murray",
+   "g": "m",
+   "y": 1987
+  },
+  {
+   "name": "Roger Federer",
+   "g": "m",
+   "y": 1981
+  },
+  {
+   "name": "Rafael Nadal",
+   "g": "m",
+   "y": 1986
+  },
+  {
+   "name": "Novak Djokovic",
+   "g": "m",
+   "y": 1987
+  },
+  {
+   "name": "Tiger Woods",
+   "g": "m",
+   "y": 1975
+  },
+  {
+   "name": "Rory McIlroy",
+   "g": "m",
+   "y": 1989
+  },
+  {
+   "name": "Muhammad Ali",
+   "g": "m",
+   "y": 1942
+  },
+  {
+   "name": "Anthony Joshua",
+   "g": "m",
+   "y": 1989
+  },
+  {
+   "name": "Tyson Fury",
+   "g": "m",
+   "y": 1988
+  },
+  {
+   "name": "Mike Tyson",
+   "g": "m",
+   "y": 1966
+  },
+  {
+   "name": "Michael Phelps",
+   "g": "m",
+   "y": 1985
+  },
+  {
+   "name": "Chris Hoy",
+   "g": "m",
+   "y": 1976
+  },
+  {
+   "name": "Tom Daley",
+   "g": "m",
+   "y": 1994
+  },
+  {
+   "name": "Jonny Wilkinson",
+   "g": "m",
+   "y": 1979
+  },
+  {
+   "name": "LeBron James",
+   "g": "m",
+   "y": 1984
+  },
+  {
+   "name": "Michael Jordan",
+   "g": "m",
+   "y": 1963
+  },
+  {
+   "name": "Ronnie O'Sullivan",
+   "g": "m",
+   "y": 1975
+  },
+  {
+   "name": "Luke Littler",
+   "g": "m",
+   "y": 2007
+  },
+  {
+   "name": "Phil Taylor",
+   "wiki": "Phil Taylor (darts player)",
+   "g": "m",
+   "y": 1960
+  },
+  {
+   "name": "Serena Williams",
+   "g": "f",
+   "y": 1981
+  },
+  {
+   "name": "Venus Williams",
+   "g": "f",
+   "y": 1980
+  },
+  {
+   "name": "Emma Raducanu",
+   "g": "f",
+   "y": 2002
+  },
+  {
+   "name": "Jessica Ennis-Hill",
+   "g": "f",
+   "y": 1986
+  },
+  {
+   "name": "Paula Radcliffe",
+   "g": "f",
+   "y": 1973
+  },
+  {
+   "name": "Kelly Holmes",
+   "g": "f",
+   "y": 1970
+  },
+  {
+   "name": "Simone Biles",
+   "g": "f",
+   "y": 1997
+  },
+  {
+   "name": "Laura Kenny",
+   "g": "f",
+   "y": 1992
+  },
+  {
+   "name": "Beth Mead",
+   "g": "f",
+   "y": 1995
+  },
+  {
+   "name": "Leah Williamson",
+   "g": "f",
+   "y": 1997
+  },
+  {
+   "name": "Mary Earps",
+   "g": "f",
+   "y": 1993
+  },
+  {
+   "name": "Dina Asher-Smith",
+   "g": "f",
+   "y": 1995
+  }
+ ]
+}

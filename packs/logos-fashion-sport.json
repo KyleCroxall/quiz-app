@@ -1,0 +1,510 @@
+{
+ "name": "Fashion & Sport",
+ "emoji": "👟",
+ "type": "logos",
+ "question": "Whose logo is this?",
+ "description": "Clothes, trainers, beauty and football clubs.",
+ "author": "Christmas Quiz",
+ "items": [
+  {
+   "name": "Nike",
+   "domain": "nike.com"
+  },
+  {
+   "name": "Adidas",
+   "domain": "adidas.co.uk"
+  },
+  {
+   "name": "Puma",
+   "domain": "puma.com"
+  },
+  {
+   "name": "Reebok",
+   "domain": "reebok.com"
+  },
+  {
+   "name": "New Balance",
+   "domain": "newbalance.com",
+   "crop": [
+    0.419,
+    0.387,
+    0.354,
+    0.273
+   ]
+  },
+  {
+   "name": "Converse",
+   "domain": "converse.com"
+  },
+  {
+   "name": "Vans",
+   "domain": "vans.com",
+   "crop": [
+    0.33,
+    0.316,
+    0.422,
+    0.325
+   ]
+  },
+  {
+   "name": "Under Armour",
+   "domain": "underarmour.co.uk"
+  },
+  {
+   "name": "Umbro",
+   "domain": "umbro.com",
+   "crop": [
+    0.278,
+    0.261,
+    0.423,
+    0.325
+   ]
+  },
+  {
+   "name": "Asics",
+   "domain": "asics.com"
+  },
+  {
+   "name": "Fila",
+   "domain": "fila.com"
+  },
+  {
+   "name": "Skechers",
+   "domain": "skechers.com",
+   "crop": [
+    0.497,
+    0.315,
+    0.419,
+    0.322
+   ]
+  },
+  {
+   "name": "Dr. Martens",
+   "domain": "drmartens.com",
+   "crop": [
+    0.326,
+    0.446,
+    0.358,
+    0.275
+   ]
+  },
+  {
+   "name": "Timberland",
+   "domain": "timberland.com"
+  },
+  {
+   "name": "UGG",
+   "domain": "ugg.com",
+   "crop": [
+    0.318,
+    0.366,
+    0.326,
+    0.251
+   ]
+  },
+  {
+   "name": "Crocs",
+   "domain": "crocs.co.uk",
+   "crop": [
+    0.516,
+    0.331,
+    0.345,
+    0.266
+   ]
+  },
+  {
+   "name": "Kappa",
+   "domain": "kappa.com",
+   "crop": [
+    0.325,
+    0.288,
+    0.357,
+    0.274
+   ]
+  },
+  {
+   "name": "The North Face",
+   "domain": "thenorthface.co.uk",
+   "crop": [
+    0.509,
+    0.426,
+    0.292,
+    0.225
+   ]
+  },
+  {
+   "name": "Columbia",
+   "domain": "columbia.com"
+  },
+  {
+   "name": "Berghaus",
+   "domain": "berghaus.com"
+  },
+  {
+   "name": "Regatta",
+   "domain": "regatta.com",
+   "crop": [
+    0.239,
+    0.342,
+    0.353,
+    0.271
+   ]
+  },
+  {
+   "name": "Patagonia",
+   "domain": "patagonia.com",
+   "crop": [
+    0.12,
+    0.411,
+    0.45,
+    0.346
+   ]
+  },
+  {
+   "name": "Gucci",
+   "domain": "gucci.com",
+   "crop": [
+    0.467,
+    0.33,
+    0.357,
+    0.274
+   ]
+  },
+  {
+   "name": "Chanel",
+   "domain": "chanel.com"
+  },
+  {
+   "name": "Louis Vuitton",
+   "domain": "louisvuitton.com"
+  },
+  {
+   "name": "Prada",
+   "domain": "prada.com",
+   "crop": [
+    0.272,
+    0.309,
+    0.403,
+    0.31
+   ]
+  },
+  {
+   "name": "Burberry",
+   "domain": "burberry.com"
+  },
+  {
+   "name": "Hermès",
+   "domain": "hermes.com",
+   "crop": [
+    0.288,
+    0.313,
+    0.348,
+    0.267
+   ]
+  },
+  {
+   "name": "Dior",
+   "domain": "dior.com",
+   "crop": [
+    0.389,
+    0.336,
+    0.393,
+    0.302
+   ]
+  },
+  {
+   "name": "Versace",
+   "domain": "versace.com"
+  },
+  {
+   "name": "Armani",
+   "domain": "armani.com",
+   "crop": [
+    0.204,
+    0.33,
+    0.352,
+    0.271
+   ]
+  },
+  {
+   "name": "Dolce & Gabbana",
+   "domain": "dolcegabbana.com",
+   "crop": [
+    0.45,
+    0.323,
+    0.402,
+    0.309
+   ]
+  },
+  {
+   "name": "Balenciaga",
+   "domain": "balenciaga.com",
+   "crop": [
+    0.36,
+    0.329,
+    0.383,
+    0.294
+   ]
+  },
+  {
+   "name": "Givenchy",
+   "domain": "givenchy.com",
+   "crop": [
+    0.368,
+    0.322,
+    0.405,
+    0.312
+   ]
+  },
+  {
+   "name": "Fendi",
+   "domain": "fendi.com",
+   "crop": [
+    0.323,
+    0.373,
+    0.274,
+    0.211
+   ]
+  },
+  {
+   "name": "Yves Saint Laurent",
+   "domain": "ysl.com",
+   "crop": [
+    0.368,
+    0.328,
+    0.36,
+    0.277
+   ]
+  },
+  {
+   "name": "Cartier",
+   "domain": "cartier.com",
+   "crop": [
+    0.286,
+    0.334,
+    0.345,
+    0.266
+   ]
+  },
+  {
+   "name": "Rolex",
+   "domain": "rolex.com",
+   "crop": [
+    0.3,
+    0.395,
+    0.331,
+    0.254
+   ]
+  },
+  {
+   "name": "Tiffany & Co.",
+   "domain": "tiffany.com",
+   "crop": [
+    0.349,
+    0.359,
+    0.31,
+    0.239
+   ]
+  },
+  {
+   "name": "Tommy Hilfiger",
+   "domain": "tommy.com",
+   "crop": [
+    0.497,
+    0.49,
+    0.378,
+    0.291
+   ]
+  },
+  {
+   "name": "Ralph Lauren",
+   "domain": "ralphlauren.com",
+   "crop": [
+    0.395,
+    0.394,
+    0.325,
+    0.25
+   ]
+  },
+  {
+   "name": "Calvin Klein",
+   "domain": "calvinklein.com",
+   "crop": [
+    0.247,
+    0.287,
+    0.448,
+    0.344
+   ]
+  },
+  {
+   "name": "Lacoste",
+   "domain": "lacoste.com"
+  },
+  {
+   "name": "Fred Perry",
+   "domain": "fredperry.com"
+  },
+  {
+   "name": "Hugo Boss",
+   "domain": "hugoboss.com",
+   "crop": [
+    0.327,
+    0.349,
+    0.329,
+    0.253
+   ]
+  },
+  {
+   "name": "Superdry",
+   "domain": "superdry.com",
+   "crop": [
+    0.465,
+    0.177,
+    0.517,
+    0.398
+   ]
+  },
+  {
+   "name": "Barbour",
+   "domain": "barbour.com",
+   "crop": [
+    0.219,
+    0.336,
+    0.334,
+    0.257
+   ]
+  },
+  {
+   "name": "Levi's",
+   "domain": "levi.com",
+   "crop": [
+    0.227,
+    0.346,
+    0.397,
+    0.305
+   ]
+  },
+  {
+   "name": "Wrangler",
+   "domain": "wrangler.com",
+   "crop": [
+    0.408,
+    0.371,
+    0.379,
+    0.292
+   ]
+  },
+  {
+   "name": "Diesel",
+   "domain": "diesel.com",
+   "crop": [
+    0.497,
+    0.354,
+    0.338,
+    0.26
+   ]
+  },
+  {
+   "name": "Guess",
+   "domain": "guess.com",
+   "crop": [
+    0.45,
+    0.249,
+    0.352,
+    0.271
+   ]
+  },
+  {
+   "name": "Ben Sherman",
+   "domain": "bensherman.com",
+   "crop": [
+    0.19,
+    0.3,
+    0.367,
+    0.282
+   ]
+  },
+  {
+   "name": "Pepe Jeans",
+   "domain": "pepejeans.com",
+   "crop": [
+    0.285,
+    0.389,
+    0.36,
+    0.277
+   ]
+  },
+  {
+   "name": "Hollister",
+   "domain": "hollisterco.com"
+  },
+  {
+   "name": "Abercrombie & Fitch",
+   "domain": "abercrombie.com",
+   "crop": [
+    0.389,
+    0.354,
+    0.387,
+    0.298
+   ]
+  },
+  {
+   "name": "Victoria's Secret",
+   "domain": "victoriassecret.com",
+   "crop": [
+    0.374,
+    0.449,
+    0.363,
+    0.279
+   ]
+  },
+  {
+   "name": "Ray-Ban",
+   "domain": "ray-ban.com",
+   "crop": [
+    0.306,
+    0.436,
+    0.268,
+    0.206
+   ]
+  },
+  {
+   "name": "Oakley",
+   "domain": "oakley.com",
+   "crop": [
+    0.368,
+    0.32,
+    0.405,
+    0.312
+   ]
+  },
+  {
+   "name": "Havaianas",
+   "domain": "havaianas.com"
+  },
+  {
+   "name": "L'Oréal",
+   "domain": "loreal.com",
+   "crop": [
+    0.389,
+    0.336,
+    0.343,
+    0.264
+   ]
+  },
+  {
+   "name": "Dove",
+   "domain": "dove.com"
+  },
+  {
+   "name": "Nivea",
+   "domain": "nivea.co.uk",
+   "crop": [
+    0.225,
+    0.55,
+    0.52,
+    0.4
+   ]
+  }
+ ]
+}

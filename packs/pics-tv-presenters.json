@@ -1,0 +1,384 @@
+{
+ "name": "TV Personalities & Presenters",
+ "emoji": "📺",
+ "type": "pictures",
+ "question": "Who is this?",
+ "description": "Who is this? Faces from the telly.",
+ "author": "Quizmaster Claude",
+ "lookalikes": [
+  [
+   "Ant McPartlin",
+   "Declan Donnelly",
+   "Dermot O'Leary",
+   "Ben Shephard"
+  ],
+  [
+   "Graham Norton",
+   "Alan Carr",
+   "Paul O'Grady",
+   "Dale Winton"
+  ],
+  [
+   "Jonathan Ross",
+   "Chris Evans",
+   "Piers Morgan",
+   "Noel Edmonds"
+  ],
+  [
+   "Alan Titchmarsh",
+   "Monty Don",
+   "David Attenborough",
+   "Terry Wogan"
+  ],
+  [
+   "Jeremy Clarkson",
+   "Richard Hammond",
+   "James May",
+   "Chris Packham"
+  ],
+  [
+   "Simon Cowell",
+   "Piers Morgan",
+   "Louis Walsh",
+   "Jeremy Kyle"
+  ],
+  [
+   "Gordon Ramsay",
+   "Jamie Oliver",
+   "Paul Hollywood",
+   "Heston Blumenthal"
+  ],
+  [
+   "Bruce Forsyth",
+   "Terry Wogan",
+   "Des O'Connor",
+   "Michael Barrymore"
+  ],
+  [
+   "Rylan Clark",
+   "Stephen Mulhern",
+   "Olly Murs",
+   "Joel Dommett"
+  ],
+  [
+   "Bradley Walsh",
+   "Paddy McGuinness",
+   "Ben Shephard",
+   "Jeremy Kyle"
+  ],
+  [
+   "Stephen Fry",
+   "Richard Osman",
+   "Alexander Armstrong",
+   "Nick Hewer"
+  ],
+  [
+   "Joe Wicks",
+   "Jamie Oliver",
+   "Olly Murs",
+   "Rylan Clark"
+  ],
+  [
+   "Mary Berry",
+   "Prue Leith",
+   "Delia Smith",
+   "Esther Rantzen"
+  ],
+  [
+   "Nigella Lawson",
+   "Claudia Winkleman",
+   "Davina McCall",
+   "Lorraine Kelly"
+  ],
+  [
+   "Holly Willoughby",
+   "Tess Daly",
+   "Fearne Cotton",
+   "Cat Deeley",
+   "Amanda Holden"
+  ],
+  [
+   "Susanna Reid",
+   "Kate Garraway",
+   "Lorraine Kelly",
+   "Gabby Logan"
+  ],
+  [
+   "Alesha Dixon",
+   "Stacey Solomon",
+   "Amanda Holden",
+   "Rochelle Humes"
+  ],
+  [
+   "Kirstie Allsopp",
+   "Carol Vorderman",
+   "Davina McCall",
+   "Kate Garraway"
+  ],
+  [
+   "Oprah Winfrey",
+   "Ellen DeGeneres",
+   "Lorraine Kelly",
+   "Mary Berry"
+  ],
+  [
+   "Gabby Logan",
+   "Clare Balding",
+   "Kirsty Gallacher",
+   "Susanna Reid"
+  ]
+ ],
+ "items": [
+  {
+   "name": "Ant McPartlin",
+   "g": "m",
+   "y": 1975
+  },
+  {
+   "name": "Declan Donnelly",
+   "g": "m",
+   "y": 1975
+  },
+  {
+   "name": "Graham Norton",
+   "g": "m",
+   "y": 1963
+  },
+  {
+   "name": "Jonathan Ross",
+   "g": "m",
+   "y": 1960
+  },
+  {
+   "name": "Alan Titchmarsh",
+   "g": "m",
+   "y": 1949
+  },
+  {
+   "name": "David Attenborough",
+   "g": "m",
+   "y": 1926
+  },
+  {
+   "name": "Jeremy Clarkson",
+   "g": "m",
+   "y": 1960
+  },
+  {
+   "name": "Richard Hammond",
+   "g": "m",
+   "y": 1969
+  },
+  {
+   "name": "James May",
+   "g": "m",
+   "y": 1963
+  },
+  {
+   "name": "Simon Cowell",
+   "g": "m",
+   "y": 1959
+  },
+  {
+   "name": "Gordon Ramsay",
+   "g": "m",
+   "y": 1966
+  },
+  {
+   "name": "Jamie Oliver",
+   "g": "m",
+   "y": 1975
+  },
+  {
+   "name": "Paul Hollywood",
+   "g": "m",
+   "y": 1966
+  },
+  {
+   "name": "Bruce Forsyth",
+   "g": "m",
+   "y": 1928
+  },
+  {
+   "name": "Terry Wogan",
+   "g": "m",
+   "y": 1938
+  },
+  {
+   "name": "Dermot O'Leary",
+   "g": "m",
+   "y": 1973
+  },
+  {
+   "name": "Rylan Clark",
+   "g": "m",
+   "y": 1988
+  },
+  {
+   "name": "Chris Packham",
+   "g": "m",
+   "y": 1961
+  },
+  {
+   "name": "Bradley Walsh",
+   "g": "m",
+   "y": 1960
+  },
+  {
+   "name": "Ben Shephard",
+   "g": "m",
+   "y": 1974
+  },
+  {
+   "name": "Piers Morgan",
+   "g": "m",
+   "y": 1965
+  },
+  {
+   "name": "Paddy McGuinness",
+   "g": "m",
+   "y": 1973
+  },
+  {
+   "name": "Stephen Fry",
+   "g": "m",
+   "y": 1957
+  },
+  {
+   "name": "Noel Edmonds",
+   "g": "m",
+   "y": 1948
+  },
+  {
+   "name": "Chris Evans",
+   "wiki": "Chris Evans (presenter)",
+   "g": "m",
+   "y": 1966
+  },
+  {
+   "name": "Richard Osman",
+   "g": "m",
+   "y": 1970
+  },
+  {
+   "name": "Alexander Armstrong",
+   "g": "m",
+   "y": 1970
+  },
+  {
+   "name": "Joe Wicks",
+   "g": "m",
+   "y": 1986
+  },
+  {
+   "name": "Stephen Mulhern",
+   "g": "m",
+   "y": 1977
+  },
+  {
+   "name": "Jeremy Kyle",
+   "g": "m",
+   "y": 1965
+  },
+  {
+   "name": "Mary Berry",
+   "g": "f",
+   "y": 1935
+  },
+  {
+   "name": "Nigella Lawson",
+   "g": "f",
+   "y": 1960
+  },
+  {
+   "name": "Holly Willoughby",
+   "g": "f",
+   "y": 1981
+  },
+  {
+   "name": "Davina McCall",
+   "g": "f",
+   "y": 1967
+  },
+  {
+   "name": "Claudia Winkleman",
+   "g": "f",
+   "y": 1972
+  },
+  {
+   "name": "Tess Daly",
+   "g": "f",
+   "y": 1969
+  },
+  {
+   "name": "Fearne Cotton",
+   "g": "f",
+   "y": 1981
+  },
+  {
+   "name": "Lorraine Kelly",
+   "g": "f",
+   "y": 1959
+  },
+  {
+   "name": "Susanna Reid",
+   "g": "f",
+   "y": 1970
+  },
+  {
+   "name": "Amanda Holden",
+   "g": "f",
+   "y": 1971
+  },
+  {
+   "name": "Alesha Dixon",
+   "g": "f",
+   "y": 1978
+  },
+  {
+   "name": "Stacey Solomon",
+   "g": "f",
+   "y": 1989
+  },
+  {
+   "name": "Cat Deeley",
+   "g": "f",
+   "y": 1976
+  },
+  {
+   "name": "Kirstie Allsopp",
+   "g": "f",
+   "y": 1971
+  },
+  {
+   "name": "Carol Vorderman",
+   "g": "f",
+   "y": 1960
+  },
+  {
+   "name": "Prue Leith",
+   "g": "f",
+   "y": 1940
+  },
+  {
+   "name": "Oprah Winfrey",
+   "g": "f",
+   "y": 1954
+  },
+  {
+   "name": "Ellen DeGeneres",
+   "g": "f",
+   "y": 1958
+  },
+  {
+   "name": "Kate Garraway",
+   "g": "f",
+   "y": 1967
+  },
+  {
+   "name": "Gabby Logan",
+   "g": "f",
+   "y": 1973
+  }
+ ]
+}

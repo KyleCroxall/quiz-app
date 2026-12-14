@@ -1,0 +1,424 @@
+{
+ "name": "Actors & Actresses",
+ "emoji": "🎬",
+ "type": "pictures",
+ "question": "Who is this?",
+ "description": "Who is this? Film and TV stars.",
+ "author": "Quizmaster Claude",
+ "lookalikes": [
+  [
+   "Hugh Grant",
+   "Colin Firth",
+   "Hugh Laurie",
+   "Rupert Everett"
+  ],
+  [
+   "Brad Pitt",
+   "Leonardo DiCaprio",
+   "Matt Damon",
+   "Ryan Gosling"
+  ],
+  [
+   "Tom Cruise",
+   "Johnny Depp",
+   "Keanu Reeves",
+   "Christian Bale"
+  ],
+  [
+   "Will Smith",
+   "Denzel Washington",
+   "Idris Elba",
+   "Jamie Foxx"
+  ],
+  [
+   "Morgan Freeman",
+   "Samuel L. Jackson",
+   "Denzel Washington",
+   "Laurence Fishburne"
+  ],
+  [
+   "Robert De Niro",
+   "Al Pacino",
+   "Joe Pesci",
+   "Harvey Keitel"
+  ],
+  [
+   "Daniel Craig",
+   "Liam Neeson",
+   "Jason Statham",
+   "Ralph Fiennes"
+  ],
+  [
+   "Daniel Radcliffe",
+   "Tom Holland",
+   "Elijah Wood",
+   "Rupert Grint"
+  ],
+  [
+   "Benedict Cumberbatch",
+   "Tom Hiddleston",
+   "Eddie Redmayne",
+   "Martin Freeman"
+  ],
+  [
+   "Ian McKellen",
+   "Patrick Stewart",
+   "Michael Gambon",
+   "Derek Jacobi"
+  ],
+  [
+   "Anthony Hopkins",
+   "Michael Caine",
+   "Sean Connery",
+   "Jim Broadbent"
+  ],
+  [
+   "Harrison Ford",
+   "Tom Hanks",
+   "Kevin Costner",
+   "Michael Douglas"
+  ],
+  [
+   "Arnold Schwarzenegger",
+   "Dwayne Johnson",
+   "Sylvester Stallone",
+   "Vin Diesel"
+  ],
+  [
+   "Jim Carrey",
+   "Robin Williams",
+   "Steve Carell",
+   "Adam Sandler"
+  ],
+  [
+   "George Clooney",
+   "Robert Downey Jr.",
+   "Hugh Jackman",
+   "Pierce Brosnan"
+  ],
+  [
+   "Ryan Reynolds",
+   "Chris Pratt",
+   "Chris Evans",
+   "Jake Gyllenhaal"
+  ],
+  [
+   "Hugh Jackman",
+   "Russell Crowe",
+   "Gerard Butler"
+  ],
+  [
+   "Meryl Streep",
+   "Glenn Close",
+   "Helen Mirren",
+   "Diane Keaton"
+  ],
+  [
+   "Julia Roberts",
+   "Sandra Bullock",
+   "Jennifer Aniston",
+   "Meg Ryan"
+  ],
+  [
+   "Nicole Kidman",
+   "Cate Blanchett",
+   "Naomi Watts",
+   "Kate Winslet"
+  ],
+  [
+   "Emma Watson",
+   "Keira Knightley",
+   "Natalie Portman",
+   "Daisy Ridley"
+  ],
+  [
+   "Judi Dench",
+   "Maggie Smith",
+   "Helen Mirren",
+   "Julie Walters",
+   "Joanna Lumley"
+  ],
+  [
+   "Angelina Jolie",
+   "Megan Fox",
+   "Scarlett Johansson",
+   "Anne Hathaway"
+  ],
+  [
+   "Scarlett Johansson",
+   "Margot Robbie",
+   "Jennifer Lawrence",
+   "Charlize Theron"
+  ],
+  [
+   "Emma Thompson",
+   "Olivia Colman",
+   "Kate Winslet",
+   "Imelda Staunton"
+  ],
+  [
+   "Audrey Hepburn",
+   "Grace Kelly",
+   "Elizabeth Taylor",
+   "Vivien Leigh"
+  ],
+  [
+   "Marilyn Monroe",
+   "Jayne Mansfield",
+   "Grace Kelly",
+   "Doris Day"
+  ]
+ ],
+ "items": [
+  {
+   "name": "Tom Hanks",
+   "g": "m",
+   "y": 1956
+  },
+  {
+   "name": "Brad Pitt",
+   "g": "m",
+   "y": 1963
+  },
+  {
+   "name": "Leonardo DiCaprio",
+   "g": "m",
+   "y": 1974
+  },
+  {
+   "name": "Tom Cruise",
+   "g": "m",
+   "y": 1962
+  },
+  {
+   "name": "Johnny Depp",
+   "g": "m",
+   "y": 1963
+  },
+  {
+   "name": "Will Smith",
+   "g": "m",
+   "y": 1968
+  },
+  {
+   "name": "Morgan Freeman",
+   "g": "m",
+   "y": 1937
+  },
+  {
+   "name": "Denzel Washington",
+   "g": "m",
+   "y": 1954
+  },
+  {
+   "name": "Robert De Niro",
+   "g": "m",
+   "y": 1943
+  },
+  {
+   "name": "Hugh Grant",
+   "g": "m",
+   "y": 1960
+  },
+  {
+   "name": "Colin Firth",
+   "g": "m",
+   "y": 1960
+  },
+  {
+   "name": "Daniel Craig",
+   "g": "m",
+   "y": 1968
+  },
+  {
+   "name": "Daniel Radcliffe",
+   "g": "m",
+   "y": 1989
+  },
+  {
+   "name": "Benedict Cumberbatch",
+   "g": "m",
+   "y": 1976
+  },
+  {
+   "name": "Idris Elba",
+   "g": "m",
+   "y": 1972
+  },
+  {
+   "name": "Michael Caine",
+   "g": "m",
+   "y": 1933
+  },
+  {
+   "name": "Anthony Hopkins",
+   "g": "m",
+   "y": 1937
+  },
+  {
+   "name": "Ian McKellen",
+   "g": "m",
+   "y": 1939
+  },
+  {
+   "name": "Patrick Stewart",
+   "g": "m",
+   "y": 1940
+  },
+  {
+   "name": "Harrison Ford",
+   "g": "m",
+   "y": 1942
+  },
+  {
+   "name": "Arnold Schwarzenegger",
+   "g": "m",
+   "y": 1947
+  },
+  {
+   "name": "Dwayne Johnson",
+   "g": "m",
+   "y": 1972
+  },
+  {
+   "name": "Keanu Reeves",
+   "g": "m",
+   "y": 1964
+  },
+  {
+   "name": "Jim Carrey",
+   "g": "m",
+   "y": 1962
+  },
+  {
+   "name": "Samuel L. Jackson",
+   "g": "m",
+   "y": 1948
+  },
+  {
+   "name": "George Clooney",
+   "g": "m",
+   "y": 1961
+  },
+  {
+   "name": "Ryan Reynolds",
+   "g": "m",
+   "y": 1976
+  },
+  {
+   "name": "Hugh Jackman",
+   "g": "m",
+   "y": 1968
+  },
+  {
+   "name": "Robert Downey Jr.",
+   "g": "m",
+   "y": 1965
+  },
+  {
+   "name": "Sean Connery",
+   "g": "m",
+   "y": 1930
+  },
+  {
+   "name": "Liam Neeson",
+   "g": "m",
+   "y": 1952
+  },
+  {
+   "name": "Tom Holland",
+   "g": "m",
+   "y": 1996
+  },
+  {
+   "name": "Meryl Streep",
+   "g": "f",
+   "y": 1949
+  },
+  {
+   "name": "Julia Roberts",
+   "g": "f",
+   "y": 1967
+  },
+  {
+   "name": "Nicole Kidman",
+   "g": "f",
+   "y": 1967
+  },
+  {
+   "name": "Kate Winslet",
+   "g": "f",
+   "y": 1975
+  },
+  {
+   "name": "Emma Watson",
+   "g": "f",
+   "y": 1990
+  },
+  {
+   "name": "Judi Dench",
+   "g": "f",
+   "y": 1934
+  },
+  {
+   "name": "Helen Mirren",
+   "g": "f",
+   "y": 1945
+  },
+  {
+   "name": "Maggie Smith",
+   "g": "f",
+   "y": 1934
+  },
+  {
+   "name": "Angelina Jolie",
+   "g": "f",
+   "y": 1975
+  },
+  {
+   "name": "Jennifer Aniston",
+   "g": "f",
+   "y": 1969
+  },
+  {
+   "name": "Sandra Bullock",
+   "g": "f",
+   "y": 1964
+  },
+  {
+   "name": "Scarlett Johansson",
+   "g": "f",
+   "y": 1984
+  },
+  {
+   "name": "Margot Robbie",
+   "g": "f",
+   "y": 1990
+  },
+  {
+   "name": "Keira Knightley",
+   "g": "f",
+   "y": 1985
+  },
+  {
+   "name": "Emma Thompson",
+   "g": "f",
+   "y": 1959
+  },
+  {
+   "name": "Olivia Colman",
+   "g": "f",
+   "y": 1974
+  },
+  {
+   "name": "Audrey Hepburn",
+   "g": "f",
+   "y": 1929
+  },
+  {
+   "name": "Marilyn Monroe",
+   "g": "f",
+   "y": 1926
+  }
+ ]
+}

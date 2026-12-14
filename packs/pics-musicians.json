@@ -1,0 +1,446 @@
+{
+ "name": "Musicians & Singers",
+ "emoji": "🎤",
+ "type": "pictures",
+ "question": "Who is this?",
+ "description": "Who is this? Pop and rock legends.",
+ "author": "Quizmaster Claude",
+ "lookalikes": [
+  [
+   "Elvis Presley",
+   "Cliff Richard",
+   "Tom Jones",
+   "Engelbert Humperdinck"
+  ],
+  [
+   "Freddie Mercury",
+   "George Michael",
+   "Rick Astley",
+   "Adam Ant"
+  ],
+  [
+   "David Bowie",
+   "Mick Jagger",
+   "Rod Stewart",
+   "Bryan Ferry"
+  ],
+  [
+   "Paul McCartney",
+   "John Lennon",
+   "Ringo Starr",
+   "George Harrison"
+  ],
+  [
+   "Elton John",
+   "Phil Collins",
+   "Billy Joel",
+   "Rod Stewart"
+  ],
+  [
+   "Michael Jackson",
+   "Prince",
+   "Lionel Richie",
+   "Lenny Kravitz"
+  ],
+  [
+   "Bruce Springsteen",
+   "Bob Dylan",
+   "Jon Bon Jovi",
+   "Tom Petty"
+  ],
+  [
+   "Ed Sheeran",
+   "Lewis Capaldi",
+   "George Ezra",
+   "Tom Walker"
+  ],
+  [
+   "Harry Styles",
+   "Justin Bieber",
+   "Shawn Mendes",
+   "Niall Horan"
+  ],
+  [
+   "Robbie Williams",
+   "Gary Barlow",
+   "Ronan Keating",
+   "Liam Gallagher"
+  ],
+  [
+   "Bruno Mars",
+   "Pharrell Williams",
+   "The Weeknd",
+   "Usher"
+  ],
+  [
+   "Stormzy",
+   "Skepta",
+   "Tinie Tempah",
+   "Kanye West"
+  ],
+  [
+   "Sting",
+   "Phil Collins",
+   "Peter Gabriel",
+   "Mark Knopfler"
+  ],
+  [
+   "Ozzy Osbourne",
+   "Alice Cooper",
+   "Iggy Pop",
+   "Lemmy"
+  ],
+  [
+   "Bob Marley",
+   "Jimi Hendrix",
+   "Lenny Kravitz",
+   "Seal"
+  ],
+  [
+   "Frank Sinatra",
+   "Dean Martin",
+   "Bing Crosby",
+   "Tony Bennett"
+  ],
+  [
+   "Liam Gallagher",
+   "Noel Gallagher",
+   "Paul Weller",
+   "Ian Brown"
+  ],
+  [
+   "Bono",
+   "Chris Martin",
+   "Bob Geldof",
+   "Sting"
+  ],
+  [
+   "Eminem",
+   "Justin Timberlake",
+   "Vanilla Ice",
+   "Machine Gun Kelly"
+  ],
+  [
+   "Madonna",
+   "Kylie Minogue",
+   "Cyndi Lauper",
+   "Debbie Harry"
+  ],
+  [
+   "Taylor Swift",
+   "Sabrina Carpenter",
+   "Katy Perry",
+   "Kelly Clarkson"
+  ],
+  [
+   "Adele",
+   "Amy Winehouse",
+   "Duffy",
+   "Florence Welch"
+  ],
+  [
+   "Beyoncé",
+   "Rihanna",
+   "Whitney Houston",
+   "Alicia Keys",
+   "Mariah Carey"
+  ],
+  [
+   "Lady Gaga",
+   "Christina Aguilera",
+   "Gwen Stefani",
+   "Britney Spears"
+  ],
+  [
+   "Dolly Parton",
+   "Shania Twain",
+   "Bonnie Tyler",
+   "Tammy Wynette"
+  ],
+  [
+   "Tina Turner",
+   "Diana Ross",
+   "Shirley Bassey",
+   "Gladys Knight"
+  ],
+  [
+   "Cher",
+   "Stevie Nicks",
+   "Celine Dion",
+   "Kate Bush"
+  ],
+  [
+   "Dua Lipa",
+   "Billie Eilish",
+   "Ariana Grande",
+   "Olivia Rodrigo",
+   "Camila Cabello"
+  ],
+  [
+   "Celine Dion",
+   "Mariah Carey",
+   "Shania Twain"
+  ],
+  [
+   "Kate Bush",
+   "Stevie Nicks",
+   "Tori Amos",
+   "Annie Lennox"
+  ]
+ ],
+ "items": [
+  {
+   "name": "Elvis Presley",
+   "g": "m",
+   "y": 1935
+  },
+  {
+   "name": "Freddie Mercury",
+   "g": "m",
+   "y": 1946
+  },
+  {
+   "name": "David Bowie",
+   "g": "m",
+   "y": 1947
+  },
+  {
+   "name": "Paul McCartney",
+   "g": "m",
+   "y": 1942
+  },
+  {
+   "name": "John Lennon",
+   "g": "m",
+   "y": 1940
+  },
+  {
+   "name": "Mick Jagger",
+   "g": "m",
+   "y": 1943
+  },
+  {
+   "name": "Elton John",
+   "g": "m",
+   "y": 1947
+  },
+  {
+   "name": "Rod Stewart",
+   "g": "m",
+   "y": 1945
+  },
+  {
+   "name": "Tom Jones",
+   "wiki": "Tom Jones (singer)",
+   "g": "m",
+   "y": 1940
+  },
+  {
+   "name": "Michael Jackson",
+   "g": "m",
+   "y": 1958
+  },
+  {
+   "name": "Prince",
+   "wiki": "Prince (musician)",
+   "g": "m",
+   "y": 1958
+  },
+  {
+   "name": "Bruce Springsteen",
+   "g": "m",
+   "y": 1949
+  },
+  {
+   "name": "Bob Dylan",
+   "g": "m",
+   "y": 1941
+  },
+  {
+   "name": "Ed Sheeran",
+   "g": "m",
+   "y": 1991
+  },
+  {
+   "name": "Harry Styles",
+   "g": "m",
+   "y": 1994
+  },
+  {
+   "name": "Robbie Williams",
+   "g": "m",
+   "y": 1974
+  },
+  {
+   "name": "Justin Bieber",
+   "g": "m",
+   "y": 1994
+  },
+  {
+   "name": "Bruno Mars",
+   "g": "m",
+   "y": 1985
+  },
+  {
+   "name": "Stormzy",
+   "g": "m",
+   "y": 1993
+  },
+  {
+   "name": "Lewis Capaldi",
+   "g": "m",
+   "y": 1996
+  },
+  {
+   "name": "Sting",
+   "wiki": "Sting (musician)",
+   "g": "m",
+   "y": 1951
+  },
+  {
+   "name": "Ozzy Osbourne",
+   "g": "m",
+   "y": 1948
+  },
+  {
+   "name": "Phil Collins",
+   "g": "m",
+   "y": 1951
+  },
+  {
+   "name": "George Michael",
+   "g": "m",
+   "y": 1963
+  },
+  {
+   "name": "Bob Marley",
+   "g": "m",
+   "y": 1945
+  },
+  {
+   "name": "Frank Sinatra",
+   "g": "m",
+   "y": 1915
+  },
+  {
+   "name": "Liam Gallagher",
+   "g": "m",
+   "y": 1972
+  },
+  {
+   "name": "Bono",
+   "g": "m",
+   "y": 1960
+  },
+  {
+   "name": "Eminem",
+   "g": "m",
+   "y": 1972
+  },
+  {
+   "name": "Cliff Richard",
+   "g": "m",
+   "y": 1940
+  },
+  {
+   "name": "Madonna",
+   "g": "f",
+   "y": 1958
+  },
+  {
+   "name": "Kylie Minogue",
+   "g": "f",
+   "y": 1968
+  },
+  {
+   "name": "Taylor Swift",
+   "g": "f",
+   "y": 1989
+  },
+  {
+   "name": "Adele",
+   "g": "f",
+   "y": 1988
+  },
+  {
+   "name": "Beyoncé",
+   "g": "f",
+   "y": 1981
+  },
+  {
+   "name": "Rihanna",
+   "g": "f",
+   "y": 1988
+  },
+  {
+   "name": "Lady Gaga",
+   "g": "f",
+   "y": 1986
+  },
+  {
+   "name": "Dolly Parton",
+   "g": "f",
+   "y": 1946
+  },
+  {
+   "name": "Tina Turner",
+   "g": "f",
+   "y": 1939
+  },
+  {
+   "name": "Whitney Houston",
+   "g": "f",
+   "y": 1963
+  },
+  {
+   "name": "Cher",
+   "g": "f",
+   "y": 1946
+  },
+  {
+   "name": "Britney Spears",
+   "g": "f",
+   "y": 1981
+  },
+  {
+   "name": "Dua Lipa",
+   "g": "f",
+   "y": 1995
+  },
+  {
+   "name": "Billie Eilish",
+   "g": "f",
+   "y": 2001
+  },
+  {
+   "name": "Ariana Grande",
+   "g": "f",
+   "y": 1993
+  },
+  {
+   "name": "Celine Dion",
+   "g": "f",
+   "y": 1968
+  },
+  {
+   "name": "Mariah Carey",
+   "g": "f",
+   "y": 1969
+  },
+  {
+   "name": "Amy Winehouse",
+   "g": "f",
+   "y": 1983
+  },
+  {
+   "name": "Kate Bush",
+   "g": "f",
+   "y": 1958
+  },
+  {
+   "name": "Shirley Bassey",
+   "g": "f",
+   "y": 1937
+  }
+ ]
+}

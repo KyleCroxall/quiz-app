@@ -82,6 +82,20 @@ Wizzard,I Wish It Could Be Christmas Everyday,1973
 
 The wrong answers are other songs from the same pack, so a pack needs at least 4 songs. 50 or more works best.
 
+## Picture quiz ("Who is this?")
+
+Press **📸 Start picture quiz** in the lobby and pick one or more categories: **Actors & Actresses, Musicians & Singers, Sportspeople, TV Personalities & Presenters, Historical Figures, Politicians & Royalty, Comedians** and **Fictional Characters** (50 each). The TV shows a photo and everyone picks who it is on their phone. The wrong answers are deliberately similar people (lookalikes, or the same sort of person born around the same time).
+
+- Photos are free-to-use images from Wikipedia, found automatically, so this needs the internet. They're remembered in `data/picture-cache.json` and checked again every week. Anyone without a free photo on Wikipedia (or whose photo is removed) is simply left out. **Check them all** in Settings → 📸 Picture quiz does every one in advance.
+- To add your own, make a CSV with a `name` column (and optionally `wiki`, the Wikipedia page title, if it differs) and import it like a question pack.
+
+## Logo quiz ("Whose logo is this?")
+
+Press **🏷️ Start logo quiz** and pick categories: **Food & Drink, Shops & Supermarkets, TV Film & Entertainment, Tech & Apps, Cars & Travel, Fashion & Sport, Money Phones & Services** and **Famous Brands** (500 brands). Logos that spell out the brand's name start as a close-up of part of the logo and slowly zoom out while everyone answers; the whole logo shows at the reveal.
+
+- Logos come from Brandfetch's free logo service, so this needs the internet.
+- To add your own, make a CSV with `name` and `domain` columns (the brand's web address, like `nike.com`) and import it like a question pack.
+
 ## Voice
 
 Questions are read aloud by Microsoft's free neural voices, which sound very natural. This needs an internet connection. Each line is cached in `data/tts-cache` after it's first generated. If the voice service is unreachable, it falls back to the laptop's built-in voice.

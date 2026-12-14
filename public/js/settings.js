@@ -6,7 +6,7 @@ window.Settings = (() => {
   const DEV = ENV.device || 'laptop';
   let el = null, tab = 'look', state = null, lastSig = '', onClose = null, voices = null, musicFiles = [], send = () => {}, admin = false;
   // On the phone admin page, these can't change while a game is running (the server enforces it too).
-  const LOCKED_KEYS = ['selectedPacks', 'questionCount', 'lanHost', 'adminPassword', 'musicPacks', 'musicQuestionCount'];
+  const LOCKED_KEYS = ['selectedPacks', 'questionCount', 'lanHost', 'adminPassword', 'musicPacks', 'musicQuestionCount', 'picturePacks', 'pictureQuestionCount', 'logoPacks', 'logoQuestionCount'];
   const locked = () => admin && state && state.phase && state.phase !== 'lobby';
 
   const field = (label, control, help = '') => `<div class="field"><label>${label}</label><div>${control}</div>${help ? `<small>${help}</small>` : ''}</div>`;
@@ -64,6 +64,44 @@ window.Settings = (() => {
           <p>Make a spreadsheet with the columns <code>artist</code>, <code>title</code> and <code>year</code> (year is optional), save it as CSV, and import it on the 📚 Question packs tab. It turns up here as a music pack. The answers are the right song plus three other songs from the same pack, so a pack needs at least 4 songs (50 or more works best).</p>
         </details>`;
       }
+      case 'picq': {
+        const sel = new Set(s.picturePacks || []);
+        const ppacks = state.packs.filter((p) => p.type === 'pictures');
+        const total = ppacks.filter((p) => sel.has(p.id)).reduce((a, p) => a + p.count, 0);
+        const c = state.picturesReady || { checked: 0, ready: 0, total: 0, busy: 0 };
+        return `
+        <p style="margin-top:0">The picture quiz has its own <b>📸 Start picture quiz</b> button in the lobby. It shows a photo on the TV and everyone picks who it is on their phone. The photos come from Wikipedia (free-to-use ones only), so anyone whose page has no free photo is simply left out. <b>${total}</b> pictures ticked.</p>
+        <div class="pack-list">${ppacks.map((p) => `
+          <label class="pack ${sel.has(p.id) ? 'on' : ''}">
+            <input type="checkbox" data-ppack="${esc(p.id)}" ${sel.has(p.id) ? 'checked' : ''}>
+            <span class="pe">${esc(p.emoji)}</span>
+            <span class="pi"><b>${esc(p.name)}</b> <small>${p.count} pictures${p.author ? ' · by ' + esc(p.author) : ''}</small><br><small>${esc(p.description || '')}</small></span>
+            ${p.builtIn ? '' : `<button class="btn ghost" data-del-pack="${esc(p.id)}" title="Delete">🗑</button>`}
+          </label>`).join('') || '<p>No picture packs yet.</p>'}</div>
+        ${field('Pictures per picture quiz', select('pictureQuestionCount', s.pictureQuestionCount || 15, [5, 10, 15, 20, 25, 30, 40, 50].map((n) => [n, n + ' pictures'])))}
+        ${field('Photos', `<div class="row"><span>${c.ready} of ${c.total} have a photo ready${c.checked > c.ready ? ` · ${c.checked - c.ready} with no free photo (left out)` : ''}${c.busy ? ` · finding ${c.busy} more…` : ''}</span><button class="btn ghost" data-act="prepare-pictures">Check them all</button></div>`, 'Photos are found in the background and checked again every week, so if one is taken off Wikipedia it drops out of the quiz. Needs the internet.')}
+        <details style="margin-top:1rem"><summary><b>How do I add my own picture category?</b></summary>
+          <p>Make a spreadsheet with a <code>name</code> column (who or what it is, exactly as their Wikipedia page is titled), and optionally <code>wikipedia</code> (the page title, when it’s different from the name, like <i>Prince (musician)</i>) and <code>gender</code> (m or f, so the wrong answers match). Save it as CSV and import it on the 📚 Question packs tab. It turns up here. A category needs at least 4 names (30 or more works best).</p>
+        </details>`;
+      }
+      case 'logoq': {
+        const sel = new Set(s.logoPacks || []);
+        const lpacks = state.packs.filter((p) => p.type === 'logos');
+        const total = lpacks.filter((p) => sel.has(p.id)).reduce((a, p) => a + p.count, 0);
+        return `
+        <p style="margin-top:0">The logo quiz has its own <b>🏷️ Start logo quiz</b> button in the lobby. It shows a company’s logo on the TV (without the name) and everyone picks the brand on their phone. Logos come from Brandfetch’s free logo service, so it needs the internet. <b>${total}</b> logos ticked.</p>
+        <div class="pack-list">${lpacks.map((p) => `
+          <label class="pack ${sel.has(p.id) ? 'on' : ''}">
+            <input type="checkbox" data-lpack="${esc(p.id)}" ${sel.has(p.id) ? 'checked' : ''}>
+            <span class="pe">${esc(p.emoji)}</span>
+            <span class="pi"><b>${esc(p.name)}</b> <small>${p.count} logos${p.author ? ' · by ' + esc(p.author) : ''}</small><br><small>${esc(p.description || '')}</small></span>
+            ${p.builtIn ? '' : `<button class="btn ghost" data-del-pack="${esc(p.id)}" title="Delete">🗑</button>`}
+          </label>`).join('') || '<p>No logo packs yet.</p>'}</div>
+        ${field('Logos per logo quiz', select('logoQuestionCount', s.logoQuestionCount || 15, [5, 10, 15, 20, 25, 30, 40, 50].map((n) => [n, n + ' logos'])))}
+        <details style="margin-top:1rem"><summary><b>How do I add my own logo category?</b></summary>
+          <p>Make a spreadsheet with the columns <code>name</code> (the brand, as it should appear in the answers) and <code>domain</code> (its web address, like <i>nike.com</i>). Save it as CSV and import it on the 📚 Question packs tab. It turns up here. A category needs at least 4 brands (30 or more works best).</p>
+        </details>`;
+      }
       case 'game': return `
         ${field('Questions per game', select('questionCount', s.questionCount, [5, 10, 15, 20, 25, 30, 40, 50, 75, 100].map((n) => [n, n + ' questions'])))}
         ${field('Time to answer', select('timeLimit', s.timeLimit, [10, 15, 20, 25, 30, 45, 60].map((n) => [n, n + ' seconds'])), 'The timer starts once the question has been read out.')}
@@ -76,7 +114,7 @@ window.Settings = (() => {
         ${field('Scores', `<button class="btn ghost" data-act="reset-scores">Reset everyone’s scores</button>`)}`;
       case 'packs': {
         const sel = new Set(s.selectedPacks);
-        const qpacks = state.packs.filter((p) => p.type !== 'music');
+        const qpacks = state.packs.filter((p) => !['music', 'pictures', 'logos'].includes(p.type));
         const total = qpacks.filter((p) => sel.has(p.id)).reduce((a, p) => a + p.count, 0);
         return `
         <p style="margin-top:0">Tick the packs to include. Questions are shuffled together. <b>${total}</b> questions selected.</p>
@@ -118,14 +156,14 @@ window.Settings = (() => {
     el.innerHTML = `
       <div class="modal">
         <header><h2>${admin ? '🔐 Quiz settings' : '⚙️ Settings'}</h2><button class="btn" data-act="close">Done</button></header>
-        <div class="tabs">${[['look', '🎨 Look & text'], ['sound', '🔊 Music & voice'], ['game', '🎮 Game'], ['packs', '📚 Question packs'], ['musicq', '🎵 Music quiz'], ['connect', '📶 Connection'], ...(ENV.tabs || [])]
+        <div class="tabs">${[['look', '🎨 Look & text'], ['sound', '🔊 Music & voice'], ['game', '🎮 Game'], ['packs', '📚 Question packs'], ['musicq', '🎵 Music quiz'], ['picq', '📸 Picture quiz'], ['logoq', '🏷️ Logo quiz'], ['connect', '📶 Connection'], ...(ENV.tabs || [])]
           .map(([id, l]) => `<button class="tab ${tab === id ? 'active' : ''}" data-tab="${id}">${l}</button>`).join('')}</div>
         <div class="body">${tabs()}</div>
       </div>`;
-    if (locked() && ['game', 'packs', 'musicq', 'connect'].includes(tab)) {
+    if (locked() && ['game', 'packs', 'musicq', 'picq', 'logoq', 'connect'].includes(tab)) {
       const b = el.querySelector('.body');
       b.insertAdjacentHTML('afterbegin', '<div class="lock-note">🔒 A game is running, so the questions can’t be changed from a phone until it finishes. The look, music and voice can still be changed.</div>');
-      b.querySelectorAll(LOCKED_KEYS.map((k) => `[data-k="${k}"]`).concat(['[data-pack]', '[data-mpack]', '[data-del-pack]', '[data-import]', '[data-act="reset-used"]', '[data-act="reset-scores"]', '[data-act="reload-packs"]']).join(','))
+      b.querySelectorAll(LOCKED_KEYS.map((k) => `[data-k="${k}"]`).concat(['[data-pack]', '[data-mpack]', '[data-ppack]', '[data-lpack]', '[data-del-pack]', '[data-import]', '[data-act="reset-used"]', '[data-act="reset-scores"]', '[data-act="reload-packs"]']).join(','))
         .forEach((x) => { x.disabled = true; x.closest('.field, .pack, label.btn')?.classList.add('locked'); });
     }
     el.querySelector('.body').scrollTop = scroll;
@@ -158,7 +196,7 @@ window.Settings = (() => {
     if (e.type === 'input' && t.type !== 'range') return; // checkbox/select are handled on "change"
     if (t.dataset.k) {
       let v = t.type === 'checkbox' ? t.checked : t.value;
-      if (t.dataset.num !== undefined || ['questionCount', 'timeLimit', 'scoreboardEvery', 'musicQuestionCount', 'clipSeconds'].includes(t.dataset.k)) v = Number(v);
+      if (t.dataset.num !== undefined || ['questionCount', 'timeLimit', 'scoreboardEvery', 'musicQuestionCount', 'clipSeconds', 'pictureQuestionCount', 'logoQuestionCount'].includes(t.dataset.k)) v = Number(v);
       const out = el.querySelector(`[data-out="${t.dataset.k}"]`);
       if (out) out.textContent = pct(v);
       if (e.type === 'input' && t.type === 'range') { preview(t.dataset.k, v); return; }
@@ -171,6 +209,14 @@ window.Settings = (() => {
       const set = new Set(state.settings.musicPacks || []);
       t.checked ? set.add(t.dataset.mpack) : set.delete(t.dataset.mpack);
       send({ musicPacks: [...set] });
+    } else if (t.dataset.ppack) {
+      const set = new Set(state.settings.picturePacks || []);
+      t.checked ? set.add(t.dataset.ppack) : set.delete(t.dataset.ppack);
+      send({ picturePacks: [...set] });
+    } else if (t.dataset.lpack) {
+      const set = new Set(state.settings.logoPacks || []);
+      t.checked ? set.add(t.dataset.lpack) : set.delete(t.dataset.lpack);
+      send({ logoPacks: [...set] });
     } else if (t.dataset.import !== undefined) importFiles(t.files);
   }
   // Live preview while dragging sliders (saved on release).
@@ -207,6 +253,7 @@ window.Settings = (() => {
       case 'reset-used': await fetch('/api/used/reset', { method: 'POST' }); return Look.toast('Question history cleared');
       case 'reset-scores': if (confirm('Reset all scores to zero?')) window.Host?.emit('host:resetScores'); return;
       case 'reload-packs': await fetch('/api/packs/reload', { method: 'POST' }); return Look.toast('Packs reloaded');
+      case 'prepare-pictures': await fetch('/api/pictures/prepare', { method: 'POST' }); return Look.toast('Checking the photos in the background…');
       case 'prepare-songs': await fetch('/api/songs/prepare', { method: 'POST' }); return Look.toast('Finding the song clips in the background…');
       default: ENV.onAct?.(b.dataset.act, b);
     }
@@ -237,7 +284,7 @@ window.Settings = (() => {
     update(s) {
       state = s;
       // Only redraw when something shown here changed, and never while typing.
-      const sig = JSON.stringify([s.settings, s.packs, s.usedCount, s.joinUrl, s.songClips, admin && s.phase !== 'lobby']);
+      const sig = JSON.stringify([s.settings, s.packs, s.usedCount, s.joinUrl, s.songClips, s.picturesReady, admin && s.phase !== 'lobby']);
       if (sig === lastSig) return;
       lastSig = sig;
       if (el && !(document.activeElement && document.activeElement.type === 'text' && el.contains(document.activeElement))) render();

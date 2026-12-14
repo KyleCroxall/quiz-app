@@ -25,6 +25,7 @@ public final class DesktopMain {
             @Override public File cacheDir() { return new File(data, "cache"); }
             @Override public File musicDir() { File m = new File(data, "music"); m.mkdirs(); return m; }
             @Override public void log(String msg) { System.out.println("[quiz] " + msg); }
+            @Override public String wifiName() { return System.getProperty("quiz.wifi", ""); }
         };
         AppHooks hooks = new AppHooks() {
             @Override public JSONObject appStatus() { return Js.o("version", "desktop-test", "repo", "", "available", false, "message", "Updates only work in the Fire TV app."); }

@@ -11,8 +11,11 @@ const QRCode = require('qrcode');
 const tts = require('./lib/tts');
 const packs = require('./lib/packs');
 const songs = require('./lib/songs');
+const pictures = require('./lib/pictures');
 
 const PORT = Number(process.env.PORT) || 3000;
+// Brandfetch logo service (free, for showing logos in the logo quiz). A client ID is public by design: it goes in image links.
+const BRANDFETCH_CLIENT_ID = process.env.BRANDFETCH_CLIENT_ID || '1bxaogb2767dhfna26kc6r13h33178_QCpO';
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, 'data');
 const MUSIC_DIR = path.join(ROOT, 'music');
@@ -21,6 +24,7 @@ const USED_FILE = path.join(DATA_DIR, 'used-questions.json');
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(MUSIC_DIR, { recursive: true });
 songs.init(DATA_DIR);
+pictures.init(DATA_DIR);
 
 // ---------------------------------------------------------------- settings
 // Settings the phone admin page can't change while a game is running.
@@ -30,7 +34,7 @@ const QUICK_SETTINGS = {
   questionCount: [5, 10, 15, 20, 25, 30, 40, 50, 75, 100],
   timeLimit: [10, 15, 20, 25, 30, 45, 60],
 };
-const LOCKED_IN_GAME = ['selectedPacks', 'questionCount', 'lanHost', 'adminPassword', 'musicPacks', 'musicQuestionCount'];
+const LOCKED_IN_GAME = ['selectedPacks', 'questionCount', 'lanHost', 'adminPassword', 'musicPacks', 'musicQuestionCount', 'picturePacks', 'pictureQuestionCount', 'logoPacks', 'logoQuestionCount'];
 
 const DEFAULT_SETTINGS = {
   title: 'The Great Christmas Quiz',
@@ -62,6 +66,10 @@ const DEFAULT_SETTINGS = {
   musicQuestionCount: 15,
   clipSeconds: 5,         // music rounds: how much of each song is played
   musicShowArtist: false, // music rounds: show the artist next to each song title
+  picturePacks: ['actors-actresses', 'musicians-singers', 'sportspeople', 'tv-personalities-presenters'], // the picture quiz
+  pictureQuestionCount: 15,
+  logoPacks: ['food-drink', 'shops-supermarkets', 'tv-film-entertainment', 'tech-apps', 'cars-travel', 'fashion-sport', 'money-phones-services', 'famous-brands'], // the logo quiz
+  logoQuestionCount: 15,
   answerDuringReading: false,
   selectedPacks: ['pub-quiz-classics', 'christmas-crackers'],
   lanHost: '',
@@ -95,6 +103,21 @@ function joinUrl() {
   return `http://${host}${PORT === 80 ? '' : ':' + PORT}/play`;
 }
 let qrCache = { url: '', data: '' };
+// The Wi-Fi network this computer is on (shown on the join screen, as homes often have several). Windows, macOS and Linux; "" if unknown.
+let wifiName = '';
+function checkWifi() {
+  const { execFile } = require('child_process');
+  const cmd = process.platform === 'win32' ? ['netsh', ['wlan', 'show', 'interfaces']]
+    : process.platform === 'darwin' ? ['/usr/sbin/networksetup', ['-getairportnetwork', 'en0']] : ['iwgetid', ['-r']];
+  execFile(cmd[0], cmd[1], { timeout: 4000, windowsHide: true }, (err, out) => {
+    if (err) { wifiName = ''; return; }
+    const m = process.platform === 'win32' ? /^\s*SSID\s*:\s*(.+)$/m.exec(out) : process.platform === 'darwin' ? /Network:\s*(.+)$/m.exec(out) : [null, out];
+    wifiName = (m && m[1] || '').trim();
+  });
+}
+checkWifi();
+setInterval(checkWifi, 30000).unref();
+
 async function qrFor(url) {
   if (qrCache.url !== url) qrCache = { url, data: await QRCode.toDataURL(url, { margin: 1, width: 480, errorCorrectionLevel: 'M' }) };
   return qrCache.data;
@@ -145,6 +168,8 @@ app.delete('/api/packs/:id', (req, res) => {
     packs.remove(req.params.id);
     settings.selectedPacks = settings.selectedPacks.filter((id) => id !== req.params.id);
     settings.musicPacks = (settings.musicPacks || []).filter((id) => id !== req.params.id);
+    settings.picturePacks = (settings.picturePacks || []).filter((id) => id !== req.params.id);
+    settings.logoPacks = (settings.logoPacks || []).filter((id) => id !== req.params.id);
     saveSettings();
     broadcast();
     res.json({ ok: true });
@@ -157,6 +182,11 @@ app.post('/api/packs/reload', (req, res) => { packs.reload(); broadcast(); res.j
 app.post('/api/songs/prepare', express.json(), (req, res) => {
   const ids = packs.summaries().filter((p) => p.type === 'music').map((p) => p.id);
   res.json({ ok: true, ...songs.prepare(packs.songsOf(ids)) });
+  broadcast();
+});
+// Find the photo for every picture in the picture packs (in the background, 50 at a time).
+app.post('/api/pictures/prepare', express.json(), (req, res) => {
+  res.json({ ok: true, ...pictures.prepare(allPictureItems()) });
   broadcast();
 });
 app.post('/api/used/reset', (req, res) => { usedIds = new Set(); saveUsed(); broadcast(); res.json({ ok: true }); });
@@ -231,6 +261,12 @@ function setSpeech(key, text) {
 
 function questionSpeech(q, i, total) {
   if (q.song) return `Song ${i + 1}${i + 1 === total ? ', the final song' : ''}. [pause] Name that tune!`;
+  if (q.picture) {
+    const word = q.picture.domain ? 'Logo' : 'Picture';
+    let p = `${word} ${i + 1}${i + 1 === total ? `, the final ${word.toLowerCase()}` : ''}. ${q.category}. [pause] ${q.question}`;
+    if (settings.readOptions) p += ` [pause] Is it ${q.options.map((o, k) => `${k === q.options.length - 1 ? 'or ' : ''}${o}`).join(', ')}?`;
+    return p;
+  }
   let s = `Question ${i + 1}${i + 1 === total ? ', the final question' : ''}. ${q.category}. [pause] ${q.question}`;
   if (settings.readOptions) {
     const opts = q.options.map((o, k) => `${k === q.options.length - 1 ? 'or ' : ''}${LETTERS[k]}: ${o}`);
@@ -256,43 +292,85 @@ function prepareSelectedSongs() {
   songs.prepare(packs.songsOf(settings.musicPacks || []));
   songs.prepare(packs.songsOf(packs.summaries().filter((p) => p.type === 'music').map((p) => p.id)));
 }
+// Picture packs: find every photo in the background so they're ready by game time (ticked packs first).
+const allPictureItems = () => packs.itemsOf(packs.summaries().filter((p) => p.type === 'pictures').map((p) => p.id));
+function prepareSelectedPictures() {
+  pictures.prepare(packs.itemsOf(settings.picturePacks || []));
+  pictures.prepare(allPictureItems());
+}
 // True when Apple has been asked and has no clip for this song.
 function songsKnownMissing(song) { const h = songs.peek(song); return !!(h && !h.url); }
 
 // ---- transitions
-// mode: 'quiz' (the question packs) or 'music' ("Name that tune" with the music packs).
+// The welcome speech. Kept short (the TV counts down to the first question while it's spoken), and made
+// ahead of time in the lobby so it starts the moment Start is pressed.
+function introText(mode, n) {
+  if (mode === 'music') return `Welcome to the music quiz! ${n} songs. Good luck!`;
+  if (mode === 'pictures') return `Welcome to the picture quiz! ${n} pictures. Good luck!`;
+  if (mode === 'logos') return `Welcome to the logo quiz! ${n} logos. Good luck!`;
+  return `Welcome to ${settings.title}! ${n} questions. Good luck!`;
+}
+// "Get ready": the TV counts down 7, 6, 5… and the first question comes at zero (or as soon as the welcome finishes, if it runs over).
+const INTRO_MS = 7000;
+function introOver() {
+  if (game.phase !== 'intro') return;
+  if (game.speechDone.has('intro')) return nextQuestion();
+  game.introWaiting = true;
+  schedule(nextQuestion, 1500); // never hold the count at 1 for long
+}
+let introsMade = '';
+function prefetchIntros() {
+  if (!settings.voiceEnabled) return;
+  for (const [mode, M] of Object.entries(MODES)) {
+    const pool = packs.getQuestions((settings[M.packs] || []).filter((id) => (packs.typeOf(id) || 'questions') === M.type)).length;
+    const n = Math.max(1, Math.min(Number(settings[M.count]) || 20, pool));
+    const text = introText(mode, n), sig = `${text}|${settings.voice}|${settings.voiceRate}`;
+    if (!pool || introsMade.includes(sig)) continue;
+    introsMade = (introsMade + '\n' + sig).slice(-3000);
+    tts.prefetch(text, settings.voice, settings.voiceRate);
+  }
+}
+
+// mode: 'quiz' (the question packs), 'music' ("Name that tune" with the music packs) or 'pictures' ("Who is this?").
+const MODES = {
+  quiz: { packs: 'selectedPacks', count: 'questionCount', type: 'questions', none: 'Pick at least one question pack first.' },
+  music: { packs: 'musicPacks', count: 'musicQuestionCount', type: 'music', none: 'Tick at least one music pack in Settings → Music quiz first.' },
+  pictures: { packs: 'picturePacks', count: 'pictureQuestionCount', type: 'pictures', none: 'Pick at least one picture category first.' },
+  logos: { packs: 'logoPacks', count: 'logoQuestionCount', type: 'logos', none: 'Pick at least one logo category first.' },
+};
 function startGame(mode = 'quiz') {
+  if (!MODES[mode]) mode = 'quiz';
+  const M = MODES[mode];
   const music = mode === 'music';
-  const ids = (music ? settings.musicPacks : settings.selectedPacks) || [];
-  const pool = packs.getQuestions(ids.filter((id) => (packs.typeOf(id) === 'music') === music), { showArtist: !!settings.musicShowArtist });
-  if (!pool.length) return { error: music ? 'Tick at least one music pack in Settings → Music quiz first.' : 'Pick at least one question pack first.' };
+  const ids = settings[M.packs] || [];
+  const pool = packs.getQuestions(ids.filter((id) => (packs.typeOf(id) || 'questions') === M.type), { showArtist: !!settings.musicShowArtist });
+  if (!pool.length) return { error: M.none };
   const seen = new Set();
-  const keyOfQ = (q) => (q.song ? `${q.song.artist}|${q.song.title}` : q.question).toLowerCase();
+  const keyOfQ = (q) => (q.song ? `${q.song.artist}|${q.song.title}` : q.picture ? 'pic|' + q.picture.name : q.question).toLowerCase();
   const unique = shuffle(pool).filter((q) => { const k = keyOfQ(q); if (seen.has(k)) return false; seen.add(k); return true; })
-    .filter((q) => !q.song || songs.known(q.song) || !songsKnownMissing(q.song)); // skip songs we know have no clip
+    .filter((q) => !q.song || songs.known(q.song) || !songsKnownMissing(q.song)) // skip songs we know have no clip
+    .filter((q) => !q.picture || q.picture.domain || !pictures.missing(q.picture)); // and pictures whose page has no free photo (any more)
   const fresh = unique.filter((q) => !usedIds.has(q.id));
   const old = unique.filter((q) => usedIds.has(q.id));
-  const count = Math.max(1, Math.min(Number(music ? settings.musicQuestionCount : settings.questionCount) || 20, unique.length));
+  const count = Math.max(1, Math.min(Number(settings[M.count]) || 20, unique.length));
   const ordered = [...fresh, ...old];
   const chosen = ordered.slice(0, count);
-  game.spares = ordered.slice(count).filter((q) => q.song); // stand-ins for songs whose clip can't be found
-  // Look this game's clips up first, in playing order (ahead of any background look-ups).
+  game.spares = ordered.slice(count).filter((q) => q.song || q.picture); // stand-ins for songs/pictures that can't be found
+  // Look this game's clips and photos up first, in playing order (ahead of any background look-ups).
   for (const q of [...chosen].reverse()) if (q.song) songs.resolve(q.song, true);
+  for (const q of chosen) if (q.picture && !q.picture.domain) pictures.resolve(q.picture, true);
   game.questions = chosen.map(shuffleOptions);
   for (const p of players.values()) Object.assign(p, { score: 0, streak: 0, correctCount: 0, answer: null, lastGain: 0, lastCorrect: null });
   game.qIndex = -1;
   game.paused = false;
   game.speechDone = new Set();
   game.phase = 'intro';
-  const names = connectedPlayers().map((p) => p.name);
-  game.mode = music ? 'music' : 'quiz';
-  const who = names.length ? ` Tonight's contestants are ${nameList(names)}.` : '';
-  const how = settings.scoring === 'simple' ? ', and you score one point for every right answer' : ', and the faster you answer, the more points you score';
-  setSpeech('intro', music
-    ? `Welcome everyone, to the music quiz! Name that tune!${who} There are ${game.questions.length} songs. You'll hear ${Number(settings.clipSeconds) || 5} seconds of each one, then pick the song on your phone${how}. Good luck! Here comes the first song.`
-    : `Welcome everyone, to ${settings.title}!${who} There are ${game.questions.length} questions. Answer on your phones${how}. Good luck, and Merry Christmas! Here comes the first question.`);
+  game.mode = mode;
+  setSpeech('intro', introText(mode, game.questions.length));
   prefetchQuestion(0);
-  schedule(nextQuestion, 45000); // fallback if the TV never reports the intro finished
+  game.introWaiting = false;
+  game.deadline = Date.now() + INTRO_MS; // the TV counts down to this
+  schedule(introOver, INTRO_MS);
   broadcast();
   return { ok: true };
 }
@@ -328,6 +406,14 @@ function openAnswers() {
     const spare = (game.spares || []).shift();
     if (spare) { game.questions[game.qIndex] = shuffleOptions(spare); songs.resolve(spare.song, true); game.qIndex--; return nextQuestion(); }
     // No stand-in left: play it without a clip rather than stall the game.
+  }
+  if (q.picture && !q.picture.domain && !pictures.known(q.picture)) {
+    if (!q.picWaitUntil) { q.picWaitUntil = Date.now() + 15000; pictures.resolve(q.picture, true).then(() => broadcast()); }
+    const failed = pictures.missing(q.picture) || Date.now() > q.picWaitUntil;
+    if (!failed) return schedule(openAnswers, 400); // still looking it up
+    // No photo after all: swap in another one and ask that instead (the question number stays the same).
+    const spare = (game.spares || []).shift();
+    if (spare) { game.questions[game.qIndex] = shuffleOptions(spare); pictures.resolve(spare.picture, true); game.qIndex--; return nextQuestion(); }
   }
   game.phase = 'answering';
   game.openAt = Date.now();
@@ -375,7 +461,7 @@ function revealAnswer() {
   game.phase = 'reveal';
 
   // Music: name the song and artist, and keep it short so the song can be heard playing on.
-  let text = q.song ? `It's ${q.song.title}, by ${q.song.artist}!` : `The answer is ${LETTERS[q.answer]}: ${q.options[q.answer]}.`;
+  let text = q.song ? `It's ${q.song.title}, by ${q.song.artist}!` : q.picture ? `It's ${q.picture.name}!` : `The answer is ${LETTERS[q.answer]}: ${q.options[q.answer]}.`;
   if (settings.banter) {
     const total = right.length + wrong.length;
     if (total > 1 && right.length === total) text += ' Everyone got that one, well done!';
@@ -404,7 +490,7 @@ function showScores() {
   clearTimer();
   game.phase = 'scores';
   const list = sortedPlayers();
-  let text = `Let's take a look at the scores after ${game.qIndex + 1} ${game.mode === 'music' ? 'songs' : 'questions'}.`;
+  let text = `Let's take a look at the scores after ${game.qIndex + 1} ${{ music: 'songs', pictures: 'pictures', logos: 'logos' }[game.mode] || 'questions'}.`;
   if (list.length && list[0].score > 0) {
     const leaders = list.filter((p) => p.score === list[0].score);
     text += leaders.length > 1 ? ` It's neck and neck at the top between ${nameList(leaders.map((p) => p.name))}!` : ` ${leaders[0].name} is in the lead with ${pts(list[0].score)}.`;
@@ -467,7 +553,7 @@ function resume() {
   if (!game.paused) return;
   const shift = Date.now() - game.pausedAt;
   game.paused = false;
-  if (game.phase === 'answering') { game.deadline += shift; game.openAt += shift; }
+  if (game.phase === 'answering' || game.phase === 'intro') { game.deadline += shift; game.openAt += shift; }
   if (game.phase === 'answering' || game.phase === 'reading') game.shownAt += shift;
   if (game.timerFn) schedule(game.timerFn, game.pausedRemaining);
   broadcast();
@@ -477,7 +563,7 @@ function resume() {
 function speechFinished(key) {
   if (!game.speech || game.speech.key !== key || game.speechDone.has(key)) return;
   game.speechDone.add(key);
-  if (key === 'intro' && game.phase === 'intro') schedule(nextQuestion, 1200);
+  if (key === 'intro' && game.phase === 'intro') { if (game.introWaiting) schedule(nextQuestion, 300); }
   else if (key === `q${game.qIndex}` && game.phase === 'reading') schedule(openAnswers, 400);
   else if (key === `r${game.qIndex}` && game.phase === 'reveal' && settings.autoAdvance) schedule(afterReveal, currentQ()?.song ? 9000 : 3500); // let the song play on a while
   else if (key === `s${game.qIndex}` && game.phase === 'scores' && settings.autoAdvance) schedule(nextQuestion, 3500);
@@ -505,7 +591,17 @@ function questionView() {
   if (!q || !showQuestion()) return null;
   return { index: game.qIndex, total: game.questions.length, category: q.category, text: q.question, options: q.options, pack: q.pack,
     ...(q.song ? { music: { clip: songs.known(q.song), seconds: Number(settings.clipSeconds) || 5, looking: !songs.known(q.song) && !songsKnownMissing(q.song),
-      ...(game.phase === 'reveal' ? { title: q.song.title, artist: q.song.artist, year: q.song.year, art: songs.peek(q.song)?.art || null } : {}) } } : {}) };
+      ...(game.phase === 'reveal' ? { title: q.song.title, artist: q.song.artist, year: q.song.year, art: songs.peek(q.song)?.art || null } : {}) } } : {}),
+    ...(q.picture ? { picture: pictureView(q) } : {}) };
+}
+// The photo, and once the answer is shown: who it is, a line about them from Wikipedia, and the photo's credit.
+// Logos come straight from Brandfetch's logo service by web address (no look-up needed).
+const logoUrl = (domain) => `https://cdn.brandfetch.io/domain/${encodeURIComponent(domain)}/w/400/h/400/icon/fallback/404?c=${BRANDFETCH_CLIENT_ID}`;
+function pictureView(q) {
+  if (q.picture.domain) return { url: logoUrl(q.picture.domain), logo: true, ...(q.picture.crop ? { crop: q.picture.crop } : {}), ...(game.phase === 'reveal' ? { name: q.picture.name, credit: 'Logo via Brandfetch' } : {}) };
+  const hit = pictures.known(q.picture);
+  return { url: hit?.url || null, looking: !hit && !pictures.missing(q.picture),
+    ...(game.phase === 'reveal' ? { name: q.picture.name, desc: hit?.desc || '', credit: hit?.credit || '', page: hit?.page || '' } : {}) };
 }
 
 async function hostView() {
@@ -514,7 +610,7 @@ async function hostView() {
   const q = currentQ();
   return {
     phase: game.phase, paused: game.paused, serverNow: Date.now(),
-    settings, joinUrl: url, qr: await qrFor(url),
+    settings, joinUrl: url, qr: await qrFor(url), wifi: wifiName,
     players: sortedPlayers().map((p) => publicPlayer(p, reveal)),
     question: questionView(),
     correct: reveal && q ? q.answer : null,
@@ -525,9 +621,13 @@ async function hostView() {
     total: game.questions.length, mode: game.mode || 'quiz',
     // The next two songs' clips, so the TV can download them ahead and play without a pause.
     upcomingClips: game.mode === 'music' ? game.questions.slice(game.qIndex + 1, game.qIndex + 3).map((x) => x.song && songs.known(x.song)).filter(Boolean) : [],
+    // The next two photos, so the TV can download them ahead.
+    upcomingPictures: ['pictures', 'logos'].includes(game.mode) ? game.questions.slice(game.qIndex + 1, game.qIndex + 3)
+      .map((x) => x.picture && (x.picture.domain ? logoUrl(x.picture.domain) : pictures.known(x.picture)?.url)).filter(Boolean) : [],
     usedCount: usedIds.size,
     packs: packs.summaries(),
     songClips: songs.progress(packs.songsOf(packs.summaries().filter((p) => p.type === 'music').map((p) => p.id))),
+    picturesReady: pictures.progress(allPictureItems()),
   };
 }
 
@@ -656,7 +756,7 @@ io.on('connection', (socket) => {
   });
   // Phones can change the look and music any time, but not what the game is made of while one is running.
   const adminLocked = () => socket.data.admin && game.phase !== 'lobby';
-  socket.on('host:start', hostOnly((o, ack) => ack?.(startGame(o && o.mode === 'music' ? 'music' : 'quiz'))));
+  socket.on('host:start', hostOnly((o, ack) => ack?.(startGame(o && MODES[o.mode] ? o.mode : 'quiz'))));
   socket.on('host:next', hostOnly(() => hostNext()));
   socket.on('host:pause', hostOnly(() => (game.paused ? resume() : pause())));
   socket.on('host:end', hostOnly(() => backToLobby()));
@@ -680,6 +780,8 @@ io.on('connection', (socket) => {
       settings[k] = patch[k];
     }
     if ('musicPacks' in patch) prepareSelectedSongs();
+    if ('picturePacks' in patch) prepareSelectedPictures();
+    prefetchIntros();
     saveSettings();
     broadcast();
   }));
@@ -704,6 +806,8 @@ io.on('connection', (socket) => {
 
 server.listen(PORT, '0.0.0.0', () => {
   prepareSelectedSongs();
+  prepareSelectedPictures();
+  prefetchIntros();
   const url = joinUrl();
   console.log('\n  🎄  The Great Christmas Quiz is running!\n');
   console.log(`  TV screen (this laptop):  http://localhost:${PORT}/host`);

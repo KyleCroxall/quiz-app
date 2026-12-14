@@ -64,6 +64,7 @@
 
   // ---------------------------------------------------------------- speech
   let audio = null, speechSeq = 0, spokenKey = null, greetChain = Promise.resolve(), talking = false;
+  let speechEndsAt = 0; // when the current speech should finish (for the "Get ready" countdown)
   const setTalking = (on) => { talking = on; if (window.Tune) Tune.speaking(on); };
 
   function stopSpeech() {
@@ -92,14 +93,20 @@
     Music.duck(true);
     setTalking(true);
     const st = S?.settings || {};
+    speechEndsAt = 0; // unknown until the audio says how long it is
     const url = `/api/tts?text=${encodeURIComponent(text)}&voice=${encodeURIComponent(st.voice || '')}&rate=${encodeURIComponent(st.voiceRate || '+0%')}`;
     return new Promise((resolve) => {
       let finished = false;
       const finish = () => { if (finished) return; finished = true; clearTimeout(safety); if (seq === speechSeq) { Music.duck(false); setTalking(false); } resolve(seq === speechSeq); };
       const safety = setTimeout(finish, Math.max(10000, text.length * 140));
-      const fallback = () => { if (seq !== speechSeq || finished) return finish(); browserSpeak(text).then(finish); };
+      const fallback = () => {
+        if (seq !== speechSeq || finished) return finish();
+        speechEndsAt = performance.now() + 1500 + text.length * 70; // the backup voice: a guess
+        browserSpeak(text).then(finish);
+      };
       audio = new Audio(url);
       audio.onended = finish;
+      audio.ontimeupdate = () => { if (audio && isFinite(audio.duration)) speechEndsAt = performance.now() + (audio.duration - audio.currentTime) * 1000; };
       audio.onerror = fallback;
       audio.play().catch(fallback);
     });
@@ -113,7 +120,8 @@
     const done = () => emit('host:speechDone', { key: sp.key });
     if (!sp.voice) {
       stopSpeech();
-      const ms = sp.key.startsWith('q') ? Math.min(9000, Math.max(3000, sp.text.length * 40)) : 2500;
+      const ms = sp.key.startsWith('q') ? Math.min(9000, Math.max(3000, sp.text.length * 40)) : sp.key === 'intro' ? 3000 : 2500;
+      speechEndsAt = performance.now() + ms;
       setTimeout(done, ms);
       return;
     }
@@ -150,7 +158,7 @@
             <div class="qr"><img data-qr alt="QR code"></div>
             <div>
               <h2>Join on your phone</h2>
-              <p>📶 Connect to the home Wi-Fi</p>
+              <p data-wifi>📶 Connect to the home Wi-Fi</p>
               <p>📷 Scan the code with your camera, or visit</p>
               <span class="url" data-url></span>
             </div>
@@ -160,6 +168,8 @@
             <div class="start-row">
               <button class="btn" data-start>▶ Start the quiz</button>
               <button class="btn music-start" data-start-music>🎵 Start music quiz</button>
+              <button class="btn picture-start" data-start-pictures>📸 Start picture quiz</button>
+              <button class="btn logo-start" data-start-logos>🏷️ Start logo quiz</button>
               <button class="btn ghost" data-open-settings>⚙️ Settings</button>
               <span class="hint">or press <kbd>Space</kbd></span>
             </div>
@@ -171,7 +181,9 @@
         </div>
       </section>`;
     app.querySelector('[data-start]').onclick = () => start();
-    app.querySelector('[data-start-music]').onclick = openMusicPicker;
+    app.querySelector('[data-start-music]').onclick = () => openPicker('music');
+    app.querySelector('[data-start-pictures]').onclick = () => openPicker('pictures');
+    app.querySelector('[data-start-logos]').onclick = () => openPicker('logos');
     app.querySelector('[data-open-settings]').onclick = openSettings;
     app.querySelector('[data-players]').addEventListener('click', (e) => {
       const b = e.target.closest('[data-kick]');
@@ -185,6 +197,9 @@
     const img = app.querySelector('[data-qr]');
     if (img.src !== S.qr) img.src = S.qr;
     app.querySelector('[data-url]').textContent = S.joinUrl.replace(/^http:\/\//, '');
+    const wifi = app.querySelector('[data-wifi]');
+    const wifiHtml = S.wifi ? `📶 Connect to the Wi-Fi called <b class="wifi-name">${esc(S.wifi)}</b>` : '📶 Connect to the home Wi-Fi';
+    if (wifi.innerHTML !== wifiHtml) wifi.innerHTML = wifiHtml;
     const chosen = S.packs.filter((p) => st.selectedPacks.includes(p.id));
     app.querySelector('[data-chips]').innerHTML = [
       ...chosen.map((p) => `${esc(p.emoji)} ${esc(p.name)}`),
@@ -224,10 +239,29 @@
     app.innerHTML = `
       <section class="screen intro">
         <h1>Get ready!</h1>
-        <p>${S.total} ${S.mode === "music" ? "songs" : "questions"} · phones at the ready 📱</p>
+        <p>${S.total} ${{ music: 'songs', pictures: 'pictures', logos: 'logos' }[S.mode] || 'questions'} · phones at the ready 📱</p>
+        <div class="countdown" data-cd></div>
         <div class="avatars">${S.players.map((p, i) => `<span style="animation-delay:${i * .12}s, ${i * .3}s" title="${esc(p.name)}">${esc(p.avatar)}</span>`).join('')}</div>
       </section>`;
     Look.Confetti.burst({ x: .5, y: .3, count: 120 });
+    // Count down to the first question: the rest of the welcome speech, plus the short gap after it.
+    const cd = app.querySelector('[data-cd]');
+    let shown = 99;
+    const tick = () => {
+      if (!S || S.phase !== 'intro' || !cd.isConnected) return;
+      // Only ever counts down (if the speech runs long, the number waits rather than jumping back up).
+      // No timing from the voice yet after a moment (slow to load, or no length given): estimate from the words.
+      // A fixed 7-second count to the moment the server shows the first question (holds at 1 if the welcome runs over).
+      const n = Math.max(1, Math.min(shown, Math.ceil((S.deadline - now()) / 1000)));
+      if (S.deadline && n !== shown) {
+        shown = n;
+        cd.innerHTML = `<small>Starting in</small><b>${n}</b>`;
+        cd.querySelector('b').classList.toggle('final', n <= 3);
+        if (n <= 3) Music.sfx('tick');
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   }
 
   // ---- question / reveal
@@ -237,7 +271,7 @@
     app.innerHTML = `
       <section class="screen question">
         <div class="qtop">
-          <span class="qnum">${q.music ? "Song" : "Question"} ${q.index + 1} <small style="opacity:.7">/ ${q.total}</small></span>
+          <span class="qnum">${q.music ? "Song" : q.picture ? (q.picture.logo ? "Logo" : "Picture") : "Question"} ${q.index + 1} <small style="opacity:.7">/ ${q.total}</small></span>
           <span class="qcat">${esc(q.category)}</span>
           <div class="qprog"><div style="width:${(q.index / q.total) * 100}%"></div></div>
           <div class="timer" data-timer>
@@ -245,15 +279,19 @@
             <div class="num" data-num>🔊</div>
           </div>
         </div>
-        ${q.music ? '<div class="tune-slot" data-tune></div>' : `<div class="panel qtext">${esc(q.text)}</div>`}
+        ${q.music ? '<div class="tune-slot" data-tune></div>' : q.picture ? '' : `<div class="panel qtext">${esc(q.text)}</div>`}
+        ${q.picture ? `<div class="pic-row"><div class="pic-frame" data-pic>
+            <div class="pic-wait">🔎 Finding the ${q.picture.logo ? 'logo' : 'picture'}…</div>${q.picture.logo ? '<div class="logo-stage" data-logo-stage><img alt="" data-pic-img></div>' : '<img alt="" data-pic-img>'}
+            <div class="pic-q">${esc(q.text)}</div><div class="pic-cap" data-pic-cap></div></div>` : ''}
         <div class="options" data-options>
           ${q.options.map((o, i) => `<div class="option o${i}" style="animation-delay:${0.15 + i * 0.12}s" data-opt="${i}"><span class="letter">${LETTERS[i]}</span><span class="txt">${esc(o)}</span><span class="tally" data-tally></span></div>`).join('')}
-        </div>
+        </div>${q.picture ? '</div>' : ''}
         <div data-fact></div>
         <div class="answer-strip" data-strip></div>
       </section>`;
     requestAnimationFrame(() => app.querySelector('.qprog div').style.width = `${((q.index + 1) / q.total) * 100}%`);
     if (q.music) { app.querySelector('.question').classList.add('music-q'); Tune.mount(app.querySelector('[data-tune]')); }
+    if (q.picture) app.querySelector('.question').classList.add('picture-q', ...(q.picture.logo ? ['logo-q'] : []));
     Music.sfx('whoosh');
     lastTick = null;
     cancelAnimationFrame(timerRaf);
@@ -290,6 +328,8 @@
     app.querySelector('.question').classList.toggle('listening', S.phase === 'reading');
     if (S.question.music) Tune.update(S.phase, S.question.music, S.question.index, talking);
     if (S.upcomingClips && S.upcomingClips.length) Tune.preload(S.upcomingClips);
+    if (S.question.picture) updatePicture(S.question.picture);
+    (S.upcomingPictures || []).forEach(preloadPicture);
 
     strip.innerHTML = S.players.filter((p) => p.connected || p.answered).map((p) => {
       let cls = p.answered ? 'done' : '';
@@ -375,68 +415,131 @@
     setTimeout(() => S.phase === 'final' && Look.Confetti.burst({ x: .8, y: .3, count: 150 }), 15600);
   }
 
-  // ---------------------------------------------------------------- music quiz picker
-  // "🎵 Start music quiz" asks which decades to play (any mix), then starts.
-  let picker = null;
-  function openMusicPicker() {
+  // ---------------------------------------------------------------- picture quiz
+  // The photo comes straight from Wikimedia Commons. The next two are downloaded ahead so there's no wait.
+  const preloaded = new Map();
+  function preloadPicture(url) {
+    if (!url || preloaded.has(url)) return;
+    const img = new Image();
+    img.src = url;
+    preloaded.set(url, img);
+    if (preloaded.size > 6) preloaded.delete(preloaded.keys().next().value);
+  }
+  function updatePicture(pic) {
+    const frame = app.querySelector('[data-pic]');
+    if (!frame) return;
+    const img = frame.querySelector('[data-pic-img]');
+    if (pic.url && img.dataset.src !== pic.url) {
+      img.dataset.src = pic.url;
+      frame.classList.remove('ready', 'broken');
+      // Decode the picture before showing it, so it doesn't stutter in (matters on the Fire TV).
+      img.onload = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => frame.classList.add('ready'));
+      img.onerror = () => { frame.classList.add('broken'); frame.querySelector('.pic-wait').textContent = '📸 The picture wouldn’t load'; };
+      img.src = pic.url;
+    }
+    if (!pic.url && !pic.looking) { frame.classList.add('broken'); frame.querySelector('.pic-wait').textContent = '📸 No picture this time'; }
+    if (pic.logo) zoomLogo(frame, pic);
+    const cap = frame.querySelector('[data-pic-cap]');
+    if (S.phase === 'reveal' && pic.name && !cap.innerHTML) {
+      frame.classList.add('revealed');
+      cap.innerHTML = `<b>${esc(pic.name)}</b>${pic.desc ? `<span>${esc(pic.desc.charAt(0).toUpperCase() + pic.desc.slice(1))}</span>` : ''}${pic.credit ? `<small>${pic.logo ? esc(pic.credit) : `📷 ${esc(pic.credit)} · Wikimedia Commons`}</small>` : ''}`;
+    }
+  }
+
+  // Logos that spell out the brand start as a close-up of part of the logo, then slowly zoom out while
+  // everyone answers (tighter for longer at first), and show whole at the reveal.
+  function zoomLogo(frame, pic) {
+    const stage = frame.querySelector('[data-logo-stage]');
+    if (!stage) return;
+    const set = (transform, ms, ease) => { stage.style.transition = ms ? `transform ${ms}ms ${ease}` : 'none'; stage.style.transform = transform; };
+    if (!pic.crop || S.phase === 'reveal') {
+      if (stage.dataset.zoom !== 'whole') { set('none', stage.dataset.zoom ? 700 : 0, 'ease-out'); stage.dataset.zoom = 'whole'; }
+      return;
+    }
+    if (!stage.dataset.zoom) {
+      const [x, y, w, h] = pic.crop, fw = frame.clientWidth, fh = frame.clientHeight, size = stage.clientHeight; // the logo is square, as tall as the stage
+      const s = Math.min(fw / (w * size), fh / (h * size));
+      set(`scale(${s.toFixed(3)}) translate(${((0.5 - x - w / 2) * size).toFixed(1)}px, ${((0.5 - y - h / 2) * size).toFixed(1)}px)`, 0);
+      stage.dataset.zoom = 'crop';
+    }
+    if (S.phase === 'answering' && stage.dataset.zoom === 'crop' && !S.paused) {
+      const left = Math.max(1000, S.deadline - now());
+      void stage.offsetWidth; // start from the close-up
+      set('none', Math.round(left * 0.8), 'cubic-bezier(.35, 0, .75, .9)');
+      stage.dataset.zoom = 'out';
+    }
+  }
+
+  // ---------------------------------------------------------------- music & picture quiz pickers
+  // "🎵 Start music quiz" asks which decades to play, "📸 Start picture quiz" which categories (any mix), then starts.
+  const PICKERS = {
+    music: { type: 'music', key: 'musicPacks', countKey: 'musicQuestionCount', title: '🎵 Music quiz', unit: 'songs', all: 'All decades',
+      blurb: 'Pick one or more decades. The songs are mixed together.', none: 'Pick at least one decade', label: (n) => n.replace(/ Music$/, '') },
+    pictures: { type: 'pictures', key: 'picturePacks', countKey: 'pictureQuestionCount', title: '📸 Picture quiz', unit: 'pictures', all: 'All categories',
+      blurb: 'Pick one or more categories. The pictures are mixed together.', none: 'Pick at least one category', label: (n) => n },
+    logos: { type: 'logos', key: 'logoPacks', countKey: 'logoQuestionCount', title: '🏷️ Logo quiz', unit: 'logos', all: 'All categories',
+      blurb: 'Pick one or more categories. The logos are mixed together.', none: 'Pick at least one category', label: (n) => n },
+  };
+  let picker = null, pickerMode = 'music';
+  function openPicker(mode) {
     if (picker) return;
+    pickerMode = mode;
+    const P = PICKERS[mode];
+    const set = (patch) => { Object.assign(S.settings, patch); emit('host:settings', patch); };
     picker = document.createElement('div');
-    picker.className = 'modal-back settings-modal music-picker';
+    picker.className = `modal-back settings-modal music-picker ${mode}-picker`;
     document.body.appendChild(picker);
     renderPicker();
     picker.addEventListener('click', (e) => {
       const b = e.target.closest('button');
-      if (e.target === picker) return closeMusicPicker();
+      if (e.target === picker) return closePicker();
       if (!b) return;
       if (b.dataset.mp) {
-        const set = new Set(S.settings.musicPacks || []);
-        set.has(b.dataset.mp) ? set.delete(b.dataset.mp) : set.add(b.dataset.mp);
-        S.settings.musicPacks = [...set];
-        emit('host:settings', { musicPacks: [...set] });
+        const sel = new Set(S.settings[P.key] || []);
+        sel.has(b.dataset.mp) ? sel.delete(b.dataset.mp) : sel.add(b.dataset.mp);
+        set({ [P.key]: [...sel] });
         const keep = b.dataset.mp;
         renderPicker();
         picker.querySelector(`[data-mp="${keep}"]`)?.focus();
       } else if (b.dataset.mpAll !== undefined) {
-        const all = S.packs.filter((p) => p.type === 'music').map((p) => p.id);
-        const on = (S.settings.musicPacks || []).length === all.length ? [] : all;
-        S.settings.musicPacks = on;
-        emit('host:settings', { musicPacks: on });
+        const all = S.packs.filter((p) => p.type === P.type).map((p) => p.id);
+        set({ [P.key]: (S.settings[P.key] || []).length === all.length ? [] : all });
         renderPicker();
       } else if (b.dataset.mpCount) {
-        S.settings.musicQuestionCount = Number(b.dataset.mpCount);
-        emit('host:settings', { musicQuestionCount: Number(b.dataset.mpCount) });
+        set({ [P.countKey]: Number(b.dataset.mpCount) });
         renderPicker();
       } else if (b.dataset.mpGo !== undefined) {
-        if (!(S.settings.musicPacks || []).length) return Look.toast('Pick at least one decade', 2500);
-        closeMusicPicker();
-        start('music');
-      } else if (b.dataset.mpClose !== undefined) closeMusicPicker();
+        if (!(S.settings[P.key] || []).length) return Look.toast(P.none, 2500);
+        closePicker();
+        start(mode);
+      } else if (b.dataset.mpClose !== undefined) closePicker();
     });
     setTimeout(() => picker?.querySelector('[data-mp-go]')?.focus(), 50);
   }
   function renderPicker() {
     if (!picker) return;
-    const music = S.packs.filter((p) => p.type === 'music');
-    const sel = new Set(S.settings.musicPacks || []);
-    const total = music.filter((p) => sel.has(p.id)).reduce((a, p) => a + p.count, 0);
-    const n = S.settings.musicQuestionCount || 15;
+    const P = PICKERS[pickerMode];
+    const list = S.packs.filter((p) => p.type === P.type);
+    const sel = new Set(S.settings[P.key] || []);
+    const total = list.filter((p) => sel.has(p.id)).reduce((a, p) => a + p.count, 0);
+    const n = S.settings[P.countKey] || 15;
     picker.innerHTML = `
       <div class="modal">
-        <header><h2>🎵 Music quiz</h2><button class="btn ghost" data-mp-close>Cancel</button></header>
+        <header><h2>${P.title}</h2><button class="btn ghost" data-mp-close>Cancel</button></header>
         <div class="body">
-          <p style="margin-top:0">Pick one or more decades. The songs are mixed together.</p>
-          <div class="mp-grid">${music.map((p) => `
-            <button class="mp ${sel.has(p.id) ? 'on' : ''}" data-mp="${esc(p.id)}"><span class="mp-em">${esc(p.emoji)}</span><b>${esc(p.name.replace(/ Music$/, ''))}</b><small>${p.count} songs</small></button>`).join('')}
+          <p style="margin-top:0">${P.blurb}</p>
+          <div class="mp-grid">${list.map((p) => `
+            <button class="mp ${sel.has(p.id) ? 'on' : ''}" data-mp="${esc(p.id)}"><span class="mp-em">${esc(p.emoji)}</span><b>${esc(P.label(p.name))}</b><small>${p.count} ${P.unit}</small></button>`).join('')}
           </div>
-          <div class="mp-row"><button class="btn ghost" data-mp-all>${sel.size === music.length ? 'Clear all' : 'All decades'}</button>
-            <span class="mp-label">Songs:</span>${[10, 15, 20, 30].map((c) => `<button class="btn ${c === n ? '' : 'ghost'} mp-count" data-mp-count="${c}">${c}</button>`).join('')}</div>
-          <div class="mp-row mp-go"><button class="btn" data-mp-go ${total ? '' : 'disabled'}>▶ Start · ${Math.min(n, total)} songs</button>
-            <small>${total} songs to pick from</small></div>
+          <div class="mp-row"><button class="btn ghost" data-mp-all>${sel.size === list.length ? 'Clear all' : P.all}</button>
+            <span class="mp-label">${P.unit.charAt(0).toUpperCase() + P.unit.slice(1)}:</span>${[10, 15, 20, 30].map((c) => `<button class="btn ${c === n ? '' : 'ghost'} mp-count" data-mp-count="${c}">${c}</button>`).join('')}</div>
+          <div class="mp-row mp-go"><button class="btn" data-mp-go ${total ? '' : 'disabled'}>▶ Start · ${Math.min(n, total)} ${P.unit}</button>
+            <small>${total} ${P.unit} to pick from</small></div>
         </div>
       </div>`;
   }
-  function closeMusicPicker() { if (picker) picker.remove(); picker = null; }
-  window.MusicPicker = { isOpen: () => !!picker, close: closeMusicPicker };
+  function closePicker() { if (picker) picker.remove(); picker = null; }
+  window.MusicPicker = { isOpen: () => !!picker, close: closePicker };
 
   // ---------------------------------------------------------------- controls
   function start(mode = 'quiz') {
@@ -461,7 +564,7 @@
     if (e.target.matches('input, select, textarea')) return;
     if (e.key === 'Escape' && Settings.isOpen()) return Settings.close();
     if (Settings.isOpen()) return;
-    if (picker) { if (e.key === 'Escape') closeMusicPicker(); return; }
+    if (picker) { if (e.key === 'Escape') closePicker(); return; }
     if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); next(); }
     else if (e.key.toLowerCase() === 'p') emit('host:pause');
     else if (e.key.toLowerCase() === 's') openSettings();

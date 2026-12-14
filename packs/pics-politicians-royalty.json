@@ -1,0 +1,403 @@
+{
+ "name": "Politicians & Royalty",
+ "emoji": "👑",
+ "type": "pictures",
+ "question": "Who is this?",
+ "description": "Who is this? Leaders, politicians and royals.",
+ "author": "Quizmaster Claude",
+ "lookalikes": [
+  [
+   "King Charles III",
+   "Prince Edward",
+   "Prince Andrew",
+   "Prince Philip"
+  ],
+  [
+   "Prince William",
+   "Prince Harry",
+   "Prince Edward",
+   "Peter Phillips"
+  ],
+  [
+   "Prince George",
+   "Prince Louis",
+   "Prince Archie"
+  ],
+  [
+   "Keir Starmer",
+   "Ed Miliband",
+   "Gordon Brown",
+   "Jeremy Hunt"
+  ],
+  [
+   "Rishi Sunak",
+   "Sajid Javid",
+   "Sadiq Khan",
+   "Humza Yousaf"
+  ],
+  [
+   "Boris Johnson",
+   "Nigel Farage",
+   "Jacob Rees-Mogg",
+   "Michael Gove"
+  ],
+  [
+   "Tony Blair",
+   "David Cameron",
+   "John Major",
+   "Nick Clegg"
+  ],
+  [
+   "Gordon Brown",
+   "John Major",
+   "Ken Clarke",
+   "Alistair Darling"
+  ],
+  [
+   "Andy Burnham",
+   "Keir Starmer",
+   "Ed Balls",
+   "Ed Miliband"
+  ],
+  [
+   "Barack Obama",
+   "Joe Biden",
+   "Bill Clinton",
+   "Jimmy Carter"
+  ],
+  [
+   "Donald Trump",
+   "Joe Biden",
+   "Mike Pence",
+   "JD Vance"
+  ],
+  [
+   "Vladimir Putin",
+   "Volodymyr Zelenskyy",
+   "Emmanuel Macron",
+   "Olaf Scholz",
+   "Justin Trudeau"
+  ],
+  [
+   "Pope Francis",
+   "Pope Benedict XVI",
+   "Pope John Paul II",
+   "The Dalai Lama"
+  ],
+  [
+   "Queen Elizabeth II",
+   "The Queen Mother",
+   "Princess Margaret",
+   "Queen Camilla"
+  ],
+  [
+   "Catherine, Princess of Wales",
+   "Meghan Markle",
+   "Princess Diana",
+   "Princess Eugenie",
+   "Princess Beatrice"
+  ],
+  [
+   "Princess Anne",
+   "Queen Camilla",
+   "Sophie, Duchess of Edinburgh",
+   "Princess Margaret"
+  ],
+  [
+   "Princess Charlotte",
+   "Princess Eugenie",
+   "Princess Beatrice"
+  ],
+  [
+   "Margaret Thatcher",
+   "Theresa May",
+   "Liz Truss",
+   "Angela Merkel"
+  ],
+  [
+   "Kemi Badenoch",
+   "Angela Rayner",
+   "Nicola Sturgeon",
+   "Priti Patel",
+   "Rachel Reeves"
+  ],
+  [
+   "Kamala Harris",
+   "Hillary Clinton",
+   "Michelle Obama",
+   "Nancy Pelosi"
+  ],
+  [
+   "Jacinda Ardern",
+   "Ursula von der Leyen",
+   "Giorgia Meloni",
+   "Melania Trump"
+  ]
+ ],
+ "items": [
+  {
+   "name": "King Charles III",
+   "wiki": "Charles III",
+   "g": "m",
+   "y": 1948
+  },
+  {
+   "name": "Prince William",
+   "wiki": "William, Prince of Wales",
+   "g": "m",
+   "y": 1982
+  },
+  {
+   "name": "Prince Harry",
+   "wiki": "Prince Harry, Duke of Sussex",
+   "g": "m",
+   "y": 1984
+  },
+  {
+   "name": "Prince Philip",
+   "wiki": "Prince Philip, Duke of Edinburgh",
+   "g": "m",
+   "y": 1921
+  },
+  {
+   "name": "Prince Edward",
+   "wiki": "Prince Edward, Duke of Edinburgh",
+   "g": "m",
+   "y": 1964
+  },
+  {
+   "name": "Prince George",
+   "wiki": "Prince George of Wales",
+   "g": "m",
+   "y": 2013
+  },
+  {
+   "name": "Keir Starmer",
+   "g": "m",
+   "y": 1962
+  },
+  {
+   "name": "Rishi Sunak",
+   "g": "m",
+   "y": 1980
+  },
+  {
+   "name": "Boris Johnson",
+   "g": "m",
+   "y": 1964
+  },
+  {
+   "name": "Tony Blair",
+   "g": "m",
+   "y": 1953
+  },
+  {
+   "name": "Gordon Brown",
+   "g": "m",
+   "y": 1951
+  },
+  {
+   "name": "David Cameron",
+   "g": "m",
+   "y": 1966
+  },
+  {
+   "name": "John Major",
+   "g": "m",
+   "y": 1943
+  },
+  {
+   "name": "Nigel Farage",
+   "g": "m",
+   "y": 1964
+  },
+  {
+   "name": "Sadiq Khan",
+   "g": "m",
+   "y": 1970
+  },
+  {
+   "name": "Andy Burnham",
+   "g": "m",
+   "y": 1970
+  },
+  {
+   "name": "Barack Obama",
+   "g": "m",
+   "y": 1961
+  },
+  {
+   "name": "Donald Trump",
+   "g": "m",
+   "y": 1946
+  },
+  {
+   "name": "Joe Biden",
+   "g": "m",
+   "y": 1942
+  },
+  {
+   "name": "Bill Clinton",
+   "g": "m",
+   "y": 1946
+  },
+  {
+   "name": "Vladimir Putin",
+   "g": "m",
+   "y": 1952
+  },
+  {
+   "name": "Volodymyr Zelenskyy",
+   "g": "m",
+   "y": 1978
+  },
+  {
+   "name": "Emmanuel Macron",
+   "g": "m",
+   "y": 1977
+  },
+  {
+   "name": "Justin Trudeau",
+   "g": "m",
+   "y": 1971
+  },
+  {
+   "name": "Pope Francis",
+   "g": "m",
+   "y": 1936
+  },
+  {
+   "name": "The Dalai Lama",
+   "wiki": "14th Dalai Lama",
+   "g": "m",
+   "y": 1935
+  },
+  {
+   "name": "Queen Elizabeth II",
+   "wiki": "Elizabeth II",
+   "g": "f",
+   "y": 1926
+  },
+  {
+   "name": "Queen Camilla",
+   "g": "f",
+   "y": 1947
+  },
+  {
+   "name": "Catherine, Princess of Wales",
+   "g": "f",
+   "y": 1982
+  },
+  {
+   "name": "Princess Diana",
+   "wiki": "Diana, Princess of Wales",
+   "g": "f",
+   "y": 1961
+  },
+  {
+   "name": "Princess Anne",
+   "wiki": "Anne, Princess Royal",
+   "g": "f",
+   "y": 1950
+  },
+  {
+   "name": "Meghan Markle",
+   "wiki": "Meghan, Duchess of Sussex",
+   "g": "f",
+   "y": 1981
+  },
+  {
+   "name": "Princess Charlotte",
+   "wiki": "Princess Charlotte of Wales",
+   "g": "f",
+   "y": 2015
+  },
+  {
+   "name": "Princess Margaret",
+   "wiki": "Princess Margaret, Countess of Snowdon",
+   "g": "f",
+   "y": 1930
+  },
+  {
+   "name": "The Queen Mother",
+   "wiki": "Queen Elizabeth The Queen Mother",
+   "g": "f",
+   "y": 1900
+  },
+  {
+   "name": "Sophie, Duchess of Edinburgh",
+   "g": "f",
+   "y": 1965
+  },
+  {
+   "name": "Margaret Thatcher",
+   "g": "f",
+   "y": 1925
+  },
+  {
+   "name": "Theresa May",
+   "g": "f",
+   "y": 1956
+  },
+  {
+   "name": "Liz Truss",
+   "g": "f",
+   "y": 1975
+  },
+  {
+   "name": "Kemi Badenoch",
+   "g": "f",
+   "y": 1980
+  },
+  {
+   "name": "Angela Rayner",
+   "g": "f",
+   "y": 1980
+  },
+  {
+   "name": "Nicola Sturgeon",
+   "g": "f",
+   "y": 1970
+  },
+  {
+   "name": "Angela Merkel",
+   "g": "f",
+   "y": 1954
+  },
+  {
+   "name": "Kamala Harris",
+   "g": "f",
+   "y": 1964
+  },
+  {
+   "name": "Hillary Clinton",
+   "g": "f",
+   "y": 1947
+  },
+  {
+   "name": "Michelle Obama",
+   "g": "f",
+   "y": 1964
+  },
+  {
+   "name": "Jacinda Ardern",
+   "g": "f",
+   "y": 1980
+  },
+  {
+   "name": "Ursula von der Leyen",
+   "g": "f",
+   "y": 1958
+  },
+  {
+   "name": "Giorgia Meloni",
+   "g": "f",
+   "y": 1977
+  },
+  {
+   "name": "Melania Trump",
+   "g": "f",
+   "y": 1970
+  }
+ ]
+}

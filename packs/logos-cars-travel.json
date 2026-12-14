@@ -1,0 +1,444 @@
+{
+ "name": "Cars & Travel",
+ "emoji": "🚗",
+ "type": "logos",
+ "question": "Whose logo is this?",
+ "description": "Car makers, petrol, airlines and holidays.",
+ "author": "Christmas Quiz",
+ "items": [
+  {
+   "name": "Ford",
+   "domain": "ford.co.uk",
+   "crop": [
+    0.367,
+    0.375,
+    0.325,
+    0.25
+   ]
+  },
+  {
+   "name": "BMW",
+   "domain": "bmw.co.uk",
+   "crop": [
+    0.48,
+    0.487,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "Audi",
+   "domain": "audi.co.uk"
+  },
+  {
+   "name": "Mercedes-Benz",
+   "domain": "mercedes-benz.co.uk"
+  },
+  {
+   "name": "Toyota",
+   "domain": "toyota.co.uk"
+  },
+  {
+   "name": "Volkswagen",
+   "domain": "volkswagen.co.uk"
+  },
+  {
+   "name": "Ferrari",
+   "domain": "ferrari.com"
+  },
+  {
+   "name": "Lamborghini",
+   "domain": "lamborghini.com"
+  },
+  {
+   "name": "Porsche",
+   "domain": "porsche.com",
+   "crop": [
+    0.316,
+    0.454,
+    0.374,
+    0.288
+   ]
+  },
+  {
+   "name": "Vauxhall",
+   "domain": "vauxhall.co.uk"
+  },
+  {
+   "name": "Nissan",
+   "domain": "nissan.co.uk",
+   "crop": [
+    0.169,
+    0.262,
+    0.391,
+    0.301
+   ]
+  },
+  {
+   "name": "Honda",
+   "domain": "honda.co.uk"
+  },
+  {
+   "name": "Mazda",
+   "domain": "mazda.co.uk",
+   "crop": [
+    0.269,
+    0.248,
+    0.291,
+    0.224
+   ]
+  },
+  {
+   "name": "Hyundai",
+   "domain": "hyundai.co.uk",
+   "crop": [
+    0.331,
+    0.295,
+    0.35,
+    0.269
+   ]
+  },
+  {
+   "name": "Kia",
+   "domain": "kia.com",
+   "crop": [
+    0.269,
+    0.351,
+    0.302,
+    0.232
+   ]
+  },
+  {
+   "name": "Renault",
+   "domain": "renault.co.uk"
+  },
+  {
+   "name": "Peugeot",
+   "domain": "peugeot.co.uk",
+   "crop": [
+    0.456,
+    0.207,
+    0.359,
+    0.276
+   ]
+  },
+  {
+   "name": "Citroën",
+   "domain": "citroen.co.uk"
+  },
+  {
+   "name": "Fiat",
+   "domain": "fiat.co.uk",
+   "crop": [
+    0.46,
+    0.265,
+    0.294,
+    0.226
+   ]
+  },
+  {
+   "name": "Skoda",
+   "domain": "skoda-auto.com"
+  },
+  {
+   "name": "SEAT",
+   "domain": "seat.co.uk"
+  },
+  {
+   "name": "Volvo",
+   "domain": "volvocars.com",
+   "crop": [
+    0.485,
+    0.198,
+    0.347,
+    0.267
+   ]
+  },
+  {
+   "name": "Jaguar",
+   "domain": "jaguar.co.uk",
+   "crop": [
+    0.387,
+    0.32,
+    0.397,
+    0.305
+   ]
+  },
+  {
+   "name": "Mini",
+   "domain": "mini.co.uk",
+   "crop": [
+    0.344,
+    0.357,
+    0.326,
+    0.251
+   ]
+  },
+  {
+   "name": "Bentley",
+   "domain": "bentleymotors.com"
+  },
+  {
+   "name": "Rolls-Royce",
+   "domain": "rolls-roycemotorcars.com"
+  },
+  {
+   "name": "Aston Martin",
+   "domain": "astonmartin.com"
+  },
+  {
+   "name": "McLaren",
+   "domain": "mclaren.com"
+  },
+  {
+   "name": "Lotus",
+   "domain": "lotuscars.com",
+   "crop": [
+    0.259,
+    0.368,
+    0.506,
+    0.389
+   ]
+  },
+  {
+   "name": "Bugatti",
+   "domain": "bugatti.com"
+  },
+  {
+   "name": "Maserati",
+   "domain": "maserati.com"
+  },
+  {
+   "name": "Alfa Romeo",
+   "domain": "alfaromeo.co.uk",
+   "crop": [
+    0.267,
+    0.299,
+    0.398,
+    0.306
+   ]
+  },
+  {
+   "name": "Suzuki",
+   "domain": "suzuki.co.uk",
+   "crop": [
+    0.328,
+    0.255,
+    0.345,
+    0.266
+   ]
+  },
+  {
+   "name": "Mitsubishi",
+   "domain": "mitsubishi-motors.co.uk",
+   "crop": [
+    0.332,
+    0.451,
+    0.338,
+    0.26
+   ]
+  },
+  {
+   "name": "Subaru",
+   "domain": "subaru.co.uk",
+   "crop": [
+    0.317,
+    0.208,
+    0.373,
+    0.287
+   ]
+  },
+  {
+   "name": "Lexus",
+   "domain": "lexus.co.uk"
+  },
+  {
+   "name": "Tesla",
+   "domain": "tesla.com"
+  },
+  {
+   "name": "Jeep",
+   "domain": "jeep.co.uk",
+   "crop": [
+    0.517,
+    0.419,
+    0.344,
+    0.265
+   ]
+  },
+  {
+   "name": "Dacia",
+   "domain": "dacia.co.uk"
+  },
+  {
+   "name": "MG",
+   "domain": "mg.co.uk",
+   "crop": [
+    0.232,
+    0.22,
+    0.38,
+    0.292
+   ]
+  },
+  {
+   "name": "Chevrolet",
+   "domain": "chevrolet.com"
+  },
+  {
+   "name": "Dodge",
+   "domain": "dodge.com",
+   "crop": [
+    0.526,
+    0.325,
+    0.365,
+    0.28
+   ]
+  },
+  {
+   "name": "Cadillac",
+   "domain": "cadillac.com"
+  },
+  {
+   "name": "Harley-Davidson",
+   "domain": "harley-davidson.com"
+  },
+  {
+   "name": "Ducati",
+   "domain": "ducati.com",
+   "crop": [
+    0.166,
+    0.294,
+    0.399,
+    0.307
+   ]
+  },
+  {
+   "name": "Yamaha",
+   "domain": "yamaha.com",
+   "crop": [
+    0.306,
+    0.385,
+    0.378,
+    0.291
+   ]
+  },
+  {
+   "name": "Kawasaki",
+   "domain": "kawasaki.com",
+   "crop": [
+    0.371,
+    0.327,
+    0.45,
+    0.346
+   ]
+  },
+  {
+   "name": "Shell",
+   "domain": "shell.co.uk"
+  },
+  {
+   "name": "BP",
+   "domain": "bp.com"
+  },
+  {
+   "name": "Esso",
+   "domain": "esso.co.uk",
+   "crop": [
+    0.495,
+    0.419,
+    0.407,
+    0.313
+   ]
+  },
+  {
+   "name": "Texaco",
+   "domain": "texaco.com"
+  },
+  {
+   "name": "Jet",
+   "domain": "jetlocal.co.uk",
+   "crop": [
+    0.358,
+    0.393,
+    0.352,
+    0.271
+   ]
+  },
+  {
+   "name": "Gulf",
+   "domain": "gulfoil.com",
+   "crop": [
+    0.255,
+    0.49,
+    0.48,
+    0.369
+   ]
+  },
+  {
+   "name": "Castrol",
+   "domain": "castrol.com"
+  },
+  {
+   "name": "Michelin",
+   "domain": "michelin.co.uk"
+  },
+  {
+   "name": "Pirelli",
+   "domain": "pirelli.com",
+   "crop": [
+    0.328,
+    0.336,
+    0.43,
+    0.331
+   ]
+  },
+  {
+   "name": "Goodyear",
+   "domain": "goodyear.com"
+  },
+  {
+   "name": "Bridgestone",
+   "domain": "bridgestone.com"
+  },
+  {
+   "name": "Continental",
+   "domain": "continental.com",
+   "crop": [
+    0.147,
+    0.079,
+    0.481,
+    0.37
+   ]
+  },
+  {
+   "name": "Kwik Fit",
+   "domain": "kwik-fit.com",
+   "crop": [
+    0.399,
+    0.304,
+    0.423,
+    0.325
+   ]
+  },
+  {
+   "name": "British Airways",
+   "domain": "britishairways.com",
+   "crop": [
+    0.219,
+    0.401,
+    0.349,
+    0.268
+   ]
+  },
+  {
+   "name": "easyJet",
+   "domain": "easyjet.com",
+   "crop": [
+    0.357,
+    0.329,
+    0.354,
+    0.273
+   ]
+  }
+ ]
+}

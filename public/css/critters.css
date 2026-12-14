@@ -1,0 +1,46 @@
+/* Occasional cute background critters (see js/critters.js). Only transform/opacity animate. */
+.critter { position: fixed; z-index: 3; /* in front, so they show over the Fire TV's solid panels */ pointer-events: none; white-space: nowrap; line-height: 1; font-size: 3.6vw; left: 0; will-change: transform, opacity; }
+.critter > span { display: inline-block; will-change: transform; }
+.critter.flip > span { transform: scaleX(-1); }
+
+/* penguin waddles across the hills */
+.c-penguin { bottom: 4vh; animation: c-walk-r 11s linear forwards; }
+.c-penguin > span { animation: c-waddle .7s ease-in-out infinite; }
+@keyframes c-walk-r { from { transform: translateX(-10vw); } to { transform: translateX(108vw); } }
+@keyframes c-waddle { 0%,100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg) translateY(-.4vw); } }
+
+/* snowman pops up from behind the hills, waves, sinks */
+.c-snowman { bottom: 2vh; left: 12vw; font-size: 4.4vw; animation: c-pop 9s ease-in-out forwards; }
+.c-snowman > span { transform-origin: 50% 100%; animation: c-wave 1s ease-in-out 2s 4 alternate; }
+@keyframes c-pop { 0% { transform: translateY(8vw); opacity: 0; } 12%,80% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(8vw); opacity: 0; } }
+@keyframes c-wave { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+
+/* robin hops and pecks */
+.c-robin { bottom: 5vh; font-size: 2.8vw; animation: c-walk-r 12s linear forwards; }
+.c-robin > span { animation: c-hop 1.6s ease-in-out infinite; }
+@keyframes c-hop { 0%,100% { transform: translateY(0) rotate(0); } 15% { transform: translateY(-1.2vw); } 30% { transform: translateY(0); } 50% { transform: translateY(0) rotate(28deg); } 62% { transform: translateY(0) rotate(0); } 75% { transform: translateY(0) rotate(28deg); } 88% { transform: translateY(0) rotate(0); } }
+
+/* shooting star, top corner */
+.c-star { top: 4vh; font-size: 2.6vw; animation: c-shoot 3.2s ease-in forwards; opacity: 0; }
+body:not(.tv) .c-star { filter: drop-shadow(0 0 .8vw rgba(255,240,160,.9)); }
+@keyframes c-shoot { 0% { transform: translate(78vw,0) rotate(-20deg); opacity: 0; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(104vw,16vh) rotate(-20deg); opacity: 0; } }
+
+/* reindeer peeks in from the right edge */
+.c-reindeer { right: 0; left: auto; bottom: 18vh; font-size: 4.4vw; animation: c-peek 8s ease-in-out forwards; }
+.c-reindeer > span { animation: c-nod 1.2s ease-in-out infinite; }
+@keyframes c-peek { 0% { transform: translateX(8vw); } 20%,70% { transform: translateX(1.2vw); } 100% { transform: translateX(8vw); } }
+@keyframes c-nod { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
+
+/* gingerbread man runs (right to left) */
+.c-ginger { bottom: 3.5vh; font-size: 3.2vw; animation: c-walk-l 7s linear forwards; }
+.c-ginger > span { animation: c-run .35s ease-in-out infinite; }
+@keyframes c-walk-l { from { transform: translateX(108vw); } to { transform: translateX(-10vw); } }
+@keyframes c-run { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-.8vw) rotate(6deg); } }
+
+/* present bounces in and wobbles */
+.c-present { bottom: 5vh; left: 70vw; font-size: 3.6vw; animation: c-drop 8s ease-in forwards; }
+.c-present > span { animation: c-wobble 1s ease-in-out 2.2s 4; }
+@keyframes c-drop { 0% { transform: translateY(-80vh); opacity: 0; } 8% { opacity: 1; } 20% { transform: translateY(0); } 26% { transform: translateY(-3vw); } 32%,85% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
+@keyframes c-wobble { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+
+@media (prefers-reduced-motion: reduce) { .critter { display: none; } }

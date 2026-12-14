@@ -15,16 +15,17 @@
 }
 .title .orn { display: inline-block; animation: wobble 3s ease-in-out infinite; }
 .join { display: flex; gap: 1.4em; align-items: center; padding: 1.4em; }
-.qr { background: #fff; padding: .6em; border-radius: 18px; width: 15em; height: 15em; flex: none; box-shadow: 0 0 0 6px var(--accent); }
+.qr { background: #fff; padding: .6em; border-radius: 18px; width: 18.5em; height: 18.5em; flex: none; box-shadow: 0 0 0 6px var(--accent); }
 .qr img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 .join h2 { margin: 0 0 .2em; font-size: 2.2em; }
 .join p { margin: .2em 0; color: var(--muted); font-size: 1.1em; }
+.join .wifi-name { color: var(--text); font-size: 1.3em; background: var(--panel-strong); padding: .05em .45em; border-radius: 10px; white-space: nowrap; }
 .join .url { font-size: 1.5em; font-weight: 900; color: var(--text); word-break: break-all; background: var(--panel-strong); padding: .25em .6em; border-radius: 12px; display: inline-block; margin-top: .3em; }
 .setup { padding: 1.2em 1.4em; display: flex; flex-direction: column; gap: .8em; }
 .chips { display: flex; flex-wrap: wrap; gap: .5em; }
 .chip { background: var(--panel-strong); border: 1px solid var(--panel-border); padding: .35em .8em; border-radius: 999px; font-weight: 800; font-size: .95em; }
-.start-row { display: flex; gap: .8em; align-items: center; }
-.start-row .btn { font-size: 1.5em; }
+.start-row { display: flex; gap: .7em; align-items: center; flex-wrap: wrap; }
+.start-row .btn { font-size: 1.35em; white-space: nowrap; }
 .start-row .hint { color: var(--muted); }
 
 .players-panel { padding: 1.4em; display: flex; flex-direction: column; min-height: 0; }
@@ -49,6 +50,10 @@
 .intro p { font-size: 1.8em; margin: 0; color: var(--muted); }
 .intro .avatars { display: flex; gap: .6em; flex-wrap: wrap; justify-content: center; max-width: 70%; }
 .intro .avatars span { font-size: 3.2em; animation: pop-in .6s both, float 3s ease-in-out infinite; }
+.intro .countdown { display: grid; justify-items: center; min-height: 6.5em; }
+.intro .countdown small { font-size: 1.5em; font-weight: 800; opacity: .8; }
+.intro .countdown b { font-size: 5.5em; line-height: 1; font-weight: 900; color: #fff; text-shadow: 0 6px 24px rgba(0, 0, 0, .4); animation: pop-in .45s both; }
+.intro .countdown b.final { color: var(--accent); font-size: 7em; }
 
 /* ---------- Question ---------- */
 .qtop { display: flex; align-items: center; gap: 1em; margin-bottom: 1.2em; }
@@ -279,3 +284,49 @@ body.tv .synth-leds i { box-shadow: none; animation: none; }
 .mp-count { min-width: 2.6em; }
 .mp-go { justify-content: center; gap: 1em; }
 .mp-go .btn { font-size: 1.3em; }
+
+/* ---------------------------------------------------------------- picture quiz */
+.start-row .picture-start { background: linear-gradient(135deg, #00796b, #1565c0); }
+.pictures-picker .modal { width: min(52em, 100%); }
+.pictures-picker .mp-grid { grid-template-columns: repeat(4, 1fr); }
+.pictures-picker .mp b { font-size: 1.05em; text-align: center; line-height: 1.15; }
+.pictures-picker .mp.on { background: linear-gradient(135deg, rgba(0, 121, 107, .6), rgba(21, 101, 192, .6)); }
+.picture-q .fact { display: none; }
+/* Photo on the left in a festive frame, the four names on the right. */
+.pic-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4em; align-items: center; min-height: 0; }
+.pic-row .options { grid-template-columns: 1fr; gap: .8em; }
+.pic-row .option { min-height: 2.6em; font-size: 1.9em; }
+.pic-frame {
+  position: relative; height: 62vh; border-radius: 22px; overflow: hidden; background: #0d1a14;
+  border: .45em solid #fff; box-shadow: 0 0 0 .35em #c21828, 0 0 0 .55em #ffd36b, 0 14px 40px rgba(0, 0, 0, .45);
+  animation: pop-in .6s cubic-bezier(.2, 1.3, .4, 1) both;
+}
+.pic-frame::before, .pic-frame::after { content: '🎄'; position: absolute; z-index: 3; font-size: 2.2em; top: -.15em; left: -.1em; transform: rotate(-15deg); }
+.pic-frame::after { content: '⭐'; left: auto; right: -.05em; transform: rotate(12deg); }
+.pic-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .5s; }
+.pic-frame.ready img { opacity: 1; }
+.pic-wait { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.6em; font-weight: 800; opacity: .8; animation: pic-pulse 1.4s ease-in-out infinite; }
+@keyframes pic-pulse { 50% { opacity: .35; } }
+.pic-frame.ready .pic-wait { display: none; }
+.pic-frame.broken .pic-wait { animation: none; }
+.pic-q { position: absolute; left: 50%; top: .7em; transform: translateX(-50%); z-index: 2; white-space: nowrap; padding: .2em .9em; border-radius: 999px;
+  background: rgba(0, 0, 0, .6); font-size: 1.5em; font-weight: 900; }
+.pic-frame.revealed .pic-q { display: none; }
+.pic-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: grid; gap: .1em; padding: .8em 1em .6em; text-align: center;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .85) 35%); }
+.pic-cap:empty { display: none; }
+.pic-cap b { font-size: 2em; color: #ffd36b; animation: pop-in .5s both; }
+.pic-cap span { font-size: 1.15em; }
+.pic-cap small { font-size: .8em; opacity: .7; }
+
+/* ---------------------------------------------------------------- logo quiz: the logo sits on a white card */
+.start-row .logo-start { background: linear-gradient(135deg, #ef6c00, #c62828); }
+.logo-q .pic-frame { background: #fff; }
+.logo-q .logo-stage { position: absolute; inset: 12% 0; transform-origin: 50% 50%; } /* the square logo sits in the middle */
+.logo-q .pic-frame .logo-stage img { inset: 0; width: 100%; height: 100%; }
+.logo-q .pic-wait { color: #333; }
+.logo-q .pic-q { background: rgba(0, 0, 0, .72); color: #fff; }
+.logos-picker .modal { width: min(52em, 100%); }
+.logos-picker .mp-grid { grid-template-columns: repeat(4, 1fr); }
+.logos-picker .mp b { font-size: 1.05em; text-align: center; line-height: 1.15; }
+.logos-picker .mp.on { background: linear-gradient(135deg, rgba(239, 108, 0, .6), rgba(198, 40, 40, .6)); }

@@ -47,6 +47,7 @@ public final class MainActivity extends Activity {
         web.setFocusableInTouchMode(true);
         setContentView(web);
         hideSystemBars();
+        askForWifiName();
 
         WebSettings ws = web.getSettings();
         ws.setJavaScriptEnabled(true);
@@ -193,5 +194,17 @@ public final class MainActivity extends Activity {
         @JavascriptInterface public void stopSpeaking() {
             if (ttsReady) tts.stop();
         }
+    }
+
+    // Lets the join screen say which Wi-Fi network to join (Android counts the network name as location).
+    // Asked once; if it's refused, the join screen just doesn't name the network.
+    private void askForWifiName() {
+        try {
+            if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED) return;
+            android.content.SharedPreferences prefs = getSharedPreferences("quiz", MODE_PRIVATE);
+            if (prefs.getBoolean("askedWifi", false)) return;
+            prefs.edit().putBoolean("askedWifi", true).apply();
+            requestPermissions(new String[]{android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION}, 7);
+        } catch (Throwable t) { Log.w("ChristmasQuiz", "Couldn't ask for the Wi-Fi name: " + t); }
     }
 }

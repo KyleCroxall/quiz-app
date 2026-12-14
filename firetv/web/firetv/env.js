@@ -42,6 +42,7 @@
     tv: true,
     // Performance: the Fire TV's processor is far weaker than a laptop's.
     maxDpr: 1,             // draw snow/confetti at TV resolution, not 2x
+    snowScale: 0.5,        // snow canvas at half resolution, stretched by CSS
     snowDensity: 0.45,     // fewer flakes
     snowSpeed: 1.6,        // the stick renders ~30fps, so flakes move further per frame
     confettiAmount: 0.5,

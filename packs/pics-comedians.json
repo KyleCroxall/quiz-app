@@ -1,0 +1,377 @@
+{
+ "name": "Comedians",
+ "emoji": "😂",
+ "type": "pictures",
+ "question": "Who is this?",
+ "description": "Who is this? Funny faces.",
+ "author": "Quizmaster Claude",
+ "lookalikes": [
+  [
+   "Peter Kay",
+   "John Bishop",
+   "Jason Manford",
+   "Johnny Vegas"
+  ],
+  [
+   "Michael McIntyre",
+   "Rob Beckett",
+   "Russell Howard",
+   "Jack Whitehall"
+  ],
+  [
+   "Lee Evans",
+   "Lee Mack",
+   "Harry Hill",
+   "Frank Skinner"
+  ],
+  [
+   "Jimmy Carr",
+   "Joe Lycett",
+   "Russell Howard",
+   "Alan Carr"
+  ],
+  [
+   "Rowan Atkinson",
+   "Ricky Gervais",
+   "Steve Coogan",
+   "Hugh Laurie"
+  ],
+  [
+   "Billy Connolly",
+   "Frankie Boyle",
+   "Kevin Bridges",
+   "Paul Whitehouse"
+  ],
+  [
+   "Romesh Ranganathan",
+   "Sanjeev Bhaskar",
+   "Nish Kumar",
+   "Lenny Henry"
+  ],
+  [
+   "David Walliams",
+   "Matt Lucas",
+   "James Corden",
+   "Greg Davies"
+  ],
+  [
+   "Bob Mortimer",
+   "Vic Reeves",
+   "Harry Enfield",
+   "Paul Whitehouse"
+  ],
+  [
+   "Micky Flanagan",
+   "Lee Mack",
+   "Al Murray",
+   "Frank Skinner"
+  ],
+  [
+   "Dara Ó Briain",
+   "Greg Davies",
+   "Ed Byrne",
+   "Dylan Moran"
+  ],
+  [
+   "Eric Morecambe",
+   "Ernie Wise",
+   "Ronnie Barker",
+   "Ronnie Corbett",
+   "Tommy Cooper",
+   "Les Dawson",
+   "Spike Milligan"
+  ],
+  [
+   "Kevin Hart",
+   "Eddie Murphy",
+   "Chris Rock",
+   "Lenny Henry"
+  ],
+  [
+   "Steve Martin",
+   "Robin Williams",
+   "Bill Murray",
+   "Chevy Chase"
+  ],
+  [
+   "Miranda Hart",
+   "Sue Perkins",
+   "Mel Giedroyc",
+   "Sarah Millican",
+   "Jo Brand"
+  ],
+  [
+   "Victoria Wood",
+   "Dawn French",
+   "Jennifer Saunders",
+   "Julie Walters",
+   "Joanna Lumley"
+  ],
+  [
+   "Katherine Ryan",
+   "Catherine Tate",
+   "Tina Fey",
+   "Joan Rivers"
+  ],
+  [
+   "Jo Brand",
+   "Dawn French",
+   "Sarah Millican",
+   "Miranda Hart"
+  ]
+ ],
+ "items": [
+  {
+   "name": "Peter Kay",
+   "g": "m",
+   "y": 1973
+  },
+  {
+   "name": "Michael McIntyre",
+   "g": "m",
+   "y": 1976
+  },
+  {
+   "name": "Lee Evans",
+   "wiki": "Lee Evans (comedian)",
+   "g": "m",
+   "y": 1964
+  },
+  {
+   "name": "Jimmy Carr",
+   "g": "m",
+   "y": 1972
+  },
+  {
+   "name": "Rowan Atkinson",
+   "g": "m",
+   "y": 1955
+  },
+  {
+   "name": "Ricky Gervais",
+   "g": "m",
+   "y": 1961
+  },
+  {
+   "name": "Billy Connolly",
+   "g": "m",
+   "y": 1942
+  },
+  {
+   "name": "Lee Mack",
+   "g": "m",
+   "y": 1968
+  },
+  {
+   "name": "Romesh Ranganathan",
+   "g": "m",
+   "y": 1978
+  },
+  {
+   "name": "Rob Beckett",
+   "g": "m",
+   "y": 1986
+  },
+  {
+   "name": "John Bishop",
+   "wiki": "John Bishop (comedian)",
+   "g": "m",
+   "y": 1966
+  },
+  {
+   "name": "Jason Manford",
+   "g": "m",
+   "y": 1981
+  },
+  {
+   "name": "Frank Skinner",
+   "g": "m",
+   "y": 1957
+  },
+  {
+   "name": "David Walliams",
+   "g": "m",
+   "y": 1971
+  },
+  {
+   "name": "Matt Lucas",
+   "g": "m",
+   "y": 1974
+  },
+  {
+   "name": "Harry Hill",
+   "g": "m",
+   "y": 1964
+  },
+  {
+   "name": "Bob Mortimer",
+   "g": "m",
+   "y": 1959
+  },
+  {
+   "name": "Vic Reeves",
+   "g": "m",
+   "y": 1959
+  },
+  {
+   "name": "Paul Whitehouse",
+   "g": "m",
+   "y": 1958
+  },
+  {
+   "name": "Jack Whitehall",
+   "g": "m",
+   "y": 1988
+  },
+  {
+   "name": "Greg Davies",
+   "g": "m",
+   "y": 1968
+  },
+  {
+   "name": "Joe Lycett",
+   "g": "m",
+   "y": 1988
+  },
+  {
+   "name": "Russell Howard",
+   "g": "m",
+   "y": 1980
+  },
+  {
+   "name": "Micky Flanagan",
+   "g": "m",
+   "y": 1962
+  },
+  {
+   "name": "Steve Coogan",
+   "g": "m",
+   "y": 1965
+  },
+  {
+   "name": "James Corden",
+   "g": "m",
+   "y": 1978
+  },
+  {
+   "name": "Lenny Henry",
+   "g": "m",
+   "y": 1958
+  },
+  {
+   "name": "Dara Ó Briain",
+   "g": "m",
+   "y": 1972
+  },
+  {
+   "name": "Eric Morecambe",
+   "g": "m",
+   "y": 1926
+  },
+  {
+   "name": "Ernie Wise",
+   "g": "m",
+   "y": 1925
+  },
+  {
+   "name": "Ronnie Barker",
+   "g": "m",
+   "y": 1929
+  },
+  {
+   "name": "Ronnie Corbett",
+   "g": "m",
+   "y": 1930
+  },
+  {
+   "name": "Tommy Cooper",
+   "g": "m",
+   "y": 1921
+  },
+  {
+   "name": "Les Dawson",
+   "g": "m",
+   "y": 1931
+  },
+  {
+   "name": "Spike Milligan",
+   "g": "m",
+   "y": 1918
+  },
+  {
+   "name": "Kevin Hart",
+   "g": "m",
+   "y": 1979
+  },
+  {
+   "name": "Steve Martin",
+   "g": "m",
+   "y": 1945
+  },
+  {
+   "name": "Eddie Murphy",
+   "g": "m",
+   "y": 1961
+  },
+  {
+   "name": "Miranda Hart",
+   "g": "f",
+   "y": 1972
+  },
+  {
+   "name": "Victoria Wood",
+   "g": "f",
+   "y": 1953
+  },
+  {
+   "name": "Dawn French",
+   "g": "f",
+   "y": 1957
+  },
+  {
+   "name": "Jennifer Saunders",
+   "g": "f",
+   "y": 1958
+  },
+  {
+   "name": "Sarah Millican",
+   "g": "f",
+   "y": 1975
+  },
+  {
+   "name": "Katherine Ryan",
+   "g": "f",
+   "y": 1983
+  },
+  {
+   "name": "Jo Brand",
+   "g": "f",
+   "y": 1957
+  },
+  {
+   "name": "Catherine Tate",
+   "g": "f",
+   "y": 1968
+  },
+  {
+   "name": "Sue Perkins",
+   "g": "f",
+   "y": 1969
+  },
+  {
+   "name": "Mel Giedroyc",
+   "g": "f",
+   "y": 1968
+  },
+  {
+   "name": "Joan Rivers",
+   "g": "f",
+   "y": 1933
+  },
+  {
+   "name": "Tina Fey",
+   "g": "f",
+   "y": 1970
+  }
+ ]
+}

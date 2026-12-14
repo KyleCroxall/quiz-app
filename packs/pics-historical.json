@@ -1,0 +1,460 @@
+{
+ "name": "Historical Figures",
+ "emoji": "📜",
+ "type": "pictures",
+ "question": "Who is this?",
+ "description": "Who is this? Famous faces from history.",
+ "author": "Quizmaster Claude",
+ "lookalikes": [
+  [
+   "Winston Churchill",
+   "Clement Attlee",
+   "Neville Chamberlain",
+   "Franklin D. Roosevelt"
+  ],
+  [
+   "Abraham Lincoln",
+   "Ulysses S. Grant",
+   "Charles Darwin",
+   "Karl Marx"
+  ],
+  [
+   "George Washington",
+   "Thomas Jefferson",
+   "Benjamin Franklin",
+   "John Adams"
+  ],
+  [
+   "Napoleon",
+   "Horatio Nelson",
+   "Duke of Wellington",
+   "Louis XIV"
+  ],
+  [
+   "Julius Caesar",
+   "Augustus",
+   "Nero",
+   "Alexander the Great"
+  ],
+  [
+   "Henry VIII",
+   "Richard III",
+   "Henry VII",
+   "Edward VI"
+  ],
+  [
+   "William Shakespeare",
+   "Christopher Marlowe",
+   "Francis Drake",
+   "Walter Raleigh"
+  ],
+  [
+   "Charles Darwin",
+   "Karl Marx",
+   "Leo Tolstoy",
+   "Charles Dickens"
+  ],
+  [
+   "Albert Einstein",
+   "Nikola Tesla",
+   "Sigmund Freud",
+   "Niels Bohr"
+  ],
+  [
+   "Isaac Newton",
+   "Galileo Galilei",
+   "Johannes Kepler",
+   "Edmond Halley"
+  ],
+  [
+   "Leonardo da Vinci",
+   "Michelangelo",
+   "Galileo Galilei",
+   "Raphael"
+  ],
+  [
+   "Martin Luther King Jr.",
+   "Malcolm X",
+   "Frederick Douglass",
+   "Jesse Jackson"
+  ],
+  [
+   "Nelson Mandela",
+   "Desmond Tutu",
+   "Kofi Annan",
+   "Martin Luther King Jr."
+  ],
+  [
+   "Mahatma Gandhi",
+   "Jawaharlal Nehru",
+   "Muhammad Ali Jinnah"
+  ],
+  [
+   "Christopher Columbus",
+   "Ferdinand Magellan",
+   "Vasco da Gama",
+   "Amerigo Vespucci"
+  ],
+  [
+   "Wolfgang Amadeus Mozart",
+   "Ludwig van Beethoven",
+   "Johann Sebastian Bach",
+   "George Frideric Handel",
+   "Joseph Haydn"
+  ],
+  [
+   "Vincent van Gogh",
+   "Pablo Picasso",
+   "Claude Monet",
+   "Salvador Dalí",
+   "Paul Gauguin"
+  ],
+  [
+   "Thomas Edison",
+   "Alexander Graham Bell",
+   "Henry Ford",
+   "Guglielmo Marconi"
+  ],
+  [
+   "John F. Kennedy",
+   "Robert F. Kennedy",
+   "Richard Nixon",
+   "Lyndon B. Johnson"
+  ],
+  [
+   "Isambard Kingdom Brunel",
+   "George Stephenson",
+   "Thomas Telford",
+   "Charles Babbage"
+  ],
+  [
+   "Neil Armstrong",
+   "Buzz Aldrin",
+   "Yuri Gagarin",
+   "John Glenn"
+  ],
+  [
+   "Walt Disney",
+   "Charlie Chaplin",
+   "Stan Laurel",
+   "Buster Keaton"
+  ],
+  [
+   "Oliver Cromwell",
+   "Charles I",
+   "Charles II",
+   "Thomas Fairfax"
+  ],
+  [
+   "Horatio Nelson",
+   "Captain Cook",
+   "Francis Drake",
+   "Duke of Wellington"
+  ],
+  [
+   "Stephen Hawking",
+   "Alan Turing",
+   "Tim Berners-Lee"
+  ],
+  [
+   "Queen Victoria",
+   "Elizabeth I",
+   "Mary, Queen of Scots",
+   "Anne Boleyn"
+  ],
+  [
+   "Marie Curie",
+   "Florence Nightingale",
+   "Ada Lovelace",
+   "Mary Seacole",
+   "Elizabeth Fry"
+  ],
+  [
+   "Anne Frank",
+   "Rosa Parks",
+   "Amelia Earhart",
+   "Emmeline Pankhurst"
+  ],
+  [
+   "Joan of Arc",
+   "Boudica",
+   "Mother Teresa",
+   "Elizabeth I"
+  ],
+  [
+   "Jane Austen",
+   "Charlotte Brontë",
+   "Emily Brontë",
+   "Mary Shelley",
+   "George Eliot"
+  ],
+  [
+   "Frida Kahlo",
+   "Coco Chanel",
+   "Edith Piaf"
+  ],
+  [
+   "Emmeline Pankhurst",
+   "Emily Davison",
+   "Millicent Fawcett"
+  ],
+  [
+   "Amelia Earhart",
+   "Amy Johnson",
+   "Anne Frank"
+  ]
+ ],
+ "items": [
+  {
+   "name": "Winston Churchill",
+   "g": "m",
+   "y": 1874
+  },
+  {
+   "name": "Abraham Lincoln",
+   "g": "m",
+   "y": 1809
+  },
+  {
+   "name": "George Washington",
+   "g": "m",
+   "y": 1732
+  },
+  {
+   "name": "Napoleon",
+   "g": "m",
+   "y": 1769
+  },
+  {
+   "name": "Julius Caesar",
+   "g": "m",
+   "y": -100
+  },
+  {
+   "name": "Henry VIII",
+   "g": "m",
+   "y": 1491
+  },
+  {
+   "name": "William Shakespeare",
+   "g": "m",
+   "y": 1564
+  },
+  {
+   "name": "Charles Darwin",
+   "g": "m",
+   "y": 1809
+  },
+  {
+   "name": "Albert Einstein",
+   "g": "m",
+   "y": 1879
+  },
+  {
+   "name": "Isaac Newton",
+   "g": "m",
+   "y": 1643
+  },
+  {
+   "name": "Leonardo da Vinci",
+   "g": "m",
+   "y": 1452
+  },
+  {
+   "name": "Martin Luther King Jr.",
+   "g": "m",
+   "y": 1929
+  },
+  {
+   "name": "Nelson Mandela",
+   "g": "m",
+   "y": 1918
+  },
+  {
+   "name": "Mahatma Gandhi",
+   "g": "m",
+   "y": 1869
+  },
+  {
+   "name": "Christopher Columbus",
+   "g": "m",
+   "y": 1451
+  },
+  {
+   "name": "Galileo Galilei",
+   "g": "m",
+   "y": 1564
+  },
+  {
+   "name": "Wolfgang Amadeus Mozart",
+   "g": "m",
+   "y": 1756
+  },
+  {
+   "name": "Ludwig van Beethoven",
+   "g": "m",
+   "y": 1770
+  },
+  {
+   "name": "Vincent van Gogh",
+   "g": "m",
+   "y": 1853
+  },
+  {
+   "name": "Pablo Picasso",
+   "g": "m",
+   "y": 1881
+  },
+  {
+   "name": "Charles Dickens",
+   "g": "m",
+   "y": 1812
+  },
+  {
+   "name": "Thomas Edison",
+   "g": "m",
+   "y": 1847
+  },
+  {
+   "name": "John F. Kennedy",
+   "g": "m",
+   "y": 1917
+  },
+  {
+   "name": "Karl Marx",
+   "g": "m",
+   "y": 1818
+  },
+  {
+   "name": "Sigmund Freud",
+   "g": "m",
+   "y": 1856
+  },
+  {
+   "name": "Isambard Kingdom Brunel",
+   "g": "m",
+   "y": 1806
+  },
+  {
+   "name": "Neil Armstrong",
+   "g": "m",
+   "y": 1930
+  },
+  {
+   "name": "Yuri Gagarin",
+   "g": "m",
+   "y": 1934
+  },
+  {
+   "name": "Walt Disney",
+   "g": "m",
+   "y": 1901
+  },
+  {
+   "name": "Charlie Chaplin",
+   "g": "m",
+   "y": 1889
+  },
+  {
+   "name": "Oliver Cromwell",
+   "g": "m",
+   "y": 1599
+  },
+  {
+   "name": "Horatio Nelson",
+   "g": "m",
+   "y": 1758
+  },
+  {
+   "name": "Captain Cook",
+   "wiki": "James Cook",
+   "g": "m",
+   "y": 1728
+  },
+  {
+   "name": "Nikola Tesla",
+   "g": "m",
+   "y": 1856
+  },
+  {
+   "name": "Alexander Graham Bell",
+   "g": "m",
+   "y": 1847
+  },
+  {
+   "name": "Henry Ford",
+   "g": "m",
+   "y": 1863
+  },
+  {
+   "name": "Stephen Hawking",
+   "g": "m",
+   "y": 1942
+  },
+  {
+   "name": "Queen Victoria",
+   "g": "f",
+   "y": 1819
+  },
+  {
+   "name": "Elizabeth I",
+   "g": "f",
+   "y": 1533
+  },
+  {
+   "name": "Marie Curie",
+   "g": "f",
+   "y": 1867
+  },
+  {
+   "name": "Florence Nightingale",
+   "g": "f",
+   "y": 1820
+  },
+  {
+   "name": "Anne Frank",
+   "g": "f",
+   "y": 1929
+  },
+  {
+   "name": "Rosa Parks",
+   "g": "f",
+   "y": 1913
+  },
+  {
+   "name": "Frida Kahlo",
+   "g": "f",
+   "y": 1907
+  },
+  {
+   "name": "Amelia Earhart",
+   "g": "f",
+   "y": 1897
+  },
+  {
+   "name": "Emmeline Pankhurst",
+   "g": "f",
+   "y": 1858
+  },
+  {
+   "name": "Joan of Arc",
+   "g": "f",
+   "y": 1412
+  },
+  {
+   "name": "Mother Teresa",
+   "g": "f",
+   "y": 1910
+  },
+  {
+   "name": "Jane Austen",
+   "g": "f",
+   "y": 1775
+  },
+  {
+   "name": "Ada Lovelace",
+   "g": "f",
+   "y": 1815
+  }
+ ]
+}

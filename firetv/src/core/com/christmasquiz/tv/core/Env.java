@@ -22,4 +22,7 @@ public interface Env {
     File musicDir();
 
     void log(String msg);
+
+    /** The name of the Wi-Fi network the device is on, or "" if it can't tell (shown on the join screen). */
+    String wifiName();
 }

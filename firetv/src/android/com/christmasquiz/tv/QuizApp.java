@@ -82,5 +82,16 @@ public final class QuizApp extends Application {
             return f;
         }
         @Override public void log(String msg) { Log.i(TAG, msg); }
+        // Android only shares the Wi-Fi name once the app has location permission (asked for once on the TV screen).
+        @Override public String wifiName() {
+            try {
+                android.net.wifi.WifiManager wm = (android.net.wifi.WifiManager) ctx.getSystemService(Context.WIFI_SERVICE);
+                android.net.wifi.WifiInfo info = wm == null ? null : wm.getConnectionInfo();
+                String s = info == null ? null : info.getSSID();
+                if (s == null) return "";
+                if (s.length() > 1 && s.startsWith("\"") && s.endsWith("\"")) s = s.substring(1, s.length() - 1);
+                return s.contains("unknown ssid") || s.equals("0x") ? "" : s;
+            } catch (Throwable t) { return ""; }
+        }
     }
 }

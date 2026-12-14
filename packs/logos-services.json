@@ -1,0 +1,460 @@
+{
+ "name": "Money, Phones & Services",
+ "emoji": "💳",
+ "type": "logos",
+ "question": "Whose logo is this?",
+ "description": "Banks, phone networks, insurance and deliveries.",
+ "author": "Christmas Quiz",
+ "items": [
+  {
+   "name": "Barclays",
+   "domain": "barclays.co.uk"
+  },
+  {
+   "name": "HSBC",
+   "domain": "hsbc.co.uk"
+  },
+  {
+   "name": "Lloyds Bank",
+   "domain": "lloydsbank.com"
+  },
+  {
+   "name": "NatWest",
+   "domain": "natwest.com"
+  },
+  {
+   "name": "Monzo",
+   "domain": "monzo.com"
+  },
+  {
+   "name": "PayPal",
+   "domain": "paypal.com"
+  },
+  {
+   "name": "Mastercard",
+   "domain": "mastercard.co.uk"
+  },
+  {
+   "name": "Vodafone",
+   "domain": "vodafone.co.uk"
+  },
+  {
+   "name": "O2",
+   "domain": "o2.co.uk",
+   "crop": [
+    0.3,
+    0.55,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "EE",
+   "domain": "ee.co.uk",
+   "crop": [
+    0.319,
+    0.4,
+    0.38,
+    0.292
+   ]
+  },
+  {
+   "name": "BT",
+   "domain": "bt.com",
+   "crop": [
+    0.248,
+    0.307,
+    0.512,
+    0.394
+   ]
+  },
+  {
+   "name": "Royal Mail",
+   "domain": "royalmail.com",
+   "crop": [
+    0.345,
+    0.389,
+    0.379,
+    0.292
+   ]
+  },
+  {
+   "name": "DHL",
+   "domain": "dhl.com",
+   "crop": [
+    0.197,
+    0.304,
+    0.419,
+    0.322
+   ]
+  },
+  {
+   "name": "British Gas",
+   "domain": "britishgas.co.uk"
+  },
+  {
+   "name": "Octopus Energy",
+   "domain": "octopus.energy"
+  },
+  {
+   "name": "Comic Relief",
+   "domain": "comicrelief.com",
+   "crop": [
+    0.377,
+    0.277,
+    0.335,
+    0.258
+   ]
+  },
+  {
+   "name": "Santander",
+   "domain": "santander.co.uk"
+  },
+  {
+   "name": "Halifax",
+   "domain": "halifax.co.uk",
+   "crop": [
+    0.399,
+    0.301,
+    0.351,
+    0.27
+   ]
+  },
+  {
+   "name": "TSB",
+   "domain": "tsb.co.uk",
+   "crop": [
+    0.12,
+    0.05,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "Nationwide",
+   "domain": "nationwide.co.uk"
+  },
+  {
+   "name": "Starling Bank",
+   "domain": "starlingbank.com"
+  },
+  {
+   "name": "Revolut",
+   "domain": "revolut.com"
+  },
+  {
+   "name": "Wise",
+   "domain": "wise.com"
+  },
+  {
+   "name": "American Express",
+   "domain": "americanexpress.com",
+   "crop": [
+    0.618,
+    0.407,
+    0.355,
+    0.273
+   ]
+  },
+  {
+   "name": "Bank of Scotland",
+   "domain": "bankofscotland.co.uk"
+  },
+  {
+   "name": "Royal Bank of Scotland",
+   "domain": "rbs.co.uk"
+  },
+  {
+   "name": "Co-operative Bank",
+   "domain": "co-operativebank.co.uk",
+   "crop": [
+    0.162,
+    0.432,
+    0.402,
+    0.309
+   ]
+  },
+  {
+   "name": "First Direct",
+   "domain": "firstdirect.com",
+   "crop": [
+    0.116,
+    0.014,
+    0.436,
+    0.336
+   ]
+  },
+  {
+   "name": "Virgin Money",
+   "domain": "virginmoney.com",
+   "crop": [
+    0.319,
+    0.238,
+    0.351,
+    0.27
+   ]
+  },
+  {
+   "name": "Metro Bank",
+   "domain": "metrobankonline.co.uk"
+  },
+  {
+   "name": "Post Office",
+   "domain": "postoffice.co.uk",
+   "crop": [
+    0.335,
+    0.428,
+    0.405,
+    0.312
+   ]
+  },
+  {
+   "name": "Western Union",
+   "domain": "westernunion.com"
+  },
+  {
+   "name": "Klarna",
+   "domain": "klarna.com"
+  },
+  {
+   "name": "Google Pay",
+   "domain": "pay.google.com"
+  },
+  {
+   "name": "Maestro",
+   "domain": "maestro.com",
+   "crop": [
+    0.47,
+    0.348,
+    0.398,
+    0.306
+   ]
+  },
+  {
+   "name": "Diners Club",
+   "domain": "dinersclub.com",
+   "crop": [
+    0.3,
+    0.482,
+    0.351,
+    0.27
+   ]
+  },
+  {
+   "name": "Aviva",
+   "domain": "aviva.co.uk",
+   "crop": [
+    0.325,
+    0.177,
+    0.36,
+    0.277
+   ]
+  },
+  {
+   "name": "Direct Line",
+   "domain": "directline.com"
+  },
+  {
+   "name": "Admiral",
+   "domain": "admiral.com",
+   "crop": [
+    0.185,
+    0.397,
+    0.358,
+    0.275
+   ]
+  },
+  {
+   "name": "Churchill",
+   "domain": "churchill.com"
+  },
+  {
+   "name": "LV=",
+   "domain": "lv.com",
+   "crop": [
+    0.508,
+    0.36,
+    0.325,
+    0.25
+   ]
+  },
+  {
+   "name": "Legal & General",
+   "domain": "legalandgeneral.com",
+   "crop": [
+    0.408,
+    0.26,
+    0.313,
+    0.241
+   ]
+  },
+  {
+   "name": "AXA",
+   "domain": "axa.co.uk",
+   "crop": [
+    0.343,
+    0.496,
+    0.341,
+    0.263
+   ]
+  },
+  {
+   "name": "Zurich",
+   "domain": "zurich.co.uk",
+   "crop": [
+    0.24,
+    0.05,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "Allianz",
+   "domain": "allianz.co.uk"
+  },
+  {
+   "name": "Confused.com",
+   "domain": "confused.com",
+   "crop": [
+    0.528,
+    0.334,
+    0.345,
+    0.266
+   ]
+  },
+  {
+   "name": "MoneySuperMarket",
+   "domain": "moneysupermarket.com",
+   "crop": [
+    0.24,
+    0.175,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "Compare the Market",
+   "domain": "comparethemarket.com"
+  },
+  {
+   "name": "GoCompare",
+   "domain": "gocompare.com",
+   "crop": [
+    0.525,
+    0.363,
+    0.356,
+    0.273
+   ]
+  },
+  {
+   "name": "Bupa",
+   "domain": "bupa.co.uk",
+   "crop": [
+    0.169,
+    0.322,
+    0.389,
+    0.299
+   ]
+  },
+  {
+   "name": "Vitality",
+   "domain": "vitality.co.uk",
+   "crop": [
+    0.24,
+    0.05,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "Scottish Power",
+   "domain": "scottishpower.com"
+  },
+  {
+   "name": "EDF",
+   "domain": "edfenergy.com",
+   "crop": [
+    0.348,
+    0.409,
+    0.343,
+    0.264
+   ]
+  },
+  {
+   "name": "OVO Energy",
+   "domain": "ovoenergy.com",
+   "crop": [
+    0.238,
+    0.531,
+    0.426,
+    0.328
+   ]
+  },
+  {
+   "name": "Bulb",
+   "domain": "bulb.co.uk",
+   "crop": [
+    0.409,
+    0.32,
+    0.225,
+    0.173
+   ]
+  },
+  {
+   "name": "Shell Energy",
+   "domain": "shellenergy.co.uk",
+   "crop": [
+    0.256,
+    0.059,
+    0.515,
+    0.396
+   ]
+  },
+  {
+   "name": "SSE",
+   "domain": "sse.com"
+  },
+  {
+   "name": "Utilita",
+   "domain": "utilita.co.uk",
+   "crop": [
+    0.48,
+    0.05,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "Thames Water",
+   "domain": "thameswater.co.uk",
+   "crop": [
+    0.3,
+    0.113,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "United Utilities",
+   "domain": "unitedutilities.com"
+  },
+  {
+   "name": "Severn Trent",
+   "domain": "stwater.co.uk",
+   "crop": [
+    0.337,
+    0.34,
+    0.365,
+    0.28
+   ]
+  },
+  {
+   "name": "National Grid",
+   "domain": "nationalgrid.com"
+  },
+  {
+   "name": "Three",
+   "domain": "three.co.uk"
+  }
+ ]
+}

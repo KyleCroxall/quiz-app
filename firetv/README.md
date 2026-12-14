@@ -50,6 +50,14 @@ Anyone can open the full settings on their phone: ⚙️ on the phone, then **�
 
 The Fire TV has the same music quiz as the laptop version. Press **🎵 Start music quiz** in the lobby. The song clips come from Apple's free previews, so the Fire TV needs the internet. Song packs are CSV files with `artist`, `title` and `year` columns, imported like question packs. See the main README for details.
 
+## Picture and logo quizzes
+
+The **📸 picture quiz** (famous faces in 8 categories) and **🏷️ logo quiz** (500 brands in 8 categories) work just like on the laptop and need the internet. See the main README for details.
+
+## Wi-Fi name on the join screen
+
+The join screen shows the name of the Wi-Fi network the Fire TV is on, so guests pick the right one. Android only tells apps the network name if they have location permission, so the first time the quiz opens it asks for it. Say **Allow** to see the name; if you don't, the quiz works the same and just says "the home Wi-Fi".
+
 ## Adding question packs
 
 On a phone or laptop on the same Wi-Fi, open `http://<fire-tv-address>:3000/import`. The address is shown in the TV's ⚙️ Settings → Question packs. There you can upload a CSV or JSON pack, or paste one in. The built-in packs are the same as the laptop version's `packs/` folder.

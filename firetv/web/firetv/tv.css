@@ -39,3 +39,21 @@ body.tv .sleigh { filter: none; }
 body.tv .btn:hover { filter: none; }
 body.tv .btn, body.tv .option { transition: none; }
 body.tv .options .option { transition: opacity .4s, transform .4s; }
+
+/* ---------- More Fire TV performance: cheap look-alikes for heavy effects ---------- */
+body.tv .title { text-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+body.tv .intro .countdown b { text-shadow: none; }
+body.tv .option { box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .2); text-shadow: none; }
+body.tv .btn { box-shadow: 0 4px 0 rgba(0, 0, 0, .25); }
+body.tv .modal, body.tv .start-card, body.tv .tune, body.tv .toast { box-shadow: 0 6px 16px rgba(0, 0, 0, .35); }
+body.tv .pcard.off { filter: none; }
+body.tv .pod .block { box-shadow: none; }
+body.tv .led-blink, body.tv .synth-leds i { animation: none; filter: none; }
+/* picture/logo quiz frame: border ring instead of three stacked shadows, no pop-in scale on a big layer */
+body.tv .pic-frame { border: .45em solid #fff; box-shadow: 0 0 0 .4em #c21828; animation: rise-in .35s ease-out both; }
+body.tv .pic-cap b { animation: none; }
+body.tv .pic-wait { animation: none; }
+body.tv .logo-q .logo-stage { will-change: transform; }
+body.tv .pic-frame img { will-change: opacity; }
+body.tv .option.correct::after { box-shadow: none; }
+body.tv .sleigh { will-change: transform; }

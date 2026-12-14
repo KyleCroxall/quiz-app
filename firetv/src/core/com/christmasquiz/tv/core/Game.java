@@ -9,6 +9,7 @@ import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.security.SecureRandom;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Enumeration;
@@ -41,6 +42,7 @@ public final class Game {
     private final Packs packs;
     private final Tts tts;
     private final Songs songs;
+    private final Pictures pictures;
     private final int port;
     private final File settingsFile, usedFile;
     private final Random rnd = new Random();
@@ -77,6 +79,10 @@ public final class Game {
             "musicQuestionCount", 15,
             "clipSeconds", 5,          // music quiz: how much of each song is played
             "musicShowArtist", false,  // music quiz: show the artist next to each song title
+            "picturePacks", Js.arr(java.util.Arrays.asList("actors-actresses", "musicians-singers", "sportspeople", "tv-personalities-presenters")), // the picture quiz
+            "pictureQuestionCount", 15,
+            "logoPacks", new JSONArray(Arrays.asList("food-drink", "shops-supermarkets", "tv-film-entertainment", "tech-apps", "cars-travel", "fashion-sport", "money-phones-services", "famous-brands")), // the logo quiz
+            "logoQuestionCount", 15,
             "answerDuringReading", false,
             "selectedPacks", Js.arr(java.util.Arrays.asList("pub-quiz-classics", "christmas-crackers")),
             "lanHost", "");
@@ -101,6 +107,7 @@ public final class Game {
         List<String> options;
         int answer;
         Packs.Song song;   // music quiz
+        Packs.Item picture; // picture quiz
         long clipWaitUntil; // music quiz: give up waiting for the clip at this time
     }
 
@@ -125,8 +132,8 @@ public final class Game {
     private JSONObject speech; // { key, text, voice }
     private Set<String> speechDone = new HashSet<>();
     private String qrUrl = "", qrData = "";
-    private String mode = "quiz"; // quiz | music
-    private List<GQ> spares = new ArrayList<>(); // music quiz: stand-ins for songs whose clip can't be found
+    private String mode = "quiz"; // quiz | music | pictures
+    private List<GQ> spares = new ArrayList<>(); // music/picture quiz: stand-ins for songs or pictures that can't be found
 
     public Game(Env env, Packs packs, Tts tts, int port) {
         this.env = env;
@@ -134,6 +141,8 @@ public final class Game {
         this.tts = tts;
         this.songs = new Songs(env);
         songs.onFound(() -> post(() -> { if ("reading".equals(phase) || "lobby".equals(phase)) broadcast(); }));
+        this.pictures = new Pictures(env);
+        pictures.onFound(() -> post(() -> { if ("reading".equals(phase) || "lobby".equals(phase)) broadcast(); }));
         this.port = port;
         File data = env.dataDir();
         data.mkdirs();
@@ -180,6 +189,11 @@ public final class Game {
     public void prepareSelectedSongs() { songs.prepare(packs.songsOf(musicPacks())); songs.prepare(packs.songsOf(packs.musicPackIds())); } // ticked decades first, then the rest
     /** "Get them all ready" in Settings → Music quiz: every music pack. */
     public void prepareAllSongs() { songs.prepare(packs.songsOf(packs.musicPackIds())); }
+    private List<String> picturePacks() { JSONArray a = settings.optJSONArray("picturePacks"); return a == null ? new ArrayList<String>() : Js.strings(a); }
+    /** Find every photo in the background so they're ready by game time (ticked categories first). */
+    public void prepareSelectedPictures() { pictures.prepare(packs.itemsOf(picturePacks())); pictures.prepare(packs.itemsOf(packs.picturePackIds())); }
+    /** "Check them all" in Settings → Picture quiz. */
+    public void prepareAllPictures() { pictures.prepare(packs.itemsOf(packs.picturePackIds())); }
 
     private void saveSettings() {
         try { Js.writeText(settingsFile, Js.pretty(settings)); } catch (Exception e) { env.log("Couldn't save settings: " + e); }
@@ -310,6 +324,16 @@ public final class Game {
 
     private String questionSpeech(GQ q, int i, int total) {
         if (q.song != null) return "Song " + (i + 1) + (i + 1 == total ? ", the final song" : "") + ". [pause] Name that tune!";
+        if (q.picture != null) {
+            String word = q.picture.domain.isEmpty() ? "Picture" : "Logo";
+            StringBuilder p = new StringBuilder(word + " " + (i + 1) + (i + 1 == total ? ", the final " + word.toLowerCase(Locale.ROOT) : "") + ". " + q.category + ". [pause] " + q.question);
+            if (on("readOptions")) {
+                List<String> opts = new ArrayList<>();
+                for (int k = 0; k < q.options.size(); k++) opts.add((k == q.options.size() - 1 ? "or " : "") + q.options.get(k));
+                p.append(" [pause] Is it ").append(Js.join(opts, ", ")).append("?");
+            }
+            return p.toString();
+        }
         StringBuilder s = new StringBuilder("Question " + (i + 1) + (i + 1 == total ? ", the final question" : "") + ". " + q.category + ". [pause] " + q.question);
         if (on("readOptions")) {
             List<String> opts = new ArrayList<>();
@@ -332,53 +356,95 @@ public final class Game {
         for (int i = 0; i < r.q.options.size(); i++) order.add(i);
         if (!keepOrder) shuffle(order);
         GQ g = new GQ();
-        g.id = r.id; g.pack = r.pack; g.category = r.q.category; g.question = r.q.question; g.fact = r.q.fact; g.song = r.q.song;
+        g.id = r.id; g.pack = r.pack; g.category = r.q.category; g.question = r.q.question; g.fact = r.q.fact; g.song = r.q.song; g.picture = r.q.picture;
         g.options = new ArrayList<>();
         for (int i : order) g.options.add(r.q.options.get(i));
         g.answer = order.indexOf(r.q.answer);
         return g;
     }
 
-    // mode: "quiz" (the question packs) or "music" ("Name that tune" with the music packs).
-    private JSONObject startGame(String wantMode) {
-        boolean music = "music".equals(wantMode);
+    // The welcome speech. Kept short (the TV counts down to the first question while it's spoken), and made
+    // ahead of time in the lobby so it starts the moment Start is pressed.
+    private String introText(String m, int n) {
+        if ("music".equals(m)) return "Welcome to the music quiz! " + n + " songs. Good luck!";
+        if ("pictures".equals(m)) return "Welcome to the picture quiz! " + n + " pictures. Good luck!";
+        if ("logos".equals(m)) return "Welcome to the logo quiz! " + n + " logos. Good luck!";
+        return "Welcome to " + str("title") + "! " + n + " questions. Good luck!";
+    }
+    // "Get ready": the TV counts down 7, 6, 5… and the first question comes at zero (or as soon as the welcome finishes, if it runs over).
+    private static final long INTRO_MS = 7000;
+    private boolean introWaiting;
+    private void introOver() {
+        if (!"intro".equals(phase)) return;
+        if (speechDone.contains("intro")) { nextQuestion(); return; }
+        introWaiting = true;
+        schedule(this::nextQuestion, 1500); // never hold the count at 1 for long
+    }
+    private String typeFor(String m) { return "music".equals(m) || "pictures".equals(m) || "logos".equals(m) ? m : "questions"; }
+    private List<String> logoPacks() { JSONArray a = settings.optJSONArray("logoPacks"); return a == null ? new ArrayList<String>() : Js.strings(a); }
+    private List<String> packsFor(String m) { return "music".equals(m) ? musicPacks() : "pictures".equals(m) ? picturePacks() : "logos".equals(m) ? logoPacks() : selectedPacks(); }
+    private String countKeyFor(String m) { return "music".equals(m) ? "musicQuestionCount" : "pictures".equals(m) ? "pictureQuestionCount" : "logos".equals(m) ? "logoQuestionCount" : "questionCount"; }
+    // Logos come straight from Brandfetch's logo service by web address (no look-up needed). A client ID is public by design.
+    private static final String BRANDFETCH_CLIENT_ID = "1bxaogb2767dhfna26kc6r13h33178_QCpO";
+    private static String logoUrl(String domain) {
+        try { domain = java.net.URLEncoder.encode(domain, "UTF-8"); } catch (Exception ignored) {}
+        return "https://cdn.brandfetch.io/domain/" + domain + "/w/400/h/400/icon/fallback/404?c=" + BRANDFETCH_CLIENT_ID;
+    }
+    private List<String> idsFor(String m) {
         List<String> ids = new ArrayList<>();
-        for (String id : music ? musicPacks() : selectedPacks()) if ("music".equals(packs.typeOf(id)) == music) ids.add(id);
-        List<Packs.Ref> pool = packs.getQuestions(ids, on("musicShowArtist"));
-        if (pool.isEmpty()) return Js.o("error", music ? "Tick at least one music pack in Settings → Music quiz first." : "Pick at least one question pack first.");
+        for (String id : packsFor(m)) { String t = packs.typeOf(id); if (typeFor(m).equals(t == null ? "questions" : t)) ids.add(id); }
+        return ids;
+    }
+    private final Set<String> introsMade = new HashSet<>();
+    /** Makes the three possible welcome speeches in the background, so Start is instant. */
+    public void prefetchIntros() {
+        if (!on("voiceEnabled")) return;
+        for (String m : new String[]{"quiz", "music", "pictures", "logos"}) {
+            int pool = packs.getQuestions(idsFor(m)).size();
+            if (pool == 0) continue;
+            String text = introText(m, Math.max(1, Math.min(Js.intOr(s(countKeyFor(m)), 20), pool)));
+            if (introsMade.add(text + "|" + str("voice") + "|" + str("voiceRate"))) tts.prefetch(text, str("voice"), str("voiceRate"));
+        }
+    }
+
+    // mode: "quiz" (the question packs), "music" ("Name that tune" with the music packs) or "pictures" ("Who is this?").
+    private JSONObject startGame(String wantMode) {
+        if (!"music".equals(wantMode) && !"pictures".equals(wantMode) && !"logos".equals(wantMode)) wantMode = "quiz";
+        boolean music = "music".equals(wantMode), pics = "pictures".equals(wantMode) || "logos".equals(wantMode);
+        List<Packs.Ref> pool = packs.getQuestions(idsFor(wantMode), on("musicShowArtist"));
+        if (pool.isEmpty()) return Js.o("error", music ? "Tick at least one music pack in Settings → Music quiz first." : pics ? ("logos".equals(wantMode) ? "Pick at least one logo category first." : "Pick at least one picture category first.") : "Pick at least one question pack first.");
         shuffle(pool);
         Set<String> seen = new HashSet<>();
         List<Packs.Ref> unique = new ArrayList<>();
         for (Packs.Ref r : pool) {
-            String k = (r.q.song != null ? r.q.song.artist + "|" + r.q.song.title : r.q.question).toLowerCase(Locale.ROOT);
+            String k = (r.q.song != null ? r.q.song.artist + "|" + r.q.song.title : r.q.picture != null ? "pic|" + r.q.picture.name : r.q.question).toLowerCase(Locale.ROOT);
             if (r.q.song != null && songs.missing(r.q.song)) continue; // skip songs we know have no clip
+            if (r.q.picture != null && r.q.picture.domain.isEmpty() && pictures.missing(r.q.picture)) continue; // and pictures whose page has no free photo (any more)
             if (seen.add(k)) unique.add(r);
         }
-        if (unique.isEmpty()) return Js.o("error", "None of those songs has a clip. Check the internet connection.");
+        if (unique.isEmpty()) return Js.o("error", pics ? "None of those has a photo. Check the internet connection." : "None of those songs has a clip. Check the internet connection.");
         List<Packs.Ref> ordered = new ArrayList<>();
         for (Packs.Ref r : unique) if (!usedIds.contains(r.id)) ordered.add(r);
         for (Packs.Ref r : unique) if (usedIds.contains(r.id)) ordered.add(r);
-        int count = Math.max(1, Math.min(Js.intOr(s(music ? "musicQuestionCount" : "questionCount"), 20), unique.size()));
+        int count = Math.max(1, Math.min(Js.intOr(s(countKeyFor(wantMode)), 20), unique.size()));
         questions = new ArrayList<>();
         for (Packs.Ref r : ordered.subList(0, count)) questions.add(toGQ(r));
         spares = new ArrayList<>();
-        if (music) for (Packs.Ref r : ordered.subList(count, ordered.size())) spares.add(toGQ(r));
+        if (music || pics) for (Packs.Ref r : ordered.subList(count, ordered.size())) spares.add(toGQ(r));
         // Look this game's clips up first, in playing order (ahead of any background look-ups).
         for (int i = questions.size() - 1; i >= 0; i--) if (questions.get(i).song != null) songs.resolve(questions.get(i).song, true);
-        mode = music ? "music" : "quiz";
+        for (GQ g : questions) if (g.picture != null && g.picture.domain.isEmpty()) pictures.resolve(g.picture, true);
+        mode = wantMode;
         for (Player p : players.values()) { p.score = 0; p.streak = 0; p.correctCount = 0; p.answer = null; p.lastGain = 0; p.lastCorrect = null; }
         qIndex = -1;
         paused = false;
         speechDone = new HashSet<>();
         phase = "intro";
-        List<String> ns = names(connectedPlayers());
-        String who = ns.isEmpty() ? "" : " Tonight's contestants are " + nameList(ns) + ".";
-        String how = "simple".equals(str("scoring")) ? ", and you score one point for every right answer" : ", and the faster you answer, the more points you score";
-        setSpeech("intro", music
-                ? "Welcome everyone, to the music quiz! Name that tune!" + who + " There are " + questions.size() + " songs. You'll hear " + Js.intOr(s("clipSeconds"), 5) + " seconds of each one, then pick the song on your phone" + how + ". Good luck! Here comes the first song."
-                : "Welcome everyone, to " + str("title") + "!" + who + " There are " + questions.size() + " questions. Answer on your phones" + how + ". Good luck, and Merry Christmas! Here comes the first question.");
+        setSpeech("intro", introText(mode, questions.size()));
         prefetchQuestion(0);
-        schedule(this::nextQuestion, 45000); // fallback if the TV never reports the intro finished
+        introWaiting = false;
+        deadline = now() + INTRO_MS; // the TV counts down to this
+        schedule(this::introOver, INTRO_MS);
         broadcast();
         return Js.o("ok", true);
     }
@@ -420,6 +486,20 @@ public final class Game {
                 return;
             }
             // No stand-in left: play it without a clip rather than stall the game.
+        }
+        if (q.picture != null && q.picture.domain.isEmpty() && pictures.known(q.picture) == null) {
+            if (q.clipWaitUntil == 0) { q.clipWaitUntil = now() + 15000; pictures.resolve(q.picture, true); }
+            boolean failed = pictures.missing(q.picture) || now() > q.clipWaitUntil;
+            if (!failed) { schedule(this::openAnswers, 400); return; } // still looking it up
+            // No photo after all: swap in another one and ask that instead (the question number stays the same).
+            if (!spares.isEmpty()) {
+                GQ spare = spares.remove(0);
+                if (spare.picture != null) pictures.resolve(spare.picture, true);
+                questions.set(qIndex, spare);
+                qIndex--;
+                nextQuestion();
+                return;
+            }
         }
         phase = "answering";
         openAt = now();
@@ -473,7 +553,7 @@ public final class Game {
         phase = "reveal";
 
         // Music: name the song and artist, and keep it short so the song can be heard playing on.
-        StringBuilder text = new StringBuilder(q.song != null ? "It's " + q.song.title + ", by " + q.song.artist + "!" : "The answer is " + LETTERS.charAt(q.answer) + ": " + q.options.get(q.answer) + ".");
+        StringBuilder text = new StringBuilder(q.song != null ? "It's " + q.song.title + ", by " + q.song.artist + "!" : q.picture != null ? "It's " + q.picture.name + "!" : "The answer is " + LETTERS.charAt(q.answer) + ": " + q.options.get(q.answer) + ".");
         if (on("banter")) {
             int total = right.size() + wrong.size();
             if (total > 1 && right.size() == total) text.append(" Everyone got that one, well done!");
@@ -503,7 +583,7 @@ public final class Game {
         clearTimer();
         phase = "scores";
         List<Player> list = sortedPlayers();
-        StringBuilder text = new StringBuilder("Let's take a look at the scores after " + (qIndex + 1) + ("music".equals(mode) ? " songs." : " questions."));
+        StringBuilder text = new StringBuilder("Let's take a look at the scores after " + (qIndex + 1) + ("music".equals(mode) ? " songs." : "pictures".equals(mode) ? " pictures." : "logos".equals(mode) ? " logos." : " questions."));
         if (!list.isEmpty() && list.get(0).score > 0) {
             List<Player> leaders = new ArrayList<>();
             for (Player p : list) if (p.score == list.get(0).score) leaders.add(p);
@@ -575,7 +655,7 @@ public final class Game {
         if (!paused) return;
         long shift = now() - pausedAt;
         paused = false;
-        if ("answering".equals(phase)) { deadline += shift; openAt += shift; }
+        if ("answering".equals(phase) || "intro".equals(phase)) { deadline += shift; openAt += shift; }
         if ("answering".equals(phase) || "reading".equals(phase)) shownAt += shift;
         if (timerFn != null) schedule(timerFn, pausedRemaining);
         broadcast();
@@ -585,7 +665,7 @@ public final class Game {
     private void speechFinished(String key) {
         if (speech == null || key == null || !key.equals(speech.optString("key")) || speechDone.contains(key)) return;
         speechDone.add(key);
-        if (key.equals("intro") && "intro".equals(phase)) schedule(this::nextQuestion, 1200);
+        if (key.equals("intro") && "intro".equals(phase)) { if (introWaiting) schedule(this::nextQuestion, 300); }
         else if (key.equals("q" + qIndex) && "reading".equals(phase)) schedule(this::openAnswers, 400);
         else if (key.equals("r" + qIndex) && "reveal".equals(phase) && on("autoAdvance")) schedule(this::afterReveal, currentQ() != null && currentQ().song != null ? 9000 : 3500); // let the song play on a while
         else if (key.equals("s" + qIndex) && "scores".equals(phase) && on("autoAdvance")) schedule(this::nextQuestion, 3500);
@@ -620,7 +700,36 @@ public final class Game {
             if ("reveal".equals(phase)) { Js.put(m, "title", q.song.title); Js.put(m, "artist", q.song.artist); Js.put(m, "year", q.song.year > 0 ? (Object) q.song.year : null); Js.put(m, "art", songs.art(q.song)); }
             Js.put(v, "music", m);
         }
+        if (q.picture != null && !q.picture.domain.isEmpty()) {
+            JSONObject lv = Js.o("url", logoUrl(q.picture.domain), "logo", true);
+            if (q.picture.crop != null) Js.put(lv, "crop", q.picture.crop);
+            if ("reveal".equals(phase)) { Js.put(lv, "name", q.picture.name); Js.put(lv, "credit", "Logo via Brandfetch"); }
+            Js.put(v, "picture", lv);
+        } else if (q.picture != null) {
+            // The photo, and once the answer is shown: who it is, a line about them from Wikipedia, and the photo's credit.
+            JSONObject hit = pictures.known(q.picture);
+            JSONObject pv = Js.o("url", hit == null ? null : hit.optString("url"), "looking", hit == null && !pictures.missing(q.picture));
+            if ("reveal".equals(phase)) {
+                Js.put(pv, "name", q.picture.name);
+                Js.put(pv, "desc", hit == null ? "" : hit.optString("desc"));
+                Js.put(pv, "credit", hit == null ? "" : hit.optString("credit"));
+                Js.put(pv, "page", hit == null ? "" : hit.optString("page"));
+            }
+            Js.put(v, "picture", pv);
+        }
         return v;
+    }
+
+    private JSONArray upcomingPictures() {
+        JSONArray out = new JSONArray();
+        if (!"pictures".equals(mode) && !"logos".equals(mode)) return out;
+        for (int i = qIndex + 1; i < Math.min(questions.size(), qIndex + 3); i++) {
+            GQ g = questions.get(i);
+            if (g.picture != null && !g.picture.domain.isEmpty()) { out.put(logoUrl(g.picture.domain)); continue; }
+            JSONObject h = g.picture == null ? null : pictures.known(g.picture);
+            if (h != null) out.put(h.optString("url"));
+        }
+        return out;
     }
 
     private JSONArray upcomingClips() {
@@ -634,6 +743,13 @@ public final class Game {
         return out;
     }
 
+    // The Wi-Fi network's name, checked at most every 15 seconds.
+    private String wifiCache = ""; private long wifiAt;
+    private String wifiName() {
+        if (now() - wifiAt > 15000) { wifiAt = now(); try { wifiCache = env.wifiName(); } catch (Throwable t) { wifiCache = ""; } }
+        return wifiCache;
+    }
+
     private JSONObject hostView() {
         String url = joinUrl();
         boolean rev = "reveal".equals(phase);
@@ -643,7 +759,7 @@ public final class Game {
         for (Player p : sorted) ps.put(publicPlayer(p, rev, sorted));
         return Js.o(
             "phase", phase, "paused", paused, "serverNow", now(),
-            "settings", settings, "joinUrl", url, "qr", qrFor(url),
+            "settings", settings, "joinUrl", url, "qr", qrFor(url), "wifi", wifiName(),
             "players", ps,
             "question", questionView(),
             "correct", rev && q != null ? (Object) q.answer : null,
@@ -654,9 +770,11 @@ public final class Game {
             "total", questions.size(), "mode", mode,
             // The next two songs' clips, so the TV can download them ahead and play without a pause.
             "upcomingClips", upcomingClips(),
+            "upcomingPictures", upcomingPictures(),
             "usedCount", usedIds.size(),
             "packs", packs.summaries(),
-            "songClips", songs.progress(packs.songsOf(packs.musicPackIds())));
+            "songClips", songs.progress(packs.songsOf(packs.musicPackIds())),
+            "picturesReady", pictures.progress(packs.itemsOf(packs.picturePackIds())));
     }
 
     private JSONObject playerView(Player p, List<Player> sorted) {
@@ -832,7 +950,7 @@ public final class Game {
         // --- host controls
         if (!conn.host) return;
         switch (event) {
-            case "host:start": reply(ack, startGame("music".equals(Js.str(d.opt("mode"))) ? "music" : "quiz")); break;
+            case "host:start": reply(ack, startGame(Js.str(d.opt("mode")))); break;
             case "host:next": hostNext(); break;
             case "host:pause": if (paused) resume(); else pause(); break;
             case "host:end": backToLobby(); break;
@@ -861,6 +979,8 @@ public final class Game {
                     Js.put(settings, k, d.opt(k));
                 }
                 if (d.has("musicPacks")) prepareSelectedSongs();
+                if (d.has("picturePacks")) prepareSelectedPictures();
+                prefetchIntros();
                 saveSettings();
                 broadcast();
                 break;
@@ -879,7 +999,7 @@ public final class Game {
     private static String pts(int n) { return n == 1 ? "1 point" : n + " points"; }
 
     /** Settings the phone admin page can't change while a game is running (the look and music are fine). */
-    private static final java.util.List<String> LOCKED_IN_GAME = java.util.Arrays.asList("selectedPacks", "questionCount", "lanHost", "adminPassword", "musicPacks", "musicQuestionCount");
+    private static final java.util.List<String> LOCKED_IN_GAME = java.util.Arrays.asList("selectedPacks", "questionCount", "lanHost", "adminPassword", "musicPacks", "musicQuestionCount", "picturePacks", "pictureQuestionCount", "logoPacks", "logoQuestionCount");
     private boolean adminLocked(Conn conn) { return conn.admin && !"lobby".equals(phase); }
 
     private static void reply(Conn.Ack ack, Object payload) {
@@ -915,6 +1035,12 @@ public final class Game {
         List<String> ms = musicPacks();
         ms.remove(id);
         Js.put(settings, "musicPacks", Js.arr(ms));
+        List<String> pp = picturePacks();
+        pp.remove(id);
+        Js.put(settings, "picturePacks", Js.arr(pp));
+        List<String> lp = logoPacks();
+        lp.remove(id);
+        Js.put(settings, "logoPacks", Js.arr(lp));
         saveSettings();
         broadcast();
     }

@@ -1,0 +1,558 @@
+{
+ "name": "Shops & Supermarkets",
+ "emoji": "🛒",
+ "type": "logos",
+ "question": "Whose logo is this?",
+ "description": "Supermarkets and high-street shops.",
+ "author": "Christmas Quiz",
+ "items": [
+  {
+   "name": "Tesco",
+   "domain": "tesco.com",
+   "crop": [
+    0.308,
+    0.366,
+    0.318,
+    0.245
+   ]
+  },
+  {
+   "name": "Sainsbury's",
+   "domain": "sainsburys.co.uk"
+  },
+  {
+   "name": "Asda",
+   "domain": "asda.com",
+   "crop": [
+    0.358,
+    0.372,
+    0.313,
+    0.241
+   ]
+  },
+  {
+   "name": "Morrisons",
+   "domain": "morrisons.com",
+   "crop": [
+    0.359,
+    0.359,
+    0.346,
+    0.267
+   ]
+  },
+  {
+   "name": "Lidl",
+   "domain": "lidl.co.uk",
+   "crop": [
+    0.48,
+    0.43,
+    0.48,
+    0.369
+   ]
+  },
+  {
+   "name": "Aldi",
+   "domain": "aldi.co.uk",
+   "crop": [
+    0.285,
+    0.05,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "Waitrose",
+   "domain": "waitrose.com",
+   "crop": [
+    0.442,
+    0.33,
+    0.352,
+    0.271
+   ]
+  },
+  {
+   "name": "Co-op",
+   "domain": "coop.co.uk",
+   "crop": [
+    0.399,
+    0.543,
+    0.352,
+    0.271
+   ]
+  },
+  {
+   "name": "Iceland",
+   "domain": "iceland.co.uk",
+   "crop": [
+    0.333,
+    0.348,
+    0.317,
+    0.244
+   ]
+  },
+  {
+   "name": "Ocado",
+   "domain": "ocado.com"
+  },
+  {
+   "name": "Marks & Spencer",
+   "domain": "marksandspencer.com",
+   "crop": [
+    0.343,
+    0.408,
+    0.277,
+    0.213
+   ]
+  },
+  {
+   "name": "Boots",
+   "domain": "boots.com",
+   "crop": [
+    0.31,
+    0.378,
+    0.391,
+    0.301
+   ]
+  },
+  {
+   "name": "Superdrug",
+   "domain": "superdrug.com"
+  },
+  {
+   "name": "Argos",
+   "domain": "argos.co.uk",
+   "crop": [
+    0.247,
+    0.34,
+    0.369,
+    0.284
+   ]
+  },
+  {
+   "name": "IKEA",
+   "domain": "ikea.com",
+   "crop": [
+    0.338,
+    0.32,
+    0.408,
+    0.314
+   ]
+  },
+  {
+   "name": "B&Q",
+   "domain": "diy.com",
+   "crop": [
+    0.199,
+    0.381,
+    0.361,
+    0.278
+   ]
+  },
+  {
+   "name": "Wickes",
+   "domain": "wickes.co.uk",
+   "crop": [
+    0.454,
+    0.335,
+    0.358,
+    0.275
+   ]
+  },
+  {
+   "name": "Screwfix",
+   "domain": "screwfix.com"
+  },
+  {
+   "name": "Homebase",
+   "domain": "homebase.co.uk",
+   "crop": [
+    0.45,
+    0.331,
+    0.373,
+    0.287
+   ]
+  },
+  {
+   "name": "Currys",
+   "domain": "currys.co.uk",
+   "crop": [
+    0.385,
+    0.275,
+    0.26,
+    0.2
+   ]
+  },
+  {
+   "name": "John Lewis",
+   "domain": "johnlewis.com",
+   "crop": [
+    0.42,
+    0.175,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "Debenhams",
+   "domain": "debenhams.com",
+   "crop": [
+    0.307,
+    0.34,
+    0.343,
+    0.264
+   ]
+  },
+  {
+   "name": "House of Fraser",
+   "domain": "houseoffraser.co.uk",
+   "crop": [
+    0.416,
+    0.337,
+    0.345,
+    0.266
+   ]
+  },
+  {
+   "name": "Selfridges",
+   "domain": "selfridges.com"
+  },
+  {
+   "name": "Harrods",
+   "domain": "harrods.com"
+  },
+  {
+   "name": "Harvey Nichols",
+   "domain": "harveynichols.com",
+   "crop": [
+    0.429,
+    0.393,
+    0.218,
+    0.168
+   ]
+  },
+  {
+   "name": "Liberty",
+   "domain": "libertylondon.com",
+   "crop": [
+    0.296,
+    0.348,
+    0.319,
+    0.245
+   ]
+  },
+  {
+   "name": "Fortnum & Mason",
+   "domain": "fortnumandmason.com",
+   "crop": [
+    0.335,
+    0.298,
+    0.45,
+    0.346
+   ]
+  },
+  {
+   "name": "Next",
+   "domain": "next.co.uk",
+   "crop": [
+    0.349,
+    0.351,
+    0.36,
+    0.277
+   ]
+  },
+  {
+   "name": "Primark",
+   "domain": "primark.com",
+   "crop": [
+    0.4,
+    0.344,
+    0.338,
+    0.26
+   ]
+  },
+  {
+   "name": "H&M",
+   "domain": "hm.com",
+   "crop": [
+    0.508,
+    0.443,
+    0.193,
+    0.149
+   ]
+  },
+  {
+   "name": "Zara",
+   "domain": "zara.com",
+   "crop": [
+    0.245,
+    0.357,
+    0.325,
+    0.25
+   ]
+  },
+  {
+   "name": "Uniqlo",
+   "domain": "uniqlo.com",
+   "crop": [
+    0.262,
+    0.227,
+    0.36,
+    0.277
+   ]
+  },
+  {
+   "name": "TK Maxx",
+   "domain": "tkmaxx.com",
+   "crop": [
+    0.495,
+    0.301,
+    0.39,
+    0.3
+   ]
+  },
+  {
+   "name": "New Look",
+   "domain": "newlook.com",
+   "crop": [
+    0.543,
+    0.299,
+    0.407,
+    0.313
+   ]
+  },
+  {
+   "name": "River Island",
+   "domain": "riverisland.com",
+   "crop": [
+    0.474,
+    0.527,
+    0.292,
+    0.225
+   ]
+  },
+  {
+   "name": "Topshop",
+   "domain": "topshop.com",
+   "crop": [
+    0.207,
+    0.344,
+    0.365,
+    0.28
+   ]
+  },
+  {
+   "name": "ASOS",
+   "domain": "asos.com"
+  },
+  {
+   "name": "Boohoo",
+   "domain": "boohoo.com",
+   "crop": [
+    0.377,
+    0.426,
+    0.515,
+    0.396
+   ]
+  },
+  {
+   "name": "Shein",
+   "domain": "shein.com",
+   "crop": [
+    0.237,
+    0.27,
+    0.43,
+    0.331
+   ]
+  },
+  {
+   "name": "Matalan",
+   "domain": "matalan.co.uk"
+  },
+  {
+   "name": "Peacocks",
+   "domain": "peacocks.co.uk",
+   "crop": [
+    0.375,
+    0.363,
+    0.279,
+    0.215
+   ]
+  },
+  {
+   "name": "Sports Direct",
+   "domain": "sportsdirect.com"
+  },
+  {
+   "name": "JD Sports",
+   "domain": "jdsports.co.uk",
+   "crop": [
+    0.139,
+    0.055,
+    0.516,
+    0.397
+   ]
+  },
+  {
+   "name": "Foot Locker",
+   "domain": "footlocker.co.uk",
+   "crop": [
+    0.4,
+    0.361,
+    0.281,
+    0.216
+   ]
+  },
+  {
+   "name": "Decathlon",
+   "domain": "decathlon.co.uk",
+   "crop": [
+    0.366,
+    0.336,
+    0.365,
+    0.28
+   ]
+  },
+  {
+   "name": "WHSmith",
+   "domain": "whsmith.co.uk",
+   "crop": [
+    0.384,
+    0.34,
+    0.349,
+    0.268
+   ]
+  },
+  {
+   "name": "The Entertainer",
+   "domain": "thetoyshop.com"
+  },
+  {
+   "name": "Hamleys",
+   "domain": "hamleys.com",
+   "crop": [
+    0.324,
+    0.395,
+    0.26,
+    0.2
+   ]
+  },
+  {
+   "name": "Smyths Toys",
+   "domain": "smythstoys.com",
+   "crop": [
+    0.219,
+    0.352,
+    0.387,
+    0.298
+   ]
+  },
+  {
+   "name": "Game",
+   "domain": "game.co.uk",
+   "crop": [
+    0.508,
+    0.351,
+    0.345,
+    0.266
+   ]
+  },
+  {
+   "name": "HMV",
+   "domain": "hmv.com",
+   "crop": [
+    0.12,
+    0.425,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "PC World",
+   "domain": "pcworld.com"
+  },
+  {
+   "name": "Wilko",
+   "domain": "wilko.com",
+   "crop": [
+    0.41,
+    0.38,
+    0.365,
+    0.28
+   ]
+  },
+  {
+   "name": "Poundland",
+   "domain": "poundland.co.uk",
+   "crop": [
+    0.527,
+    0.322,
+    0.385,
+    0.296
+   ]
+  },
+  {
+   "name": "B&M",
+   "domain": "bmstores.co.uk",
+   "crop": [
+    0.446,
+    0.51,
+    0.218,
+    0.168
+   ]
+  },
+  {
+   "name": "Home Bargains",
+   "domain": "homebargains.co.uk",
+   "crop": [
+    0.172,
+    0.323,
+    0.39,
+    0.3
+   ]
+  },
+  {
+   "name": "The Range",
+   "domain": "therange.co.uk"
+  },
+  {
+   "name": "Dunelm",
+   "domain": "dunelm.com",
+   "crop": [
+    0.328,
+    0.423,
+    0.385,
+    0.296
+   ]
+  },
+  {
+   "name": "DFS",
+   "domain": "dfs.co.uk",
+   "crop": [
+    0.427,
+    0.492,
+    0.295,
+    0.227
+   ]
+  },
+  {
+   "name": "SCS",
+   "domain": "scs.co.uk",
+   "crop": [
+    0.533,
+    0.401,
+    0.334,
+    0.257
+   ]
+  },
+  {
+   "name": "Habitat",
+   "domain": "habitat.co.uk",
+   "crop": [
+    0.277,
+    0.359,
+    0.367,
+    0.282
+   ]
+  }
+ ]
+}

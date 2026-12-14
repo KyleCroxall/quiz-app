@@ -1,0 +1,588 @@
+{
+ "name": "Famous Brands",
+ "emoji": "🌍",
+ "type": "logos",
+ "question": "Whose logo is this?",
+ "description": "Household names from the kitchen cupboard to the bathroom.",
+ "author": "Christmas Quiz",
+ "items": [
+  {
+   "name": "Duracell",
+   "domain": "duracell.com",
+   "crop": [
+    0.336,
+    0.253,
+    0.387,
+    0.298
+   ]
+  },
+  {
+   "name": "Philips",
+   "domain": "philips.co.uk",
+   "crop": [
+    0.287,
+    0.05,
+    0.518,
+    0.399
+   ]
+  },
+  {
+   "name": "Canon",
+   "domain": "canon.co.uk",
+   "crop": [
+    0.468,
+    0.318,
+    0.362,
+    0.279
+   ]
+  },
+  {
+   "name": "Sony",
+   "domain": "sony.co.uk",
+   "crop": [
+    0.358,
+    0.352,
+    0.308,
+    0.237
+   ]
+  },
+  {
+   "name": "Panasonic",
+   "domain": "panasonic.com",
+   "crop": [
+    0.507,
+    0.295,
+    0.387,
+    0.298
+   ]
+  },
+  {
+   "name": "Dyson",
+   "domain": "dyson.co.uk",
+   "crop": [
+    0.209,
+    0.379,
+    0.363,
+    0.28
+   ]
+  },
+  {
+   "name": "3M",
+   "domain": "3m.com",
+   "crop": [
+    0.328,
+    0.388,
+    0.346,
+    0.266
+   ]
+  },
+  {
+   "name": "Unilever",
+   "domain": "unilever.com",
+   "crop": [
+    0.346,
+    0.381,
+    0.305,
+    0.235
+   ]
+  },
+  {
+   "name": "Procter & Gamble",
+   "domain": "pg.com",
+   "crop": [
+    0.27,
+    0.55,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "Nikon",
+   "domain": "nikon.com",
+   "crop": [
+    0.13,
+    0.533,
+    0.504,
+    0.388
+   ]
+  },
+  {
+   "name": "Casio",
+   "domain": "casio.com",
+   "crop": [
+    0.329,
+    0.326,
+    0.342,
+    0.263
+   ]
+  },
+  {
+   "name": "Epson",
+   "domain": "epson.co.uk",
+   "crop": [
+    0.408,
+    0.303,
+    0.413,
+    0.318
+   ]
+  },
+  {
+   "name": "Brother",
+   "domain": "brother.co.uk",
+   "crop": [
+    0.229,
+    0.31,
+    0.366,
+    0.281
+   ]
+  },
+  {
+   "name": "Kodak",
+   "domain": "kodak.com"
+  },
+  {
+   "name": "Fujifilm",
+   "domain": "fujifilm.com",
+   "crop": [
+    0.377,
+    0.237,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "LG",
+   "domain": "lg.com",
+   "crop": [
+    0.205,
+    0.359,
+    0.367,
+    0.282
+   ]
+  },
+  {
+   "name": "Toshiba",
+   "domain": "toshiba.com",
+   "crop": [
+    0.384,
+    0.336,
+    0.349,
+    0.268
+   ]
+  },
+  {
+   "name": "Sharp",
+   "domain": "sharp.co.uk",
+   "crop": [
+    0.439,
+    0.322,
+    0.391,
+    0.301
+   ]
+  },
+  {
+   "name": "Hitachi",
+   "domain": "hitachi.com",
+   "crop": [
+    0.209,
+    0.328,
+    0.362,
+    0.279
+   ]
+  },
+  {
+   "name": "Bosch",
+   "domain": "bosch.com"
+  },
+  {
+   "name": "Siemens",
+   "domain": "siemens.com",
+   "crop": [
+    0.277,
+    0.323,
+    0.369,
+    0.284
+   ]
+  },
+  {
+   "name": "Hoover",
+   "domain": "hoover.co.uk"
+  },
+  {
+   "name": "Vax",
+   "domain": "vax.co.uk",
+   "crop": [
+    0.328,
+    0.391,
+    0.284,
+    0.218
+   ]
+  },
+  {
+   "name": "Russell Hobbs",
+   "domain": "russellhobbs.com",
+   "crop": [
+    0.169,
+    0.311,
+    0.391,
+    0.301
+   ]
+  },
+  {
+   "name": "Morphy Richards",
+   "domain": "morphyrichards.co.uk",
+   "crop": [
+    0.245,
+    0.293,
+    0.425,
+    0.327
+   ]
+  },
+  {
+   "name": "Tefal",
+   "domain": "tefal.co.uk",
+   "crop": [
+    0.193,
+    0.321,
+    0.359,
+    0.276
+   ]
+  },
+  {
+   "name": "Breville",
+   "domain": "breville.co.uk",
+   "crop": [
+    0.528,
+    0.258,
+    0.438,
+    0.337
+   ]
+  },
+  {
+   "name": "Sensodyne",
+   "domain": "sensodyne.co.uk",
+   "crop": [
+    0.194,
+    0.483,
+    0.351,
+    0.27
+   ]
+  },
+  {
+   "name": "Listerine",
+   "domain": "listerine.co.uk",
+   "crop": [
+    0.497,
+    0.289,
+    0.404,
+    0.311
+   ]
+  },
+  {
+   "name": "Pantene",
+   "domain": "pantene.co.uk",
+   "crop": [
+    0.509,
+    0.338,
+    0.343,
+    0.264
+   ]
+  },
+  {
+   "name": "Head & Shoulders",
+   "domain": "headandshoulders.co.uk",
+   "crop": [
+    0.426,
+    0.42,
+    0.359,
+    0.276
+   ]
+  },
+  {
+   "name": "TRESemmé",
+   "domain": "tresemme.com",
+   "crop": [
+    0.21,
+    0.287,
+    0.403,
+    0.31
+   ]
+  },
+  {
+   "name": "Simple",
+   "domain": "simple.co.uk",
+   "crop": [
+    0.479,
+    0.331,
+    0.32,
+    0.246
+   ]
+  },
+  {
+   "name": "Radox",
+   "domain": "radox.co.uk",
+   "crop": [
+    0.288,
+    0.306,
+    0.514,
+    0.395
+   ]
+  },
+  {
+   "name": "Imperial Leather",
+   "domain": "imperialleather.co.uk",
+   "crop": [
+    0.31,
+    0.456,
+    0.311,
+    0.239
+   ]
+  },
+  {
+   "name": "Palmolive",
+   "domain": "palmolive.co.uk",
+   "crop": [
+    0.403,
+    0.358,
+    0.338,
+    0.26
+   ]
+  },
+  {
+   "name": "Johnson's Baby",
+   "domain": "johnsonsbaby.co.uk"
+  },
+  {
+   "name": "Pampers",
+   "domain": "pampers.co.uk"
+  },
+  {
+   "name": "Huggies",
+   "domain": "huggies.co.uk",
+   "crop": [
+    0.217,
+    0.311,
+    0.362,
+    0.279
+   ]
+  },
+  {
+   "name": "Tampax",
+   "domain": "tampax.co.uk",
+   "crop": [
+    0.529,
+    0.362,
+    0.426,
+    0.328
+   ]
+  },
+  {
+   "name": "Durex",
+   "domain": "durex.co.uk",
+   "crop": [
+    0.48,
+    0.425,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "Vicks",
+   "domain": "vicks.co.uk",
+   "crop": [
+    0.354,
+    0.53,
+    0.309,
+    0.238
+   ]
+  },
+  {
+   "name": "Nurofen",
+   "domain": "nurofen.co.uk",
+   "crop": [
+    0.543,
+    0.321,
+    0.391,
+    0.301
+   ]
+  },
+  {
+   "name": "Calpol",
+   "domain": "calpol.co.uk",
+   "crop": [
+    0.285,
+    0.113,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "Persil",
+   "domain": "persil.com"
+  },
+  {
+   "name": "Ariel",
+   "domain": "ariel.co.uk",
+   "crop": [
+    0.318,
+    0.204,
+    0.382,
+    0.294
+   ]
+  },
+  {
+   "name": "Lenor",
+   "domain": "lenor.co.uk",
+   "crop": [
+    0.23,
+    0.479,
+    0.343,
+    0.264
+   ]
+  },
+  {
+   "name": "Surf",
+   "domain": "surf.co.uk",
+   "crop": [
+    0.487,
+    0.47,
+    0.215,
+    0.165
+   ]
+  },
+  {
+   "name": "Domestos",
+   "domain": "domestos.co.uk",
+   "crop": [
+    0.3,
+    0.175,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "Cif",
+   "domain": "cif.co.uk"
+  },
+  {
+   "name": "Dettol",
+   "domain": "dettol.co.uk",
+   "crop": [
+    0.315,
+    0.512,
+    0.446,
+    0.343
+   ]
+  },
+  {
+   "name": "Zoflora",
+   "domain": "zoflora.co.uk",
+   "crop": [
+    0.48,
+    0.337,
+    0.423,
+    0.325
+   ]
+  },
+  {
+   "name": "Finish",
+   "domain": "finish.co.uk",
+   "crop": [
+    0.377,
+    0.449,
+    0.328,
+    0.253
+   ]
+  },
+  {
+   "name": "Air Wick",
+   "domain": "airwick.co.uk",
+   "crop": [
+    0.42,
+    0.113,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "Duck",
+   "domain": "duck.co.uk",
+   "crop": [
+    0.23,
+    0.548,
+    0.43,
+    0.331
+   ]
+  },
+  {
+   "name": "Swiffer",
+   "domain": "swiffer.com",
+   "crop": [
+    0.456,
+    0.33,
+    0.325,
+    0.25
+   ]
+  },
+  {
+   "name": "Marigold",
+   "domain": "marigold.co.uk",
+   "crop": [
+    0.188,
+    0.341,
+    0.426,
+    0.328
+   ]
+  },
+  {
+   "name": "Post-it",
+   "domain": "post-it.com",
+   "crop": [
+    0.49,
+    0.353,
+    0.31,
+    0.239
+   ]
+  },
+  {
+   "name": "Bic",
+   "domain": "bic.com",
+   "crop": [
+    0.359,
+    0.311,
+    0.442,
+    0.34
+   ]
+  },
+  {
+   "name": "Stabilo",
+   "domain": "stabilo.com",
+   "crop": [
+    0.417,
+    0.296,
+    0.415,
+    0.319
+   ]
+  },
+  {
+   "name": "Uni-ball",
+   "domain": "uniball.com",
+   "crop": [
+    0.24,
+    0.05,
+    0.52,
+    0.4
+   ]
+  },
+  {
+   "name": "Zippo",
+   "domain": "zippo.com",
+   "crop": [
+    0.238,
+    0.3,
+    0.415,
+    0.319
+   ]
+  }
+ ]
+}

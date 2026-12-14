@@ -1,0 +1,364 @@
+{
+ "name": "Tech & Apps",
+ "emoji": "📱",
+ "type": "logos",
+ "question": "Whose logo is this?",
+ "description": "Phones, apps, games and websites.",
+ "author": "Christmas Quiz",
+ "items": [
+  {
+   "name": "Apple",
+   "domain": "apple.com"
+  },
+  {
+   "name": "Google",
+   "domain": "google.com"
+  },
+  {
+   "name": "Microsoft",
+   "domain": "microsoft.com"
+  },
+  {
+   "name": "Samsung",
+   "domain": "samsung.com",
+   "crop": [
+    0.313,
+    0.331,
+    0.359,
+    0.276
+   ]
+  },
+  {
+   "name": "Facebook",
+   "domain": "facebook.com"
+  },
+  {
+   "name": "Instagram",
+   "domain": "instagram.com"
+  },
+  {
+   "name": "WhatsApp",
+   "domain": "whatsapp.com"
+  },
+  {
+   "name": "TikTok",
+   "domain": "tiktok.com"
+  },
+  {
+   "name": "Snapchat",
+   "domain": "snapchat.com"
+  },
+  {
+   "name": "X",
+   "domain": "x.com"
+  },
+  {
+   "name": "YouTube",
+   "domain": "youtube.com"
+  },
+  {
+   "name": "Spotify",
+   "domain": "spotify.com"
+  },
+  {
+   "name": "PlayStation",
+   "domain": "playstation.com"
+  },
+  {
+   "name": "Xbox",
+   "domain": "xbox.com"
+  },
+  {
+   "name": "Nintendo",
+   "domain": "nintendo.com",
+   "crop": [
+    0.207,
+    0.343,
+    0.346,
+    0.267
+   ]
+  },
+  {
+   "name": "Amazon",
+   "domain": "amazon.co.uk"
+  },
+  {
+   "name": "Pinterest",
+   "domain": "pinterest.com"
+  },
+  {
+   "name": "LinkedIn",
+   "domain": "linkedin.com"
+  },
+  {
+   "name": "Reddit",
+   "domain": "reddit.com"
+  },
+  {
+   "name": "Twitch",
+   "domain": "twitch.tv"
+  },
+  {
+   "name": "Discord",
+   "domain": "discord.com"
+  },
+  {
+   "name": "Skype",
+   "domain": "skype.com"
+  },
+  {
+   "name": "Zoom",
+   "domain": "zoom.us",
+   "crop": [
+    0.264,
+    0.366,
+    0.279,
+    0.215
+   ]
+  },
+  {
+   "name": "Slack",
+   "domain": "slack.com"
+  },
+  {
+   "name": "Dropbox",
+   "domain": "dropbox.com"
+  },
+  {
+   "name": "Android",
+   "domain": "android.com",
+   "crop": [
+    0.357,
+    0.697,
+    0.35,
+    0.269
+   ]
+  },
+  {
+   "name": "Chrome",
+   "domain": "chrome.com"
+  },
+  {
+   "name": "Gmail",
+   "domain": "gmail.com"
+  },
+  {
+   "name": "Outlook",
+   "domain": "outlook.com"
+  },
+  {
+   "name": "Intel",
+   "domain": "intel.com",
+   "crop": [
+    0.395,
+    0.396,
+    0.338,
+    0.26
+   ]
+  },
+  {
+   "name": "AMD",
+   "domain": "amd.com"
+  },
+  {
+   "name": "Nvidia",
+   "domain": "nvidia.com",
+   "crop": [
+    0.433,
+    0.278,
+    0.272,
+    0.209
+   ]
+  },
+  {
+   "name": "Huawei",
+   "domain": "huawei.com",
+   "crop": [
+    0.398,
+    0.239,
+    0.333,
+    0.256
+   ]
+  },
+  {
+   "name": "Xiaomi",
+   "domain": "mi.com"
+  },
+  {
+   "name": "OnePlus",
+   "domain": "oneplus.com"
+  },
+  {
+   "name": "Nokia",
+   "domain": "nokia.com",
+   "crop": [
+    0.282,
+    0.285,
+    0.36,
+    0.277
+   ]
+  },
+  {
+   "name": "Motorola",
+   "domain": "motorola.com",
+   "crop": [
+    0.169,
+    0.312,
+    0.391,
+    0.301
+   ]
+  },
+  {
+   "name": "Fitbit",
+   "domain": "fitbit.com"
+  },
+  {
+   "name": "Garmin",
+   "domain": "garmin.com",
+   "crop": [
+    0.367,
+    0.34,
+    0.352,
+    0.271
+   ]
+  },
+  {
+   "name": "GoPro",
+   "domain": "gopro.com",
+   "crop": [
+    0.361,
+    0.381,
+    0.31,
+    0.239
+   ]
+  },
+  {
+   "name": "Sonos",
+   "domain": "sonos.com",
+   "crop": [
+    0.527,
+    0.315,
+    0.373,
+    0.287
+   ]
+  },
+  {
+   "name": "Bose",
+   "domain": "bose.com",
+   "crop": [
+    0.366,
+    0.335,
+    0.365,
+    0.28
+   ]
+  },
+  {
+   "name": "ChatGPT",
+   "domain": "chatgpt.com"
+  },
+  {
+   "name": "OpenAI",
+   "domain": "openai.com"
+  },
+  {
+   "name": "Airbnb",
+   "domain": "airbnb.com"
+  },
+  {
+   "name": "Uber",
+   "domain": "uber.com",
+   "crop": [
+    0.284,
+    0.364,
+    0.336,
+    0.259
+   ]
+  },
+  {
+   "name": "Tinder",
+   "domain": "tinder.com"
+  },
+  {
+   "name": "Bumble",
+   "domain": "bumble.com"
+  },
+  {
+   "name": "Shazam",
+   "domain": "shazam.com"
+  },
+  {
+   "name": "SoundCloud",
+   "domain": "soundcloud.com"
+  },
+  {
+   "name": "Deezer",
+   "domain": "deezer.com"
+  },
+  {
+   "name": "Tumblr",
+   "domain": "tumblr.com"
+  },
+  {
+   "name": "Telegram",
+   "domain": "telegram.org"
+  },
+  {
+   "name": "Signal",
+   "domain": "signal.org"
+  },
+  {
+   "name": "Wikipedia",
+   "domain": "wikipedia.org"
+  },
+  {
+   "name": "eBay",
+   "domain": "ebay.co.uk",
+   "crop": [
+    0.237,
+    0.358,
+    0.325,
+    0.25
+   ]
+  },
+  {
+   "name": "Etsy",
+   "domain": "etsy.com"
+  },
+  {
+   "name": "Duolingo",
+   "domain": "duolingo.com"
+  },
+  {
+   "name": "Minecraft",
+   "domain": "minecraft.net"
+  },
+  {
+   "name": "Roblox",
+   "domain": "roblox.com"
+  },
+  {
+   "name": "Fortnite",
+   "domain": "fortnite.com",
+   "crop": [
+    0.327,
+    0.529,
+    0.337,
+    0.259
+   ]
+  },
+  {
+   "name": "Steam",
+   "domain": "steampowered.com"
+  },
+  {
+   "name": "Epic Games",
+   "domain": "epicgames.com",
+   "crop": [
+    0.34,
+    0.337,
+    0.348,
+    0.268
+   ]
+  }
+ ]
+}
