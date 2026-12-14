@@ -114,9 +114,25 @@ window.Settings = (() => {
     });
   }
 
+  // Text boxes (quiz title, admin password) save as you type, a moment after you stop, and straight away
+  // when you leave the box or close the settings. On the Fire TV, Back closes the settings without
+  // leaving the box first, so waiting for "change" alone would lose what was typed.
+  let textTimer = null;
+  function saveText(t) {
+    clearTimeout(textTimer);
+    const k = t.dataset.k, v = t.value;
+    if (k === 'title' && !v.trim()) return; // never blank the title
+    if (state && state.settings[k] !== v) send({ [k]: v });
+  }
+
   function onInput(e) {
     const t = e.target;
-    if (e.type === 'input' && t.type !== 'range') return; // text/checkbox/select are handled on "change"
+    if (t.type === 'text' && t.dataset.k) {
+      if (e.type === 'input') { clearTimeout(textTimer); textTimer = setTimeout(() => saveText(t), 700); }
+      else saveText(t);
+      return;
+    }
+    if (e.type === 'input' && t.type !== 'range') return; // checkbox/select are handled on "change"
     if (t.dataset.k) {
       let v = t.type === 'checkbox' ? t.checked : t.value;
       if (t.dataset.num !== undefined || ['questionCount', 'timeLimit', 'scoreboardEvery'].includes(t.dataset.k)) v = Number(v);
@@ -180,7 +196,11 @@ window.Settings = (() => {
     fetch('/api/music').then((r) => r.json()).then((f) => { musicFiles = f; if (tab === 'sound') render(); }).catch(() => {});
     render();
   }
-  function close() { if (!el) return; el.remove(); el = null; onClose?.(); }
+  function close() {
+    if (!el) return;
+    el.querySelectorAll('input[type="text"][data-k]').forEach(saveText); // keep anything typed but not yet saved
+    el.remove(); el = null; onClose?.();
+  }
 
   return {
     init(fn, closed, opts = {}) { send = fn; onClose = closed; admin = !!opts.admin; },
