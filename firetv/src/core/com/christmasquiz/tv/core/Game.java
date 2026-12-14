@@ -40,6 +40,7 @@ public final class Game {
     private final Env env;
     private final Packs packs;
     private final Tts tts;
+    private final Songs songs;
     private final int port;
     private final File settingsFile, usedFile;
     private final Random rnd = new Random();
@@ -72,6 +73,10 @@ public final class Game {
             "autoAdvance", true,
             "scoring", "speed", // "speed": 500–1000 by speed + streak bonus; "simple": 1 point per right answer
             "speedBonus", true,
+            "musicPacks", Js.arr(java.util.Arrays.asList("80s-music", "90s-music")), // the music quiz (its own Start button)
+            "musicQuestionCount", 15,
+            "clipSeconds", 5,          // music quiz: how much of each song is played
+            "musicShowArtist", false,  // music quiz: show the artist next to each song title
             "answerDuringReading", false,
             "selectedPacks", Js.arr(java.util.Arrays.asList("pub-quiz-classics", "christmas-crackers")),
             "lanHost", "");
@@ -95,6 +100,8 @@ public final class Game {
         String id, pack, category, question, fact;
         List<String> options;
         int answer;
+        Packs.Song song;   // music quiz
+        long clipWaitUntil; // music quiz: give up waiting for the clip at this time
     }
 
     private final Map<String, Player> players = new LinkedHashMap<>();
@@ -118,11 +125,15 @@ public final class Game {
     private JSONObject speech; // { key, text, voice }
     private Set<String> speechDone = new HashSet<>();
     private String qrUrl = "", qrData = "";
+    private String mode = "quiz"; // quiz | music
+    private List<GQ> spares = new ArrayList<>(); // music quiz: stand-ins for songs whose clip can't be found
 
     public Game(Env env, Packs packs, Tts tts, int port) {
         this.env = env;
         this.packs = packs;
         this.tts = tts;
+        this.songs = new Songs(env);
+        songs.onFound(() -> post(() -> { if ("reading".equals(phase) || "lobby".equals(phase)) broadcast(); }));
         this.port = port;
         File data = env.dataDir();
         data.mkdirs();
@@ -164,6 +175,11 @@ public final class Game {
     private boolean on(String k) { return Js.truthy(s(k)); }
     private String str(String k) { return Js.str(s(k)); }
     private List<String> selectedPacks() { return Js.strings(settings.optJSONArray("selectedPacks")); }
+    private List<String> musicPacks() { JSONArray a = settings.optJSONArray("musicPacks"); return a == null ? new ArrayList<String>() : Js.strings(a); }
+    /** When music packs are ticked, start finding their clips in the background so they're ready by game time. */
+    public void prepareSelectedSongs() { songs.prepare(packs.songsOf(musicPacks())); songs.prepare(packs.songsOf(packs.musicPackIds())); } // ticked decades first, then the rest
+    /** "Get them all ready" in Settings → Music quiz: every music pack. */
+    public void prepareAllSongs() { songs.prepare(packs.songsOf(packs.musicPackIds())); }
 
     private void saveSettings() {
         try { Js.writeText(settingsFile, Js.pretty(settings)); } catch (Exception e) { env.log("Couldn't save settings: " + e); }
@@ -293,6 +309,7 @@ public final class Game {
     }
 
     private String questionSpeech(GQ q, int i, int total) {
+        if (q.song != null) return "Song " + (i + 1) + (i + 1 == total ? ", the final song" : "") + ". [pause] Name that tune!";
         StringBuilder s = new StringBuilder("Question " + (i + 1) + (i + 1 == total ? ", the final question" : "") + ". " + q.category + ". [pause] " + q.question);
         if (on("readOptions")) {
             List<String> opts = new ArrayList<>();
@@ -307,40 +324,59 @@ public final class Game {
     }
 
     // ---------------------------------------------------------------- transitions
-    private JSONObject startGame() {
-        List<Packs.Ref> pool = packs.getQuestions(selectedPacks());
-        if (pool.isEmpty()) return Js.o("error", "Pick at least one question pack first.");
+    // Keep True/False order and "All/None of the above" last; otherwise shuffle options.
+    private GQ toGQ(Packs.Ref r) {
+        boolean keepOrder = r.q.options.size() == 2;
+        for (String o : r.q.options) if (OF_THE_ABOVE.matcher(o).find()) keepOrder = true;
+        List<Integer> order = new ArrayList<>();
+        for (int i = 0; i < r.q.options.size(); i++) order.add(i);
+        if (!keepOrder) shuffle(order);
+        GQ g = new GQ();
+        g.id = r.id; g.pack = r.pack; g.category = r.q.category; g.question = r.q.question; g.fact = r.q.fact; g.song = r.q.song;
+        g.options = new ArrayList<>();
+        for (int i : order) g.options.add(r.q.options.get(i));
+        g.answer = order.indexOf(r.q.answer);
+        return g;
+    }
+
+    // mode: "quiz" (the question packs) or "music" ("Name that tune" with the music packs).
+    private JSONObject startGame(String wantMode) {
+        boolean music = "music".equals(wantMode);
+        List<String> ids = new ArrayList<>();
+        for (String id : music ? musicPacks() : selectedPacks()) if ("music".equals(packs.typeOf(id)) == music) ids.add(id);
+        List<Packs.Ref> pool = packs.getQuestions(ids, on("musicShowArtist"));
+        if (pool.isEmpty()) return Js.o("error", music ? "Tick at least one music pack in Settings → Music quiz first." : "Pick at least one question pack first.");
         shuffle(pool);
         Set<String> seen = new HashSet<>();
         List<Packs.Ref> unique = new ArrayList<>();
-        for (Packs.Ref r : pool) if (seen.add(r.q.question.toLowerCase(Locale.ROOT))) unique.add(r);
+        for (Packs.Ref r : pool) {
+            String k = (r.q.song != null ? r.q.song.artist + "|" + r.q.song.title : r.q.question).toLowerCase(Locale.ROOT);
+            if (r.q.song != null && songs.missing(r.q.song)) continue; // skip songs we know have no clip
+            if (seen.add(k)) unique.add(r);
+        }
+        if (unique.isEmpty()) return Js.o("error", "None of those songs has a clip. Check the internet connection.");
         List<Packs.Ref> ordered = new ArrayList<>();
         for (Packs.Ref r : unique) if (!usedIds.contains(r.id)) ordered.add(r);
         for (Packs.Ref r : unique) if (usedIds.contains(r.id)) ordered.add(r);
-        int count = Math.max(1, Math.min(Js.intOr(s("questionCount"), 20), unique.size()));
+        int count = Math.max(1, Math.min(Js.intOr(s(music ? "musicQuestionCount" : "questionCount"), 20), unique.size()));
         questions = new ArrayList<>();
-        for (Packs.Ref r : ordered.subList(0, count)) {
-            // Keep True/False order and "All/None of the above" last; otherwise shuffle options.
-            boolean keepOrder = r.q.options.size() == 2;
-            for (String o : r.q.options) if (OF_THE_ABOVE.matcher(o).find()) keepOrder = true;
-            List<Integer> order = new ArrayList<>();
-            for (int i = 0; i < r.q.options.size(); i++) order.add(i);
-            if (!keepOrder) shuffle(order);
-            GQ g = new GQ();
-            g.id = r.id; g.pack = r.pack; g.category = r.q.category; g.question = r.q.question; g.fact = r.q.fact;
-            g.options = new ArrayList<>();
-            for (int i : order) g.options.add(r.q.options.get(i));
-            g.answer = order.indexOf(r.q.answer);
-            questions.add(g);
-        }
+        for (Packs.Ref r : ordered.subList(0, count)) questions.add(toGQ(r));
+        spares = new ArrayList<>();
+        if (music) for (Packs.Ref r : ordered.subList(count, ordered.size())) spares.add(toGQ(r));
+        // Look this game's clips up first, in playing order (ahead of any background look-ups).
+        for (int i = questions.size() - 1; i >= 0; i--) if (questions.get(i).song != null) songs.resolve(questions.get(i).song, true);
+        mode = music ? "music" : "quiz";
         for (Player p : players.values()) { p.score = 0; p.streak = 0; p.correctCount = 0; p.answer = null; p.lastGain = 0; p.lastCorrect = null; }
         qIndex = -1;
         paused = false;
         speechDone = new HashSet<>();
         phase = "intro";
         List<String> ns = names(connectedPlayers());
-        setSpeech("intro", "Welcome everyone, to " + str("title") + "! " + (ns.isEmpty() ? "" : "Tonight's contestants are " + nameList(ns) + ".")
-                + " There are " + questions.size() + " questions. Answer on your phones" + ("simple".equals(str("scoring")) ? ", and you score one point for every right answer" : ", and the faster you answer, the more points you score") + ". Good luck, and Merry Christmas! Here comes the first question.");
+        String who = ns.isEmpty() ? "" : " Tonight's contestants are " + nameList(ns) + ".";
+        String how = "simple".equals(str("scoring")) ? ", and you score one point for every right answer" : ", and the faster you answer, the more points you score";
+        setSpeech("intro", music
+                ? "Welcome everyone, to the music quiz! Name that tune!" + who + " There are " + questions.size() + " songs. You'll hear " + Js.intOr(s("clipSeconds"), 5) + " seconds of each one, then pick the song on your phone" + how + ". Good luck! Here comes the first song."
+                : "Welcome everyone, to " + str("title") + "!" + who + " There are " + questions.size() + " questions. Answer on your phones" + how + ". Good luck, and Merry Christmas! Here comes the first question.");
         prefetchQuestion(0);
         schedule(this::nextQuestion, 45000); // fallback if the TV never reports the intro finished
         broadcast();
@@ -370,6 +406,21 @@ public final class Game {
     private void openAnswers() {
         clearTimer();
         if (!"reading".equals(phase)) return;
+        GQ q = currentQ();
+        if (q.song != null && songs.known(q.song) == null) {
+            if (q.clipWaitUntil == 0) { q.clipWaitUntil = now() + 15000; songs.resolve(q.song, true); }
+            boolean failed = songs.missing(q.song) || now() > q.clipWaitUntil;
+            if (!failed) { schedule(this::openAnswers, 400); return; } // still looking it up
+            if (!spares.isEmpty()) {
+                GQ spare = spares.remove(0);
+                songs.resolve(spare.song, true);
+                questions.set(qIndex, spare);
+                qIndex--;
+                nextQuestion();
+                return;
+            }
+            // No stand-in left: play it without a clip rather than stall the game.
+        }
         phase = "answering";
         openAt = now();
         deadline = openAt + timeLimit * 1000L;
@@ -421,7 +472,8 @@ public final class Game {
         reveal = Js.o("counts", c, "fastest", right.isEmpty() ? null : right.get(0).id);
         phase = "reveal";
 
-        StringBuilder text = new StringBuilder("The answer is " + LETTERS.charAt(q.answer) + ": " + q.options.get(q.answer) + ".");
+        // Music: name the song and artist, and keep it short so the song can be heard playing on.
+        StringBuilder text = new StringBuilder(q.song != null ? "It's " + q.song.title + ", by " + q.song.artist + "!" : "The answer is " + LETTERS.charAt(q.answer) + ": " + q.options.get(q.answer) + ".");
         if (on("banter")) {
             int total = right.size() + wrong.size();
             if (total > 1 && right.size() == total) text.append(" Everyone got that one, well done!");
@@ -432,7 +484,7 @@ public final class Game {
             for (Player p : right) if (p.streak >= 3 && (hot == null || p.streak > hot.streak)) hot = p;
             if (hot != null) text.append(" ").append(hot.name).append(" is on fire, with ").append(hot.streak).append(" in a row!");
         }
-        if (on("readFacts") && q.fact != null && !q.fact.isEmpty()) text.append(" [pause] ").append(q.fact);
+        if (on("readFacts") && q.fact != null && !q.fact.isEmpty() && q.song == null) text.append(" [pause] ").append(q.fact);
         setSpeech("r" + qIndex, text.toString());
         if (on("autoAdvance")) schedule(this::afterReveal, on("voiceEnabled") ? 40000 : 9000);
         broadcast();
@@ -451,7 +503,7 @@ public final class Game {
         clearTimer();
         phase = "scores";
         List<Player> list = sortedPlayers();
-        StringBuilder text = new StringBuilder("Let's take a look at the scores after " + (qIndex + 1) + " questions.");
+        StringBuilder text = new StringBuilder("Let's take a look at the scores after " + (qIndex + 1) + ("music".equals(mode) ? " songs." : " questions."));
         if (!list.isEmpty() && list.get(0).score > 0) {
             List<Player> leaders = new ArrayList<>();
             for (Player p : list) if (p.score == list.get(0).score) leaders.add(p);
@@ -496,7 +548,7 @@ public final class Game {
     private void hostNext() {
         if (paused) resume();
         switch (phase) {
-            case "lobby": startGame(); break;
+            case "lobby": startGame("quiz"); break;
             case "intro": nextQuestion(); break;
             case "reading": openAnswers(); break;
             case "answering": revealAnswer(); break;
@@ -535,7 +587,7 @@ public final class Game {
         speechDone.add(key);
         if (key.equals("intro") && "intro".equals(phase)) schedule(this::nextQuestion, 1200);
         else if (key.equals("q" + qIndex) && "reading".equals(phase)) schedule(this::openAnswers, 400);
-        else if (key.equals("r" + qIndex) && "reveal".equals(phase) && on("autoAdvance")) schedule(this::afterReveal, 3500);
+        else if (key.equals("r" + qIndex) && "reveal".equals(phase) && on("autoAdvance")) schedule(this::afterReveal, currentQ() != null && currentQ().song != null ? 9000 : 3500); // let the song play on a while
         else if (key.equals("s" + qIndex) && "scores".equals(phase) && on("autoAdvance")) schedule(this::nextQuestion, 3500);
     }
 
@@ -561,7 +613,25 @@ public final class Game {
     private JSONObject questionView() {
         GQ q = currentQ();
         if (q == null || !showQuestion()) return null;
-        return Js.o("index", qIndex, "total", questions.size(), "category", q.category, "text", q.question, "options", Js.arr(q.options), "pack", q.pack);
+        JSONObject v = Js.o("index", qIndex, "total", questions.size(), "category", q.category, "text", q.question, "options", Js.arr(q.options), "pack", q.pack);
+        if (q.song != null) {
+            String clip = songs.known(q.song);
+            JSONObject m = Js.o("clip", clip, "seconds", Js.intOr(s("clipSeconds"), 5), "looking", clip == null && !songs.missing(q.song));
+            if ("reveal".equals(phase)) { Js.put(m, "title", q.song.title); Js.put(m, "artist", q.song.artist); Js.put(m, "year", q.song.year > 0 ? (Object) q.song.year : null); Js.put(m, "art", songs.art(q.song)); }
+            Js.put(v, "music", m);
+        }
+        return v;
+    }
+
+    private JSONArray upcomingClips() {
+        JSONArray out = new JSONArray();
+        if (!"music".equals(mode)) return out;
+        for (int i = qIndex + 1; i < Math.min(questions.size(), qIndex + 3); i++) {
+            GQ g = questions.get(i);
+            String u = g.song == null ? null : songs.known(g.song);
+            if (u != null) out.put(u);
+        }
+        return out;
     }
 
     private JSONObject hostView() {
@@ -581,9 +651,12 @@ public final class Game {
             "reveal", rev ? reveal : null,
             "deadline", deadline, "timeLimit", timeLimit,
             "speech", speech,
-            "total", questions.size(),
+            "total", questions.size(), "mode", mode,
+            // The next two songs' clips, so the TV can download them ahead and play without a pause.
+            "upcomingClips", upcomingClips(),
             "usedCount", usedIds.size(),
-            "packs", packs.summaries());
+            "packs", packs.summaries(),
+            "songClips", songs.progress(packs.songsOf(packs.musicPackIds())));
     }
 
     private JSONObject playerView(Player p, List<Player> sorted) {
@@ -759,7 +832,7 @@ public final class Game {
         // --- host controls
         if (!conn.host) return;
         switch (event) {
-            case "host:start": reply(ack, startGame()); break;
+            case "host:start": reply(ack, startGame("music".equals(Js.str(d.opt("mode"))) ? "music" : "quiz")); break;
             case "host:next": hostNext(); break;
             case "host:pause": if (paused) resume(); else pause(); break;
             case "host:end": backToLobby(); break;
@@ -787,6 +860,7 @@ public final class Game {
                     if (!defaults.has(k) || (adminLocked(conn) && LOCKED_IN_GAME.contains(k))) continue;
                     Js.put(settings, k, d.opt(k));
                 }
+                if (d.has("musicPacks")) prepareSelectedSongs();
                 saveSettings();
                 broadcast();
                 break;
@@ -805,7 +879,7 @@ public final class Game {
     private static String pts(int n) { return n == 1 ? "1 point" : n + " points"; }
 
     /** Settings the phone admin page can't change while a game is running (the look and music are fine). */
-    private static final java.util.List<String> LOCKED_IN_GAME = java.util.Arrays.asList("selectedPacks", "questionCount", "lanHost", "adminPassword");
+    private static final java.util.List<String> LOCKED_IN_GAME = java.util.Arrays.asList("selectedPacks", "questionCount", "lanHost", "adminPassword", "musicPacks", "musicQuestionCount");
     private boolean adminLocked(Conn conn) { return conn.admin && !"lobby".equals(phase); }
 
     private static void reply(Conn.Ack ack, Object payload) {
@@ -838,6 +912,9 @@ public final class Game {
         List<String> sel = selectedPacks();
         sel.remove(id);
         Js.put(settings, "selectedPacks", Js.arr(sel));
+        List<String> ms = musicPacks();
+        ms.remove(id);
+        Js.put(settings, "musicPacks", Js.arr(ms));
         saveSettings();
         broadcast();
     }

@@ -32,6 +32,7 @@
     render();
     handleSpeech();
     Settings.update(s);
+    if (s.phase !== 'lobby' && window.MusicPicker) MusicPicker.close();
     document.getElementById('paused').classList.toggle('hidden', !s.paused);
   });
   socket.on('fx', (fx) => {
@@ -62,13 +63,15 @@
   }
 
   // ---------------------------------------------------------------- speech
-  let audio = null, speechSeq = 0, spokenKey = null, greetChain = Promise.resolve();
+  let audio = null, speechSeq = 0, spokenKey = null, greetChain = Promise.resolve(), talking = false;
+  const setTalking = (on) => { talking = on; if (window.Tune) Tune.speaking(on); };
 
   function stopSpeech() {
     speechSeq++;
     if (audio) { audio.pause(); audio.src = ''; audio = null; }
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     Music.duck(false);
+    setTalking(false);
   }
 
   function browserSpeak(text) {
@@ -87,11 +90,12 @@
     stopSpeech();
     const seq = speechSeq;
     Music.duck(true);
+    setTalking(true);
     const st = S?.settings || {};
     const url = `/api/tts?text=${encodeURIComponent(text)}&voice=${encodeURIComponent(st.voice || '')}&rate=${encodeURIComponent(st.voiceRate || '+0%')}`;
     return new Promise((resolve) => {
       let finished = false;
-      const finish = () => { if (finished) return; finished = true; clearTimeout(safety); if (seq === speechSeq) Music.duck(false); resolve(seq === speechSeq); };
+      const finish = () => { if (finished) return; finished = true; clearTimeout(safety); if (seq === speechSeq) { Music.duck(false); setTalking(false); } resolve(seq === speechSeq); };
       const safety = setTimeout(finish, Math.max(10000, text.length * 140));
       const fallback = () => { if (seq !== speechSeq || finished) return finish(); browserSpeak(text).then(finish); };
       audio = new Audio(url);
@@ -128,6 +132,7 @@
     const fresh = key !== screenKey;
     screenKey = key;
     document.body.dataset.screen = key.startsWith('q') ? 'q' : key;
+    if (fresh && window.Tune) Tune.unmount();
     if (S.phase === 'lobby') return fresh ? buildLobby() : updateLobby();
     if (S.phase === 'intro') return fresh && buildIntro();
     if (key.startsWith('q')) { if (fresh) buildQuestion(); return updateQuestion(); }
@@ -154,6 +159,7 @@
             <div class="chips" data-chips></div>
             <div class="start-row">
               <button class="btn" data-start>▶ Start the quiz</button>
+              <button class="btn music-start" data-start-music>🎵 Start music quiz</button>
               <button class="btn ghost" data-open-settings>⚙️ Settings</button>
               <span class="hint">or press <kbd>Space</kbd></span>
             </div>
@@ -164,7 +170,8 @@
           <div class="players-grid" data-players></div>
         </div>
       </section>`;
-    app.querySelector('[data-start]').onclick = start;
+    app.querySelector('[data-start]').onclick = () => start();
+    app.querySelector('[data-start-music]').onclick = openMusicPicker;
     app.querySelector('[data-open-settings]').onclick = openSettings;
     app.querySelector('[data-players]').addEventListener('click', (e) => {
       const b = e.target.closest('[data-kick]');
@@ -217,7 +224,7 @@
     app.innerHTML = `
       <section class="screen intro">
         <h1>Get ready!</h1>
-        <p>${S.total} questions · phones at the ready 📱</p>
+        <p>${S.total} ${S.mode === "music" ? "songs" : "questions"} · phones at the ready 📱</p>
         <div class="avatars">${S.players.map((p, i) => `<span style="animation-delay:${i * .12}s, ${i * .3}s" title="${esc(p.name)}">${esc(p.avatar)}</span>`).join('')}</div>
       </section>`;
     Look.Confetti.burst({ x: .5, y: .3, count: 120 });
@@ -230,7 +237,7 @@
     app.innerHTML = `
       <section class="screen question">
         <div class="qtop">
-          <span class="qnum">Question ${q.index + 1} <small style="opacity:.7">/ ${q.total}</small></span>
+          <span class="qnum">${q.music ? "Song" : "Question"} ${q.index + 1} <small style="opacity:.7">/ ${q.total}</small></span>
           <span class="qcat">${esc(q.category)}</span>
           <div class="qprog"><div style="width:${(q.index / q.total) * 100}%"></div></div>
           <div class="timer" data-timer>
@@ -238,7 +245,7 @@
             <div class="num" data-num>🔊</div>
           </div>
         </div>
-        <div class="panel qtext">${esc(q.text)}</div>
+        ${q.music ? '<div class="tune-slot" data-tune></div>' : `<div class="panel qtext">${esc(q.text)}</div>`}
         <div class="options" data-options>
           ${q.options.map((o, i) => `<div class="option o${i}" style="animation-delay:${0.15 + i * 0.12}s" data-opt="${i}"><span class="letter">${LETTERS[i]}</span><span class="txt">${esc(o)}</span><span class="tally" data-tally></span></div>`).join('')}
         </div>
@@ -246,6 +253,7 @@
         <div class="answer-strip" data-strip></div>
       </section>`;
     requestAnimationFrame(() => app.querySelector('.qprog div').style.width = `${((q.index + 1) / q.total) * 100}%`);
+    if (q.music) { app.querySelector('.question').classList.add('music-q'); Tune.mount(app.querySelector('[data-tune]')); }
     Music.sfx('whoosh');
     lastTick = null;
     cancelAnimationFrame(timerRaf);
@@ -280,6 +288,8 @@
     const strip = app.querySelector('[data-strip]');
     const reveal = S.phase === 'reveal';
     app.querySelector('.question').classList.toggle('listening', S.phase === 'reading');
+    if (S.question.music) Tune.update(S.phase, S.question.music, S.question.index, talking);
+    if (S.upcomingClips && S.upcomingClips.length) Tune.preload(S.upcomingClips);
 
     strip.innerHTML = S.players.filter((p) => p.connected || p.answered).map((p) => {
       let cls = p.answered ? 'done' : '';
@@ -365,10 +375,74 @@
     setTimeout(() => S.phase === 'final' && Look.Confetti.burst({ x: .8, y: .3, count: 150 }), 15600);
   }
 
+  // ---------------------------------------------------------------- music quiz picker
+  // "🎵 Start music quiz" asks which decades to play (any mix), then starts.
+  let picker = null;
+  function openMusicPicker() {
+    if (picker) return;
+    picker = document.createElement('div');
+    picker.className = 'modal-back settings-modal music-picker';
+    document.body.appendChild(picker);
+    renderPicker();
+    picker.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (e.target === picker) return closeMusicPicker();
+      if (!b) return;
+      if (b.dataset.mp) {
+        const set = new Set(S.settings.musicPacks || []);
+        set.has(b.dataset.mp) ? set.delete(b.dataset.mp) : set.add(b.dataset.mp);
+        S.settings.musicPacks = [...set];
+        emit('host:settings', { musicPacks: [...set] });
+        const keep = b.dataset.mp;
+        renderPicker();
+        picker.querySelector(`[data-mp="${keep}"]`)?.focus();
+      } else if (b.dataset.mpAll !== undefined) {
+        const all = S.packs.filter((p) => p.type === 'music').map((p) => p.id);
+        const on = (S.settings.musicPacks || []).length === all.length ? [] : all;
+        S.settings.musicPacks = on;
+        emit('host:settings', { musicPacks: on });
+        renderPicker();
+      } else if (b.dataset.mpCount) {
+        S.settings.musicQuestionCount = Number(b.dataset.mpCount);
+        emit('host:settings', { musicQuestionCount: Number(b.dataset.mpCount) });
+        renderPicker();
+      } else if (b.dataset.mpGo !== undefined) {
+        if (!(S.settings.musicPacks || []).length) return Look.toast('Pick at least one decade', 2500);
+        closeMusicPicker();
+        start('music');
+      } else if (b.dataset.mpClose !== undefined) closeMusicPicker();
+    });
+    setTimeout(() => picker?.querySelector('[data-mp-go]')?.focus(), 50);
+  }
+  function renderPicker() {
+    if (!picker) return;
+    const music = S.packs.filter((p) => p.type === 'music');
+    const sel = new Set(S.settings.musicPacks || []);
+    const total = music.filter((p) => sel.has(p.id)).reduce((a, p) => a + p.count, 0);
+    const n = S.settings.musicQuestionCount || 15;
+    picker.innerHTML = `
+      <div class="modal">
+        <header><h2>🎵 Music quiz</h2><button class="btn ghost" data-mp-close>Cancel</button></header>
+        <div class="body">
+          <p style="margin-top:0">Pick one or more decades. The songs are mixed together.</p>
+          <div class="mp-grid">${music.map((p) => `
+            <button class="mp ${sel.has(p.id) ? 'on' : ''}" data-mp="${esc(p.id)}"><span class="mp-em">${esc(p.emoji)}</span><b>${esc(p.name.replace(/ Music$/, ''))}</b><small>${p.count} songs</small></button>`).join('')}
+          </div>
+          <div class="mp-row"><button class="btn ghost" data-mp-all>${sel.size === music.length ? 'Clear all' : 'All decades'}</button>
+            <span class="mp-label">Songs:</span>${[10, 15, 20, 30].map((c) => `<button class="btn ${c === n ? '' : 'ghost'} mp-count" data-mp-count="${c}">${c}</button>`).join('')}</div>
+          <div class="mp-row mp-go"><button class="btn" data-mp-go ${total ? '' : 'disabled'}>▶ Start · ${Math.min(n, total)} songs</button>
+            <small>${total} songs to pick from</small></div>
+        </div>
+      </div>`;
+  }
+  function closeMusicPicker() { if (picker) picker.remove(); picker = null; }
+  window.MusicPicker = { isOpen: () => !!picker, close: closeMusicPicker };
+
   // ---------------------------------------------------------------- controls
-  function start() {
+  function start(mode = 'quiz') {
     if (!S.players.length && !confirm('Nobody has joined yet. Start anyway?')) return;
-    emit('host:start', null, (r) => r?.error && Look.toast(r.error, 4000));
+    Music.unlock();
+    emit('host:start', { mode }, (r) => r?.error && Look.toast(r.error, 4000));
   }
   function next() { if (S.phase === 'lobby') return start(); emit('host:next'); }
   function toggleMusic() { musicMuted = !musicMuted; applyMusic(); Look.toast(musicMuted ? '🔇 Music off' : '🎵 Music on'); }
@@ -387,6 +461,7 @@
     if (e.target.matches('input, select, textarea')) return;
     if (e.key === 'Escape' && Settings.isOpen()) return Settings.close();
     if (Settings.isOpen()) return;
+    if (picker) { if (e.key === 'Escape') closeMusicPicker(); return; }
     if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); next(); }
     else if (e.key.toLowerCase() === 'p') emit('host:pause');
     else if (e.key.toLowerCase() === 's') openSettings();

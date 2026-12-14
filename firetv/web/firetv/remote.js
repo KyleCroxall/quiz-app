@@ -177,6 +177,7 @@
   var lastBack = 0;
   function back() {
     if (window.Settings && Settings.isOpen()) { Settings.close(); return; }
+    if (window.MusicPicker && MusicPicker.isOpen()) { MusicPicker.close(); return; }
     var el = current();
     if (el && !el.closest('.start-overlay')) {
       el.blur();

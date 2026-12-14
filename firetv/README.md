@@ -46,6 +46,10 @@ This builds the app and attaches it to the GitHub release `v1.3.1` on the reposi
 
 Anyone can open the full settings on their phone: ⚙️ on the phone, then **🔐 Quiz settings**. You can also go straight to `http://<fire-tv-address>:3000/admin`. It asks for the admin password, which is `santa` until you change it in the TV's ⚙️ Settings → Connection. It's only meant to stop people changing things by accident, so it isn't secure. While a game is running, phones can change the look, music and voice, but not the question packs or the number of questions.
 
+## Music quiz
+
+The Fire TV has the same music quiz as the laptop version. Press **🎵 Start music quiz** in the lobby. The song clips come from Apple's free previews, so the Fire TV needs the internet. Song packs are CSV files with `artist`, `title` and `year` columns, imported like question packs. See the main README for details.
+
 ## Adding question packs
 
 On a phone or laptop on the same Wi-Fi, open `http://<fire-tv-address>:3000/import`. The address is shown in the TV's ⚙️ Settings → Question packs. There you can upload a CSV or JSON pack, or paste one in. The built-in packs are the same as the laptop version's `packs/` folder.

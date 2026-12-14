@@ -1,0 +1,484 @@
+{
+ "name": "00s Music",
+ "emoji": "📱",
+ "type": "music",
+ "description": "Name that tune! Iconic hits from the 2000s.",
+ "author": "Quizmaster Claude",
+ "songs": [
+  {
+   "title": "Crazy in Love",
+   "artist": "Beyoncé",
+   "year": 2003
+  },
+  {
+   "title": "Single Ladies (Put a Ring on It)",
+   "artist": "Beyoncé",
+   "year": 2008
+  },
+  {
+   "title": "Hey Ya!",
+   "artist": "Outkast",
+   "year": 2003
+  },
+  {
+   "title": "Crazy",
+   "artist": "Gnarls Barkley",
+   "year": 2006
+  },
+  {
+   "title": "Mr. Brightside",
+   "artist": "The Killers",
+   "year": 2004
+  },
+  {
+   "title": "Yellow",
+   "artist": "Coldplay",
+   "year": 2000
+  },
+  {
+   "title": "Viva la Vida",
+   "artist": "Coldplay",
+   "year": 2008
+  },
+  {
+   "title": "Can't Get You Out of My Head",
+   "artist": "Kylie Minogue",
+   "year": 2001
+  },
+  {
+   "title": "Toxic",
+   "artist": "Britney Spears",
+   "year": 2004
+  },
+  {
+   "title": "Beautiful",
+   "artist": "Christina Aguilera",
+   "year": 2002
+  },
+  {
+   "title": "Lose Yourself",
+   "artist": "Eminem",
+   "year": 2002
+  },
+  {
+   "title": "Without Me",
+   "artist": "Eminem",
+   "year": 2002
+  },
+  {
+   "title": "Promiscuous",
+   "artist": "Nelly Furtado",
+   "year": 2006
+  },
+  {
+   "title": "Umbrella",
+   "artist": "Rihanna",
+   "year": 2007
+  },
+  {
+   "title": "Rehab",
+   "artist": "Amy Winehouse",
+   "year": 2006
+  },
+  {
+   "title": "Valerie",
+   "artist": "Mark Ronson",
+   "year": 2007
+  },
+  {
+   "title": "Poker Face",
+   "artist": "Lady Gaga",
+   "year": 2008
+  },
+  {
+   "title": "Just Dance",
+   "artist": "Lady Gaga",
+   "year": 2008
+  },
+  {
+   "title": "I Gotta Feeling",
+   "artist": "Black Eyed Peas",
+   "year": 2009
+  },
+  {
+   "title": "Where Is the Love?",
+   "artist": "Black Eyed Peas",
+   "year": 2003
+  },
+  {
+   "title": "Hips Don't Lie",
+   "artist": "Shakira",
+   "year": 2006
+  },
+  {
+   "title": "Yeah!",
+   "artist": "Usher",
+   "year": 2004
+  },
+  {
+   "title": "SexyBack",
+   "artist": "Justin Timberlake",
+   "year": 2006
+  },
+  {
+   "title": "Cry Me a River",
+   "artist": "Justin Timberlake",
+   "year": 2002
+  },
+  {
+   "title": "Gold Digger",
+   "artist": "Kanye West",
+   "year": 2005
+  },
+  {
+   "title": "Feel Good Inc.",
+   "artist": "Gorillaz",
+   "year": 2005
+  },
+  {
+   "title": "Clint Eastwood",
+   "artist": "Gorillaz",
+   "year": 2001
+  },
+  {
+   "title": "I Bet You Look Good on the Dancefloor",
+   "artist": "Arctic Monkeys",
+   "year": 2005
+  },
+  {
+   "title": "Sex on Fire",
+   "artist": "Kings of Leon",
+   "year": 2008
+  },
+  {
+   "title": "Chasing Cars",
+   "artist": "Snow Patrol",
+   "year": 2006
+  },
+  {
+   "title": "Somewhere Only We Know",
+   "artist": "Keane",
+   "year": 2004
+  },
+  {
+   "title": "You're Beautiful",
+   "artist": "James Blunt",
+   "year": 2005
+  },
+  {
+   "title": "Bleeding Love",
+   "artist": "Leona Lewis",
+   "year": 2007
+  },
+  {
+   "title": "Mercy",
+   "artist": "Duffy",
+   "year": 2008
+  },
+  {
+   "title": "Chasing Pavements",
+   "artist": "Adele",
+   "year": 2008
+  },
+  {
+   "title": "Since U Been Gone",
+   "artist": "Kelly Clarkson",
+   "year": 2004
+  },
+  {
+   "title": "Complicated",
+   "artist": "Avril Lavigne",
+   "year": 2002
+  },
+  {
+   "title": "Sk8er Boi",
+   "artist": "Avril Lavigne",
+   "year": 2002
+  },
+  {
+   "title": "Get the Party Started",
+   "artist": "P!nk",
+   "year": 2001
+  },
+  {
+   "title": "Rock DJ",
+   "artist": "Robbie Williams",
+   "year": 2000
+  },
+  {
+   "title": "Feel",
+   "artist": "Robbie Williams",
+   "year": 2002
+  },
+  {
+   "title": "Push the Button",
+   "artist": "Sugababes",
+   "year": 2005
+  },
+  {
+   "title": "Sound of the Underground",
+   "artist": "Girls Aloud",
+   "year": 2002
+  },
+  {
+   "title": "Groovejet (If This Ain't Love)",
+   "artist": "Spiller",
+   "year": 2000
+  },
+  {
+   "title": "Lady (Hear Me Tonight)",
+   "artist": "Modjo",
+   "year": 2000
+  },
+  {
+   "title": "One More Time",
+   "artist": "Daft Punk",
+   "year": 2000
+  },
+  {
+   "title": "Harder, Better, Faster, Stronger",
+   "artist": "Daft Punk",
+   "year": 2001
+  },
+  {
+   "title": "Call on Me",
+   "artist": "Eric Prydz",
+   "year": 2004
+  },
+  {
+   "title": "It Wasn't Me",
+   "artist": "Shaggy",
+   "year": 2000
+  },
+  {
+   "title": "Survivor",
+   "artist": "Destiny's Child",
+   "year": 2001
+  },
+  {
+   "title": "Get Ur Freak On",
+   "artist": "Missy Elliott",
+   "year": 2001
+  },
+  {
+   "title": "Hot in Herre",
+   "artist": "Nelly",
+   "year": 2002
+  },
+  {
+   "title": "In da Club",
+   "artist": "50 Cent",
+   "year": 2003
+  },
+  {
+   "title": "Get Busy",
+   "artist": "Sean Paul",
+   "year": 2003
+  },
+  {
+   "title": "The Ketchup Song (Aserejé)",
+   "artist": "Las Ketchup",
+   "year": 2002
+  },
+  {
+   "title": "In the End",
+   "artist": "Linkin Park",
+   "year": 2000
+  },
+  {
+   "artist": "The Killers",
+   "title": "Somebody Told Me",
+   "year": 2004
+  },
+  {
+   "title": "Take Me Out",
+   "artist": "Franz Ferdinand",
+   "year": 2004
+  },
+  {
+   "title": "Seven Nation Army",
+   "artist": "The White Stripes",
+   "year": 2003
+  },
+  {
+   "title": "Last Nite",
+   "artist": "The Strokes",
+   "year": 2001
+  },
+  {
+   "title": "Supermassive Black Hole",
+   "artist": "Muse",
+   "year": 2006
+  },
+  {
+   "title": "I Don't Feel Like Dancin'",
+   "artist": "Scissor Sisters",
+   "year": 2006
+  },
+  {
+   "title": "Patience",
+   "artist": "Take That",
+   "year": 2006
+  },
+  {
+   "title": "All About You",
+   "artist": "McFly",
+   "year": 2005
+  },
+  {
+   "title": "Year 3000",
+   "artist": "Busted",
+   "year": 2003
+  },
+  {
+   "title": "All Rise",
+   "artist": "Blue",
+   "year": 2001
+  },
+  {
+   "title": "Don't Stop Movin'",
+   "artist": "S Club 7",
+   "year": 2001
+  },
+  {
+   "title": "Whole Again",
+   "artist": "Atomic Kitten",
+   "year": 2001
+  },
+  {
+   "title": "Uptown Girl",
+   "artist": "Westlife",
+   "year": 2001
+  },
+  {
+   "title": "Evergreen",
+   "artist": "Will Young",
+   "year": 2002
+  },
+  {
+   "title": "7 Days",
+   "artist": "Craig David",
+   "year": 2000
+  },
+  {
+   "title": "Thank You",
+   "artist": "Dido",
+   "year": 2000
+  },
+  {
+   "title": "I Kissed a Girl",
+   "artist": "Katy Perry",
+   "year": 2008
+  },
+  {
+   "title": "Hot n Cold",
+   "artist": "Katy Perry",
+   "year": 2008
+  },
+  {
+   "title": "Love Story",
+   "artist": "Taylor Swift",
+   "year": 2008
+  },
+  {
+   "title": "You Belong with Me",
+   "artist": "Taylor Swift",
+   "year": 2008
+  },
+  {
+   "title": "Fallin'",
+   "artist": "Alicia Keys",
+   "year": 2001
+  },
+  {
+   "title": "No One",
+   "artist": "Alicia Keys",
+   "year": 2007
+  },
+  {
+   "title": "Grace Kelly",
+   "artist": "Mika",
+   "year": 2007
+  },
+  {
+   "title": "How to Save a Life",
+   "artist": "The Fray",
+   "year": 2005
+  },
+  {
+   "title": "I'm Yours",
+   "artist": "Jason Mraz",
+   "year": 2008
+  },
+  {
+   "title": "Kids",
+   "artist": "MGMT",
+   "year": 2007
+  },
+  {
+   "title": "Dog Days Are Over",
+   "artist": "Florence + the Machine",
+   "year": 2008
+  },
+  {
+   "title": "TiK ToK",
+   "artist": "Kesha",
+   "year": 2009
+  },
+  {
+   "title": "Fireflies",
+   "artist": "Owl City",
+   "year": 2009
+  },
+  {
+   "title": "Hallelujah",
+   "artist": "Alexandra Burke",
+   "year": 2008
+  },
+  {
+   "title": "Smile",
+   "artist": "Lily Allen",
+   "year": 2006
+  },
+  {
+   "title": "Acceptable in the 80s",
+   "artist": "Calvin Harris",
+   "year": 2007
+  },
+  {
+   "title": "Now You're Gone",
+   "artist": "Basshunter",
+   "year": 2007
+  },
+  {
+   "title": "Everytime We Touch",
+   "artist": "Cascada",
+   "year": 2005
+  },
+  {
+   "title": "Axel F",
+   "artist": "Crazy Frog",
+   "year": 2005
+  },
+  {
+   "title": "Chelsea Dagger",
+   "artist": "The Fratellis",
+   "year": 2006
+  },
+  {
+   "title": "Ruby",
+   "artist": "Kaiser Chiefs",
+   "year": 2007
+  },
+  {
+   "title": "I Believe in a Thing Called Love",
+   "artist": "The Darkness",
+   "year": 2003
+  },
+  {
+   "title": "It's My Life",
+   "artist": "Bon Jovi",
+   "year": 2000
+  }
+ ]
+}

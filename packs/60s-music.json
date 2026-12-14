@@ -1,0 +1,544 @@
+{
+ "name": "60s Music",
+ "emoji": "🌼",
+ "type": "music",
+ "description": "Name that tune! Iconic hits from the 1960s.",
+ "author": "Quizmaster Claude",
+ "songs": [
+  {
+   "title": "Hey Jude",
+   "artist": "The Beatles",
+   "year": 1968
+  },
+  {
+   "title": "She Loves You",
+   "artist": "The Beatles",
+   "year": 1963
+  },
+  {
+   "title": "I Want to Hold Your Hand",
+   "artist": "The Beatles",
+   "year": 1963
+  },
+  {
+   "title": "Help!",
+   "artist": "The Beatles",
+   "year": 1965
+  },
+  {
+   "title": "A Hard Day's Night",
+   "artist": "The Beatles",
+   "year": 1964
+  },
+  {
+   "title": "Twist and Shout",
+   "artist": "The Beatles",
+   "year": 1963
+  },
+  {
+   "title": "Yesterday",
+   "artist": "The Beatles",
+   "year": 1965
+  },
+  {
+   "title": "All You Need Is Love",
+   "artist": "The Beatles",
+   "year": 1967
+  },
+  {
+   "title": "Come Together",
+   "artist": "The Beatles",
+   "year": 1969
+  },
+  {
+   "title": "(I Can't Get No) Satisfaction",
+   "artist": "The Rolling Stones",
+   "year": 1965
+  },
+  {
+   "title": "Paint It Black",
+   "artist": "The Rolling Stones",
+   "year": 1966
+  },
+  {
+   "title": "Jumpin' Jack Flash",
+   "artist": "The Rolling Stones",
+   "year": 1968
+  },
+  {
+   "title": "You Really Got Me",
+   "artist": "The Kinks",
+   "year": 1964
+  },
+  {
+   "title": "Waterloo Sunset",
+   "artist": "The Kinks",
+   "year": 1967
+  },
+  {
+   "title": "My Generation",
+   "artist": "The Who",
+   "year": 1965
+  },
+  {
+   "title": "Good Vibrations",
+   "artist": "The Beach Boys",
+   "year": 1966
+  },
+  {
+   "title": "Surfin' U.S.A.",
+   "artist": "The Beach Boys",
+   "year": 1963
+  },
+  {
+   "title": "Wouldn't It Be Nice",
+   "artist": "The Beach Boys",
+   "year": 1966
+  },
+  {
+   "title": "The House of the Rising Sun",
+   "artist": "The Animals",
+   "year": 1964
+  },
+  {
+   "title": "I'm a Believer",
+   "artist": "The Monkees",
+   "year": 1966
+  },
+  {
+   "title": "Baby Love",
+   "artist": "The Supremes",
+   "year": 1964
+  },
+  {
+   "title": "You Can't Hurry Love",
+   "artist": "The Supremes",
+   "year": 1966
+  },
+  {
+   "title": "Be My Baby",
+   "artist": "The Ronettes",
+   "year": 1963
+  },
+  {
+   "title": "You've Lost That Lovin' Feelin'",
+   "artist": "The Righteous Brothers",
+   "year": 1964
+  },
+  {
+   "title": "Stand by Me",
+   "artist": "Ben E. King",
+   "year": 1961
+  },
+  {
+   "title": "I Heard It Through the Grapevine",
+   "artist": "Marvin Gaye",
+   "year": 1968
+  },
+  {
+   "title": "Ain't No Mountain High Enough",
+   "artist": "Marvin Gaye",
+   "year": 1967
+  },
+  {
+   "title": "Respect",
+   "artist": "Aretha Franklin",
+   "year": 1967
+  },
+  {
+   "title": "(Sittin' On) The Dock of the Bay",
+   "artist": "Otis Redding",
+   "year": 1968
+  },
+  {
+   "title": "My Girl",
+   "artist": "The Temptations",
+   "year": 1964
+  },
+  {
+   "title": "Dancing in the Street",
+   "artist": "Martha and the Vandellas",
+   "year": 1964
+  },
+  {
+   "title": "Uptight (Everything's Alright)",
+   "artist": "Stevie Wonder",
+   "year": 1965
+  },
+  {
+   "title": "Reach Out I'll Be There",
+   "artist": "Four Tops",
+   "year": 1966
+  },
+  {
+   "title": "A Change Is Gonna Come",
+   "artist": "Sam Cooke",
+   "year": 1964
+  },
+  {
+   "title": "Hit the Road Jack",
+   "artist": "Ray Charles",
+   "year": 1961
+  },
+  {
+   "title": "The Twist",
+   "artist": "Chubby Checker",
+   "year": 1960
+  },
+  {
+   "title": "Suspicious Minds",
+   "artist": "Elvis Presley",
+   "year": 1969
+  },
+  {
+   "title": "Can't Help Falling in Love",
+   "artist": "Elvis Presley",
+   "year": 1961
+  },
+  {
+   "title": "Return to Sender",
+   "artist": "Elvis Presley",
+   "year": 1962
+  },
+  {
+   "title": "Oh, Pretty Woman",
+   "artist": "Roy Orbison",
+   "year": 1964
+  },
+  {
+   "title": "Son of a Preacher Man",
+   "artist": "Dusty Springfield",
+   "year": 1968
+  },
+  {
+   "title": "I Only Want to Be with You",
+   "artist": "Dusty Springfield",
+   "year": 1963
+  },
+  {
+   "title": "Anyone Who Had a Heart",
+   "artist": "Cilla Black",
+   "year": 1964
+  },
+  {
+   "title": "Downtown",
+   "artist": "Petula Clark",
+   "year": 1964
+  },
+  {
+   "title": "Puppet on a String",
+   "artist": "Sandie Shaw",
+   "year": 1967
+  },
+  {
+   "title": "Shout",
+   "artist": "Lulu",
+   "year": 1964
+  },
+  {
+   "title": "It's Not Unusual",
+   "artist": "Tom Jones",
+   "year": 1965
+  },
+  {
+   "title": "Delilah",
+   "artist": "Tom Jones",
+   "year": 1968
+  },
+  {
+   "title": "Release Me",
+   "artist": "Engelbert Humperdinck",
+   "year": 1967
+  },
+  {
+   "title": "These Boots Are Made for Walkin'",
+   "artist": "Nancy Sinatra",
+   "year": 1966
+  },
+  {
+   "title": "Strangers in the Night",
+   "artist": "Frank Sinatra",
+   "year": 1966
+  },
+  {
+   "title": "Somethin' Stupid",
+   "artist": "Frank Sinatra",
+   "year": 1967
+  },
+  {
+   "title": "What a Wonderful World",
+   "artist": "Louis Armstrong",
+   "year": 1967
+  },
+  {
+   "title": "Mrs. Robinson",
+   "artist": "Simon & Garfunkel",
+   "year": 1968
+  },
+  {
+   "title": "The Sound of Silence",
+   "artist": "Simon & Garfunkel",
+   "year": 1965
+  },
+  {
+   "title": "Like a Rolling Stone",
+   "artist": "Bob Dylan",
+   "year": 1965
+  },
+  {
+   "title": "California Dreamin'",
+   "artist": "The Mamas & the Papas",
+   "year": 1965
+  },
+  {
+   "title": "San Francisco (Be Sure to Wear Flowers in Your Hair)",
+   "artist": "Scott McKenzie",
+   "year": 1967
+  },
+  {
+   "title": "Happy Together",
+   "artist": "The Turtles",
+   "year": 1967
+  },
+  {
+   "title": "Mr. Tambourine Man",
+   "artist": "The Byrds",
+   "year": 1965
+  },
+  {
+   "title": "Light My Fire",
+   "artist": "The Doors",
+   "year": 1967
+  },
+  {
+   "title": "All Along the Watchtower",
+   "artist": "The Jimi Hendrix Experience",
+   "year": 1968
+  },
+  {
+   "title": "Sunshine of Your Love",
+   "artist": "Cream",
+   "year": 1967
+  },
+  {
+   "title": "A Whiter Shade of Pale",
+   "artist": "Procol Harum",
+   "year": 1967
+  },
+  {
+   "title": "She's Not There",
+   "artist": "The Zombies",
+   "year": 1964
+  },
+  {
+   "title": "Bus Stop",
+   "artist": "The Hollies",
+   "year": 1966
+  },
+  {
+   "title": "Wild Thing",
+   "artist": "The Troggs",
+   "year": 1966
+  },
+  {
+   "title": "Do Wah Diddy Diddy",
+   "artist": "Manfred Mann",
+   "year": 1964
+  },
+  {
+   "title": "I'm into Something Good",
+   "artist": "Herman's Hermits",
+   "year": 1964
+  },
+  {
+   "title": "You'll Never Walk Alone",
+   "artist": "Gerry and the Pacemakers",
+   "year": 1963
+  },
+  {
+   "title": "Needles and Pins",
+   "artist": "The Searchers",
+   "year": 1964
+  },
+  {
+   "title": "Gimme Some Lovin'",
+   "artist": "The Spencer Davis Group",
+   "year": 1966
+  },
+  {
+   "title": "Itchycoo Park",
+   "artist": "Small Faces",
+   "year": 1967
+  },
+  {
+   "title": "Brown Eyed Girl",
+   "artist": "Van Morrison",
+   "year": 1967
+  },
+  {
+   "title": "Proud Mary",
+   "artist": "Creedence Clearwater Revival",
+   "year": 1969
+  },
+  {
+   "title": "Bad Moon Rising",
+   "artist": "Creedence Clearwater Revival",
+   "year": 1969
+  },
+  {
+   "title": "Born to Be Wild",
+   "artist": "Steppenwolf",
+   "year": 1968
+  },
+  {
+   "title": "Everyday People",
+   "artist": "Sly & the Family Stone",
+   "year": 1968
+  },
+  {
+   "title": "I Got You (I Feel Good)",
+   "artist": "James Brown",
+   "year": 1965
+  },
+  {
+   "title": "In the Midnight Hour",
+   "artist": "Wilson Pickett",
+   "year": 1965
+  },
+  {
+   "title": "Louie Louie",
+   "artist": "The Kingsmen",
+   "year": 1963
+  },
+  {
+   "title": "The Tracks of My Tears",
+   "artist": "Smokey Robinson & the Miracles",
+   "year": 1965
+  },
+  {
+   "title": "Leader of the Pack",
+   "artist": "The Shangri-Las",
+   "year": 1964
+  },
+  {
+   "title": "Da Doo Ron Ron",
+   "artist": "The Crystals",
+   "year": 1963
+  },
+  {
+   "title": "Will You Love Me Tomorrow",
+   "artist": "The Shirelles",
+   "year": 1960
+  },
+  {
+   "title": "River Deep - Mountain High",
+   "artist": "Ike & Tina Turner",
+   "year": 1966
+  },
+  {
+   "title": "Build Me Up Buttercup",
+   "artist": "The Foundations",
+   "year": 1968
+  },
+  {
+   "title": "Israelites",
+   "artist": "Desmond Dekker",
+   "year": 1968
+  },
+  {
+   "title": "Sugar, Sugar",
+   "artist": "The Archies",
+   "year": 1969
+  },
+  {
+   "title": "In the Year 2525",
+   "artist": "Zager and Evans",
+   "year": 1969
+  },
+  {
+   "title": "Crimson and Clover",
+   "artist": "Tommy James & the Shondells",
+   "year": 1968
+  },
+  {
+   "title": "Aquarius / Let the Sunshine In",
+   "artist": "The 5th Dimension",
+   "year": 1969
+  },
+  {
+   "title": "With a Little Help from My Friends",
+   "artist": "Joe Cocker",
+   "year": 1968
+  },
+  {
+   "title": "Space Oddity",
+   "artist": "David Bowie",
+   "year": 1969
+  },
+  {
+   "title": "Green Onions",
+   "artist": "Booker T. & the M.G.'s",
+   "year": 1962
+  },
+  {
+   "title": "Telstar",
+   "artist": "The Tornados",
+   "year": 1962
+  },
+  {
+   "title": "Summer Holiday",
+   "artist": "Cliff Richard",
+   "year": 1963
+  },
+  {
+   "title": "Congratulations",
+   "artist": "Cliff Richard",
+   "year": 1968
+  },
+  {
+   "title": "Apache",
+   "artist": "The Shadows",
+   "year": 1960
+  },
+  {
+   "title": "Runaway",
+   "artist": "Del Shannon",
+   "year": 1961
+  },
+  {
+   "title": "The Wanderer",
+   "artist": "Dion",
+   "year": 1961
+  },
+  {
+   "title": "Under the Boardwalk",
+   "artist": "The Drifters",
+   "year": 1964
+  },
+  {
+   "title": "The Lion Sleeps Tonight",
+   "artist": "The Tokens",
+   "year": 1961
+  },
+  {
+   "title": "The Loco-Motion",
+   "artist": "Little Eva",
+   "year": 1962
+  },
+  {
+   "title": "Sweet Caroline",
+   "artist": "Neil Diamond",
+   "year": 1969
+  },
+  {
+   "title": "Walk On By",
+   "artist": "Dionne Warwick",
+   "year": 1964
+  },
+  {
+   "title": "Ring of Fire",
+   "artist": "Johnny Cash",
+   "year": 1963
+  }
+ ]
+}

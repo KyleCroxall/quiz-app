@@ -1,0 +1,479 @@
+{
+ "name": "10s Music",
+ "emoji": "🎧",
+ "type": "music",
+ "description": "Name that tune! Iconic hits from the 2010s.",
+ "author": "Quizmaster Claude",
+ "songs": [
+  {
+   "title": "Uptown Funk",
+   "artist": "Mark Ronson",
+   "year": 2014
+  },
+  {
+   "title": "Happy",
+   "artist": "Pharrell Williams",
+   "year": 2013
+  },
+  {
+   "title": "Rolling in the Deep",
+   "artist": "Adele",
+   "year": 2010
+  },
+  {
+   "title": "Someone Like You",
+   "artist": "Adele",
+   "year": 2011
+  },
+  {
+   "title": "Hello",
+   "artist": "Adele",
+   "year": 2015
+  },
+  {
+   "title": "Shape of You",
+   "artist": "Ed Sheeran",
+   "year": 2017
+  },
+  {
+   "title": "Thinking Out Loud",
+   "artist": "Ed Sheeran",
+   "year": 2014
+  },
+  {
+   "title": "Perfect",
+   "artist": "Ed Sheeran",
+   "year": 2017
+  },
+  {
+   "title": "Shake It Off",
+   "artist": "Taylor Swift",
+   "year": 2014
+  },
+  {
+   "title": "Blank Space",
+   "artist": "Taylor Swift",
+   "year": 2014
+  },
+  {
+   "title": "Just the Way You Are",
+   "artist": "Bruno Mars",
+   "year": 2010
+  },
+  {
+   "title": "Locked Out of Heaven",
+   "artist": "Bruno Mars",
+   "year": 2012
+  },
+  {
+   "title": "Despacito",
+   "artist": "Luis Fonsi",
+   "year": 2017
+  },
+  {
+   "title": "Gangnam Style",
+   "artist": "PSY",
+   "year": 2012
+  },
+  {
+   "title": "Call Me Maybe",
+   "artist": "Carly Rae Jepsen",
+   "year": 2012
+  },
+  {
+   "title": "Somebody That I Used to Know",
+   "artist": "Gotye",
+   "year": 2011
+  },
+  {
+   "title": "Party Rock Anthem",
+   "artist": "LMFAO",
+   "year": 2011
+  },
+  {
+   "title": "Get Lucky",
+   "artist": "Daft Punk",
+   "year": 2013
+  },
+  {
+   "title": "Wake Me Up",
+   "artist": "Avicii",
+   "year": 2013
+  },
+  {
+   "title": "Levels",
+   "artist": "Avicii",
+   "year": 2011
+  },
+  {
+   "title": "Summer",
+   "artist": "Calvin Harris",
+   "year": 2014
+  },
+  {
+   "title": "One Kiss",
+   "artist": "Calvin Harris",
+   "year": 2018
+  },
+  {
+   "title": "We Found Love",
+   "artist": "Rihanna",
+   "year": 2011
+  },
+  {
+   "title": "Diamonds",
+   "artist": "Rihanna",
+   "year": 2012
+  },
+  {
+   "title": "Roar",
+   "artist": "Katy Perry",
+   "year": 2013
+  },
+  {
+   "title": "Firework",
+   "artist": "Katy Perry",
+   "year": 2010
+  },
+  {
+   "title": "Shallow",
+   "artist": "Lady Gaga",
+   "year": 2018
+  },
+  {
+   "title": "Sorry",
+   "artist": "Justin Bieber",
+   "year": 2015
+  },
+  {
+   "title": "Love Yourself",
+   "artist": "Justin Bieber",
+   "year": 2015
+  },
+  {
+   "title": "Blinding Lights",
+   "artist": "The Weeknd",
+   "year": 2019
+  },
+  {
+   "title": "Can't Feel My Face",
+   "artist": "The Weeknd",
+   "year": 2015
+  },
+  {
+   "title": "New Rules",
+   "artist": "Dua Lipa",
+   "year": 2017
+  },
+  {
+   "title": "Don't Start Now",
+   "artist": "Dua Lipa",
+   "year": 2019
+  },
+  {
+   "title": "Bad Guy",
+   "artist": "Billie Eilish",
+   "year": 2019
+  },
+  {
+   "title": "Truth Hurts",
+   "artist": "Lizzo",
+   "year": 2017
+  },
+  {
+   "title": "Old Town Road",
+   "artist": "Lil Nas X",
+   "year": 2019
+  },
+  {
+   "title": "Radioactive",
+   "artist": "Imagine Dragons",
+   "year": 2012
+  },
+  {
+   "title": "Believer",
+   "artist": "Imagine Dragons",
+   "year": 2017
+  },
+  {
+   "title": "Paradise",
+   "artist": "Coldplay",
+   "year": 2011
+  },
+  {
+   "title": "A Sky Full of Stars",
+   "artist": "Coldplay",
+   "year": 2014
+  },
+  {
+   "title": "Counting Stars",
+   "artist": "OneRepublic",
+   "year": 2013
+  },
+  {
+   "title": "Moves like Jagger",
+   "artist": "Maroon 5",
+   "year": 2011
+  },
+  {
+   "title": "Sugar",
+   "artist": "Maroon 5",
+   "year": 2015
+  },
+  {
+   "title": "Chandelier",
+   "artist": "Sia",
+   "year": 2014
+  },
+  {
+   "title": "Cheap Thrills",
+   "artist": "Sia",
+   "year": 2016
+  },
+  {
+   "title": "Rather Be",
+   "artist": "Clean Bandit",
+   "year": 2014
+  },
+  {
+   "title": "Latch",
+   "artist": "Disclosure",
+   "year": 2012
+  },
+  {
+   "title": "Feel the Love",
+   "artist": "Rudimental",
+   "year": 2012
+  },
+  {
+   "title": "Stay with Me",
+   "artist": "Sam Smith",
+   "year": 2014
+  },
+  {
+   "title": "Take Me to Church",
+   "artist": "Hozier",
+   "year": 2013
+  },
+  {
+   "title": "Royals",
+   "artist": "Lorde",
+   "year": 2013
+  },
+  {
+   "title": "Someone You Loved",
+   "artist": "Lewis Capaldi",
+   "year": 2018
+  },
+  {
+   "title": "Shotgun",
+   "artist": "George Ezra",
+   "year": 2018
+  },
+  {
+   "title": "Budapest",
+   "artist": "George Ezra",
+   "year": 2014
+  },
+  {
+   "title": "Love Me like You Do",
+   "artist": "Ellie Goulding",
+   "year": 2015
+  },
+  {
+   "title": "Hold My Hand",
+   "artist": "Jess Glynne",
+   "year": 2015
+  },
+  {
+   "title": "Shout Out to My Ex",
+   "artist": "Little Mix",
+   "year": 2016
+  },
+  {
+   "title": "Black Magic",
+   "artist": "Little Mix",
+   "year": 2015
+  },
+  {
+   "title": "What Makes You Beautiful",
+   "artist": "One Direction",
+   "year": 2011
+  },
+  {
+   "title": "Story of My Life",
+   "artist": "One Direction",
+   "year": 2013
+  },
+  {
+   "title": "Troublemaker",
+   "artist": "Olly Murs",
+   "year": 2012
+  },
+  {
+   "title": "Price Tag",
+   "artist": "Jessie J",
+   "year": 2011
+  },
+  {
+   "title": "Pass Out",
+   "artist": "Tinie Tempah",
+   "year": 2010
+  },
+  {
+   "title": "Lean On",
+   "artist": "Major Lazer",
+   "year": 2015
+  },
+  {
+   "title": "Closer",
+   "artist": "The Chainsmokers",
+   "year": 2016
+  },
+  {
+   "title": "Can't Stop the Feeling!",
+   "artist": "Justin Timberlake",
+   "year": 2016
+  },
+  {
+   "title": "Treat You Better",
+   "artist": "Shawn Mendes",
+   "year": 2016
+  },
+  {
+   "title": "Havana",
+   "artist": "Camila Cabello",
+   "year": 2017
+  },
+  {
+   "title": "Thank U, Next",
+   "artist": "Ariana Grande",
+   "year": 2018
+  },
+  {
+   "title": "7 Rings",
+   "artist": "Ariana Grande",
+   "year": 2019
+  },
+  {
+   "title": "All About That Bass",
+   "artist": "Meghan Trainor",
+   "year": 2014
+  },
+  {
+   "title": "Shut Up and Dance",
+   "artist": "Walk the Moon",
+   "year": 2014
+  },
+  {
+   "title": "Let Her Go",
+   "artist": "Passenger",
+   "year": 2012
+  },
+  {
+   "title": "I Will Wait",
+   "artist": "Mumford & Sons",
+   "year": 2012
+  },
+  {
+   "title": "Little Talks",
+   "artist": "Of Monsters and Men",
+   "year": 2011
+  },
+  {
+   "title": "Pumped Up Kicks",
+   "artist": "Foster the People",
+   "year": 2010
+  },
+  {
+   "title": "Hotline Bling",
+   "artist": "Drake",
+   "year": 2015
+  },
+  {
+   "title": "One Dance",
+   "artist": "Drake",
+   "year": 2016
+  },
+  {
+   "title": "Circles",
+   "artist": "Post Malone",
+   "year": 2019
+  },
+  {
+   "title": "Sunflower",
+   "artist": "Post Malone",
+   "year": 2018
+  },
+  {
+   "title": "Thrift Shop",
+   "artist": "Macklemore",
+   "year": 2012
+  },
+  {
+   "title": "Timber",
+   "artist": "Pitbull",
+   "year": 2013
+  },
+  {
+   "title": "Dynamite",
+   "artist": "Taio Cruz",
+   "year": 2010
+  },
+  {
+   "title": "Whistle",
+   "artist": "Flo Rida",
+   "year": 2012
+  },
+  {
+   "title": "Rude",
+   "artist": "Magic!",
+   "year": 2013
+  },
+  {
+   "title": "Shake It Out",
+   "artist": "Florence + the Machine",
+   "year": 2011
+  },
+  {
+   "title": "Do I Wanna Know?",
+   "artist": "Arctic Monkeys",
+   "year": 2013
+  },
+  {
+   "title": "Sweet but Psycho",
+   "artist": "Ava Max",
+   "year": 2018
+  },
+  {
+   "title": "Dance Monkey",
+   "artist": "Tones and I",
+   "year": 2019
+  },
+  {
+   "title": "Lush Life",
+   "artist": "Zara Larsson",
+   "year": 2015
+  },
+  {
+   "title": "King",
+   "artist": "Years & Years",
+   "year": 2015
+  },
+  {
+   "title": "Only Love Can Hurt Like This",
+   "artist": "Paloma Faith",
+   "year": 2014
+  },
+  {
+   "title": "Read All About It",
+   "artist": "Emeli Sandé",
+   "year": 2012
+  },
+  {
+   "title": "It's Beginning to Look a Lot Like Christmas",
+   "artist": "Michael Bublé",
+   "year": 2011
+  }
+ ]
+}

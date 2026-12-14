@@ -1,0 +1,509 @@
+{
+ "name": "90s Music",
+ "emoji": "💿",
+ "type": "music",
+ "description": "Name that tune! Iconic hits from the 1990s.",
+ "author": "Quizmaster Claude",
+ "songs": [
+  {
+   "title": "Wannabe",
+   "artist": "Spice Girls",
+   "year": 1996
+  },
+  {
+   "title": "Wonderwall",
+   "artist": "Oasis",
+   "year": 1995
+  },
+  {
+   "title": "I Want It That Way",
+   "artist": "Backstreet Boys",
+   "year": 1999
+  },
+  {
+   "title": "...Baby One More Time",
+   "artist": "Britney Spears",
+   "year": 1998
+  },
+  {
+   "title": "Smells Like Teen Spirit",
+   "artist": "Nirvana",
+   "year": 1991
+  },
+  {
+   "title": "I Will Always Love You",
+   "artist": "Whitney Houston",
+   "year": 1992
+  },
+  {
+   "title": "My Heart Will Go On",
+   "artist": "Celine Dion",
+   "year": 1997
+  },
+  {
+   "title": "Macarena",
+   "artist": "Los del Río",
+   "year": 1995
+  },
+  {
+   "title": "Barbie Girl",
+   "artist": "Aqua",
+   "year": 1997
+  },
+  {
+   "title": "Song 2",
+   "artist": "Blur",
+   "year": 1997
+  },
+  {
+   "title": "Don't Look Back in Anger",
+   "artist": "Oasis",
+   "year": 1996
+  },
+  {
+   "title": "Angels",
+   "artist": "Robbie Williams",
+   "year": 1997
+  },
+  {
+   "title": "Back for Good",
+   "artist": "Take That",
+   "year": 1995
+  },
+  {
+   "title": "No Scrubs",
+   "artist": "TLC",
+   "year": 1999
+  },
+  {
+   "title": "Say My Name",
+   "artist": "Destiny's Child",
+   "year": 1999
+  },
+  {
+   "title": "Livin' la Vida Loca",
+   "artist": "Ricky Martin",
+   "year": 1999
+  },
+  {
+   "title": "Men in Black",
+   "artist": "Will Smith",
+   "year": 1997
+  },
+  {
+   "title": "Boom, Boom, Boom, Boom!!",
+   "artist": "Vengaboys",
+   "year": 1998
+  },
+  {
+   "title": "Tubthumping",
+   "artist": "Chumbawamba",
+   "year": 1997
+  },
+  {
+   "title": "Ironic",
+   "artist": "Alanis Morissette",
+   "year": 1995
+  },
+  {
+   "title": "Bitter Sweet Symphony",
+   "artist": "The Verve",
+   "year": 1997
+  },
+  {
+   "title": "Common People",
+   "artist": "Pulp",
+   "year": 1995
+  },
+  {
+   "title": "Gangsta's Paradise",
+   "artist": "Coolio",
+   "year": 1995
+  },
+  {
+   "title": "All I Want for Christmas Is You",
+   "artist": "Mariah Carey",
+   "year": 1994
+  },
+  {
+   "title": "Stay Another Day",
+   "artist": "East 17",
+   "year": 1994
+  },
+  {
+   "title": "(Everything I Do) I Do It for You",
+   "artist": "Bryan Adams",
+   "year": 1991
+  },
+  {
+   "title": "Love Is All Around",
+   "artist": "Wet Wet Wet",
+   "year": 1994
+  },
+  {
+   "title": "Man! I Feel Like a Woman!",
+   "artist": "Shania Twain",
+   "year": 1997
+  },
+  {
+   "title": "Truly Madly Deeply",
+   "artist": "Savage Garden",
+   "year": 1997
+  },
+  {
+   "title": "Losing My Religion",
+   "artist": "R.E.M.",
+   "year": 1991
+  },
+  {
+   "artist": "Radiohead",
+   "title": "Karma Police",
+   "year": 1997
+  },
+  {
+   "title": "Don't Speak",
+   "artist": "No Doubt",
+   "year": 1995
+  },
+  {
+   "title": "Believe",
+   "artist": "Cher",
+   "year": 1998
+  },
+  {
+   "title": "Mambo No. 5",
+   "artist": "Lou Bega",
+   "year": 1999
+  },
+  {
+   "title": "Blue (Da Ba Dee)",
+   "artist": "Eiffel 65",
+   "year": 1998
+  },
+  {
+   "title": "Praise You",
+   "artist": "Fatboy Slim",
+   "year": 1998
+  },
+  {
+   "title": "Firestarter",
+   "artist": "The Prodigy",
+   "year": 1996
+  },
+  {
+   "title": "What Is Love",
+   "artist": "Haddaway",
+   "year": 1993
+  },
+  {
+   "title": "No Limit",
+   "artist": "2 Unlimited",
+   "year": 1993
+  },
+  {
+   "title": "All That She Wants",
+   "artist": "Ace of Base",
+   "year": 1992
+  },
+  {
+   "title": "Rhythm Is a Dancer",
+   "artist": "Snap!",
+   "year": 1992
+  },
+  {
+   "title": "Ice Ice Baby",
+   "artist": "Vanilla Ice",
+   "year": 1990
+  },
+  {
+   "title": "U Can't Touch This",
+   "artist": "MC Hammer",
+   "year": 1990
+  },
+  {
+   "title": "Groove Is in the Heart",
+   "artist": "Deee-Lite",
+   "year": 1990
+  },
+  {
+   "title": "Nothing Compares 2 U",
+   "artist": "Sinéad O'Connor",
+   "year": 1990
+  },
+  {
+   "title": "Vogue",
+   "artist": "Madonna",
+   "year": 1990
+  },
+  {
+   "title": "I'm Too Sexy",
+   "artist": "Right Said Fred",
+   "year": 1991
+  },
+  {
+   "title": "Dreams",
+   "artist": "Gabrielle",
+   "year": 1993
+  },
+  {
+   "title": "Free",
+   "artist": "Ultra Naté",
+   "year": 1997
+  },
+  {
+   "title": "Spice Up Your Life",
+   "artist": "Spice Girls",
+   "year": 1997
+  },
+  {
+   "title": "Never Ever",
+   "artist": "All Saints",
+   "year": 1997
+  },
+  {
+   "title": "5,6,7,8",
+   "artist": "Steps",
+   "year": 1997
+  },
+  {
+   "title": "Bring It All Back",
+   "artist": "S Club 7",
+   "year": 1999
+  },
+  {
+   "title": "No Matter What",
+   "artist": "Boyzone",
+   "year": 1998
+  },
+  {
+   "title": "Swear It Again",
+   "artist": "Westlife",
+   "year": 1999
+  },
+  {
+   "title": "MMMBop",
+   "artist": "Hanson",
+   "year": 1997
+  },
+  {
+   "title": "Zombie",
+   "artist": "The Cranberries",
+   "year": 1994
+  },
+  {
+   "title": "Basket Case",
+   "artist": "Green Day",
+   "year": 1994
+  },
+  {
+   "title": "Under the Bridge",
+   "artist": "Red Hot Chili Peppers",
+   "year": 1992
+  },
+  {
+   "title": "Always",
+   "artist": "Bon Jovi",
+   "year": 1994
+  },
+  {
+   "title": "I'd Do Anything for Love (But I Won't Do That)",
+   "artist": "Meat Loaf",
+   "year": 1993
+  },
+  {
+   "title": "Millennium",
+   "artist": "Robbie Williams",
+   "year": 1998
+  },
+  {
+   "title": "Live Forever",
+   "artist": "Oasis",
+   "year": 1994
+  },
+  {
+   "title": "Parklife",
+   "artist": "Blur",
+   "year": 1994
+  },
+  {
+   "title": "Alright",
+   "artist": "Supergrass",
+   "year": 1995
+  },
+  {
+   "title": "A Design for Life",
+   "artist": "Manic Street Preachers",
+   "year": 1996
+  },
+  {
+   "title": "Say What You Want",
+   "artist": "Texas",
+   "year": 1997
+  },
+  {
+   "title": "Torn",
+   "artist": "Natalie Imbruglia",
+   "year": 1997
+  },
+  {
+   "title": "Kiss Me",
+   "artist": "Sixpence None the Richer",
+   "year": 1997
+  },
+  {
+   "title": "Return of the Mack",
+   "artist": "Mark Morrison",
+   "year": 1996
+  },
+  {
+   "title": "Mysterious Girl",
+   "artist": "Peter Andre",
+   "year": 1995
+  },
+  {
+   "title": "Everybody (Backstreet's Back)",
+   "artist": "Backstreet Boys",
+   "year": 1997
+  },
+  {
+   "title": "Genie in a Bottle",
+   "artist": "Christina Aguilera",
+   "year": 1999
+  },
+  {
+   "title": "Virtual Insanity",
+   "artist": "Jamiroquai",
+   "year": 1996
+  },
+  {
+   "title": "Black or White",
+   "artist": "Michael Jackson",
+   "year": 1991
+  },
+  {
+   "title": "Un-Break My Heart",
+   "artist": "Toni Braxton",
+   "year": 1996
+  },
+  {
+   "title": "End of the Road",
+   "artist": "Boyz II Men",
+   "year": 1992
+  },
+  {
+   "title": "Kiss from a Rose",
+   "artist": "Seal",
+   "year": 1994
+  },
+  {
+   "title": "Ooh Aah... Just a Little Bit",
+   "artist": "Gina G",
+   "year": 1996
+  },
+  {
+   "title": "Killing Me Softly with His Song",
+   "artist": "Fugees",
+   "year": 1996
+  },
+  {
+   "title": "I'll Be Missing You",
+   "artist": "Puff Daddy",
+   "year": 1997
+  },
+  {
+   "title": "Save Tonight",
+   "artist": "Eagle-Eye Cherry",
+   "year": 1997
+  },
+  {
+   "title": "Closing Time",
+   "artist": "Semisonic",
+   "year": 1998
+  },
+  {
+   "title": "All Star",
+   "artist": "Smash Mouth",
+   "year": 1999
+  },
+  {
+   "title": "Lifted",
+   "artist": "Lighthouse Family",
+   "year": 1995
+  },
+  {
+   "title": "Sunchyme",
+   "artist": "Dario G",
+   "year": 1997
+  },
+  {
+   "title": "Insomnia",
+   "artist": "Faithless",
+   "year": 1995
+  },
+  {
+   "title": "Show Me Love",
+   "artist": "Robin S",
+   "year": 1993
+  },
+  {
+   "title": "The Rhythm of the Night",
+   "artist": "Corona",
+   "year": 1993
+  },
+  {
+   "title": "Saturday Night",
+   "artist": "Whigfield",
+   "year": 1994
+  },
+  {
+   "title": "Moving On Up",
+   "artist": "M People",
+   "year": 1993
+  },
+  {
+   "title": "Boombastic",
+   "artist": "Shaggy",
+   "year": 1995
+  },
+  {
+   "title": "(I Can't Help) Falling in Love with You",
+   "artist": "UB40",
+   "year": 1993
+  },
+  {
+   "title": "The Sign",
+   "artist": "Ace of Base",
+   "year": 1993
+  },
+  {
+   "title": "Can You Feel the Love Tonight",
+   "artist": "Elton John",
+   "year": 1994
+  },
+  {
+   "title": "You Gotta Be",
+   "artist": "Des'ree",
+   "year": 1994
+  },
+  {
+   "title": "Missing",
+   "artist": "Everything but the Girl",
+   "year": 1994
+  },
+  {
+   "title": "2 Become 1",
+   "artist": "Spice Girls",
+   "year": 1996
+  },
+  {
+   "title": "That Don't Impress Me Much",
+   "artist": "Shania Twain",
+   "year": 1997
+  },
+  {
+   "title": "Coco Jamboo",
+   "artist": "Mr. President",
+   "year": 1996
+  }
+ ]
+}

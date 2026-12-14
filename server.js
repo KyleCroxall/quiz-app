@@ -10,6 +10,7 @@ const { Server } = require('socket.io');
 const QRCode = require('qrcode');
 const tts = require('./lib/tts');
 const packs = require('./lib/packs');
+const songs = require('./lib/songs');
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT = __dirname;
@@ -19,6 +20,7 @@ const SETTINGS_FILE = path.join(DATA_DIR, 'settings.json');
 const USED_FILE = path.join(DATA_DIR, 'used-questions.json');
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(MUSIC_DIR, { recursive: true });
+songs.init(DATA_DIR);
 
 // ---------------------------------------------------------------- settings
 // Settings the phone admin page can't change while a game is running.
@@ -28,7 +30,7 @@ const QUICK_SETTINGS = {
   questionCount: [5, 10, 15, 20, 25, 30, 40, 50, 75, 100],
   timeLimit: [10, 15, 20, 25, 30, 45, 60],
 };
-const LOCKED_IN_GAME = ['selectedPacks', 'questionCount', 'lanHost', 'adminPassword'];
+const LOCKED_IN_GAME = ['selectedPacks', 'questionCount', 'lanHost', 'adminPassword', 'musicPacks', 'musicQuestionCount'];
 
 const DEFAULT_SETTINGS = {
   title: 'The Great Christmas Quiz',
@@ -56,6 +58,10 @@ const DEFAULT_SETTINGS = {
   autoAdvance: true,
   scoring: 'speed', // 'speed': 500–1000 by speed + streak bonus; 'simple': 1 point per right answer
   speedBonus: true,
+  musicPacks: ['80s-music', '90s-music'], // the music quiz (its own Start button in the lobby)
+  musicQuestionCount: 15,
+  clipSeconds: 5,         // music rounds: how much of each song is played
+  musicShowArtist: false, // music rounds: show the artist next to each song title
   answerDuringReading: false,
   selectedPacks: ['pub-quiz-classics', 'christmas-crackers'],
   lanHost: '',
@@ -138,6 +144,7 @@ app.delete('/api/packs/:id', (req, res) => {
   try {
     packs.remove(req.params.id);
     settings.selectedPacks = settings.selectedPacks.filter((id) => id !== req.params.id);
+    settings.musicPacks = (settings.musicPacks || []).filter((id) => id !== req.params.id);
     saveSettings();
     broadcast();
     res.json({ ok: true });
@@ -146,6 +153,12 @@ app.delete('/api/packs/:id', (req, res) => {
   }
 });
 app.post('/api/packs/reload', (req, res) => { packs.reload(); broadcast(); res.json({ ok: true }); });
+// Look up the preview clip for every song in the music packs (in the background, a few seconds apart).
+app.post('/api/songs/prepare', express.json(), (req, res) => {
+  const ids = packs.summaries().filter((p) => p.type === 'music').map((p) => p.id);
+  res.json({ ok: true, ...songs.prepare(packs.songsOf(ids)) });
+  broadcast();
+});
 app.post('/api/used/reset', (req, res) => { usedIds = new Set(); saveUsed(); broadcast(); res.json({ ok: true }); });
 app.get('/api/network', (req, res) => res.json({ addresses: lanAddresses(), port: PORT, joinUrl: joinUrl() }));
 
@@ -217,6 +230,7 @@ function setSpeech(key, text) {
 }
 
 function questionSpeech(q, i, total) {
+  if (q.song) return `Song ${i + 1}${i + 1 === total ? ', the final song' : ''}. [pause] Name that tune!`;
   let s = `Question ${i + 1}${i + 1 === total ? ', the final question' : ''}. ${q.category}. [pause] ${q.question}`;
   if (settings.readOptions) {
     const opts = q.options.map((o, k) => `${k === q.options.length - 1 ? 'or ' : ''}${LETTERS[k]}: ${o}`);
@@ -230,29 +244,53 @@ function prefetchQuestion(i) {
   if (q && settings.voiceEnabled) tts.prefetch(questionSpeech(q, i, game.questions.length), settings.voice, settings.voiceRate);
 }
 
+// Keep True/False order and "All/None of the above" last; otherwise shuffle options.
+function shuffleOptions(q) {
+  const keepOrder = q.options.length === 2 || q.options.some((o) => /of the above/i.test(o));
+  const order = keepOrder ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i));
+  return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
+}
+// When a music pack is ticked, start finding its clips in the background so they're ready by game time.
+// Ticked decades first, then the rest, so any mix is ready to play. Each song is only looked up once, ever.
+function prepareSelectedSongs() {
+  songs.prepare(packs.songsOf(settings.musicPacks || []));
+  songs.prepare(packs.songsOf(packs.summaries().filter((p) => p.type === 'music').map((p) => p.id)));
+}
+// True when Apple has been asked and has no clip for this song.
+function songsKnownMissing(song) { const h = songs.peek(song); return !!(h && !h.url); }
+
 // ---- transitions
-function startGame() {
-  const pool = packs.getQuestions(settings.selectedPacks);
-  if (!pool.length) return { error: 'Pick at least one question pack first.' };
+// mode: 'quiz' (the question packs) or 'music' ("Name that tune" with the music packs).
+function startGame(mode = 'quiz') {
+  const music = mode === 'music';
+  const ids = (music ? settings.musicPacks : settings.selectedPacks) || [];
+  const pool = packs.getQuestions(ids.filter((id) => (packs.typeOf(id) === 'music') === music), { showArtist: !!settings.musicShowArtist });
+  if (!pool.length) return { error: music ? 'Tick at least one music pack in Settings → Music quiz first.' : 'Pick at least one question pack first.' };
   const seen = new Set();
-  const unique = shuffle(pool).filter((q) => { const k = q.question.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+  const keyOfQ = (q) => (q.song ? `${q.song.artist}|${q.song.title}` : q.question).toLowerCase();
+  const unique = shuffle(pool).filter((q) => { const k = keyOfQ(q); if (seen.has(k)) return false; seen.add(k); return true; })
+    .filter((q) => !q.song || songs.known(q.song) || !songsKnownMissing(q.song)); // skip songs we know have no clip
   const fresh = unique.filter((q) => !usedIds.has(q.id));
   const old = unique.filter((q) => usedIds.has(q.id));
-  const count = Math.max(1, Math.min(Number(settings.questionCount) || 20, unique.length));
-  const chosen = [...fresh, ...old].slice(0, count);
-  game.questions = chosen.map((q) => {
-    // Keep True/False order and "All/None of the above" last; otherwise shuffle options.
-    const keepOrder = q.options.length === 2 || q.options.some((o) => /of the above/i.test(o));
-    const order = keepOrder ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i));
-    return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
-  });
+  const count = Math.max(1, Math.min(Number(music ? settings.musicQuestionCount : settings.questionCount) || 20, unique.length));
+  const ordered = [...fresh, ...old];
+  const chosen = ordered.slice(0, count);
+  game.spares = ordered.slice(count).filter((q) => q.song); // stand-ins for songs whose clip can't be found
+  // Look this game's clips up first, in playing order (ahead of any background look-ups).
+  for (const q of [...chosen].reverse()) if (q.song) songs.resolve(q.song, true);
+  game.questions = chosen.map(shuffleOptions);
   for (const p of players.values()) Object.assign(p, { score: 0, streak: 0, correctCount: 0, answer: null, lastGain: 0, lastCorrect: null });
   game.qIndex = -1;
   game.paused = false;
   game.speechDone = new Set();
   game.phase = 'intro';
   const names = connectedPlayers().map((p) => p.name);
-  setSpeech('intro', `Welcome everyone, to ${settings.title}! ${names.length ? `Tonight's contestants are ${nameList(names)}.` : ''} There are ${game.questions.length} questions. Answer on your phones${settings.scoring === 'simple' ? ', and you score one point for every right answer' : ', and the faster you answer, the more points you score'}. Good luck, and Merry Christmas! Here comes the first question.`);
+  game.mode = music ? 'music' : 'quiz';
+  const who = names.length ? ` Tonight's contestants are ${nameList(names)}.` : '';
+  const how = settings.scoring === 'simple' ? ', and you score one point for every right answer' : ', and the faster you answer, the more points you score';
+  setSpeech('intro', music
+    ? `Welcome everyone, to the music quiz! Name that tune!${who} There are ${game.questions.length} songs. You'll hear ${Number(settings.clipSeconds) || 5} seconds of each one, then pick the song on your phone${how}. Good luck! Here comes the first song.`
+    : `Welcome everyone, to ${settings.title}!${who} There are ${game.questions.length} questions. Answer on your phones${how}. Good luck, and Merry Christmas! Here comes the first question.`);
   prefetchQuestion(0);
   schedule(nextQuestion, 45000); // fallback if the TV never reports the intro finished
   broadcast();
@@ -282,6 +320,15 @@ function nextQuestion() {
 function openAnswers() {
   clearTimer();
   if (game.phase !== 'reading') return;
+  const q = currentQ();
+  if (q.song && !songs.known(q.song)) {
+    if (!q.clipWaitUntil) { q.clipWaitUntil = Date.now() + 15000; songs.resolve(q.song, true).then(() => broadcast()); }
+    const failed = songsKnownMissing(q.song) || Date.now() > q.clipWaitUntil;
+    if (!failed) return schedule(openAnswers, 400); // still looking it up
+    const spare = (game.spares || []).shift();
+    if (spare) { game.questions[game.qIndex] = shuffleOptions(spare); songs.resolve(spare.song, true); game.qIndex--; return nextQuestion(); }
+    // No stand-in left: play it without a clip rather than stall the game.
+  }
   game.phase = 'answering';
   game.openAt = Date.now();
   game.deadline = game.openAt + game.timeLimit * 1000;
@@ -327,7 +374,8 @@ function revealAnswer() {
   game.reveal = { counts, fastest: right[0]?.id || null };
   game.phase = 'reveal';
 
-  let text = `The answer is ${LETTERS[q.answer]}: ${q.options[q.answer]}.`;
+  // Music: name the song and artist, and keep it short so the song can be heard playing on.
+  let text = q.song ? `It's ${q.song.title}, by ${q.song.artist}!` : `The answer is ${LETTERS[q.answer]}: ${q.options[q.answer]}.`;
   if (settings.banter) {
     const total = right.length + wrong.length;
     if (total > 1 && right.length === total) text += ' Everyone got that one, well done!';
@@ -337,7 +385,7 @@ function revealAnswer() {
     const hot = right.filter((p) => p.streak >= 3).sort((a, b) => b.streak - a.streak)[0];
     if (hot) text += ` ${hot.name} is on fire, with ${hot.streak} in a row!`;
   }
-  if (settings.readFacts && q.fact) text += ` [pause] ${q.fact}`;
+  if (settings.readFacts && q.fact && !q.song) text += ` [pause] ${q.fact}`;
   setSpeech(`r${game.qIndex}`, text);
   if (settings.autoAdvance) schedule(afterReveal, settings.voiceEnabled ? 40000 : 9000);
   broadcast();
@@ -356,7 +404,7 @@ function showScores() {
   clearTimer();
   game.phase = 'scores';
   const list = sortedPlayers();
-  let text = `Let's take a look at the scores after ${game.qIndex + 1} questions.`;
+  let text = `Let's take a look at the scores after ${game.qIndex + 1} ${game.mode === 'music' ? 'songs' : 'questions'}.`;
   if (list.length && list[0].score > 0) {
     const leaders = list.filter((p) => p.score === list[0].score);
     text += leaders.length > 1 ? ` It's neck and neck at the top between ${nameList(leaders.map((p) => p.name))}!` : ` ${leaders[0].name} is in the lead with ${pts(list[0].score)}.`;
@@ -431,7 +479,7 @@ function speechFinished(key) {
   game.speechDone.add(key);
   if (key === 'intro' && game.phase === 'intro') schedule(nextQuestion, 1200);
   else if (key === `q${game.qIndex}` && game.phase === 'reading') schedule(openAnswers, 400);
-  else if (key === `r${game.qIndex}` && game.phase === 'reveal' && settings.autoAdvance) schedule(afterReveal, 3500);
+  else if (key === `r${game.qIndex}` && game.phase === 'reveal' && settings.autoAdvance) schedule(afterReveal, currentQ()?.song ? 9000 : 3500); // let the song play on a while
   else if (key === `s${game.qIndex}` && game.phase === 'scores' && settings.autoAdvance) schedule(nextQuestion, 3500);
 }
 
@@ -455,7 +503,9 @@ const lookSettings = () => ({
 function questionView() {
   const q = currentQ();
   if (!q || !showQuestion()) return null;
-  return { index: game.qIndex, total: game.questions.length, category: q.category, text: q.question, options: q.options, pack: q.pack };
+  return { index: game.qIndex, total: game.questions.length, category: q.category, text: q.question, options: q.options, pack: q.pack,
+    ...(q.song ? { music: { clip: songs.known(q.song), seconds: Number(settings.clipSeconds) || 5, looking: !songs.known(q.song) && !songsKnownMissing(q.song),
+      ...(game.phase === 'reveal' ? { title: q.song.title, artist: q.song.artist, year: q.song.year, art: songs.peek(q.song)?.art || null } : {}) } } : {}) };
 }
 
 async function hostView() {
@@ -472,9 +522,12 @@ async function hostView() {
     reveal: reveal ? game.reveal : null,
     deadline: game.deadline, timeLimit: game.timeLimit,
     speech: game.speech,
-    total: game.questions.length,
+    total: game.questions.length, mode: game.mode || 'quiz',
+    // The next two songs' clips, so the TV can download them ahead and play without a pause.
+    upcomingClips: game.mode === 'music' ? game.questions.slice(game.qIndex + 1, game.qIndex + 3).map((x) => x.song && songs.known(x.song)).filter(Boolean) : [],
     usedCount: usedIds.size,
     packs: packs.summaries(),
+    songClips: songs.progress(packs.songsOf(packs.summaries().filter((p) => p.type === 'music').map((p) => p.id))),
   };
 }
 
@@ -603,7 +656,7 @@ io.on('connection', (socket) => {
   });
   // Phones can change the look and music any time, but not what the game is made of while one is running.
   const adminLocked = () => socket.data.admin && game.phase !== 'lobby';
-  socket.on('host:start', hostOnly((_, ack) => ack?.(startGame())));
+  socket.on('host:start', hostOnly((o, ack) => ack?.(startGame(o && o.mode === 'music' ? 'music' : 'quiz'))));
   socket.on('host:next', hostOnly(() => hostNext()));
   socket.on('host:pause', hostOnly(() => (game.paused ? resume() : pause())));
   socket.on('host:end', hostOnly(() => backToLobby()));
@@ -626,6 +679,7 @@ io.on('connection', (socket) => {
       if (adminLocked() && LOCKED_IN_GAME.includes(k)) continue;
       settings[k] = patch[k];
     }
+    if ('musicPacks' in patch) prepareSelectedSongs();
     saveSettings();
     broadcast();
   }));
@@ -649,6 +703,7 @@ io.on('connection', (socket) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
+  prepareSelectedSongs();
   const url = joinUrl();
   console.log('\n  🎄  The Great Christmas Quiz is running!\n');
   console.log(`  TV screen (this laptop):  http://localhost:${PORT}/host`);

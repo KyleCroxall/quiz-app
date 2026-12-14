@@ -66,6 +66,22 @@ Geography,What is the capital of Australia?,Canberra,Sydney,Melbourne,Perth,Opti
 
 `answer` can be the option text, a letter (A–F) or an index (0 = first). You can give 2 to 6 options. Options are shuffled automatically, except 2-option True/False questions.
 
+## Music quiz ("Name that tune")
+
+Press **🎵 Start music quiz** in the lobby and pick one or more decades (mix them however you like), then Start. The TV plays a few seconds of each song while the Santa-Synth dances along, and everyone picks the song on their phone. When the answer is revealed, the song plays on with its album art, quieter while the quizmaster is talking.
+
+- Built-in packs: about 100 iconic songs from each decade: **60s, 70s, 80s, 90s, 00s and 10s** (602 songs in all). The clip length and whether the artist is shown are in Settings → 🎵 Music quiz.
+- The clips are Apple's free 30-second song previews. They're found automatically, so this needs the internet. Apple only allows about 20 look-ups a minute, so the quiz looks songs up in the background and remembers them. Each song is only looked up once, in `data/song-cache.json`. **Get them all ready** in Settings → 🎵 Music quiz does every song in advance. Songs Apple doesn't have are skipped.
+- To add your own songs, make a spreadsheet with the columns `artist`, `title` and `year`, save it as CSV and import it like a question pack. For example:
+
+```
+artist,title,year
+Slade,Merry Xmas Everybody,1973
+Wizzard,I Wish It Could Be Christmas Everyday,1973
+```
+
+The wrong answers are other songs from the same pack, so a pack needs at least 4 songs. 50 or more works best.
+
 ## Voice
 
 Questions are read aloud by Microsoft's free neural voices, which sound very natural. This needs an internet connection. Each line is cached in `data/tts-cache` after it's first generated. If the voice service is unreachable, it falls back to the laptop's built-in voice.

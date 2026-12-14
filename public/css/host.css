@@ -207,3 +207,75 @@ body[data-screen="q"] .scenery, body[data-screen="scores"] .scenery { height: 7v
 .settings-modal .field input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.15em; height: 1.15em; margin-top: -.4em; border-radius: 50%; background: var(--accent); border: .12em solid #fff; }
 .settings-modal .field input[type="range"]::-moz-range-track { height: .35em; border-radius: 999px; background: var(--panel-border); }
 .settings-modal .field input[type="range"]::-moz-range-thumb { width: 1.15em; height: 1.15em; border-radius: 50%; background: var(--accent); border: .12em solid #fff; }
+
+/* ---------------------------------------------------------------- music quiz: the Santa-Synth */
+.start-row .music-start { background: linear-gradient(135deg, #c2185b, #7b1fa2); }
+.music-q .fact { display: none; } /* the synth shows the song instead */
+.tune-slot { margin-bottom: .8em; }
+.tune {
+  --lvl: 0; position: relative; padding: .7em 1em .8em; border-radius: 26px;
+  background: linear-gradient(180deg, rgba(20, 24, 40, .92), rgba(8, 10, 20, .95));
+  border: 3px solid rgba(255, 211, 107, .55);
+  box-shadow: 0 0 0 6px rgba(194, 24, 40, .35), 0 14px 40px rgba(0, 0, 0, .45), inset 0 2px 0 rgba(255, 255, 255, .08);
+  animation: pop-in .6s cubic-bezier(.2, 1.3, .4, 1) both;
+}
+/* a candy-cane trim along the top edge */
+.tune::before {
+  content: ''; position: absolute; left: 1.2em; right: 1.2em; top: -.45em; height: .55em; border-radius: 999px;
+  background: repeating-linear-gradient(-45deg, #e8f4ff 0 .5em, #d81f35 .5em 1em);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .35);
+}
+.synth-top { display: flex; align-items: center; gap: 1em; font-size: 1.1em; color: #ffe8a8; }
+.synth-name { font-weight: 900; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.synth-name b { color: #ff4d5e; }
+.synth-leds { display: flex; gap: .45em; flex: 1; justify-content: center; }
+.synth-leds i {
+  width: .7em; height: .95em; border-radius: 50% 50% 45% 45%; background: var(--c);
+  opacity: calc(.35 + var(--lvl) * .9); box-shadow: 0 0 calc(.2em + var(--lvl) * 1.2em) var(--c);
+  animation: led-blink 1.4s var(--d) infinite alternate;
+}
+@keyframes led-blink { to { filter: brightness(.6); } }
+.synth-knobs { display: flex; gap: .9em; }
+.knob { display: grid; justify-items: center; gap: .15em; }
+.knob i {
+  width: 1.7em; height: 1.7em; border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 35% 30%, #5b6178, #1d2030 70%); border: 2px solid #ffd36b;
+  transform: rotate(calc(-130deg + var(--lvl) * 260deg)); transition: transform .12s linear;
+}
+.knob:nth-child(2) i { transform: rotate(calc(-90deg + var(--lvl) * 200deg)); }
+.knob:nth-child(3) i { transform: rotate(calc(-150deg + var(--lvl) * 300deg)); }
+.knob i::after { content: ''; position: absolute; left: 50%; top: .12em; width: .18em; height: .55em; margin-left: -.09em; border-radius: 2px; background: #ff4d5e; }
+.knob small { font-size: .55em; letter-spacing: .1em; opacity: .75; }
+.synth-body { display: flex; gap: 1em; align-items: stretch; margin-top: .5em; height: 11em; }
+.synth-body canvas { flex: 1; min-width: 0; height: 100%; display: block; border-radius: 14px; background: radial-gradient(ellipse at 50% 60%, rgba(78, 224, 122, .08), transparent 70%); }
+.tune-art { display: none; }
+.tune.revealed .tune-art { display: block; height: 100%; aspect-ratio: 1; animation: pop-in .7s cubic-bezier(.2, 1.3, .4, 1) both; }
+.tune-art img, .tune-art .noart {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: grid; place-items: center; font-size: 4em;
+  background: #222; box-shadow: 0 0 0 3px #ffd36b, 0 8px 24px rgba(0, 0, 0, .5);
+  transform: scale(calc(1 + var(--lvl) * .04));
+}
+.tune-label { text-align: center; font-size: 1.9em; font-weight: 800; margin-top: .35em; min-height: 1.3em; color: #fff; }
+.tune-label b { color: #ffd36b; }
+.tune.revealed .tune-label { font-size: 2.1em; }
+.tune-label span { font-weight: 600; opacity: .85; font-size: .8em; }
+body.tv .tune { box-shadow: 0 0 0 6px rgba(194, 24, 40, .35); }
+body.tv .synth-leds i { box-shadow: none; animation: none; }
+
+/* music quiz decade picker */
+.music-picker .modal { width: min(40em, 100%); }
+.mp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7em; }
+.mp {
+  display: grid; justify-items: center; gap: .15em; padding: .8em .5em; border-radius: 18px; cursor: pointer;
+  background: var(--panel); color: inherit; border: 3px solid transparent; font: inherit; opacity: .6;
+  transition: transform .15s, opacity .15s, background .15s;
+}
+.mp .mp-em { font-size: 2em; }
+.mp b { font-size: 1.5em; }
+.mp small { opacity: .75; }
+.mp.on { opacity: 1; background: linear-gradient(135deg, rgba(194, 24, 91, .55), rgba(123, 31, 162, .55)); border-color: #ffd36b; transform: scale(1.03); }
+.mp-row { display: flex; align-items: center; gap: .5em; flex-wrap: wrap; margin-top: .9em; }
+.mp-label { margin-left: auto; opacity: .8; }
+.mp-count { min-width: 2.6em; }
+.mp-go { justify-content: center; gap: 1em; }
+.mp-go .btn { font-size: 1.3em; }

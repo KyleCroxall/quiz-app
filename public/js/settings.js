@@ -6,7 +6,7 @@ window.Settings = (() => {
   const DEV = ENV.device || 'laptop';
   let el = null, tab = 'look', state = null, lastSig = '', onClose = null, voices = null, musicFiles = [], send = () => {}, admin = false;
   // On the phone admin page, these can't change while a game is running (the server enforces it too).
-  const LOCKED_KEYS = ['selectedPacks', 'questionCount', 'lanHost', 'adminPassword'];
+  const LOCKED_KEYS = ['selectedPacks', 'questionCount', 'lanHost', 'adminPassword', 'musicPacks', 'musicQuestionCount'];
   const locked = () => admin && state && state.phase && state.phase !== 'lobby';
 
   const field = (label, control, help = '') => `<div class="field"><label>${label}</label><div>${control}</div>${help ? `<small>${help}</small>` : ''}</div>`;
@@ -42,6 +42,28 @@ window.Settings = (() => {
         ${field('Read fun facts after answers', toggle('readFacts', s.readFacts))}
         ${field('Quizmaster banter', toggle('banter', s.banter), 'Fastest finger, "nobody got that one", winning streaks…')}`;
       }
+      case 'musicq': {
+        const sel = new Set(s.musicPacks || []);
+        const mpacks = state.packs.filter((p) => p.type === 'music');
+        const total = mpacks.filter((p) => sel.has(p.id)).reduce((a, p) => a + p.count, 0);
+        const c = state.songClips || { checked: 0, ready: 0, total: 0, busy: 0 };
+        return `
+        <p style="margin-top:0">The music quiz has its own <b>🎵 Start music quiz</b> button in the lobby. It plays a few seconds of each song (Apple’s free 30-second previews, found automatically) and everyone picks the song on their phone. <b>${total}</b> songs ticked.</p>
+        <div class="pack-list">${mpacks.map((p) => `
+          <label class="pack ${sel.has(p.id) ? 'on' : ''}">
+            <input type="checkbox" data-mpack="${esc(p.id)}" ${sel.has(p.id) ? 'checked' : ''}>
+            <span class="pe">${esc(p.emoji)}</span>
+            <span class="pi"><b>${esc(p.name)}</b> <small>${p.count} songs${p.author ? ' · by ' + esc(p.author) : ''}</small><br><small>${esc(p.description || '')}</small></span>
+            ${p.builtIn ? '' : `<button class="btn ghost" data-del-pack="${esc(p.id)}" title="Delete">🗑</button>`}
+          </label>`).join('') || '<p>No music packs yet.</p>'}</div>
+        ${field('Songs per music quiz', select('musicQuestionCount', s.musicQuestionCount || 15, [5, 10, 15, 20, 25, 30, 40, 50].map((n) => [n, n + ' songs'])))}
+        ${field('Clip length', select('clipSeconds', s.clipSeconds || 5, [3, 5, 8, 10, 15].map((n) => [n, n + ' seconds'])), 'How much of each song is played before the guessing.')}
+        ${field('Show the artist in the answers', toggle('musicShowArtist', s.musicShowArtist), 'Off: just song titles (harder). On: “Billie Jean – Michael Jackson”.')}
+        ${field('Song clips', `<div class="row"><span>${c.ready} of ${c.total} songs have a clip ready${c.checked > c.ready ? ` · ${c.checked - c.ready} not on Apple` : ''}${c.busy ? ` · finding ${c.busy} more…` : ''}</span><button class="btn ghost" data-act="prepare-songs">Get them all ready</button></div>`, 'Clips are found in the background (about 20 songs a minute) and remembered. Any song without a clip is skipped. Needs the internet.')}
+        <details style="margin-top:1rem"><summary><b>How do I add my own songs?</b></summary>
+          <p>Make a spreadsheet with the columns <code>artist</code>, <code>title</code> and <code>year</code> (year is optional), save it as CSV, and import it on the 📚 Question packs tab. It turns up here as a music pack. The answers are the right song plus three other songs from the same pack, so a pack needs at least 4 songs (50 or more works best).</p>
+        </details>`;
+      }
       case 'game': return `
         ${field('Questions per game', select('questionCount', s.questionCount, [5, 10, 15, 20, 25, 30, 40, 50, 75, 100].map((n) => [n, n + ' questions'])))}
         ${field('Time to answer', select('timeLimit', s.timeLimit, [10, 15, 20, 25, 30, 45, 60].map((n) => [n, n + ' seconds'])), 'The timer starts once the question has been read out.')}
@@ -54,10 +76,11 @@ window.Settings = (() => {
         ${field('Scores', `<button class="btn ghost" data-act="reset-scores">Reset everyone’s scores</button>`)}`;
       case 'packs': {
         const sel = new Set(s.selectedPacks);
-        const total = state.packs.filter((p) => sel.has(p.id)).reduce((a, p) => a + p.count, 0);
+        const qpacks = state.packs.filter((p) => p.type !== 'music');
+        const total = qpacks.filter((p) => sel.has(p.id)).reduce((a, p) => a + p.count, 0);
         return `
         <p style="margin-top:0">Tick the packs to include. Questions are shuffled together. <b>${total}</b> questions selected.</p>
-        <div class="pack-list">${state.packs.map((p) => `
+        <div class="pack-list">${qpacks.map((p) => `
           <label class="pack ${sel.has(p.id) ? 'on' : ''}">
             <input type="checkbox" data-pack="${esc(p.id)}" ${sel.has(p.id) ? 'checked' : ''}>
             <span class="pe">${esc(p.emoji)}</span>
@@ -95,14 +118,14 @@ window.Settings = (() => {
     el.innerHTML = `
       <div class="modal">
         <header><h2>${admin ? '🔐 Quiz settings' : '⚙️ Settings'}</h2><button class="btn" data-act="close">Done</button></header>
-        <div class="tabs">${[['look', '🎨 Look & text'], ['sound', '🔊 Music & voice'], ['game', '🎮 Game'], ['packs', '📚 Question packs'], ['connect', '📶 Connection'], ...(ENV.tabs || [])]
+        <div class="tabs">${[['look', '🎨 Look & text'], ['sound', '🔊 Music & voice'], ['game', '🎮 Game'], ['packs', '📚 Question packs'], ['musicq', '🎵 Music quiz'], ['connect', '📶 Connection'], ...(ENV.tabs || [])]
           .map(([id, l]) => `<button class="tab ${tab === id ? 'active' : ''}" data-tab="${id}">${l}</button>`).join('')}</div>
         <div class="body">${tabs()}</div>
       </div>`;
-    if (locked() && ['game', 'packs', 'connect'].includes(tab)) {
+    if (locked() && ['game', 'packs', 'musicq', 'connect'].includes(tab)) {
       const b = el.querySelector('.body');
       b.insertAdjacentHTML('afterbegin', '<div class="lock-note">🔒 A game is running, so the questions can’t be changed from a phone until it finishes. The look, music and voice can still be changed.</div>');
-      b.querySelectorAll(LOCKED_KEYS.map((k) => `[data-k="${k}"]`).concat(['[data-pack]', '[data-del-pack]', '[data-import]', '[data-act="reset-used"]', '[data-act="reset-scores"]', '[data-act="reload-packs"]']).join(','))
+      b.querySelectorAll(LOCKED_KEYS.map((k) => `[data-k="${k}"]`).concat(['[data-pack]', '[data-mpack]', '[data-del-pack]', '[data-import]', '[data-act="reset-used"]', '[data-act="reset-scores"]', '[data-act="reload-packs"]']).join(','))
         .forEach((x) => { x.disabled = true; x.closest('.field, .pack, label.btn')?.classList.add('locked'); });
     }
     el.querySelector('.body').scrollTop = scroll;
@@ -135,7 +158,7 @@ window.Settings = (() => {
     if (e.type === 'input' && t.type !== 'range') return; // checkbox/select are handled on "change"
     if (t.dataset.k) {
       let v = t.type === 'checkbox' ? t.checked : t.value;
-      if (t.dataset.num !== undefined || ['questionCount', 'timeLimit', 'scoreboardEvery'].includes(t.dataset.k)) v = Number(v);
+      if (t.dataset.num !== undefined || ['questionCount', 'timeLimit', 'scoreboardEvery', 'musicQuestionCount', 'clipSeconds'].includes(t.dataset.k)) v = Number(v);
       const out = el.querySelector(`[data-out="${t.dataset.k}"]`);
       if (out) out.textContent = pct(v);
       if (e.type === 'input' && t.type === 'range') { preview(t.dataset.k, v); return; }
@@ -144,6 +167,10 @@ window.Settings = (() => {
       const set = new Set(state.settings.selectedPacks);
       t.checked ? set.add(t.dataset.pack) : set.delete(t.dataset.pack);
       send({ selectedPacks: [...set] });
+    } else if (t.dataset.mpack) {
+      const set = new Set(state.settings.musicPacks || []);
+      t.checked ? set.add(t.dataset.mpack) : set.delete(t.dataset.mpack);
+      send({ musicPacks: [...set] });
     } else if (t.dataset.import !== undefined) importFiles(t.files);
   }
   // Live preview while dragging sliders (saved on release).
@@ -180,6 +207,7 @@ window.Settings = (() => {
       case 'reset-used': await fetch('/api/used/reset', { method: 'POST' }); return Look.toast('Question history cleared');
       case 'reset-scores': if (confirm('Reset all scores to zero?')) window.Host?.emit('host:resetScores'); return;
       case 'reload-packs': await fetch('/api/packs/reload', { method: 'POST' }); return Look.toast('Packs reloaded');
+      case 'prepare-songs': await fetch('/api/songs/prepare', { method: 'POST' }); return Look.toast('Finding the song clips in the background…');
       default: ENV.onAct?.(b.dataset.act, b);
     }
   }
@@ -209,7 +237,7 @@ window.Settings = (() => {
     update(s) {
       state = s;
       // Only redraw when something shown here changed, and never while typing.
-      const sig = JSON.stringify([s.settings, s.packs, s.usedCount, s.joinUrl, admin && s.phase !== 'lobby']);
+      const sig = JSON.stringify([s.settings, s.packs, s.usedCount, s.joinUrl, s.songClips, admin && s.phase !== 'lobby']);
       if (sig === lastSig) return;
       lastSig = sig;
       if (el && !(document.activeElement && document.activeElement.type === 'text' && el.contains(document.activeElement))) render();

@@ -244,7 +244,7 @@ window.Music = (() => {
   function playFiles(single) {
     let stopped = false, list = [], i = 0;
     fileAudio = new Audio();
-    fileAudio.volume = volume * (ducked ? 0.3 : 1);
+    fileAudio.volume = volume * level();
     const next = () => {
       if (stopped || !list.length) return;
       fileAudio.src = '/music/' + encodeURIComponent(list[i++ % list.length]);
@@ -274,13 +274,22 @@ window.Music = (() => {
   function setVolume(v) {
     volume = Math.max(0, Math.min(1, Number(v)));
     if (out) out.gain.setTargetAtTime(volume, ctx.currentTime, 0.2);
-    if (fileAudio) fileAudio.volume = volume * (ducked ? 0.3 : 1);
+    if (fileAudio) fileAudio.volume = volume * level();
   }
 
+  // hushed: silent while a song clip plays in a music round.
+  let hushed = false;
+  function level() { return hushed ? 0 : ducked ? 0.3 : 1; }
   function duckFor(on) {
     ducked = on;
-    if (duck) duck.gain.setTargetAtTime(on ? 0.3 : 1, ctx.currentTime, on ? 0.15 : 0.8);
-    if (fileAudio) fileAudio.volume = volume * (on ? 0.3 : 1);
+    if (duck) duck.gain.setTargetAtTime(level(), ctx.currentTime, on || hushed ? 0.15 : 0.8);
+    if (fileAudio) fileAudio.volume = volume * level();
+  }
+  function hush(on) {
+    if (hushed === !!on) return;
+    hushed = !!on;
+    if (duck) duck.gain.setTargetAtTime(level(), ctx.currentTime, on ? 0.2 : 1);
+    if (fileAudio) fileAudio.volume = volume * level();
   }
 
   // Little sound effects for the TV.
@@ -297,5 +306,5 @@ window.Music = (() => {
 
   function unlock() { ensure(); if (ctx.state === 'suspended') ctx.resume(); }
 
-  return { TRACKS, setTrack, setVolume, duck: duckFor, sfx, unlock };
+  return { TRACKS, setTrack, setVolume, duck: duckFor, hush, sfx, unlock };
 })();

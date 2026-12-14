@@ -19,11 +19,20 @@ public final class Packs {
         public String category, question, fact, difficulty;
         public List<String> options;
         public int answer;
+        public Song song; // set for "Name that tune" questions
+    }
+
+    /** A song in a music pack. */
+    public static final class Song {
+        public String title, artist;
+        public int year; // 0 when unknown
     }
 
     public static final class Pack {
         public String id, name, description, author, emoji;
+        public String type = "questions"; // or "music"
         public List<Question> questions;
+        public List<Song> songs = new ArrayList<>();
         public File file; // null for built-in packs
         public boolean builtIn;
     }
@@ -105,11 +114,41 @@ public final class Packs {
         return q;
     }
 
+    static Song normaliseSong(Object rawObj, int i) {
+        JSONObject raw = rawObj instanceof JSONObject ? (JSONObject) rawObj : new JSONObject();
+        String title = Js.str(first(raw, "title", "song")).trim(), artist = Js.str(raw.opt("artist")).trim();
+        if (title.isEmpty() || artist.isEmpty()) throw new IllegalArgumentException("Song " + (i + 1) + ": needs a \"title\" and an \"artist\"");
+        Song s = new Song();
+        s.title = title;
+        s.artist = artist;
+        try { s.year = (int) Double.parseDouble(Js.str(raw.opt("year")).trim()); } catch (Exception e) { s.year = 0; }
+        return s;
+    }
+
+    // Music packs: { type: "music", songs: [{ title, artist, year }] }. Played on their own ("Name that tune"),
+    // never mixed with ordinary questions.
+    static Pack normaliseMusicPack(JSONObject raw, String fallbackName) {
+        String name = Js.truthy(raw.opt("name")) ? Js.str(raw.opt("name")).trim() : (fallbackName != null && !fallbackName.isEmpty() ? fallbackName : "Music pack");
+        JSONArray list = raw.optJSONArray("songs");
+        Pack p = new Pack();
+        if (list != null) for (int i = 0; i < list.length(); i++) p.songs.add(normaliseSong(list.opt(i), i));
+        if (p.songs.size() < 4) throw new IllegalArgumentException("A music pack needs at least 4 songs");
+        p.id = slug(Js.truthy(raw.opt("id")) ? Js.str(raw.opt("id")) : name);
+        p.name = name;
+        p.type = "music";
+        p.description = Js.str(raw.opt("description")).trim();
+        p.author = Js.str(raw.opt("author")).trim();
+        p.emoji = Js.truthy(raw.opt("emoji")) ? Js.str(raw.opt("emoji")) : "🎵";
+        p.questions = new ArrayList<>();
+        return p;
+    }
+
     static Pack normalisePack(Object data, String fallbackName) {
         JSONObject raw;
         if (data instanceof JSONArray) raw = Js.o("name", fallbackName, "questions", data);
         else if (data instanceof JSONObject) raw = (JSONObject) data;
         else throw new IllegalArgumentException("Pack must contain a \"questions\" list");
+        if ("music".equals(Js.str(raw.opt("type"))) || raw.opt("songs") instanceof JSONArray) return normaliseMusicPack(raw, fallbackName);
         if (!(raw.opt("questions") instanceof JSONArray)) throw new IllegalArgumentException("Pack must contain a \"questions\" list");
         String name = Js.truthy(raw.opt("name")) ? Js.str(raw.opt("name")).trim() : (fallbackName != null && !fallbackName.isEmpty() ? fallbackName : "Imported pack");
         JSONArray qs = raw.optJSONArray("questions");
@@ -168,6 +207,16 @@ public final class Packs {
         if (rows.isEmpty()) throw new IllegalArgumentException("CSV is empty");
         List<String> header = new ArrayList<>();
         for (String h : rows.get(0)) header.add(h.trim().toLowerCase(Locale.ROOT));
+        if (header.contains("artist") && (header.contains("title") || header.contains("song"))) {
+            // A music pack: artist, title[, year]
+            int ai = header.indexOf("artist"), ti = header.contains("title") ? header.indexOf("title") : header.indexOf("song"), yi = header.indexOf("year");
+            JSONArray songs = new JSONArray();
+            for (int r = 1; r < rows.size(); r++) {
+                List<String> row = rows.get(r);
+                songs.put(Js.o("artist", cell(row, ai), "title", cell(row, ti), "year", yi >= 0 ? cell(row, yi) : ""));
+            }
+            return Js.o("name", name, "type", "music", "songs", songs);
+        }
         boolean hasHeader = header.contains("question");
         int ci = hasHeader && header.indexOf("category") >= 0 ? header.indexOf("category") : 0;
         int qi = hasHeader && header.indexOf("question") >= 0 ? header.indexOf("question") : 1;
@@ -228,26 +277,82 @@ public final class Packs {
         packs = next;
     }
 
+    private static int era(Pack p) {
+        if (!"music".equals(p.type)) return 0;
+        int min = 9999;
+        for (Song s : p.songs) if (s.year > 0) min = Math.min(min, s.year);
+        return min;
+    }
+
     public synchronized JSONArray summaries() {
         JSONArray out = new JSONArray();
-        for (Pack p : packs.values()) {
+        // Music packs sort by era (60s before 00s); everything else keeps its file order.
+        List<Pack> sorted = new ArrayList<>(packs.values());
+        java.util.Collections.sort(sorted, (a, b) -> Integer.compare(era(a), era(b)));
+        for (Pack p : sorted) {
             Set<String> cats = new LinkedHashSet<>();
+            boolean music = "music".equals(p.type);
+            if (music) cats.add("Name that tune");
             for (Question q : p.questions) cats.add(q.category);
-            out.put(Js.o("id", p.id, "name", p.name, "description", p.description, "author", p.author, "emoji", p.emoji,
-                    "count", p.questions.size(), "categories", Js.arr(cats), "builtIn", p.builtIn));
+            out.put(Js.o("id", p.id, "name", p.name, "description", p.description, "author", p.author, "emoji", p.emoji, "type", p.type,
+                    "count", music ? p.songs.size() : p.questions.size(), "categories", Js.arr(cats), "builtIn", p.builtIn));
         }
         return out;
     }
 
-    public synchronized List<Ref> getQuestions(List<String> ids) {
+    public synchronized List<Ref> getQuestions(List<String> ids) { return getQuestions(ids, false); }
+
+    public synchronized List<Ref> getQuestions(List<String> ids, boolean showArtist) {
         List<Ref> out = new ArrayList<>();
         for (String id : ids) {
             Pack p = packs.get(id);
             if (p == null) continue;
-            for (int i = 0; i < p.questions.size(); i++) out.add(new Ref(p.questions.get(i), p.id + "#" + i, p.name));
+            if ("music".equals(p.type)) { for (int i = 0; i < p.songs.size(); i++) out.add(new Ref(musicQuestion(p, p.songs.get(i), showArtist), p.id + "#" + i, p.name)); }
+            else for (int i = 0; i < p.questions.size(); i++) out.add(new Ref(p.questions.get(i), p.id + "#" + i, p.name));
         }
         return out;
     }
+
+    private static String label(Song s, boolean showArtist) { return showArtist ? s.title + " – " + s.artist : s.title; }
+
+    // "Name that tune": the right song plus 3 others from the same pack, preferring different artists
+    // and songs from around the same year so the wrong answers are believable.
+    private static Question musicQuestion(Pack p, Song song, boolean showArtist) {
+        final java.util.Random rnd = new java.util.Random();
+        List<Song> others = new ArrayList<>();
+        for (Song s : p.songs) if (s != song && !s.artist.equals(song.artist) && !label(s, showArtist).equals(label(song, showArtist))) others.add(s);
+        final Map<Song, Double> near = new java.util.HashMap<>();
+        for (Song s : others) near.put(s, (song.year > 0 && s.year > 0 ? Math.abs(s.year - song.year) : 5) + rnd.nextDouble() * 4);
+        java.util.Collections.sort(others, (a, b) -> Double.compare(near.get(a), near.get(b)));
+        List<String> opts = new ArrayList<>();
+        opts.add(label(song, showArtist));
+        for (Song s : others) { if (opts.size() == 4) break; String l = label(s, showArtist); if (!opts.contains(l)) opts.add(l); }
+        Question q = new Question();
+        q.category = p.name;
+        q.question = "Name that tune!";
+        q.options = opts;
+        q.answer = 0;
+        q.song = song;
+        q.fact = "That was " + song.title + ", by " + song.artist + (song.year > 0 ? ", from " + song.year : "") + ".";
+        q.difficulty = "";
+        return q;
+    }
+
+    /** Every song in the given packs (music packs only). */
+    public synchronized List<Song> songsOf(List<String> ids) {
+        List<Song> out = new ArrayList<>();
+        for (String id : ids) { Pack p = packs.get(id); if (p != null && "music".equals(p.type)) out.addAll(p.songs); }
+        return out;
+    }
+
+    public synchronized List<String> musicPackIds() {
+        List<String> out = new ArrayList<>();
+        for (Pack p : packs.values()) if ("music".equals(p.type)) out.add(p.id);
+        return out;
+    }
+
+    /** "music", "questions", or null if there's no such pack. */
+    public synchronized String typeOf(String id) { Pack p = packs.get(id); return p == null ? null : p.type; }
 
     public synchronized JSONObject importText(String filename, String content) throws Exception {
         String base = (filename == null || filename.isEmpty() ? "imported" : filename).replaceAll("(?i)\\.(json|csv|txt)$", "");
@@ -257,6 +362,17 @@ public final class Packs {
             try { data = Js.parse(trimmed); } catch (IllegalArgumentException e) { throw new IllegalArgumentException("That JSON file has a syntax error: " + e.getMessage()); }
         } else data = csvToPack(trimmed, base);
         Pack pack = normalisePack(data, base);
+        if ("music".equals(pack.type)) {
+            JSONArray songs = new JSONArray();
+            for (Song s : pack.songs) { JSONObject j = Js.o("title", s.title, "artist", s.artist); if (s.year > 0) Js.put(j, "year", s.year); songs.put(j); }
+            JSONObject mout = Js.o("id", pack.id, "name", pack.name, "type", "music", "description", pack.description, "author", pack.author, "emoji", pack.emoji, "songs", songs);
+            String mname = slug(pack.name);
+            int m = 2;
+            while (new File(importDir, mname + ".json").exists()) mname = slug(pack.name) + "-" + m++;
+            Js.writeText(new File(importDir, mname + ".json"), Js.pretty(mout));
+            reload();
+            return Js.o("name", pack.name, "count", pack.songs.size());
+        }
         JSONArray qs = new JSONArray();
         for (Question q : pack.questions) {
             JSONObject j = Js.o("category", q.category, "question", q.question, "options", Js.arr(q.options), "answer", q.answer);
