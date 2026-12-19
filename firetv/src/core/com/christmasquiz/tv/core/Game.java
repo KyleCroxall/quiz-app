@@ -107,7 +107,11 @@ public final class Game {
     private static String cleanChat(String text) {
         String t = (text == null ? "" : text).replaceAll("[\\u0000-\\u001f]", "").replaceAll("\\s+", " ").trim();
         if (t.codePointCount(0, t.length()) > 80) t = t.substring(0, t.offsetByCodePoints(0, 80));
-        return RUDE.matcher(t).replaceAll("🎄");
+        java.util.regex.Matcher m = RUDE.matcher(t);
+        StringBuffer out = new StringBuffer();
+        while (m.find()) m.appendReplacement(out, m.group().toLowerCase(Locale.ROOT).contains("scunthorpe") ? java.util.regex.Matcher.quoteReplacement(m.group()) : "🎄"); // (not the town!)
+        m.appendTail(out);
+        return out.toString();
     }
 
     static final class Player {

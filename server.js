@@ -642,7 +642,7 @@ const CHAT_STICKERS = ['🎅', '🎄', '😂', '🔥', '👏', '❄️', '🎁',
 const CHAT_PHASES = ['lobby', 'scores', 'final'];
 // A family quiz on the telly: the worst words become a little tree.
 const RUDE = /[a-z]*(fuck|shit|cunt|bitch|bastard|wank|twat|bollock|whore|slag|nigg|fag)[a-z]*|\b(dick|prick|piss|pissed|arse|arsehole|cock|tits)\b/gi;
-const cleanChat = (text) => String(text || '').replace(/[\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80).replace(RUDE, '🎄');
+const cleanChat = (text) => String(text || '').replace(/[\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80).replace(RUDE, (w) => (/scunthorpe/i.test(w) ? w : '🎄')); // (not the town!)
 
 function playerView(p) {
   const reveal = game.phase === 'reveal';
