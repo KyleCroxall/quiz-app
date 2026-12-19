@@ -1,0 +1,327 @@
+{
+ "name": "Flags of Europe",
+ "emoji": "🏰",
+ "type": "pictures",
+ "question": "Which country's flag is this?",
+ "description": "Flags from across Europe, including England, Scotland and Wales.",
+ "author": "Christmas Quiz",
+ "lookalikes": [
+  [
+   "Romania",
+   "Andorra",
+   "Moldova",
+   "Chad"
+  ],
+  [
+   "Ireland",
+   "Italy",
+   "Ivory Coast",
+   "Mexico"
+  ],
+  [
+   "France",
+   "Netherlands",
+   "Luxembourg",
+   "Russia"
+  ],
+  [
+   "Russia",
+   "Slovakia",
+   "Slovenia",
+   "Serbia"
+  ],
+  [
+   "Denmark",
+   "Norway",
+   "Sweden",
+   "Finland",
+   "Iceland"
+  ],
+  [
+   "Poland",
+   "Monaco",
+   "Indonesia",
+   "Malta"
+  ],
+  [
+   "Austria",
+   "Latvia",
+   "Lebanon",
+   "Peru"
+  ],
+  [
+   "England",
+   "Georgia",
+   "Switzerland",
+   "Denmark"
+  ],
+  [
+   "Germany",
+   "Belgium",
+   "Uganda",
+   "Lithuania"
+  ],
+  [
+   "Hungary",
+   "Bulgaria",
+   "Italy",
+   "Lithuania"
+  ],
+  [
+   "Croatia",
+   "Serbia",
+   "Slovakia",
+   "Slovenia"
+  ],
+  [
+   "Albania",
+   "Montenegro",
+   "Serbia",
+   "North Macedonia"
+  ],
+  [
+   "Ukraine",
+   "Sweden",
+   "Kosovo",
+   "Bosnia and Herzegovina"
+  ],
+  [
+   "Scotland",
+   "Greece",
+   "Finland",
+   "Israel"
+  ],
+  [
+   "Estonia",
+   "Latvia",
+   "Lithuania",
+   "Belarus"
+  ],
+  [
+   "Cyprus",
+   "Kosovo",
+   "Malta",
+   "San Marino"
+  ],
+  [
+   "Liechtenstein",
+   "Haiti",
+   "Andorra",
+   "San Marino"
+  ],
+  [
+   "Wales",
+   "Bhutan",
+   "Malta",
+   "Portugal"
+  ],
+  [
+   "Turkey",
+   "Tunisia",
+   "Azerbaijan",
+   "Algeria"
+  ]
+ ],
+ "items": [
+  {
+   "name": "United Kingdom",
+   "file": "Flag of the United Kingdom.svg"
+  },
+  {
+   "name": "England",
+   "file": "Flag of England.svg"
+  },
+  {
+   "name": "Scotland",
+   "file": "Flag of Scotland.svg"
+  },
+  {
+   "name": "Wales",
+   "file": "Flag of Wales (1959–present).svg"
+  },
+  {
+   "name": "Ireland",
+   "file": "Flag of Ireland.svg"
+  },
+  {
+   "name": "France",
+   "file": "Flag of France.svg"
+  },
+  {
+   "name": "Germany",
+   "file": "Flag of Germany.svg"
+  },
+  {
+   "name": "Italy",
+   "file": "Flag of Italy.svg"
+  },
+  {
+   "name": "Spain",
+   "file": "Flag of Spain.svg"
+  },
+  {
+   "name": "Portugal",
+   "file": "Flag of Portugal.svg"
+  },
+  {
+   "name": "Netherlands",
+   "file": "Flag of the Netherlands.svg"
+  },
+  {
+   "name": "Belgium",
+   "file": "Flag of Belgium.svg"
+  },
+  {
+   "name": "Luxembourg",
+   "file": "Flag of Luxembourg.svg"
+  },
+  {
+   "name": "Switzerland",
+   "file": "Flag of Switzerland.svg"
+  },
+  {
+   "name": "Austria",
+   "file": "Flag of Austria.svg"
+  },
+  {
+   "name": "Denmark",
+   "file": "Flag of Denmark.svg"
+  },
+  {
+   "name": "Norway",
+   "file": "Flag of Norway.svg"
+  },
+  {
+   "name": "Sweden",
+   "file": "Flag of Sweden.svg"
+  },
+  {
+   "name": "Finland",
+   "file": "Flag of Finland.svg"
+  },
+  {
+   "name": "Iceland",
+   "file": "Flag of Iceland.svg"
+  },
+  {
+   "name": "Poland",
+   "file": "Flag of Poland.svg"
+  },
+  {
+   "name": "Czech Republic",
+   "file": "Flag of the Czech Republic.svg"
+  },
+  {
+   "name": "Slovakia",
+   "file": "Flag of Slovakia.svg"
+  },
+  {
+   "name": "Hungary",
+   "file": "Flag of Hungary.svg"
+  },
+  {
+   "name": "Romania",
+   "file": "Flag of Romania.svg"
+  },
+  {
+   "name": "Bulgaria",
+   "file": "Flag of Bulgaria.svg"
+  },
+  {
+   "name": "Greece",
+   "file": "Flag of Greece.svg"
+  },
+  {
+   "name": "Croatia",
+   "file": "Flag of Croatia.svg"
+  },
+  {
+   "name": "Slovenia",
+   "file": "Flag of Slovenia.svg"
+  },
+  {
+   "name": "Serbia",
+   "file": "Flag of Serbia.svg"
+  },
+  {
+   "name": "Bosnia and Herzegovina",
+   "file": "Flag of Bosnia and Herzegovina.svg"
+  },
+  {
+   "name": "Montenegro",
+   "file": "Flag of Montenegro.svg"
+  },
+  {
+   "name": "Albania",
+   "file": "Flag of Albania.svg"
+  },
+  {
+   "name": "North Macedonia",
+   "file": "Flag of North Macedonia.svg"
+  },
+  {
+   "name": "Ukraine",
+   "file": "Flag of Ukraine.svg"
+  },
+  {
+   "name": "Belarus",
+   "file": "Flag of Belarus.svg"
+  },
+  {
+   "name": "Moldova",
+   "file": "Flag of Moldova.svg"
+  },
+  {
+   "name": "Russia",
+   "file": "Flag of Russia.svg"
+  },
+  {
+   "name": "Lithuania",
+   "file": "Flag of Lithuania.svg"
+  },
+  {
+   "name": "Latvia",
+   "file": "Flag of Latvia.svg"
+  },
+  {
+   "name": "Estonia",
+   "file": "Flag of Estonia.svg"
+  },
+  {
+   "name": "Malta",
+   "file": "Flag of Malta.svg"
+  },
+  {
+   "name": "Cyprus",
+   "file": "Flag of Cyprus.svg"
+  },
+  {
+   "name": "Andorra",
+   "file": "Flag of Andorra.svg"
+  },
+  {
+   "name": "Monaco",
+   "file": "Flag of Monaco.svg"
+  },
+  {
+   "name": "San Marino",
+   "file": "Flag of San Marino.svg"
+  },
+  {
+   "name": "Liechtenstein",
+   "file": "Flag of Liechtenstein.svg"
+  },
+  {
+   "name": "Vatican City",
+   "file": "Flag of the Vatican City.svg"
+  },
+  {
+   "name": "Kosovo",
+   "file": "Flag of Kosovo.svg"
+  },
+  {
+   "name": "Turkey",
+   "file": "Flag of Turkey.svg"
+  }
+ ]
+}

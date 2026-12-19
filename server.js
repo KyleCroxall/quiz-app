@@ -12,6 +12,7 @@ const tts = require('./lib/tts');
 const packs = require('./lib/packs');
 const songs = require('./lib/songs');
 const pictures = require('./lib/pictures');
+const weather = require('./lib/weather');
 
 const PORT = Number(process.env.PORT) || 3000;
 // Brandfetch logo service (free, for showing logos in the logo quiz). A client ID is public by design: it goes in image links.
@@ -38,6 +39,8 @@ const LOCKED_IN_GAME = ['selectedPacks', 'questionCount', 'lanHost', 'adminPassw
 
 const DEFAULT_SETTINGS = {
   title: 'The Great Christmas Quiz',
+  chat: true,             // phones can send messages and stickers to the TV between questions
+  weatherPlace: '',       // town for the weather in the lobby ('' = don't show the weather)
   theme: 'classic',
   headingFont: 'Mountains of Christmas',
   bodyFont: 'Nunito',
@@ -262,7 +265,7 @@ function setSpeech(key, text) {
 function questionSpeech(q, i, total) {
   if (q.song) return `Song ${i + 1}${i + 1 === total ? ', the final song' : ''}. [pause] Name that tune!`;
   if (q.picture) {
-    const word = q.picture.domain ? 'Logo' : 'Picture';
+    const word = q.picture.domain ? 'Logo' : q.picture.file ? 'Flag' : 'Picture';
     let p = `${word} ${i + 1}${i + 1 === total ? `, the final ${word.toLowerCase()}` : ''}. ${q.category}. [pause] ${q.question}`;
     if (settings.readOptions) p += ` [pause] Is it ${q.options.map((o, k) => `${k === q.options.length - 1 ? 'or ' : ''}${o}`).join(', ')}?`;
     return p;
@@ -349,7 +352,7 @@ function startGame(mode = 'quiz') {
   const keyOfQ = (q) => (q.song ? `${q.song.artist}|${q.song.title}` : q.picture ? 'pic|' + q.picture.name : q.question).toLowerCase();
   const unique = shuffle(pool).filter((q) => { const k = keyOfQ(q); if (seen.has(k)) return false; seen.add(k); return true; })
     .filter((q) => !q.song || songs.known(q.song) || !songsKnownMissing(q.song)) // skip songs we know have no clip
-    .filter((q) => !q.picture || q.picture.domain || !pictures.missing(q.picture)); // and pictures whose page has no free photo (any more)
+    .filter((q) => !q.picture || q.picture.domain || q.picture.file || !pictures.missing(q.picture)); // and pictures whose page has no free photo (any more)
   const fresh = unique.filter((q) => !usedIds.has(q.id));
   const old = unique.filter((q) => usedIds.has(q.id));
   const count = Math.max(1, Math.min(Number(settings[M.count]) || 20, unique.length));
@@ -358,7 +361,7 @@ function startGame(mode = 'quiz') {
   game.spares = ordered.slice(count).filter((q) => q.song || q.picture); // stand-ins for songs/pictures that can't be found
   // Look this game's clips and photos up first, in playing order (ahead of any background look-ups).
   for (const q of [...chosen].reverse()) if (q.song) songs.resolve(q.song, true);
-  for (const q of chosen) if (q.picture && !q.picture.domain) pictures.resolve(q.picture, true);
+  for (const q of chosen) if (q.picture && !q.picture.domain && !q.picture.file) pictures.resolve(q.picture, true);
   game.questions = chosen.map(shuffleOptions);
   for (const p of players.values()) Object.assign(p, { score: 0, streak: 0, correctCount: 0, answer: null, lastGain: 0, lastCorrect: null });
   game.qIndex = -1;
@@ -407,7 +410,7 @@ function openAnswers() {
     if (spare) { game.questions[game.qIndex] = shuffleOptions(spare); songs.resolve(spare.song, true); game.qIndex--; return nextQuestion(); }
     // No stand-in left: play it without a clip rather than stall the game.
   }
-  if (q.picture && !q.picture.domain && !pictures.known(q.picture)) {
+  if (q.picture && !q.picture.domain && !q.picture.file && !pictures.known(q.picture)) {
     if (!q.picWaitUntil) { q.picWaitUntil = Date.now() + 15000; pictures.resolve(q.picture, true).then(() => broadcast()); }
     const failed = pictures.missing(q.picture) || Date.now() > q.picWaitUntil;
     if (!failed) return schedule(openAnswers, 400); // still looking it up
@@ -597,7 +600,10 @@ function questionView() {
 // The photo, and once the answer is shown: who it is, a line about them from Wikipedia, and the photo's credit.
 // Logos come straight from Brandfetch's logo service by web address (no look-up needed).
 const logoUrl = (domain) => `https://cdn.brandfetch.io/domain/${encodeURIComponent(domain)}/w/400/h/400/icon/fallback/404?c=${BRANDFETCH_CLIENT_ID}`;
+// Flags: the Commons image straight from Wikimedia, scaled for the TV (no look-up needed).
+const fileUrl = (file) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=960`;
 function pictureView(q) {
+  if (q.picture.file) return { url: fileUrl(q.picture.file), flag: true, ...(game.phase === 'reveal' ? { name: q.picture.name, credit: 'Flag via Wikimedia Commons' } : {}) };
   if (q.picture.domain) return { url: logoUrl(q.picture.domain), logo: true, ...(q.picture.crop ? { crop: q.picture.crop } : {}), ...(game.phase === 'reveal' ? { name: q.picture.name, credit: 'Logo via Brandfetch' } : {}) };
   const hit = pictures.known(q.picture);
   return { url: hit?.url || null, looking: !hit && !pictures.missing(q.picture),
@@ -610,7 +616,7 @@ async function hostView() {
   const q = currentQ();
   return {
     phase: game.phase, paused: game.paused, serverNow: Date.now(),
-    settings, joinUrl: url, qr: await qrFor(url), wifi: wifiName,
+    settings, joinUrl: url, qr: game.phase === 'lobby' ? await qrFor(url) : '', wifi: wifiName, weather: weather.current(), // the QR picture only shows in the lobby
     players: sortedPlayers().map((p) => publicPlayer(p, reveal)),
     question: questionView(),
     correct: reveal && q ? q.answer : null,
@@ -623,13 +629,20 @@ async function hostView() {
     upcomingClips: game.mode === 'music' ? game.questions.slice(game.qIndex + 1, game.qIndex + 3).map((x) => x.song && songs.known(x.song)).filter(Boolean) : [],
     // The next two photos, so the TV can download them ahead.
     upcomingPictures: ['pictures', 'logos'].includes(game.mode) ? game.questions.slice(game.qIndex + 1, game.qIndex + 3)
-      .map((x) => x.picture && (x.picture.domain ? logoUrl(x.picture.domain) : pictures.known(x.picture)?.url)).filter(Boolean) : [],
+      .map((x) => x.picture && (x.picture.domain ? logoUrl(x.picture.domain) : x.picture.file ? fileUrl(x.picture.file) : pictures.known(x.picture)?.url)).filter(Boolean) : [],
     usedCount: usedIds.size,
     packs: packs.summaries(),
     songClips: songs.progress(packs.songsOf(packs.summaries().filter((p) => p.type === 'music').map((p) => p.id))),
     picturesReady: pictures.progress(allPictureItems()),
   };
 }
+
+// ---------------------------------------------------------------- lobby chat
+const CHAT_STICKERS = ['🎅', '🎄', '😂', '🔥', '👏', '❄️', '🎁', '🦌', '🥳', '😱', '❤️', '⛄'];
+const CHAT_PHASES = ['lobby', 'scores', 'final'];
+// A family quiz on the telly: the worst words become a little tree.
+const RUDE = /[a-z]*(fuck|shit|cunt|bitch|bastard|wank|twat|bollock|whore|slag|nigg|fag)[a-z]*|\b(dick|prick|piss|pissed|arse|arsehole|cock|tits)\b/gi;
+const cleanChat = (text) => String(text || '').replace(/[\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80).replace(RUDE, '🎄');
 
 function playerView(p) {
   const reveal = game.phase === 'reveal';
@@ -641,6 +654,7 @@ function playerView(p) {
     canAnswer: acceptingAnswers() && !game.paused,
     you: { ...publicPlayer(p, true), answer: p.answer },
     playerCount: list.length,
+    chat: settings.chat !== false && CHAT_PHASES.includes(game.phase),
     question: questionView(),
     correct: reveal && q ? q.answer : null,
     fact: reveal && q ? q.fact : '',
@@ -727,6 +741,21 @@ io.on('connection', (socket) => {
     broadcast();
   });
 
+  // Lobby chat: a short message or a sticker from a phone, shown on the TV. Only between questions (no shouting answers).
+  socket.on('player:chat', ({ text, sticker } = {}, ack) => {
+    const p = players.get(socket.data.token);
+    if (!p) return ack?.({ ok: false });
+    if (settings.chat === false) return ack?.({ ok: false, error: 'Messages to the TV are turned off.' });
+    if (!CHAT_PHASES.includes(game.phase)) return ack?.({ ok: false, error: 'You can send messages between questions.' });
+    const now = Date.now();
+    if (now - (p.lastChat || 0) < 2500) return ack?.({ ok: false, error: 'Slow down a little! 🎅' });
+    const t = cleanChat(text), s = CHAT_STICKERS.includes(sticker) ? sticker : '';
+    if (!t && !s) return ack?.({ ok: false });
+    p.lastChat = now;
+    io.to('hosts').emit('fx', { type: 'chat', name: p.name, avatar: p.avatar, text: t, sticker: s });
+    ack?.({ ok: true });
+  });
+
   socket.on('player:leave', () => {
     const token = socket.data.token;
     if (token) { players.delete(token); socketsByToken.delete(token); broadcast(); }
@@ -781,6 +810,7 @@ io.on('connection', (socket) => {
     }
     if ('musicPacks' in patch) prepareSelectedSongs();
     if ('picturePacks' in patch) prepareSelectedPictures();
+    if ('weatherPlace' in patch) weather.setPlace(settings.weatherPlace);
     prefetchIntros();
     saveSettings();
     broadcast();
@@ -807,6 +837,8 @@ io.on('connection', (socket) => {
 server.listen(PORT, '0.0.0.0', () => {
   prepareSelectedSongs();
   prepareSelectedPictures();
+  weather.init(() => broadcast());
+  weather.setPlace(settings.weatherPlace);
   prefetchIntros();
   const url = joinUrl();
   console.log('\n  🎄  The Great Christmas Quiz is running!\n');

@@ -55,6 +55,7 @@ public final class QuizServer extends NanoWSD {
         game.post(game::prepareSelectedSongs);
         game.post(game::prepareSelectedPictures);
         game.post(game::prefetchIntros);
+        game.post(game::startWeather);
     }
 
     public Game game() { return game; }
@@ -133,9 +134,9 @@ public final class QuizServer extends NanoWSD {
             return r;
         }
         if (uri.equals("/host")) return hostPage(s);
-        if (uri.equals("/play")) return asset("web/play.html");
+        if (uri.equals("/play")) return asset(s, "web/play.html");
         if (uri.equals("/admin")) return adminPage();
-        if (uri.equals("/import")) return asset("web/firetv/import.html");
+        if (uri.equals("/import")) return asset(s, "web/firetv/import.html");
 
         if (uri.startsWith("/api/")) {
             switch (uri) {
@@ -201,7 +202,7 @@ public final class QuizServer extends NanoWSD {
         }
 
         if (uri.contains("..")) return notFound();
-        return asset("web" + uri);
+        return asset(s, "web" + uri);
     }
 
     private List<String> musicFiles() {
@@ -217,10 +218,21 @@ public final class QuizServer extends NanoWSD {
         return newFixedLengthResponse(Response.Status.NOT_FOUND, "text/plain", "Not found");
     }
 
-    private Response asset(String path) {
+    // The bundled page files only change when the app is updated (which restarts it), so browsers may keep them:
+    // they check back each time ("no-cache") and get a quick "not changed" while this run of the app lasts.
+    private final String assetTag = "\"" + Long.toString(System.currentTimeMillis(), 36) + "\"";
+
+    private Response asset(IHTTPSession s, String path) {
+        if (assetTag.equals(s.getHeaders().get("if-none-match"))) {
+            Response r = newFixedLengthResponse(Response.Status.NOT_MODIFIED, mimeFor(path), "");
+            r.addHeader("ETag", assetTag);
+            r.addHeader("Cache-Control", "no-cache");
+            return r;
+        }
         try {
             InputStream in = env.openAsset(path);
             Response r = newChunkedResponse(Response.Status.OK, mimeFor(path), in);
+            r.addHeader("ETag", assetTag);
             r.addHeader("Cache-Control", "no-cache");
             return r;
         } catch (IOException e) {

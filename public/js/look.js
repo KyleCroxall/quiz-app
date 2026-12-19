@@ -62,7 +62,15 @@ window.Look = (() => {
       return { x: Math.random() * w, y: initial ? Math.random() * h : -10 * sc, r, vy: (r * .35 + Math.random() * .6 * sc) * (ENV.snowSpeed || 1), phase: Math.random() * 6.28, sway: (Math.random() * .8 + .2) * sc, o: Math.random() * .6 + .35 };
     }
     function recolour() { rgb = getComputedStyle(document.body).getPropertyValue('--snow').trim() || '255,255,255'; }
+    let resting = false;
     function frame() {
+      // Fire TV: no snow during questions (the stick needs its power for the picture and timer); it carries on after.
+      if (ENV.tv && document.body.dataset.screen === 'q') {
+        if (!resting) { resting = true; ctx.clearRect(0, 0, w, h); canvas.style.visibility = 'hidden'; }
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      if (resting) { resting = false; canvas.style.visibility = ''; }
       ctx.clearRect(0, 0, w, h);
       for (const f of flakes) {
         f.y += f.vy; f.phase += .01; f.x += Math.sin(f.phase) * f.sway;

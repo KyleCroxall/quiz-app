@@ -44,3 +44,23 @@ body:not(.tv) .c-star { filter: drop-shadow(0 0 .8vw rgba(255,240,160,.9)); }
 @keyframes c-wobble { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
 
 @media (prefers-reduced-motion: reduce) { .critter { display: none; } }
+/* ---- Lobby pop-ups (see js/critters.js). Box = clip window placed on a panel edge; the emoji slides inside it. */
+.pop { position: fixed; z-index: 3; pointer-events: none; overflow: hidden; font-size: 5vw; line-height: 1; }
+.pop > span { position: absolute; left: 0; top: 0; width: 100%; text-align: center; will-change: transform; animation: pop-up 3.4s ease-in-out forwards; }
+.pop > .pop-front { top: auto; bottom: 0; animation: none; }
+.pop-up > span:first-child { animation-name: pop-up; }
+.pop-side > span { animation-name: pop-side; }
+.pop-bounce > span { animation: pop-bounce 3s linear forwards; }
+.pop-slide, .pop-land { overflow: visible; }
+.pop-slide > span { animation: pop-slide 3.4s ease-out forwards; }
+.pop-land > span { animation: pop-land 3.4s ease-in-out forwards; }
+@keyframes pop-up { 0% { transform: translateY(110%); } 15%,75% { transform: translateY(0); } 45% { transform: translateY(0) rotate(-6deg); } 60% { transform: translateY(0) rotate(6deg); } 100% { transform: translateY(110%); } }
+@keyframes pop-side { 0% { transform: translateX(110%); } 15%,75% { transform: translateX(0); } 45% { transform: translateX(0) rotate(-8deg); } 60% { transform: translateX(0) rotate(8deg); } 100% { transform: translateX(110%); } }
+@keyframes pop-bounce { 0% { transform: translateY(110%); } 18% { transform: translateY(0); } 34% { transform: translateY(70%); } 50% { transform: translateY(0); } 62% { transform: translateY(40%); } 74% { transform: translateY(0); } 90%,100% { transform: translateY(110%); } }
+@keyframes pop-slide { 0% { transform: translateX(14vw) rotate(-82deg); } 40%,70% { transform: translateX(0) rotate(-82deg); } 100% { transform: translateX(16vw) rotate(-82deg); } }
+@keyframes pop-land { 0% { transform: translate(30vw,-40vh) scale(.7); } 30% { transform: translate(0,0) scale(1); } 40%,70% { transform: translate(0,0) rotate(-10deg); } 55% { transform: translate(0,0) rotate(8deg); } 100% { transform: translate(-30vw,-45vh) scale(.7); } }
+.pop-bubble { position: fixed; z-index: 4; pointer-events: none; white-space: nowrap; background: #fff; color: #222; font-weight: 900; font-size: 1.4vw; line-height: 1; padding: .5em .9em; border-radius: 1.2em; box-shadow: 0 .2vw .8vw rgba(0,0,0,.3); opacity: 0; will-change: transform, opacity; animation: pop-bubble 2.2s ease-out .6s forwards; }
+.pop-bubble::after { content: ""; position: absolute; left: 1em; bottom: -.4em; width: .8em; height: .8em; background: #fff; transform: rotate(45deg); }
+@keyframes pop-bubble { 0% { opacity: 0; transform: scale(.4); } 15% { opacity: 1; transform: scale(1.08); } 25%,85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.9); } }
+@media (prefers-reduced-motion: reduce) { .pop, .pop-bubble { display: none; } }
+

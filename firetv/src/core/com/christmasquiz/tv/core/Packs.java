@@ -27,6 +27,9 @@ public final class Packs {
     public static final class Item {
         public String name, wiki, g; // wiki and g ("m"/"f") may be ""
         public String domain = ""; // logo packs: the brand's web address
+        public String file = ""; // flags: a Wikimedia Commons image shown as it is (no Wikipedia look-up)
+        /** Logos and flags name their image directly; other pictures are looked up on Wikipedia. */
+        public boolean direct() { return !domain.isEmpty() || !file.isEmpty(); }
         public JSONArray crop; // logo packs: [x, y, w, h] close-up to start on, for logos that spell their name (else null)
         public int y; // birth year, 0 when unknown
         public String title() { return wiki == null || wiki.isEmpty() ? name : wiki; }
@@ -168,6 +171,7 @@ public final class Packs {
         it.g = g.startsWith("m") ? "m" : g.startsWith("f") ? "f" : "";
         try { it.y = (int) Double.parseDouble(Js.str(first(raw, "y", "born")).trim()); } catch (Exception e) { it.y = 0; }
         it.domain = Js.str(first(raw, "domain")).trim().toLowerCase(Locale.ROOT).replaceFirst("^https?://", "").replaceFirst("^www\\.", "").replaceFirst("/.*$", "");
+        it.file = Js.str(first(raw, "file")).trim().replaceFirst("(?i)^File:", "");
         JSONArray cr = raw instanceof JSONObject ? ((JSONObject) raw).optJSONArray("crop") : null;
         if (cr != null && cr.length() == 4) {
             boolean ok = true;
@@ -449,10 +453,10 @@ public final class Packs {
         return q;
     }
 
-    /** Every picture in the given packs (picture packs only). */
+    /** The pictures in the given packs that need a Wikipedia look-up (picture packs only; not flags). */
     public synchronized List<Item> itemsOf(List<String> ids) {
         List<Item> out = new ArrayList<>();
-        for (String id : ids) { Pack p = packs.get(id); if (p != null && "pictures".equals(p.type)) out.addAll(p.items); }
+        for (String id : ids) { Pack p = packs.get(id); if (p != null && "pictures".equals(p.type)) for (Item it : p.items) if (it.file.isEmpty()) out.add(it); }
         return out;
     }
 
@@ -488,7 +492,7 @@ public final class Packs {
         Pack pack = normalisePack(data, base);
         if ("pictures".equals(pack.type) || "logos".equals(pack.type)) {
             JSONArray items = new JSONArray();
-            for (Item it : pack.items) { JSONObject j = Js.o("name", it.name); if (!it.wiki.isEmpty()) Js.put(j, "wiki", it.wiki); if (!it.domain.isEmpty()) Js.put(j, "domain", it.domain); if (it.crop != null) Js.put(j, "crop", it.crop); if (!it.g.isEmpty()) Js.put(j, "g", it.g); if (it.y != 0) Js.put(j, "y", it.y); items.put(j); }
+            for (Item it : pack.items) { JSONObject j = Js.o("name", it.name); if (!it.wiki.isEmpty()) Js.put(j, "wiki", it.wiki); if (!it.domain.isEmpty()) Js.put(j, "domain", it.domain); if (!it.file.isEmpty()) Js.put(j, "file", it.file); if (it.crop != null) Js.put(j, "crop", it.crop); if (!it.g.isEmpty()) Js.put(j, "g", it.g); if (it.y != 0) Js.put(j, "y", it.y); items.put(j); }
             JSONArray groups = new JSONArray();
             for (List<String> g : pack.lookalikes) groups.put(Js.arr(g));
             JSONObject pout = Js.o("id", pack.id, "name", pack.name, "type", pack.type, "question", pack.question, "description", pack.description, "author", pack.author, "emoji", pack.emoji, "lookalikes", groups, "items", items);
