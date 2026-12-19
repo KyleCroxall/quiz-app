@@ -17,7 +17,7 @@ final class Qr {
         try {
             Map<EncodeHintType, Object> hints = new EnumMap<>(EncodeHintType.class);
             hints.put(EncodeHintType.CHARACTER_SET, "UTF-8");
-            QRCode qr = Encoder.encode(text, ErrorCorrectionLevel.M, hints);
+            QRCode qr = Encoder.encode(text, ErrorCorrectionLevel.H, /* still scans with Santa sat in the middle */ hints);
             ByteMatrix m = qr.getMatrix();
             int margin = 1, w = m.getWidth(), h = m.getHeight();
             StringBuilder path = new StringBuilder();

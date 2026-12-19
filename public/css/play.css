@@ -123,3 +123,12 @@ h1.ph { font-size: min(2.4em, 12vw); margin: 0; color: var(--accent); line-heigh
 .quick .seg button.sel { background: var(--accent); color: #2b0609; }
 .quick .qhelp { margin: .2em 0 .4em; font-size: .85em; }
 .quick > p.muted:only-child { margin: 0; text-align: center; }
+
+/* chat to the TV */
+.chatbox { width: 100%; margin-top: .8em; }
+.chat-row { display: flex; gap: .5em; }
+.chat-row input { flex: 1; min-width: 0; font: inherit; padding: .6em .8em; border-radius: 12px; border: 2px solid var(--panel-border); background: var(--panel-strong); color: var(--text); }
+.chat-row .btn { flex: none; }
+.stickers { display: grid; grid-template-columns: repeat(6, 1fr); gap: .35em; margin-top: .6em; }
+.stickers button { font-size: 1.6em; padding: .25em 0; border-radius: 12px; border: 0; background: var(--panel-strong); cursor: pointer; }
+.stickers button:active { transform: scale(.9); }

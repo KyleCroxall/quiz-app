@@ -57,6 +57,10 @@ public final class MainActivity extends Activity {
         ws.setLoadWithOverviewMode(true);
         ws.setTextZoom(100);
         ws.setSupportZoom(false);
+        // Smoother on the stick: draw the page on the GPU, and keep it rendered even while a dialog covers it.
+        web.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        ws.setOffscreenPreRaster(true);
+        ws.setCacheMode(WebSettings.LOAD_DEFAULT);
         web.addJavascriptInterface(new Bridge(), "FireTV");
 
         web.setWebChromeClient(new WebChromeClient() {

@@ -1,0 +1,336 @@
+{
+ "name": "Flags of Africa",
+ "emoji": "🦁",
+ "type": "pictures",
+ "question": "Which country's flag is this?",
+ "description": "All of Africa, from Egypt to South Africa.",
+ "author": "Christmas Quiz",
+ "lookalikes": [
+  [
+   "Mali",
+   "Senegal",
+   "Guinea",
+   "Cameroon"
+  ],
+  [
+   "Ghana",
+   "Bolivia",
+   "Ethiopia",
+   "Lithuania"
+  ],
+  [
+   "Chad",
+   "Romania",
+   "Andorra",
+   "Moldova"
+  ],
+  [
+   "Ivory Coast",
+   "Ireland",
+   "Niger",
+   "Italy"
+  ],
+  [
+   "Nigeria",
+   "Zambia",
+   "Ivory Coast",
+   "Algeria"
+  ],
+  [
+   "Kenya",
+   "Malawi",
+   "South Sudan",
+   "Uganda"
+  ],
+  [
+   "Egypt",
+   "Sudan",
+   "Yemen",
+   "Iraq"
+  ],
+  [
+   "Liberia",
+   "United States",
+   "Malaysia",
+   "Togo"
+  ],
+  [
+   "Benin",
+   "Guinea-Bissau",
+   "Togo",
+   "Burkina Faso"
+  ],
+  [
+   "Somalia",
+   "Vietnam",
+   "Morocco",
+   "Djibouti"
+  ],
+  [
+   "Gabon",
+   "Sierra Leone",
+   "Rwanda",
+   "Botswana"
+  ],
+  [
+   "Tanzania",
+   "Zimbabwe",
+   "Namibia",
+   "Botswana"
+  ],
+  [
+   "DR Congo",
+   "Congo",
+   "Tanzania",
+   "Zambia"
+  ],
+  [
+   "Angola",
+   "Mozambique",
+   "Zimbabwe",
+   "Equatorial Guinea"
+  ],
+  [
+   "Mauritius",
+   "Seychelles",
+   "Comoros",
+   "Madagascar"
+  ],
+  [
+   "Morocco",
+   "Tunisia",
+   "Algeria",
+   "Libya"
+  ],
+  [
+   "Lesotho",
+   "Eswatini",
+   "South Africa",
+   "Eritrea"
+  ],
+  [
+   "Cape Verde",
+   "São Tomé and Príncipe",
+   "Mauritania",
+   "Gambia"
+  ]
+ ],
+ "items": [
+  {
+   "name": "Egypt",
+   "file": "Flag of Egypt.svg"
+  },
+  {
+   "name": "Morocco",
+   "file": "Flag of Morocco.svg"
+  },
+  {
+   "name": "Algeria",
+   "file": "Flag of Algeria.svg"
+  },
+  {
+   "name": "Tunisia",
+   "file": "Flag of Tunisia.svg"
+  },
+  {
+   "name": "Libya",
+   "file": "Flag of Libya.svg"
+  },
+  {
+   "name": "Sudan",
+   "file": "Flag of Sudan.svg"
+  },
+  {
+   "name": "South Sudan",
+   "file": "Flag of South Sudan.svg"
+  },
+  {
+   "name": "Ethiopia",
+   "file": "Flag of Ethiopia.svg"
+  },
+  {
+   "name": "Eritrea",
+   "file": "Flag of Eritrea.svg"
+  },
+  {
+   "name": "Somalia",
+   "file": "Flag of Somalia.svg"
+  },
+  {
+   "name": "Djibouti",
+   "file": "Flag of Djibouti.svg"
+  },
+  {
+   "name": "Kenya",
+   "file": "Flag of Kenya.svg"
+  },
+  {
+   "name": "Uganda",
+   "file": "Flag of Uganda.svg"
+  },
+  {
+   "name": "Tanzania",
+   "file": "Flag of Tanzania.svg"
+  },
+  {
+   "name": "Rwanda",
+   "file": "Flag of Rwanda.svg"
+  },
+  {
+   "name": "Burundi",
+   "file": "Flag of Burundi.svg"
+  },
+  {
+   "name": "DR Congo",
+   "file": "Flag of the Democratic Republic of the Congo.svg"
+  },
+  {
+   "name": "Congo",
+   "file": "Flag of the Republic of the Congo.svg"
+  },
+  {
+   "name": "Gabon",
+   "file": "Flag of Gabon.svg"
+  },
+  {
+   "name": "Cameroon",
+   "file": "Flag of Cameroon.svg"
+  },
+  {
+   "name": "Nigeria",
+   "file": "Flag of Nigeria.svg"
+  },
+  {
+   "name": "Ghana",
+   "file": "Flag of Ghana.svg"
+  },
+  {
+   "name": "Togo",
+   "file": "Flag of Togo.svg"
+  },
+  {
+   "name": "Benin",
+   "file": "Flag of Benin.svg"
+  },
+  {
+   "name": "Ivory Coast",
+   "file": "Flag of Côte d'Ivoire.svg"
+  },
+  {
+   "name": "Liberia",
+   "file": "Flag of Liberia.svg"
+  },
+  {
+   "name": "Sierra Leone",
+   "file": "Flag of Sierra Leone.svg"
+  },
+  {
+   "name": "Guinea",
+   "file": "Flag of Guinea.svg"
+  },
+  {
+   "name": "Guinea-Bissau",
+   "file": "Flag of Guinea-Bissau.svg"
+  },
+  {
+   "name": "Senegal",
+   "file": "Flag of Senegal.svg"
+  },
+  {
+   "name": "Gambia",
+   "file": "Flag of the Gambia.svg"
+  },
+  {
+   "name": "Mali",
+   "file": "Flag of Mali.svg"
+  },
+  {
+   "name": "Burkina Faso",
+   "file": "Flag of Burkina Faso.svg"
+  },
+  {
+   "name": "Niger",
+   "file": "Flag of Niger.svg"
+  },
+  {
+   "name": "Chad",
+   "file": "Flag of Chad.svg"
+  },
+  {
+   "name": "Central African Republic",
+   "file": "Flag of the Central African Republic.svg"
+  },
+  {
+   "name": "Equatorial Guinea",
+   "file": "Flag of Equatorial Guinea.svg"
+  },
+  {
+   "name": "Angola",
+   "file": "Flag of Angola.svg"
+  },
+  {
+   "name": "Zambia",
+   "file": "Flag of Zambia.svg"
+  },
+  {
+   "name": "Zimbabwe",
+   "file": "Flag of Zimbabwe.svg"
+  },
+  {
+   "name": "Malawi",
+   "file": "Flag of Malawi.svg"
+  },
+  {
+   "name": "Mozambique",
+   "file": "Flag of Mozambique.svg"
+  },
+  {
+   "name": "Botswana",
+   "file": "Flag of Botswana.svg"
+  },
+  {
+   "name": "Namibia",
+   "file": "Flag of Namibia.svg"
+  },
+  {
+   "name": "South Africa",
+   "file": "Flag of South Africa.svg"
+  },
+  {
+   "name": "Lesotho",
+   "file": "Flag of Lesotho.svg"
+  },
+  {
+   "name": "Eswatini",
+   "file": "Flag of Eswatini.svg"
+  },
+  {
+   "name": "Madagascar",
+   "file": "Flag of Madagascar.svg"
+  },
+  {
+   "name": "Mauritius",
+   "file": "Flag of Mauritius.svg"
+  },
+  {
+   "name": "Seychelles",
+   "file": "Flag of Seychelles.svg"
+  },
+  {
+   "name": "Comoros",
+   "file": "Flag of the Comoros.svg"
+  },
+  {
+   "name": "Cape Verde",
+   "file": "Flag of Cape Verde.svg"
+  },
+  {
+   "name": "Mauritania",
+   "file": "Flag of Mauritania.svg"
+  },
+  {
+   "name": "São Tomé and Príncipe",
+   "file": "Flag of São Tomé and Príncipe.svg"
+  }
+ ]
+}

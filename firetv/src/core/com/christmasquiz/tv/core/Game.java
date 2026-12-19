@@ -39,6 +39,11 @@ public final class Game {
 
     final ScheduledExecutorService exec = Executors.newSingleThreadScheduledExecutor();
     private final Env env;
+    private Weather weather;
+    private Fame fame;
+    private boolean fameDone;
+    void resetFame() { fame.reset(); broadcast(); }
+    public void startWeather() { weather.setPlace(str("weatherPlace")); }
     private final Packs packs;
     private final Tts tts;
     private final Songs songs;
@@ -51,6 +56,9 @@ public final class Game {
     static JSONObject defaults() {
         return Js.o(
             "title", "The Great Christmas Quiz",
+            "hallOfFame", true,     // show the podium of most wins this Christmas in the lobby
+            "chat", true,           // phones can send messages and stickers to the TV between questions
+            "weatherPlace", "",     // town for the weather in the lobby ("" = don't show it)
             "theme", "classic",
             "headingFont", "Mountains of Christmas",
             "bodyFont", "Nunito",
@@ -93,7 +101,25 @@ public final class Game {
     private Set<String> usedIds = new LinkedHashSet<>();
 
     // ---------------------------------------------------------------- players & connections
+    // ---------------------------------------------------------------- lobby chat
+    private static final java.util.List<String> CHAT_STICKERS = java.util.Arrays.asList("🎅", "🎄", "😂", "🔥", "👏", "❄️", "🎁", "🦌", "🥳", "😱", "❤️", "⛄");
+    private static final java.util.List<String> CHAT_PHASES = java.util.Arrays.asList("lobby", "scores", "final");
+    // A family quiz on the telly: the worst words become a little tree.
+    private static final java.util.regex.Pattern RUDE = java.util.regex.Pattern.compile(
+        "[a-z]*(fuck|shit|cunt|bitch|bastard|wank|twat|bollock|whore|slag|nigg|fag)[a-z]*|\\b(dick|prick|piss|pissed|arse|arsehole|cock|tits)\\b",
+        java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static String cleanChat(String text) {
+        String t = (text == null ? "" : text).replaceAll("[\\u0000-\\u001f]", "").replaceAll("\\s+", " ").trim();
+        if (t.codePointCount(0, t.length()) > 80) t = t.substring(0, t.offsetByCodePoints(0, 80));
+        java.util.regex.Matcher m = RUDE.matcher(t);
+        StringBuffer out = new StringBuffer();
+        while (m.find()) m.appendReplacement(out, m.group().toLowerCase(Locale.ROOT).contains("scunthorpe") ? java.util.regex.Matcher.quoteReplacement(m.group()) : "🎄"); // (not the town!)
+        m.appendTail(out);
+        return out.toString();
+    }
+
     static final class Player {
+        long lastChat;
         String token, id, name, avatar;
         int score, streak, correctCount, lastGain;
         Integer answer;
@@ -141,6 +167,7 @@ public final class Game {
         this.tts = tts;
         this.songs = new Songs(env);
         songs.onFound(() -> post(() -> { if ("reading".equals(phase) || "lobby".equals(phase)) broadcast(); }));
+        this.weather = new Weather(() -> post(() -> { if ("lobby".equals(phase)) broadcast(); }));
         this.pictures = new Pictures(env);
         pictures.onFound(() -> post(() -> { if ("reading".equals(phase) || "lobby".equals(phase)) broadcast(); }));
         this.port = port;
@@ -148,6 +175,7 @@ public final class Game {
         data.mkdirs();
         settingsFile = new File(data, "settings.json");
         usedFile = new File(data, "used-questions.json");
+        fame = new Fame(data);
         settings = Js.copy(defaults);
         try {
             JSONObject saved = Js.parseObject(Js.readText(settingsFile));
@@ -325,7 +353,7 @@ public final class Game {
     private String questionSpeech(GQ q, int i, int total) {
         if (q.song != null) return "Song " + (i + 1) + (i + 1 == total ? ", the final song" : "") + ". [pause] Name that tune!";
         if (q.picture != null) {
-            String word = q.picture.domain.isEmpty() ? "Picture" : "Logo";
+            String word = !q.picture.domain.isEmpty() ? "Logo" : !q.picture.file.isEmpty() ? "Flag" : "Picture";
             StringBuilder p = new StringBuilder(word + " " + (i + 1) + (i + 1 == total ? ", the final " + word.toLowerCase(Locale.ROOT) : "") + ". " + q.category + ". [pause] " + q.question);
             if (on("readOptions")) {
                 List<String> opts = new ArrayList<>();
@@ -386,6 +414,11 @@ public final class Game {
     private String countKeyFor(String m) { return "music".equals(m) ? "musicQuestionCount" : "pictures".equals(m) ? "pictureQuestionCount" : "logos".equals(m) ? "logoQuestionCount" : "questionCount"; }
     // Logos come straight from Brandfetch's logo service by web address (no look-up needed). A client ID is public by design.
     private static final String BRANDFETCH_CLIENT_ID = "1bxaogb2767dhfna26kc6r13h33178_QCpO";
+    // Flags: the Commons image straight from Wikimedia, scaled for the TV.
+    private static String fileUrl(String file) {
+        try { file = java.net.URLEncoder.encode(file, "UTF-8").replace("+", "%20"); } catch (Exception ignored) {}
+        return "https://commons.wikimedia.org/wiki/Special:FilePath/" + file + "?width=960";
+    }
     private static String logoUrl(String domain) {
         try { domain = java.net.URLEncoder.encode(domain, "UTF-8"); } catch (Exception ignored) {}
         return "https://cdn.brandfetch.io/domain/" + domain + "/w/400/h/400/icon/fallback/404?c=" + BRANDFETCH_CLIENT_ID;
@@ -419,7 +452,7 @@ public final class Game {
         for (Packs.Ref r : pool) {
             String k = (r.q.song != null ? r.q.song.artist + "|" + r.q.song.title : r.q.picture != null ? "pic|" + r.q.picture.name : r.q.question).toLowerCase(Locale.ROOT);
             if (r.q.song != null && songs.missing(r.q.song)) continue; // skip songs we know have no clip
-            if (r.q.picture != null && r.q.picture.domain.isEmpty() && pictures.missing(r.q.picture)) continue; // and pictures whose page has no free photo (any more)
+            if (r.q.picture != null && !r.q.picture.direct() && pictures.missing(r.q.picture)) continue; // and pictures whose page has no free photo (any more)
             if (seen.add(k)) unique.add(r);
         }
         if (unique.isEmpty()) return Js.o("error", pics ? "None of those has a photo. Check the internet connection." : "None of those songs has a clip. Check the internet connection.");
@@ -433,13 +466,14 @@ public final class Game {
         if (music || pics) for (Packs.Ref r : ordered.subList(count, ordered.size())) spares.add(toGQ(r));
         // Look this game's clips up first, in playing order (ahead of any background look-ups).
         for (int i = questions.size() - 1; i >= 0; i--) if (questions.get(i).song != null) songs.resolve(questions.get(i).song, true);
-        for (GQ g : questions) if (g.picture != null && g.picture.domain.isEmpty()) pictures.resolve(g.picture, true);
+        for (GQ g : questions) if (g.picture != null && !g.picture.direct()) pictures.resolve(g.picture, true);
         mode = wantMode;
         for (Player p : players.values()) { p.score = 0; p.streak = 0; p.correctCount = 0; p.answer = null; p.lastGain = 0; p.lastCorrect = null; }
         qIndex = -1;
         paused = false;
         speechDone = new HashSet<>();
         phase = "intro";
+        fameDone = false;
         setSpeech("intro", introText(mode, questions.size()));
         prefetchQuestion(0);
         introWaiting = false;
@@ -487,7 +521,7 @@ public final class Game {
             }
             // No stand-in left: play it without a clip rather than stall the game.
         }
-        if (q.picture != null && q.picture.domain.isEmpty() && pictures.known(q.picture) == null) {
+        if (q.picture != null && !q.picture.direct() && pictures.known(q.picture) == null) {
             if (q.clipWaitUntil == 0) { q.clipWaitUntil = now() + 15000; pictures.resolve(q.picture, true); }
             boolean failed = pictures.missing(q.picture) || now() > q.clipWaitUntil;
             if (!failed) { schedule(this::openAnswers, 400); return; } // still looking it up
@@ -608,6 +642,10 @@ public final class Game {
             for (Player p : list) if (p.score == list.get(0).score) winners.add(p);
             if (winners.size() > 1) text.append(" [pause] And it's a tie! Our joint champions are ").append(nameList(names(winners))).append("!");
             else text.append(" [pause] And the winner of ").append(str("title")).append(", with ").append(pts(list.get(0).score)).append(", is ... ").append(list.get(0).name).append("!");
+            // Count the game for the hall of fame (once), and cheer a winner who's won before.
+            int n = fameDone ? 0 : fame.record(list);
+            fameDone = true;
+            if (n > 1 && winners.size() == 1) text.append(" That's ").append(n == 2 ? "two wins" : n + " wins").append(" this Christmas!");
         }
         text.append(" Merry Christmas everyone!");
         setSpeech("final", text.toString());
@@ -700,7 +738,11 @@ public final class Game {
             if ("reveal".equals(phase)) { Js.put(m, "title", q.song.title); Js.put(m, "artist", q.song.artist); Js.put(m, "year", q.song.year > 0 ? (Object) q.song.year : null); Js.put(m, "art", songs.art(q.song)); }
             Js.put(v, "music", m);
         }
-        if (q.picture != null && !q.picture.domain.isEmpty()) {
+        if (q.picture != null && !q.picture.file.isEmpty()) {
+            JSONObject fv = Js.o("url", fileUrl(q.picture.file), "flag", true);
+            if ("reveal".equals(phase)) { Js.put(fv, "name", q.picture.name); Js.put(fv, "credit", "Flag via Wikimedia Commons"); }
+            Js.put(v, "picture", fv);
+        } else if (q.picture != null && !q.picture.domain.isEmpty()) {
             JSONObject lv = Js.o("url", logoUrl(q.picture.domain), "logo", true);
             if (q.picture.crop != null) Js.put(lv, "crop", q.picture.crop);
             if ("reveal".equals(phase)) { Js.put(lv, "name", q.picture.name); Js.put(lv, "credit", "Logo via Brandfetch"); }
@@ -726,6 +768,7 @@ public final class Game {
         for (int i = qIndex + 1; i < Math.min(questions.size(), qIndex + 3); i++) {
             GQ g = questions.get(i);
             if (g.picture != null && !g.picture.domain.isEmpty()) { out.put(logoUrl(g.picture.domain)); continue; }
+            if (g.picture != null && !g.picture.file.isEmpty()) { out.put(fileUrl(g.picture.file)); continue; }
             JSONObject h = g.picture == null ? null : pictures.known(g.picture);
             if (h != null) out.put(h.optString("url"));
         }
@@ -759,7 +802,7 @@ public final class Game {
         for (Player p : sorted) ps.put(publicPlayer(p, rev, sorted));
         return Js.o(
             "phase", phase, "paused", paused, "serverNow", now(),
-            "settings", settings, "joinUrl", url, "qr", qrFor(url), "wifi", wifiName(),
+            "settings", settings, "joinUrl", url, "qr", "lobby".equals(phase) ? qrFor(url) : "", "wifi", wifiName(), "weather", weather.current(), "fame", on("hallOfFame") && "lobby".equals(phase) ? fame.view() : null, // the QR picture only shows in the lobby
             "players", ps,
             "question", questionView(),
             "correct", rev && q != null ? (Object) q.answer : null,
@@ -793,6 +836,7 @@ public final class Game {
             "canAnswer", acceptingAnswers() && !paused,
             "you", you,
             "playerCount", sorted.size(),
+            "chat", on("chat") && CHAT_PHASES.contains(phase),
             "question", questionView(),
             "correct", rev && q != null ? (Object) q.answer : null,
             "fact", rev && q != null ? q.fact : "",
@@ -922,6 +966,22 @@ public final class Game {
                 broadcast();
                 return;
             }
+            case "player:chat": {
+                // Lobby chat: a short message or a sticker from a phone, shown on the TV. Only between questions (no shouting answers).
+                Player p = conn.token == null ? null : players.get(conn.token);
+                if (p == null) { reply(ack, Js.o("ok", false)); return; }
+                if (!on("chat")) { reply(ack, Js.o("ok", false, "error", "Messages to the TV are turned off.")); return; }
+                if (!CHAT_PHASES.contains(phase)) { reply(ack, Js.o("ok", false, "error", "You can send messages between questions.")); return; }
+                if (now() - p.lastChat < 2500) { reply(ack, Js.o("ok", false, "error", "Slow down a little! 🎅")); return; }
+                String t = cleanChat(Js.str(d.opt("text")));
+                String s = Js.str(d.opt("sticker"));
+                if (!CHAT_STICKERS.contains(s)) s = "";
+                if (t.isEmpty() && s.isEmpty()) { reply(ack, Js.o("ok", false)); return; }
+                p.lastChat = now();
+                toHosts("fx", Js.o("type", "chat", "name", p.name, "avatar", p.avatar, "text", t, "sticker", s));
+                reply(ack, Js.o("ok", true));
+                return;
+            }
             case "player:leave": {
                 String token = conn.token;
                 if (token != null) { players.remove(token); socketsByToken.remove(token); broadcast(); }
@@ -980,6 +1040,7 @@ public final class Game {
                 }
                 if (d.has("musicPacks")) prepareSelectedSongs();
                 if (d.has("picturePacks")) prepareSelectedPictures();
+                if (d.has("weatherPlace")) weather.setPlace(str("weatherPlace"));
                 prefetchIntros();
                 saveSettings();
                 broadcast();

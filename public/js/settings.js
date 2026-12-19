@@ -20,6 +20,7 @@ window.Settings = (() => {
     switch (tab) {
       case 'look': return `
         ${field('Quiz title', `<input type="text" data-k="title" value="${esc(s.title)}" maxlength="60">`)}
+        ${field('Weather in the lobby', `<input type="text" data-k="weatherPlace" value="${esc(s.weatherPlace || '')}" maxlength="60" placeholder="Your town, e.g. Leeds">`, 'Shows the current weather under the title. Leave empty to hide it. (Only the town name is sent, to the free Open-Meteo weather service.)')}
         ${field('Theme', `<div class="theme-swatches">${Look.THEMES.map((t) => `<button class="swatch ${t.id === s.theme ? 'active' : ''}" data-theme-pick="${t.id}" style="background:${t.bg};${t.id === 'candy' ? 'color:#3a0d12;text-shadow:none' : ''}"><span style="position:absolute;top:.4rem;right:.5rem;width:14px;height:14px;border-radius:50%;background:${t.accent}"></span>${t.name}</button>`).join('')}</div>`)}
         ${field('Heading font', select('headingFont', s.headingFont, Look.HEADING_FONTS.map((f) => [f, f, `font-family:${Look.fontStack(f)}`])), `<span style="font-family:${Look.fontStack(s.headingFont)};font-size:1.6em">Merry Christmas!</span>`)}
         ${field('Question & answer font', select('bodyFont', s.bodyFont, Look.BODY_FONTS.map((f) => [f, f, `font-family:${Look.fontStack(f)}`])), `<span style="font-family:${Look.fontStack(s.bodyFont)};font-size:1.1em">What is the capital of Australia?</span> Lexend and Atkinson Hyperlegible are the easiest to read.`)}
@@ -107,11 +108,13 @@ window.Settings = (() => {
         ${field('Time to answer', select('timeLimit', s.timeLimit, [10, 15, 20, 25, 30, 45, 60].map((n) => [n, n + ' seconds'])), 'The timer starts once the question has been read out.')}
         ${field('Show leaderboard', select('scoreboardEvery', s.scoreboardEvery, [[0, 'Only at the end'], [3, 'Every 3 questions'], [5, 'Every 5 questions'], [10, 'Every 10 questions']]))}
         ${field('Answer while it’s read out', toggle('answerDuringReading', s.answerDuringReading), 'On: phones unlock as soon as the question appears, and if everyone answers before it’s finished being read, it skips straight to the answer. Off: phones unlock after the options are read out.')}
+        ${field('Messages to the TV', toggle('chat', s.chat !== false), 'On: players can send short messages and stickers from their phones to the TV in the lobby and between rounds (never during a question). Rude words are hidden.')}
         ${field('Auto-advance', toggle('autoAdvance', s.autoAdvance), 'On: the quiz runs itself. Off: press Space / ⏭ to move on after each answer.')}
         ${field('Scoring', select('scoring', s.scoring || 'speed', [['speed', '⚡ Speed & streaks'], ['simple', '✅ 1 point per right answer']]), 'Speed & streaks: right answers score 500–1000 points (faster = more), plus a bonus for 3 or more in a row. 1 point per right answer: classic pub-quiz scoring, speed doesn’t matter. Players can also change this on their phone before joining.')}
         ${(s.scoring || 'speed') === 'speed' ? field('Speed bonus', toggle('speedBonus', s.speedBonus), 'On: 500–1000 points depending on speed. Off: 1000 for every right answer (the streak bonus still applies).') : ''}
         ${field('Question history', `<div class="row"><span>${state.usedCount} questions already asked (they won’t repeat until all are used)</span><button class="btn ghost" data-act="reset-used">Reset</button></div>`)}
-        ${field('Scores', `<button class="btn ghost" data-act="reset-scores">Reset everyone’s scores</button>`)}`;
+        ${field('Scores', `<button class="btn ghost" data-act="reset-scores">Reset everyone’s scores</button>`)}
+        ${field('Hall of fame', `<div class="row">${toggle('hallOfFame', s.hallOfFame !== false)}<button class="btn ghost" data-act="reset-fame">Start again</button></div>`, 'A podium in the lobby of who has won the most games this Christmas (games with two or more players). It starts fresh each Christmas.')}`;
       case 'packs': {
         const sel = new Set(s.selectedPacks);
         const qpacks = state.packs.filter((p) => !['music', 'pictures', 'logos'].includes(p.type));
@@ -163,7 +166,7 @@ window.Settings = (() => {
     if (locked() && ['game', 'packs', 'musicq', 'picq', 'logoq', 'connect'].includes(tab)) {
       const b = el.querySelector('.body');
       b.insertAdjacentHTML('afterbegin', '<div class="lock-note">🔒 A game is running, so the questions can’t be changed from a phone until it finishes. The look, music and voice can still be changed.</div>');
-      b.querySelectorAll(LOCKED_KEYS.map((k) => `[data-k="${k}"]`).concat(['[data-pack]', '[data-mpack]', '[data-ppack]', '[data-lpack]', '[data-del-pack]', '[data-import]', '[data-act="reset-used"]', '[data-act="reset-scores"]', '[data-act="reload-packs"]']).join(','))
+      b.querySelectorAll(LOCKED_KEYS.map((k) => `[data-k="${k}"]`).concat(['[data-pack]', '[data-mpack]', '[data-ppack]', '[data-lpack]', '[data-del-pack]', '[data-import]', '[data-act="reset-used"]', '[data-act="reset-scores"]', '[data-act="reset-fame"]', '[data-act="reload-packs"]']).join(','))
         .forEach((x) => { x.disabled = true; x.closest('.field, .pack, label.btn')?.classList.add('locked'); });
     }
     el.querySelector('.body').scrollTop = scroll;
@@ -251,6 +254,7 @@ window.Settings = (() => {
       case 'close': return close();
       case 'test-voice': return window.Host?.speak(`Hello! I'm your quizmaster for ${state.settings.title}. Question one: what do you call a reindeer with no eyes? No idea!`);
       case 'reset-used': await fetch('/api/used/reset', { method: 'POST' }); return Look.toast('Question history cleared');
+      case 'reset-fame': if (confirm('Clear the hall of fame (everyone’s wins this Christmas)?')) { await fetch('/api/fame/reset', { method: 'POST' }); Look.toast('Hall of fame cleared'); } return;
       case 'reset-scores': if (confirm('Reset all scores to zero?')) window.Host?.emit('host:resetScores'); return;
       case 'reload-packs': await fetch('/api/packs/reload', { method: 'POST' }); return Look.toast('Packs reloaded');
       case 'prepare-pictures': await fetch('/api/pictures/prepare', { method: 'POST' }); return Look.toast('Checking the photos in the background…');

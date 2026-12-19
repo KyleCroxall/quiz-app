@@ -47,7 +47,31 @@
       if (S?.phase === 'lobby' && S.settings.voiceEnabled && unlocked) greet(fx.name);
     }
     if (fx.type === 'answered') Music.sfx('answered');
+    if (fx.type === 'chat') showChat(fx);
   });
+
+  // Messages and stickers sent from phones: bubbles at the bottom right (a few at a time), stickers float up the screen.
+  function showChat(fx) {
+    let feed = document.querySelector('.chat-feed');
+    if (!feed) { feed = document.createElement('div'); feed.className = 'chat-feed'; document.body.appendChild(feed); }
+    if (fx.text) {
+      const b = document.createElement('div');
+      b.className = 'chat-msg';
+      b.innerHTML = `<span class="ca">${esc(fx.avatar || '🎅')}</span><span><b>${esc(fx.name)}</b>${esc(fx.text)}</span>`;
+      feed.appendChild(b);
+      while (feed.children.length > 4) feed.firstChild.remove();
+      setTimeout(() => { b.classList.add('out'); setTimeout(() => b.remove(), 600); }, 9000);
+      Music.sfx('answered');
+    }
+    if (fx.sticker) {
+      const s = document.createElement('div');
+      s.className = 'chat-sticker st-' + Math.floor(Math.random() * 3);
+      s.style.left = (8 + Math.random() * 70) + 'vw';
+      s.innerHTML = `<span>${esc(fx.sticker)}</span><small>${esc(fx.name)}</small>`;
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 4200);
+    }
+  }
 
   function applyLook() {
     const st = S.settings;
@@ -154,8 +178,9 @@
       <section class="screen lobby">
         <div class="lobby-left">
           <h1 class="title"><span class="orn">🎄</span> <span data-title></span></h1>
+          <div class="weather hidden" data-weather></div>
           <div class="panel join">
-            <div class="qr"><img data-qr alt="QR code"></div>
+            <div class="qr"><img data-qr alt="QR code"><span class="qr-santa" aria-hidden="true">🎅</span><span class="qr-corner c1" aria-hidden="true">🎄</span><span class="qr-corner c2" aria-hidden="true">⭐</span><span class="qr-corner c3" aria-hidden="true">🎁</span><span class="qr-corner c4" aria-hidden="true">❄️</span></div>
             <div>
               <h2>Join on your phone</h2>
               <p data-wifi>📶 Connect to the home Wi-Fi</p>
@@ -170,7 +195,7 @@
               <button class="btn music-start" data-start-music>🎵 Start music quiz</button>
               <button class="btn picture-start" data-start-pictures>📸 Start picture quiz</button>
               <button class="btn logo-start" data-start-logos>🏷️ Start logo quiz</button>
-              <button class="btn ghost" data-open-settings>⚙️ Settings</button>
+              <button class="btn settings-start" data-open-settings>⚙️ Settings</button>
               <span class="hint">or press <kbd>Space</kbd></span>
             </div>
           </div>
@@ -178,6 +203,7 @@
         <div class="panel players-panel">
           <h2>🎁 Players <span class="count" data-count>0</span></h2>
           <div class="players-grid" data-players></div>
+          <div class="hof hidden" data-hof></div>
         </div>
       </section>`;
     app.querySelector('[data-start]').onclick = () => start();
@@ -191,12 +217,28 @@
     });
     updateLobby();
   }
+  // Hall of fame: a podium of the most wins this Christmas (2nd, 1st, 3rd).
+  function updateFame() {
+    const el = app.querySelector('[data-hof]'), f = S.fame;
+    let html = '';
+    if (f && f.top.length) {
+      const place = ['first', 'second', 'third'];
+      const step = (p, i) => p ? `<div class="hof-step ${place[i]}">${i === 0 ? '<div class="hof-crown">👑</div>' : ''}<div class="hof-av">${esc(p.avatar || '🎅')}</div><div class="hof-name">${esc(p.name)}</div><div class="hof-block">${p.wins} ${p.wins === 1 ? 'win' : 'wins'}</div></div>` : '';
+      const t = f.top;
+      const best = f.best ? ` · best score ${Number(f.best.score).toLocaleString('en-GB')} by ${esc(f.best.name)}` : '';
+      html = `<div class="hof-title">🏆 Christmas champions ${f.season}</div><div class="hof-podium">${step(t[1], 1)}${step(t[0], 0)}${step(t[2], 2)}</div><div class="hof-foot">${f.games} ${f.games === 1 ? 'game' : 'games'} played${best}</div>`;
+    }
+    if (el.innerHTML !== html) { el.innerHTML = html; el.classList.toggle('hidden', !html); }
+  }
   function updateLobby() {
     const st = S.settings;
     app.querySelector('[data-title]').textContent = st.title;
     const img = app.querySelector('[data-qr]');
     if (img.src !== S.qr) img.src = S.qr;
     app.querySelector('[data-url]').textContent = S.joinUrl.replace(/^http:\/\//, '');
+    const wx = app.querySelector('[data-weather]'), w = S.weather;
+    const wxHtml = w && w.icon ? `<span class="wi">${w.icon}</span><b>${w.temp}°C</b> ${esc(w.text)} <span class="wp">in ${esc(w.place)}</span>` : '';
+    if (wx.innerHTML !== wxHtml) { wx.innerHTML = wxHtml; wx.classList.toggle('hidden', !wxHtml); }
     const wifi = app.querySelector('[data-wifi]');
     const wifiHtml = S.wifi ? `📶 Connect to the Wi-Fi called <b class="wifi-name">${esc(S.wifi)}</b>` : '📶 Connect to the home Wi-Fi';
     if (wifi.innerHTML !== wifiHtml) wifi.innerHTML = wifiHtml;
@@ -207,6 +249,7 @@
       st.scoring === 'simple' ? '✅ 1 point per right answer' : '⚡ Speed scoring',
       `${Music.TRACKS.find((t) => t.id === st.music)?.name || '🎧 ' + esc(st.music.replace(/^file:/, ''))}`,
     ].map((c) => `<span class="chip">${c}</span>`).join('') || '<span class="chip">⚠️ No packs selected</span>';
+    updateFame();
     app.querySelector('[data-count]').textContent = S.players.length;
     const grid = app.querySelector('[data-players]');
     const have = new Set([...grid.children].map((c) => c.dataset.id));
@@ -271,7 +314,7 @@
     app.innerHTML = `
       <section class="screen question">
         <div class="qtop">
-          <span class="qnum">${q.music ? "Song" : q.picture ? (q.picture.logo ? "Logo" : "Picture") : "Question"} ${q.index + 1} <small style="opacity:.7">/ ${q.total}</small></span>
+          <span class="qnum">${q.music ? "Song" : q.picture ? (q.picture.logo ? "Logo" : q.picture.flag ? "Flag" : "Picture") : "Question"} ${q.index + 1} <small style="opacity:.7">/ ${q.total}</small></span>
           <span class="qcat">${esc(q.category)}</span>
           <div class="qprog"><div style="width:${(q.index / q.total) * 100}%"></div></div>
           <div class="timer" data-timer>
@@ -281,7 +324,7 @@
         </div>
         ${q.music ? '<div class="tune-slot" data-tune></div>' : q.picture ? '' : `<div class="panel qtext">${esc(q.text)}</div>`}
         ${q.picture ? `<div class="pic-row"><div class="pic-frame" data-pic>
-            <div class="pic-wait">🔎 Finding the ${q.picture.logo ? 'logo' : 'picture'}…</div>${q.picture.logo ? '<div class="logo-stage" data-logo-stage><img alt="" data-pic-img></div>' : '<img alt="" data-pic-img>'}
+            <div class="pic-wait">🔎 Finding the ${q.picture.logo ? 'logo' : q.picture.flag ? 'flag' : 'picture'}…</div>${q.picture.logo ? '<div class="logo-stage" data-logo-stage><img alt="" data-pic-img></div>' : '<img alt="" data-pic-img>'}
             <div class="pic-q">${esc(q.text)}</div><div class="pic-cap" data-pic-cap></div></div>` : ''}
         <div class="options" data-options>
           ${q.options.map((o, i) => `<div class="option o${i}" style="animation-delay:${0.15 + i * 0.12}s" data-opt="${i}"><span class="letter">${LETTERS[i]}</span><span class="txt">${esc(o)}</span><span class="tally" data-tally></span></div>`).join('')}
@@ -291,7 +334,7 @@
       </section>`;
     requestAnimationFrame(() => app.querySelector('.qprog div').style.width = `${((q.index + 1) / q.total) * 100}%`);
     if (q.music) { app.querySelector('.question').classList.add('music-q'); Tune.mount(app.querySelector('[data-tune]')); }
-    if (q.picture) app.querySelector('.question').classList.add('picture-q', ...(q.picture.logo ? ['logo-q'] : []));
+    if (q.picture) app.querySelector('.question').classList.add('picture-q', ...(q.picture.logo ? ['logo-q'] : q.picture.flag ? ['flag-q'] : []));
     Music.sfx('whoosh');
     lastTick = null;
     cancelAnimationFrame(timerRaf);
@@ -442,7 +485,7 @@
     const cap = frame.querySelector('[data-pic-cap]');
     if (S.phase === 'reveal' && pic.name && !cap.innerHTML) {
       frame.classList.add('revealed');
-      cap.innerHTML = `<b>${esc(pic.name)}</b>${pic.desc ? `<span>${esc(pic.desc.charAt(0).toUpperCase() + pic.desc.slice(1))}</span>` : ''}${pic.credit ? `<small>${pic.logo ? esc(pic.credit) : `📷 ${esc(pic.credit)} · Wikimedia Commons`}</small>` : ''}`;
+      cap.innerHTML = `<b>${esc(pic.name)}</b>${pic.desc ? `<span>${esc(pic.desc.charAt(0).toUpperCase() + pic.desc.slice(1))}</span>` : ''}${pic.credit ? `<small>${pic.logo || pic.flag ? esc(pic.credit) : `📷 ${esc(pic.credit)} · Wikimedia Commons`}</small>` : ''}`;
     }
   }
 

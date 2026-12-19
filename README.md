@@ -89,6 +89,19 @@ Press **📸 Start picture quiz** in the lobby and pick one or more categories: 
 - Photos are free-to-use images from Wikipedia, found automatically, so this needs the internet. They're remembered in `data/picture-cache.json` and checked again every week. Anyone without a free photo on Wikipedia (or whose photo is removed) is simply left out. **Check them all** in Settings → 📸 Picture quiz does every one in advance.
 - To add your own, make a CSV with a `name` column (and optionally `wiki`, the Wikipedia page title, if it differs) and import it like a question pack.
 
+## Flags
+
+The picture quiz also has four flag categories: **Flags of Europe** (with England, Scotland and Wales), **Asia & the Middle East**, **Africa**, and **the Americas & Oceania** (192 flags). Tick them in the 📸 picture quiz picker, on their own or mixed with faces. The wrong answers are flags that look alike (Chad and Romania, Ireland and Ivory Coast, the Nordic crosses…). The flags come straight from Wikimedia Commons, so this needs the internet.
+
+## Messages to the TV and the weather
+
+- In the lobby and between rounds, phones can send a short message or an animated sticker to the TV. Never during a question, rude words become 🎄, and Settings → Game can turn it off.
+- Type your town in Settings → **Weather in the lobby** to show the current weather under the title (from the free Open-Meteo service; only the town name is sent).
+
+## Hall of fame
+
+The lobby shows a podium of who has won the most games this Christmas, with a crown for the champion, how many games have been played and the best score. A game counts when two or more people play and someone scores. Players are matched by name, so use the same name each time. It starts fresh each Christmas; Settings → Game can hide it or clear it with **Start again**.
+
 ## Logo quiz ("Whose logo is this?")
 
 Press **🏷️ Start logo quiz** and pick categories: **Food & Drink, Shops & Supermarkets, TV Film & Entertainment, Tech & Apps, Cars & Travel, Fashion & Sport, Money Phones & Services** and **Famous Brands** (500 brands). Logos that spell out the brand's name start as a close-up of part of the logo and slowly zoom out while everyone answers; the whole logo shows at the reveal.

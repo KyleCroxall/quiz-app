@@ -128,6 +128,7 @@
     const prevKey = viewKey;
     viewKey = key;
     cancelAnimationFrame(raf);
+    chatFocused = !!(document.activeElement && document.activeElement.id === 'chatin'); // keep typing through a redraw
     switch (S.phase) {
       case 'lobby': return lobby();
       case 'intro': return center('🎉', 'Get ready!', 'The quiz is starting – eyes on the TV!');
@@ -143,6 +144,36 @@
     view.innerHTML = `<div class="center view-in"><div class="huge">${icon}</div><h1 class="ph">${title}</h1><p class="muted">${sub}</p></div>`;
   }
 
+  // ---------------------------------------------------------------- chat to the TV (lobby and between rounds)
+  const STICKERS = ['🎅', '🎄', '😂', '🔥', '👏', '❄️', '🎁', '🦌', '🥳', '😱', '❤️', '⛄'];
+  let chatEl = null, chatFocused = false;
+  function mountChat(container) {
+    if (!S.chat || !container) return;
+    if (!chatEl) {
+      chatEl = document.createElement('div');
+      chatEl.className = 'panel card chatbox';
+      chatEl.innerHTML = `
+        <p style="margin:.1em 0 .5em;font-weight:800">💬 Send to the TV</p>
+        <form class="chat-row"><input id="chatin" maxlength="80" placeholder="Say something…" autocomplete="off" enterkeyhint="send"><button class="btn">Send</button></form>
+        <div class="stickers">${STICKERS.map((s) => `<button type="button" data-st="${s}">${s}</button>`).join('')}</div>`;
+      const input = chatEl.querySelector('#chatin');
+      chatEl.querySelector('form').onsubmit = (e) => {
+        e.preventDefault();
+        const v = input.value.trim();
+        if (v) sendChat({ text: v }, () => { input.value = ''; });
+      };
+      chatEl.addEventListener('click', (e) => { const b = e.target.closest('[data-st]'); if (b) sendChat({ sticker: b.dataset.st }); });
+    }
+    container.appendChild(chatEl);
+    if (chatFocused) chatEl.querySelector('#chatin').focus();
+  }
+  function sendChat(msg, done) {
+    socket.emit('player:chat', msg, (r) => {
+      if (r && r.ok) { buzz(10); if (done) done(); Look.toast('Sent to the TV 📺', 1200); }
+      else Look.toast((r && r.error) || 'Couldn’t send that');
+    });
+  }
+
   function lobby() {
     view.innerHTML = `
       <div class="center view-in">
@@ -155,6 +186,7 @@
         </div>
         <p class="muted" style="font-size:.9em">Tip: tap ⚙️ to make the text bigger</p>
       </div>`;
+    mountChat(view.querySelector('.center'));
     view.querySelector('#avs').onclick = (e) => {
       const b = e.target.closest('[data-av]');
       if (!b) return;
@@ -239,12 +271,14 @@
   }
   function scores() {
     view.innerHTML = `<div class="center view-in"><div class="huge">🏆</div><h1 class="ph">You're ${ordinal(S.you.rank)}</h1><p class="muted">${S.you.score.toLocaleString()} ${S.you.score === 1 ? 'point' : 'points'} · ${S.you.correctCount} correct</p>${board()}</div>`;
+    mountChat(view.querySelector('.center'));
   }
   function final() {
     const r = S.you.rank;
     const medal = r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : '🎄';
     const msg = r === 1 ? 'You won! Merry Christmas, champ!' : r <= 3 ? 'On the podium – brilliant!' : 'Well played – Merry Christmas!';
     view.innerHTML = `<div class="center view-in"><div class="huge">${medal}</div><div class="place">${ordinal(r)}</div><h1 class="ph" style="font-size:1.6em">${msg}</h1><p class="muted">${S.you.score.toLocaleString()} ${S.you.score === 1 ? 'point' : 'points'} · ${S.you.correctCount} correct</p>${board()}</div>`;
+    mountChat(view.querySelector('.center'));
     if (r <= 3) { setTimeout(() => Look.Confetti.burst({ x: .5, y: .25, count: 200 }), 14000); setTimeout(() => buzz([100, 80, 100, 80, 300]), 14000); }
   }
   const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');

@@ -1,0 +1,271 @@
+{
+ "name": "Flags of the Americas & Oceania",
+ "emoji": "🌴",
+ "type": "pictures",
+ "question": "Which country's flag is this?",
+ "description": "North and South America, the Caribbean, Australia and the Pacific.",
+ "author": "Christmas Quiz",
+ "lookalikes": [
+  [
+   "Australia",
+   "New Zealand",
+   "Tuvalu",
+   "Fiji"
+  ],
+  [
+   "Colombia",
+   "Ecuador",
+   "Venezuela",
+   "Bolivia"
+  ],
+  [
+   "Argentina",
+   "Uruguay",
+   "Nicaragua",
+   "El Salvador"
+  ],
+  [
+   "Honduras",
+   "Nicaragua",
+   "El Salvador",
+   "Guatemala"
+  ],
+  [
+   "Cuba",
+   "Panama",
+   "Chile"
+  ],
+  [
+   "Chile",
+   "Cuba",
+   "Panama"
+  ],
+  [
+   "Mexico",
+   "Italy",
+   "Ireland",
+   "Bolivia"
+  ],
+  [
+   "Canada",
+   "Peru",
+   "Lebanon",
+   "Austria"
+  ],
+  [
+   "Brazil",
+   "Paraguay",
+   "Uruguay",
+   "Guyana"
+  ],
+  [
+   "Jamaica",
+   "Barbados",
+   "Trinidad and Tobago",
+   "Bahamas"
+  ],
+  [
+   "Haiti",
+   "Dominican Republic",
+   "Costa Rica",
+   "Paraguay"
+  ],
+  [
+   "Samoa",
+   "Tonga",
+   "Papua New Guinea",
+   "Fiji"
+  ],
+  [
+   "Palau",
+   "Japan",
+   "Nauru",
+   "Micronesia"
+  ],
+  [
+   "United States",
+   "Liberia",
+   "Malaysia"
+  ],
+  [
+   "Solomon Islands",
+   "Vanuatu",
+   "Kiribati",
+   "Marshall Islands"
+  ]
+ ],
+ "items": [
+  {
+   "name": "United States",
+   "file": "Flag of the United States.svg"
+  },
+  {
+   "name": "Canada",
+   "file": "Flag of Canada.svg"
+  },
+  {
+   "name": "Mexico",
+   "file": "Flag of Mexico.svg"
+  },
+  {
+   "name": "Guatemala",
+   "file": "Flag of Guatemala.svg"
+  },
+  {
+   "name": "Belize",
+   "file": "Flag of Belize.svg"
+  },
+  {
+   "name": "Honduras",
+   "file": "Flag of Honduras.svg"
+  },
+  {
+   "name": "El Salvador",
+   "file": "Flag of El Salvador.svg"
+  },
+  {
+   "name": "Nicaragua",
+   "file": "Flag of Nicaragua.svg"
+  },
+  {
+   "name": "Costa Rica",
+   "file": "Flag of Costa Rica.svg"
+  },
+  {
+   "name": "Panama",
+   "file": "Flag of Panama.svg"
+  },
+  {
+   "name": "Cuba",
+   "file": "Flag of Cuba.svg"
+  },
+  {
+   "name": "Jamaica",
+   "file": "Flag of Jamaica.svg"
+  },
+  {
+   "name": "Haiti",
+   "file": "Flag of Haiti.svg"
+  },
+  {
+   "name": "Dominican Republic",
+   "file": "Flag of the Dominican Republic.svg"
+  },
+  {
+   "name": "Bahamas",
+   "file": "Flag of the Bahamas.svg"
+  },
+  {
+   "name": "Barbados",
+   "file": "Flag of Barbados.svg"
+  },
+  {
+   "name": "Trinidad and Tobago",
+   "file": "Flag of Trinidad and Tobago.svg"
+  },
+  {
+   "name": "Brazil",
+   "file": "Flag of Brazil.svg"
+  },
+  {
+   "name": "Argentina",
+   "file": "Flag of Argentina.svg"
+  },
+  {
+   "name": "Chile",
+   "file": "Flag of Chile.svg"
+  },
+  {
+   "name": "Peru",
+   "file": "Flag of Peru.svg"
+  },
+  {
+   "name": "Colombia",
+   "file": "Flag of Colombia.svg"
+  },
+  {
+   "name": "Venezuela",
+   "file": "Flag of Venezuela.svg"
+  },
+  {
+   "name": "Ecuador",
+   "file": "Flag of Ecuador.svg"
+  },
+  {
+   "name": "Bolivia",
+   "file": "Flag of Bolivia.svg"
+  },
+  {
+   "name": "Paraguay",
+   "file": "Flag of Paraguay.svg"
+  },
+  {
+   "name": "Uruguay",
+   "file": "Flag of Uruguay.svg"
+  },
+  {
+   "name": "Guyana",
+   "file": "Flag of Guyana.svg"
+  },
+  {
+   "name": "Suriname",
+   "file": "Flag of Suriname.svg"
+  },
+  {
+   "name": "Australia",
+   "file": "Flag of Australia.svg"
+  },
+  {
+   "name": "New Zealand",
+   "file": "Flag of New Zealand.svg"
+  },
+  {
+   "name": "Papua New Guinea",
+   "file": "Flag of Papua New Guinea.svg"
+  },
+  {
+   "name": "Fiji",
+   "file": "Flag of Fiji.svg"
+  },
+  {
+   "name": "Samoa",
+   "file": "Flag of Samoa.svg"
+  },
+  {
+   "name": "Tonga",
+   "file": "Flag of Tonga.svg"
+  },
+  {
+   "name": "Solomon Islands",
+   "file": "Flag of the Solomon Islands.svg"
+  },
+  {
+   "name": "Vanuatu",
+   "file": "Flag of Vanuatu.svg"
+  },
+  {
+   "name": "Kiribati",
+   "file": "Flag of Kiribati.svg"
+  },
+  {
+   "name": "Tuvalu",
+   "file": "Flag of Tuvalu.svg"
+  },
+  {
+   "name": "Nauru",
+   "file": "Flag of Nauru.svg"
+  },
+  {
+   "name": "Palau",
+   "file": "Flag of Palau.svg"
+  },
+  {
+   "name": "Marshall Islands",
+   "file": "Flag of the Marshall Islands.svg"
+  },
+  {
+   "name": "Micronesia",
+   "file": "Flag of the Federated States of Micronesia.svg"
+  }
+ ]
+}

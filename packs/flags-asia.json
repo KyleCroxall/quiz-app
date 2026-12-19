@@ -1,0 +1,282 @@
+{
+ "name": "Flags of Asia & the Middle East",
+ "emoji": "🏯",
+ "type": "pictures",
+ "question": "Which country's flag is this?",
+ "description": "From Japan and China to the Gulf.",
+ "author": "Christmas Quiz",
+ "lookalikes": [
+  [
+   "Japan",
+   "Bangladesh",
+   "Palau",
+   "South Korea"
+  ],
+  [
+   "Indonesia",
+   "Monaco",
+   "Poland",
+   "Singapore"
+  ],
+  [
+   "Qatar",
+   "Bahrain",
+   "Kuwait",
+   "United Arab Emirates"
+  ],
+  [
+   "Iraq",
+   "Syria",
+   "Yemen",
+   "Egypt"
+  ],
+  [
+   "China",
+   "Vietnam",
+   "North Korea",
+   "Kyrgyzstan"
+  ],
+  [
+   "Pakistan",
+   "Turkmenistan",
+   "Malaysia",
+   "Maldives"
+  ],
+  [
+   "Thailand",
+   "Cambodia",
+   "Laos",
+   "Myanmar"
+  ],
+  [
+   "Saudi Arabia",
+   "Pakistan",
+   "Afghanistan",
+   "Oman"
+  ],
+  [
+   "India",
+   "Niger",
+   "Sri Lanka",
+   "Bangladesh"
+  ],
+  [
+   "Iran",
+   "Tajikistan",
+   "Uzbekistan",
+   "India"
+  ],
+  [
+   "Kazakhstan",
+   "Kyrgyzstan",
+   "Mongolia",
+   "Uzbekistan"
+  ],
+  [
+   "Armenia",
+   "Azerbaijan",
+   "Georgia",
+   "Bhutan"
+  ],
+  [
+   "Jordan",
+   "Kuwait",
+   "United Arab Emirates",
+   "Lebanon"
+  ],
+  [
+   "Malaysia",
+   "Philippines",
+   "Brunei",
+   "East Timor"
+  ],
+  [
+   "Nepal",
+   "Bhutan",
+   "Sri Lanka",
+   "Mongolia"
+  ]
+ ],
+ "items": [
+  {
+   "name": "China",
+   "file": "Flag of the People's Republic of China.svg"
+  },
+  {
+   "name": "Japan",
+   "file": "Flag of Japan.svg"
+  },
+  {
+   "name": "South Korea",
+   "file": "Flag of South Korea.svg"
+  },
+  {
+   "name": "North Korea",
+   "file": "Flag of North Korea.svg"
+  },
+  {
+   "name": "India",
+   "file": "Flag of India.svg"
+  },
+  {
+   "name": "Pakistan",
+   "file": "Flag of Pakistan.svg"
+  },
+  {
+   "name": "Bangladesh",
+   "file": "Flag of Bangladesh.svg"
+  },
+  {
+   "name": "Sri Lanka",
+   "file": "Flag of Sri Lanka.svg"
+  },
+  {
+   "name": "Nepal",
+   "file": "Flag of Nepal.svg"
+  },
+  {
+   "name": "Bhutan",
+   "file": "Flag of Bhutan.svg"
+  },
+  {
+   "name": "Maldives",
+   "file": "Flag of the Maldives.svg"
+  },
+  {
+   "name": "Afghanistan",
+   "file": "Flag of Afghanistan.svg"
+  },
+  {
+   "name": "Iran",
+   "file": "Flag of Iran.svg"
+  },
+  {
+   "name": "Iraq",
+   "file": "Flag of Iraq.svg"
+  },
+  {
+   "name": "Syria",
+   "file": "Flag of Syria.svg"
+  },
+  {
+   "name": "Lebanon",
+   "file": "Flag of Lebanon.svg"
+  },
+  {
+   "name": "Israel",
+   "file": "Flag of Israel.svg"
+  },
+  {
+   "name": "Jordan",
+   "file": "Flag of Jordan.svg"
+  },
+  {
+   "name": "Saudi Arabia",
+   "file": "Flag of Saudi Arabia.svg"
+  },
+  {
+   "name": "Yemen",
+   "file": "Flag of Yemen.svg"
+  },
+  {
+   "name": "Oman",
+   "file": "Flag of Oman.svg"
+  },
+  {
+   "name": "United Arab Emirates",
+   "file": "Flag of the United Arab Emirates.svg"
+  },
+  {
+   "name": "Qatar",
+   "file": "Flag of Qatar.svg"
+  },
+  {
+   "name": "Bahrain",
+   "file": "Flag of Bahrain.svg"
+  },
+  {
+   "name": "Kuwait",
+   "file": "Flag of Kuwait.svg"
+  },
+  {
+   "name": "Georgia",
+   "file": "Flag of Georgia.svg"
+  },
+  {
+   "name": "Armenia",
+   "file": "Flag of Armenia.svg"
+  },
+  {
+   "name": "Azerbaijan",
+   "file": "Flag of Azerbaijan.svg"
+  },
+  {
+   "name": "Kazakhstan",
+   "file": "Flag of Kazakhstan.svg"
+  },
+  {
+   "name": "Uzbekistan",
+   "file": "Flag of Uzbekistan.svg"
+  },
+  {
+   "name": "Turkmenistan",
+   "file": "Flag of Turkmenistan.svg"
+  },
+  {
+   "name": "Kyrgyzstan",
+   "file": "Flag of Kyrgyzstan.svg"
+  },
+  {
+   "name": "Tajikistan",
+   "file": "Flag of Tajikistan.svg"
+  },
+  {
+   "name": "Mongolia",
+   "file": "Flag of Mongolia.svg"
+  },
+  {
+   "name": "Vietnam",
+   "file": "Flag of Vietnam.svg"
+  },
+  {
+   "name": "Thailand",
+   "file": "Flag of Thailand.svg"
+  },
+  {
+   "name": "Cambodia",
+   "file": "Flag of Cambodia.svg"
+  },
+  {
+   "name": "Laos",
+   "file": "Flag of Laos.svg"
+  },
+  {
+   "name": "Myanmar",
+   "file": "Flag of Myanmar.svg"
+  },
+  {
+   "name": "Malaysia",
+   "file": "Flag of Malaysia.svg"
+  },
+  {
+   "name": "Singapore",
+   "file": "Flag of Singapore.svg"
+  },
+  {
+   "name": "Indonesia",
+   "file": "Flag of Indonesia.svg"
+  },
+  {
+   "name": "Philippines",
+   "file": "Flag of the Philippines.svg"
+  },
+  {
+   "name": "Brunei",
+   "file": "Flag of Brunei.svg"
+  },
+  {
+   "name": "East Timor",
+   "file": "Flag of East Timor.svg"
+  }
+ ]
+}
