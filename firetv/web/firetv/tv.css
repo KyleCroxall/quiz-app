@@ -19,6 +19,7 @@ body.tv .settings-modal select.tv-focus, body.tv .settings-modal input.tv-focus 
   font-size: .8em; pointer-events: none;
 }
 body[data-screen="lobby"] .tv-hint { display: block; }
+body[data-screen="lobby"].tv .app { padding-bottom: 3.4em; } /* keep the buttons clear of the remote help line */
 body.tv .start-overlay button.tv-focus { transform: scale(1.06); }
 
 /* ---------- Performance on the Fire TV stick ----------

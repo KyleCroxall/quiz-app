@@ -43,7 +43,7 @@ const DEFAULT_SETTINGS = {
   title: 'The Great Christmas Quiz',
   hallOfFame: true,       // show the podium of most wins this Christmas in the lobby
   chat: true,             // phones can send messages and stickers to the TV between questions
-  weatherPlace: '',       // town for the weather in the lobby ('' = don't show the weather)
+  weatherPlace: 'Scunthorpe', // town for the weather in the lobby ('' = don't show the weather)
   theme: 'classic',
   headingFont: 'Mountains of Christmas',
   bodyFont: 'Nunito',

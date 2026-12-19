@@ -96,7 +96,7 @@ The picture quiz also has four flag categories: **Flags of Europe** (with Englan
 ## Messages to the TV and the weather
 
 - In the lobby and between rounds, phones can send a short message or an animated sticker to the TV. Never during a question, rude words become 🎄, and Settings → Game can turn it off.
-- Type your town in Settings → **Weather in the lobby** to show the current weather under the title (from the free Open-Meteo service; only the town name is sent).
+- The lobby shows the current weather under the title, starting with Scunthorpe. Type another town in Settings → **Weather in the lobby**, or clear it to hide the weather. It comes from the free Open-Meteo service and only the town name is sent.
 
 ## Hall of fame
 

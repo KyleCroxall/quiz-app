@@ -58,7 +58,8 @@ public final class Weather {
             String[] d = describe(c.optInt("weather_code", -1), c.optInt("is_day", 1) != 0);
             now = Js.o("place", foundName, "temp", (int) Math.round(c.optDouble("temperature_2m")), "icon", d[0], "text", d[1]);
         } catch (Exception e) {
-            // keep showing the last reading if a check fails
+            // keep showing the last reading if a check fails; say so if there isn't one
+            if (now == null || now.has("error")) now = Js.o("error", "Couldn't get the weather (" + e.getClass().getSimpleName() + ")");
         }
         onChange.run();
     }

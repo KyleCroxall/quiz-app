@@ -8,7 +8,8 @@
 /* ---------- Lobby ---------- */
 .lobby { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2em; align-items: stretch; min-height: 0; }
 .lobby-left { justify-content: safe center; } /* if it gets taller than the screen (big text), keep the title on screen */
-.lobby-left { display: flex; flex-direction: column; gap: 1.4em; min-height: 0; }
+.lobby-left { display: flex; flex-direction: column; gap: 1.4em; min-height: 0; font-size: calc(1em * var(--fit, 1)); }
+/* --fit is set by fitLobby() in host.js: it shrinks this column a little if it would run off the bottom of the screen. */
 .title {
   /* grows with the text size setting, but never wider than its column (long titles wrap, and very long words break) */
   font-size: min(4.4em, 5.4vw); line-height: 1.02; margin: 0; text-align: left; text-wrap: balance;
@@ -37,6 +38,7 @@
 .chip { background: var(--panel-strong); border: 1px solid var(--panel-border); padding: .35em .8em; border-radius: 999px; font-weight: 800; font-size: .95em; }
 .start-row { display: flex; gap: .7em; align-items: center; flex-wrap: wrap; }
 .start-row .btn { font-size: 1.35em; white-space: nowrap; }
+body.tv .start-row .hint { display: none; } /* no Space bar on a remote */
 .start-row .hint { color: var(--muted); }
 
 .players-panel { padding: 1.4em; display: flex; flex-direction: column; min-height: 0; }

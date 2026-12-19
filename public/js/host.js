@@ -216,7 +216,19 @@
       if (b && confirm(`Remove ${b.dataset.name} from the game?`)) emit('host:kick', { id: b.dataset.kick });
     });
     updateLobby();
+    fitLobby();
+    document.fonts?.ready.then(fitLobby);
   }
+  // Keep everything in the lobby's left column on screen (title, QR, all the buttons), on any TV and any text size:
+  // shrink the column a step at a time until it fits.
+  function fitLobby() {
+    const el = app.querySelector('.lobby-left');
+    if (!el) return;
+    let f = 1;
+    el.style.setProperty('--fit', f);
+    while (f > 0.45 && el.scrollHeight > el.clientHeight + 1) { f -= 0.04; el.style.setProperty('--fit', f.toFixed(2)); }
+  }
+  addEventListener('resize', () => { if (S && S.phase === 'lobby') fitLobby(); });
   // Hall of fame: a podium of the most wins this Christmas (2nd, 1st, 3rd).
   function updateFame() {
     const el = app.querySelector('[data-hof]'), f = S.fame;
@@ -237,18 +249,21 @@
     if (img.src !== S.qr) img.src = S.qr;
     app.querySelector('[data-url]').textContent = S.joinUrl.replace(/^http:\/\//, '');
     const wx = app.querySelector('[data-weather]'), w = S.weather;
-    const wxHtml = w && w.icon ? `<span class="wi">${w.icon}</span><b>${w.temp}°C</b> ${esc(w.text)} <span class="wp">in ${esc(w.place)}</span>` : '';
-    if (wx.innerHTML !== wxHtml) { wx.innerHTML = wxHtml; wx.classList.toggle('hidden', !wxHtml); }
+    const wxHtml = w && w.icon ? `<span class="wi">${w.icon}</span><b>${w.temp}°C</b> ${esc(w.text)} <span class="wp">in ${esc(w.place)}</span>`
+      : w && w.error ? `<span class="wi">🌡️</span><span class="wp">${esc(w.error)}</span>` : '';
+    if (wx.innerHTML !== wxHtml) { wx.innerHTML = wxHtml; wx.classList.toggle('hidden', !wxHtml); fitLobby(); }
     const wifi = app.querySelector('[data-wifi]');
     const wifiHtml = S.wifi ? `📶 Connect to the Wi-Fi called <b class="wifi-name">${esc(S.wifi)}</b>` : '📶 Connect to the home Wi-Fi';
     if (wifi.innerHTML !== wifiHtml) wifi.innerHTML = wifiHtml;
     const chosen = S.packs.filter((p) => st.selectedPacks.includes(p.id));
-    app.querySelector('[data-chips]').innerHTML = [
+    const chipsEl = app.querySelector('[data-chips]');
+    const chipsHtml = [
       ...chosen.map((p) => `${esc(p.emoji)} ${esc(p.name)}`),
       `❓ ${st.questionCount} questions`, `⏱ ${st.timeLimit}s each`,
       st.scoring === 'simple' ? '✅ 1 point per right answer' : '⚡ Speed scoring',
       `${Music.TRACKS.find((t) => t.id === st.music)?.name || '🎧 ' + esc(st.music.replace(/^file:/, ''))}`,
     ].map((c) => `<span class="chip">${c}</span>`).join('') || '<span class="chip">⚠️ No packs selected</span>';
+    if (chipsEl.innerHTML !== chipsHtml) { chipsEl.innerHTML = chipsHtml; fitLobby(); }
     updateFame();
     app.querySelector('[data-count]').textContent = S.players.length;
     const grid = app.querySelector('[data-players]');

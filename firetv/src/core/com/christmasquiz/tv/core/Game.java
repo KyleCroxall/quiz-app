@@ -58,7 +58,7 @@ public final class Game {
             "title", "The Great Christmas Quiz",
             "hallOfFame", true,     // show the podium of most wins this Christmas in the lobby
             "chat", true,           // phones can send messages and stickers to the TV between questions
-            "weatherPlace", "",     // town for the weather in the lobby ("" = don't show it)
+            "weatherPlace", "Scunthorpe", // town for the weather in the lobby ("" = don't show it)
             "theme", "classic",
             "headingFont", "Mountains of Christmas",
             "bodyFont", "Nunito",
@@ -180,6 +180,8 @@ public final class Game {
         try {
             JSONObject saved = Js.parseObject(Js.readText(settingsFile));
             for (Iterator<String> it = saved.keys(); it.hasNext(); ) { String k = it.next(); Js.put(settings, k, saved.opt(k)); }
+            // 1.6.0 saved an empty town before anyone chose one: use the starting town instead, until one is typed in Settings.
+            if (!saved.optBoolean("weatherChosen") && str("weatherPlace").isEmpty()) Js.put(settings, "weatherPlace", defaults.opt("weatherPlace"));
         } catch (Exception ignored) {}
         try {
             usedIds = new LinkedHashSet<>(Js.strings(new JSONArray(Js.readText(usedFile))));
@@ -1040,7 +1042,7 @@ public final class Game {
                 }
                 if (d.has("musicPacks")) prepareSelectedSongs();
                 if (d.has("picturePacks")) prepareSelectedPictures();
-                if (d.has("weatherPlace")) weather.setPlace(str("weatherPlace"));
+                if (d.has("weatherPlace")) { Js.put(settings, "weatherChosen", true); weather.setPlace(str("weatherPlace")); }
                 prefetchIntros();
                 saveSettings();
                 broadcast();
