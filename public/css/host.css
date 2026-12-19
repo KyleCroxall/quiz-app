@@ -19,6 +19,15 @@
 .join { display: flex; gap: 1.4em; align-items: center; padding: 1.4em; }
 .qr { background: #fff; padding: .6em; border-radius: 18px; width: min(18.5em, 34vh); height: min(18.5em, 34vh); flex: none; box-shadow: 0 0 0 6px var(--accent); }
 .qr img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+/* Santa in the middle (the code has enough spare to read round him) and a decoration on each corner of the frame, clear of the code. */
+.qr { position: relative; }
+.qr-santa { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 21%; height: 21%; border-radius: 22%; background: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: min(2.9em, 5.4vh); line-height: 1; }
+.qr-corner { position: absolute; font-size: min(1.9em, 3.5vh); line-height: 1; transform: translate(-50%, -50%); filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+.qr-corner.c1 { left: 0; top: 0; transform: translate(-50%, -50%) rotate(-12deg); }
+.qr-corner.c2 { left: 100%; top: 0; transform: translate(-50%, -50%) rotate(10deg); }
+.qr-corner.c3 { left: 0; top: 100%; transform: translate(-50%, -50%) rotate(8deg); }
+.qr-corner.c4 { left: 100%; top: 100%; transform: translate(-50%, -50%) rotate(-8deg); }
 .join h2 { margin: 0 0 .2em; font-size: 2.2em; }
 .join p { margin: .2em 0; color: var(--muted); font-size: 1.1em; }
 .join .wifi-name { color: var(--text); font-size: 1.3em; background: var(--panel-strong); padding: .05em .45em; border-radius: 10px; white-space: nowrap; }
@@ -367,3 +376,21 @@ body[data-screen="q"] .chat-feed, body[data-screen="intro"] .chat-feed { display
   background: var(--panel-strong); border: 1px solid var(--panel-border); border-radius: 999px; padding: .2em .9em .2em .5em; }
 .weather .wi { font-size: 1.5em; line-height: 1; }
 .weather .wp { color: var(--muted); font-weight: 600; }
+
+/* Hall of fame podium, at the bottom of the players panel */
+.hof { flex-shrink: 0; margin-top: auto; padding-top: .8em; border-top: 1px solid var(--panel-border); text-align: center; }
+.hof-title { font-size: 1.2em; font-weight: 700; color: var(--accent); margin-bottom: .5em; }
+.hof-podium { display: flex; align-items: flex-end; justify-content: center; gap: .7em; }
+.hof-step { width: 8.5em; display: flex; flex-direction: column; align-items: center; animation: pop-in .6s cubic-bezier(.2, 1.4, .4, 1) both; }
+.hof-step.first { animation-delay: .25s; }
+.hof-step.third { animation-delay: .1s; }
+.hof-crown { font-size: 1.5em; line-height: 1; animation: hof-bob 2.4s ease-in-out infinite; }
+.hof-av { font-size: 2em; line-height: 1.1; }
+.hof-name { font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: .1em 0 .25em; }
+.hof-block { width: 100%; border-radius: 10px 10px 0 0; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.hof-step.first .hof-block { height: 3.6em; background: linear-gradient(#ffe27a, #e0a820); color: #4a3000; }
+.hof-step.second .hof-block { height: 2.6em; background: linear-gradient(#f1f3f6, #b9c0ca); color: #2c3340; }
+.hof-step.third .hof-block { height: 1.9em; background: linear-gradient(#f2b07a, #c2703a); color: #3d1d06; }
+.hof-foot { margin-top: .5em; font-size: .9em; color: var(--muted); }
+@keyframes hof-bob { 50% { transform: translateY(-.15em) rotate(-6deg); } }
+body.tv .hof-crown { animation: none; }

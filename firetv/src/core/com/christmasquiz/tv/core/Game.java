@@ -40,6 +40,9 @@ public final class Game {
     final ScheduledExecutorService exec = Executors.newSingleThreadScheduledExecutor();
     private final Env env;
     private Weather weather;
+    private Fame fame;
+    private boolean fameDone;
+    void resetFame() { fame.reset(); broadcast(); }
     public void startWeather() { weather.setPlace(str("weatherPlace")); }
     private final Packs packs;
     private final Tts tts;
@@ -53,6 +56,7 @@ public final class Game {
     static JSONObject defaults() {
         return Js.o(
             "title", "The Great Christmas Quiz",
+            "hallOfFame", true,     // show the podium of most wins this Christmas in the lobby
             "chat", true,           // phones can send messages and stickers to the TV between questions
             "weatherPlace", "",     // town for the weather in the lobby ("" = don't show it)
             "theme", "classic",
@@ -171,6 +175,7 @@ public final class Game {
         data.mkdirs();
         settingsFile = new File(data, "settings.json");
         usedFile = new File(data, "used-questions.json");
+        fame = new Fame(data);
         settings = Js.copy(defaults);
         try {
             JSONObject saved = Js.parseObject(Js.readText(settingsFile));
@@ -468,6 +473,7 @@ public final class Game {
         paused = false;
         speechDone = new HashSet<>();
         phase = "intro";
+        fameDone = false;
         setSpeech("intro", introText(mode, questions.size()));
         prefetchQuestion(0);
         introWaiting = false;
@@ -636,6 +642,10 @@ public final class Game {
             for (Player p : list) if (p.score == list.get(0).score) winners.add(p);
             if (winners.size() > 1) text.append(" [pause] And it's a tie! Our joint champions are ").append(nameList(names(winners))).append("!");
             else text.append(" [pause] And the winner of ").append(str("title")).append(", with ").append(pts(list.get(0).score)).append(", is ... ").append(list.get(0).name).append("!");
+            // Count the game for the hall of fame (once), and cheer a winner who's won before.
+            int n = fameDone ? 0 : fame.record(list);
+            fameDone = true;
+            if (n > 1 && winners.size() == 1) text.append(" That's ").append(n == 2 ? "two wins" : n + " wins").append(" this Christmas!");
         }
         text.append(" Merry Christmas everyone!");
         setSpeech("final", text.toString());
@@ -792,7 +802,7 @@ public final class Game {
         for (Player p : sorted) ps.put(publicPlayer(p, rev, sorted));
         return Js.o(
             "phase", phase, "paused", paused, "serverNow", now(),
-            "settings", settings, "joinUrl", url, "qr", "lobby".equals(phase) ? qrFor(url) : "", "wifi", wifiName(), "weather", weather.current(), // the QR picture only shows in the lobby
+            "settings", settings, "joinUrl", url, "qr", "lobby".equals(phase) ? qrFor(url) : "", "wifi", wifiName(), "weather", weather.current(), "fame", on("hallOfFame") && "lobby".equals(phase) ? fame.view() : null, // the QR picture only shows in the lobby
             "players", ps,
             "question", questionView(),
             "correct", rev && q != null ? (Object) q.answer : null,

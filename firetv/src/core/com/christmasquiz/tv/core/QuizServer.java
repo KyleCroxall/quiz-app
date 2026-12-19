@@ -169,6 +169,7 @@ public final class QuizServer extends NanoWSD {
                 case "/api/packs/reload": packs.reload(); game.broadcast(); return json(Js.o("ok", true));
                 case "/api/songs/prepare": game.post(() -> { game.prepareAllSongs(); game.broadcast(); }); return json(Js.o("ok", true));
                 case "/api/pictures/prepare": game.post(() -> { game.prepareAllPictures(); game.broadcast(); }); return json(Js.o("ok", true));
+                case "/api/fame/reset": game.post(game::resetFame); return json(Js.o("ok", true));
                 case "/api/used/reset": game.post(game::resetUsed); return json(Js.o("ok", true));
                 case "/api/network": return json(game.call(game::network));
                 case "/api/app": return json(hooks.appStatus());

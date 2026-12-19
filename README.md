@@ -98,6 +98,10 @@ The picture quiz also has four flag categories: **Flags of Europe** (with Englan
 - In the lobby and between rounds, phones can send a short message or an animated sticker to the TV. Never during a question, rude words become 🎄, and Settings → Game can turn it off.
 - Type your town in Settings → **Weather in the lobby** to show the current weather under the title (from the free Open-Meteo service; only the town name is sent).
 
+## Hall of fame
+
+The lobby shows a podium of who has won the most games this Christmas, with a crown for the champion, how many games have been played and the best score. A game counts when two or more people play and someone scores. Players are matched by name, so use the same name each time. It starts fresh each Christmas; Settings → Game can hide it or clear it with **Start again**.
+
 ## Logo quiz ("Whose logo is this?")
 
 Press **🏷️ Start logo quiz** and pick categories: **Food & Drink, Shops & Supermarkets, TV Film & Entertainment, Tech & Apps, Cars & Travel, Fashion & Sport, Money Phones & Services** and **Famous Brands** (500 brands). Logos that spell out the brand's name start as a close-up of part of the logo and slowly zoom out while everyone answers; the whole logo shows at the reveal.

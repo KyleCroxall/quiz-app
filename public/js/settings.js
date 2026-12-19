@@ -113,7 +113,8 @@ window.Settings = (() => {
         ${field('Scoring', select('scoring', s.scoring || 'speed', [['speed', '⚡ Speed & streaks'], ['simple', '✅ 1 point per right answer']]), 'Speed & streaks: right answers score 500–1000 points (faster = more), plus a bonus for 3 or more in a row. 1 point per right answer: classic pub-quiz scoring, speed doesn’t matter. Players can also change this on their phone before joining.')}
         ${(s.scoring || 'speed') === 'speed' ? field('Speed bonus', toggle('speedBonus', s.speedBonus), 'On: 500–1000 points depending on speed. Off: 1000 for every right answer (the streak bonus still applies).') : ''}
         ${field('Question history', `<div class="row"><span>${state.usedCount} questions already asked (they won’t repeat until all are used)</span><button class="btn ghost" data-act="reset-used">Reset</button></div>`)}
-        ${field('Scores', `<button class="btn ghost" data-act="reset-scores">Reset everyone’s scores</button>`)}`;
+        ${field('Scores', `<button class="btn ghost" data-act="reset-scores">Reset everyone’s scores</button>`)}
+        ${field('Hall of fame', `<div class="row">${toggle('hallOfFame', s.hallOfFame !== false)}<button class="btn ghost" data-act="reset-fame">Start again</button></div>`, 'A podium in the lobby of who has won the most games this Christmas (games with two or more players). It starts fresh each Christmas.')}`;
       case 'packs': {
         const sel = new Set(s.selectedPacks);
         const qpacks = state.packs.filter((p) => !['music', 'pictures', 'logos'].includes(p.type));
@@ -165,7 +166,7 @@ window.Settings = (() => {
     if (locked() && ['game', 'packs', 'musicq', 'picq', 'logoq', 'connect'].includes(tab)) {
       const b = el.querySelector('.body');
       b.insertAdjacentHTML('afterbegin', '<div class="lock-note">🔒 A game is running, so the questions can’t be changed from a phone until it finishes. The look, music and voice can still be changed.</div>');
-      b.querySelectorAll(LOCKED_KEYS.map((k) => `[data-k="${k}"]`).concat(['[data-pack]', '[data-mpack]', '[data-ppack]', '[data-lpack]', '[data-del-pack]', '[data-import]', '[data-act="reset-used"]', '[data-act="reset-scores"]', '[data-act="reload-packs"]']).join(','))
+      b.querySelectorAll(LOCKED_KEYS.map((k) => `[data-k="${k}"]`).concat(['[data-pack]', '[data-mpack]', '[data-ppack]', '[data-lpack]', '[data-del-pack]', '[data-import]', '[data-act="reset-used"]', '[data-act="reset-scores"]', '[data-act="reset-fame"]', '[data-act="reload-packs"]']).join(','))
         .forEach((x) => { x.disabled = true; x.closest('.field, .pack, label.btn')?.classList.add('locked'); });
     }
     el.querySelector('.body').scrollTop = scroll;
@@ -253,6 +254,7 @@ window.Settings = (() => {
       case 'close': return close();
       case 'test-voice': return window.Host?.speak(`Hello! I'm your quizmaster for ${state.settings.title}. Question one: what do you call a reindeer with no eyes? No idea!`);
       case 'reset-used': await fetch('/api/used/reset', { method: 'POST' }); return Look.toast('Question history cleared');
+      case 'reset-fame': if (confirm('Clear the hall of fame (everyone’s wins this Christmas)?')) { await fetch('/api/fame/reset', { method: 'POST' }); Look.toast('Hall of fame cleared'); } return;
       case 'reset-scores': if (confirm('Reset all scores to zero?')) window.Host?.emit('host:resetScores'); return;
       case 'reload-packs': await fetch('/api/packs/reload', { method: 'POST' }); return Look.toast('Packs reloaded');
       case 'prepare-pictures': await fetch('/api/pictures/prepare', { method: 'POST' }); return Look.toast('Checking the photos in the background…');

@@ -180,7 +180,7 @@
           <h1 class="title"><span class="orn">🎄</span> <span data-title></span></h1>
           <div class="weather hidden" data-weather></div>
           <div class="panel join">
-            <div class="qr"><img data-qr alt="QR code"></div>
+            <div class="qr"><img data-qr alt="QR code"><span class="qr-santa" aria-hidden="true">🎅</span><span class="qr-corner c1" aria-hidden="true">🎄</span><span class="qr-corner c2" aria-hidden="true">⭐</span><span class="qr-corner c3" aria-hidden="true">🎁</span><span class="qr-corner c4" aria-hidden="true">❄️</span></div>
             <div>
               <h2>Join on your phone</h2>
               <p data-wifi>📶 Connect to the home Wi-Fi</p>
@@ -203,6 +203,7 @@
         <div class="panel players-panel">
           <h2>🎁 Players <span class="count" data-count>0</span></h2>
           <div class="players-grid" data-players></div>
+          <div class="hof hidden" data-hof></div>
         </div>
       </section>`;
     app.querySelector('[data-start]').onclick = () => start();
@@ -215,6 +216,19 @@
       if (b && confirm(`Remove ${b.dataset.name} from the game?`)) emit('host:kick', { id: b.dataset.kick });
     });
     updateLobby();
+  }
+  // Hall of fame: a podium of the most wins this Christmas (2nd, 1st, 3rd).
+  function updateFame() {
+    const el = app.querySelector('[data-hof]'), f = S.fame;
+    let html = '';
+    if (f && f.top.length) {
+      const place = ['first', 'second', 'third'];
+      const step = (p, i) => p ? `<div class="hof-step ${place[i]}">${i === 0 ? '<div class="hof-crown">👑</div>' : ''}<div class="hof-av">${esc(p.avatar || '🎅')}</div><div class="hof-name">${esc(p.name)}</div><div class="hof-block">${p.wins} ${p.wins === 1 ? 'win' : 'wins'}</div></div>` : '';
+      const t = f.top;
+      const best = f.best ? ` · best score ${Number(f.best.score).toLocaleString('en-GB')} by ${esc(f.best.name)}` : '';
+      html = `<div class="hof-title">🏆 Christmas champions ${f.season}</div><div class="hof-podium">${step(t[1], 1)}${step(t[0], 0)}${step(t[2], 2)}</div><div class="hof-foot">${f.games} ${f.games === 1 ? 'game' : 'games'} played${best}</div>`;
+    }
+    if (el.innerHTML !== html) { el.innerHTML = html; el.classList.toggle('hidden', !html); }
   }
   function updateLobby() {
     const st = S.settings;
@@ -235,6 +249,7 @@
       st.scoring === 'simple' ? '✅ 1 point per right answer' : '⚡ Speed scoring',
       `${Music.TRACKS.find((t) => t.id === st.music)?.name || '🎧 ' + esc(st.music.replace(/^file:/, ''))}`,
     ].map((c) => `<span class="chip">${c}</span>`).join('') || '<span class="chip">⚠️ No packs selected</span>';
+    updateFame();
     app.querySelector('[data-count]').textContent = S.players.length;
     const grid = app.querySelector('[data-players]');
     const have = new Set([...grid.children].map((c) => c.dataset.id));

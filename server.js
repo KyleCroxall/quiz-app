@@ -13,6 +13,7 @@ const packs = require('./lib/packs');
 const songs = require('./lib/songs');
 const pictures = require('./lib/pictures');
 const weather = require('./lib/weather');
+const makeFame = require('./lib/fame');
 
 const PORT = Number(process.env.PORT) || 3000;
 // Brandfetch logo service (free, for showing logos in the logo quiz). A client ID is public by design: it goes in image links.
@@ -22,6 +23,7 @@ const DATA_DIR = path.join(ROOT, 'data');
 const MUSIC_DIR = path.join(ROOT, 'music');
 const SETTINGS_FILE = path.join(DATA_DIR, 'settings.json');
 const USED_FILE = path.join(DATA_DIR, 'used-questions.json');
+const fame = makeFame(DATA_DIR);
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(MUSIC_DIR, { recursive: true });
 songs.init(DATA_DIR);
@@ -39,6 +41,7 @@ const LOCKED_IN_GAME = ['selectedPacks', 'questionCount', 'lanHost', 'adminPassw
 
 const DEFAULT_SETTINGS = {
   title: 'The Great Christmas Quiz',
+  hallOfFame: true,       // show the podium of most wins this Christmas in the lobby
   chat: true,             // phones can send messages and stickers to the TV between questions
   weatherPlace: '',       // town for the weather in the lobby ('' = don't show the weather)
   theme: 'classic',
@@ -122,7 +125,7 @@ checkWifi();
 setInterval(checkWifi, 30000).unref();
 
 async function qrFor(url) {
-  if (qrCache.url !== url) qrCache = { url, data: await QRCode.toDataURL(url, { margin: 1, width: 480, errorCorrectionLevel: 'M' }) };
+  if (qrCache.url !== url) qrCache = { url, data: await QRCode.toDataURL(url, { margin: 1, width: 480, errorCorrectionLevel: 'H' }) }; // H: still scans with Santa sat in the middle
   return qrCache.data;
 }
 
@@ -192,6 +195,7 @@ app.post('/api/pictures/prepare', express.json(), (req, res) => {
   res.json({ ok: true, ...pictures.prepare(allPictureItems()) });
   broadcast();
 });
+app.post('/api/fame/reset', (req, res) => { fame.reset(); broadcast(); res.json({ ok: true }); });
 app.post('/api/used/reset', (req, res) => { usedIds = new Set(); saveUsed(); broadcast(); res.json({ ok: true }); });
 app.get('/api/network', (req, res) => res.json({ addresses: lanAddresses(), port: PORT, joinUrl: joinUrl() }));
 
@@ -368,6 +372,7 @@ function startGame(mode = 'quiz') {
   game.paused = false;
   game.speechDone = new Set();
   game.phase = 'intro';
+  game.fameDone = false;
   game.mode = mode;
   setSpeech('intro', introText(mode, game.questions.length));
   prefetchQuestion(0);
@@ -516,6 +521,11 @@ function finish() {
       ? ` [pause] And it's a tie! Our joint champions are ${nameList(winners.map((p) => p.name))}!`
       : ` [pause] And the winner of ${settings.title}, with ${pts(list[0].score)}, is ... ${list[0].name}!`;
   }
+  // Count the game for the hall of fame (once), and cheer a winner who's won before.
+  const wins = game.fameDone ? null : fame.record(list);
+  game.fameDone = true;
+  const n = wins && list.length && wins[list[0].name];
+  if (n > 1 && list.filter((p) => p.score === list[0].score).length === 1) text += ` That's ${n === 2 ? 'two wins' : n + ' wins'} this Christmas!`;
   text += ' Merry Christmas everyone!';
   setSpeech('final', text);
   broadcast();
@@ -616,7 +626,7 @@ async function hostView() {
   const q = currentQ();
   return {
     phase: game.phase, paused: game.paused, serverNow: Date.now(),
-    settings, joinUrl: url, qr: game.phase === 'lobby' ? await qrFor(url) : '', wifi: wifiName, weather: weather.current(), // the QR picture only shows in the lobby
+    settings, joinUrl: url, qr: game.phase === 'lobby' ? await qrFor(url) : '', wifi: wifiName, weather: weather.current(), fame: settings.hallOfFame !== false && game.phase === 'lobby' ? fame.view() : null, // the QR picture only shows in the lobby
     players: sortedPlayers().map((p) => publicPlayer(p, reveal)),
     question: questionView(),
     correct: reveal && q ? q.answer : null,
