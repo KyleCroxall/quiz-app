@@ -24,12 +24,25 @@ With **Auto-advance** on (the default), the quiz runs itself and nobody needs to
 
 ## Settings (⚙️ on the TV)
 
-- **Look & text**: 6 themes, heading and question fonts, TV text size, default phone text size, snow, fairy lights, quiz title.
-- **Music & voice**: background music (music-box carols, ambient snowfall, fireside, or your own MP3s), volume, quizmaster voice, speaking speed, whether options and fun facts are read out, and quizmaster banter.
+- **Look & text**: the TV design (Classic or Christmas village), 6 themes, heading and question fonts (including Grandstander, Emilys Candy, Cherry Bomb One and Baloo 2), TV text size, default phone text size, snow, fairy lights, quiz title.
+- **Music & voice**: background music (a Christmas mix, music-box carols, jazz trio, sleigh-bell orchestra, choir, brass band, lo-fi, Carol of the Bells, folk band, harp, ambient snowfall, fireside, quiet and mysterious, or your own MP3s), volume, quizmaster voice, speaking speed, whether options and fun facts are read out, quizmaster banter, and whether chat messages are read aloud.
 - **Game**: number of questions, time limit, how often the leaderboard shows, auto-advance, speed bonus.
 - **Question packs**: choose packs, import new ones, download templates.
 
 Each phone also has its own ⚙️ for text size, font, high contrast, snow and vibration. Phones never play music.
+
+## The Christmas village
+
+The TV has two designs. **Classic** is the original and the default. To try the other, go to Settings → Look & text → **TV design** and pick **Christmas village**. You can switch back whenever you like, and nothing else changes.
+
+- Everyone who joins gets their own house on a snowy street, with villagers, elves and visitors passing by. Now and then the TV drops in on the frozen pond, Santa's workshop or the reindeer stable.
+- Answers are Christmas crackers, on the TV and on the phones. Each has its own colour, pattern and ornament, and the right one goes bang.
+- Houses light up as people answer and gain decorations with each right answer. The scores are a sleigh race, and the winner gets fireworks and a delivery from Santa.
+- Some stickers do things to the village: ❄️ throws a snowball, 🥳 sets off a firework and 🎁 drops a present.
+
+## Party mix
+
+**Party mix** in the village lobby plays a bit of everything in one game: questions, songs, pictures, flags and logos, from whichever packs and categories are ticked. The number of questions is the one in Settings → Game.
 
 ## Changing settings from a phone
 
@@ -96,6 +109,7 @@ The picture quiz also has four flag categories: **Flags of Europe** (with Englan
 ## Messages to the TV and the weather
 
 - In the lobby and between rounds, phones can send a short message or an animated sticker to the TV. Never during a question, rude words become 🎄, and Settings → Game can turn it off.
+- The quizmaster reads lobby messages aloud, one at a time. If lots arrive at once only the odd one is read, and spam and repeats are skipped. Settings → Music & voice → **Read chat messages aloud** turns this off.
 - The lobby shows the current weather under the title, starting with Scunthorpe. Type another town in Settings → **Weather in the lobby**, or clear it to hide the weather. It comes from the free Open-Meteo service and only the town name is sent.
 
 ## Hall of fame
@@ -112,6 +126,8 @@ Press **🏷️ Start logo quiz** and pick categories: **Food & Drink, Shops & S
 ## Voice
 
 Questions are read aloud by Microsoft's free neural voices, which sound very natural. This needs an internet connection. Each line is cached in `data/tts-cache` after it's first generated. If the voice service is unreachable, it falls back to the laptop's built-in voice.
+
+The quizmaster has hundreds of lines and works through them in turn, so jokes don't come round again quickly. They tease whoever is slowest to answer, notice winning streaks and comment on the scores. Turn off **banter** in Settings → Music & voice for just the plain facts. The wording is in `public/lines.json` if you'd like to change it; keep the first line of each list plain, as that's the one used when banter is off.
 
 ## Fire TV version
 

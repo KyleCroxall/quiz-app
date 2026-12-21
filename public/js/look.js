@@ -8,13 +8,13 @@ window.Look = (() => {
     { id: 'candy', name: 'Candy Cane', bg: 'linear-gradient(135deg,#fff7f7,#ffb3ba)', accent: '#d90429' },
     { id: 'midnight', name: 'Midnight Gold', bg: 'linear-gradient(135deg,#24164f,#06030f)', accent: '#ffd700' },
   ];
-  const HEADING_FONTS = ['Mountains of Christmas', 'Berkshire Swash', 'Lobster', 'Pacifico', 'Fredoka', 'Playfair Display', 'Lexend', 'Atkinson Hyperlegible'];
-  const BODY_FONTS = ['Nunito', 'Lexend', 'Atkinson Hyperlegible', 'Fredoka', 'Poppins', 'Merriweather', 'Comic Neue', 'Arial'];
-  const FALLBACK = { 'Mountains of Christmas': 'cursive', 'Berkshire Swash': 'cursive', Lobster: 'cursive', Pacifico: 'cursive', Merriweather: 'Georgia, serif', 'Playfair Display': 'Georgia, serif', 'Comic Neue': '"Comic Sans MS", cursive' };
+  const HEADING_FONTS = ['Mountains of Christmas', 'Grandstander', 'Emilys Candy', 'Cherry Bomb One', 'Berkshire Swash', 'Lobster', 'Pacifico', 'Fredoka', 'Playfair Display', 'Lexend', 'Atkinson Hyperlegible'];
+  const BODY_FONTS = ['Nunito', 'Baloo 2', 'Grandstander', 'Lexend', 'Atkinson Hyperlegible', 'Fredoka', 'Poppins', 'Merriweather', 'Comic Neue', 'Arial'];
+  const FALLBACK = { Grandstander: 'cursive', 'Emilys Candy': 'cursive', 'Cherry Bomb One': 'cursive', 'Mountains of Christmas': 'cursive', 'Berkshire Swash': 'cursive', Lobster: 'cursive', Pacifico: 'cursive', Merriweather: 'Georgia, serif', 'Playfair Display': 'Georgia, serif', 'Comic Neue': '"Comic Sans MS", cursive' };
   const fontStack = (f) => `'${f}', ${FALLBACK[f] || 'system-ui, sans-serif'}`;
 
   // ---------- fonts (Google Fonts, falls back to system fonts when offline)
-  const FONT_QUERY = { 'Mountains of Christmas': 'Mountains+of+Christmas:wght@400;700', 'Berkshire Swash': 'Berkshire+Swash', Lobster: 'Lobster', Pacifico: 'Pacifico',
+  const FONT_QUERY = { Grandstander: 'Grandstander:wght@700;900', 'Emilys Candy': 'Emilys+Candy', 'Cherry Bomb One': 'Cherry+Bomb+One', 'Baloo 2': 'Baloo+2:wght@500;700;800', 'Mountains of Christmas': 'Mountains+of+Christmas:wght@400;700', 'Berkshire Swash': 'Berkshire+Swash', Lobster: 'Lobster', Pacifico: 'Pacifico',
     Fredoka: 'Fredoka:wght@400;600;700', 'Playfair Display': 'Playfair+Display:wght@700;900', Nunito: 'Nunito:wght@400;600;800;900', Lexend: 'Lexend:wght@400;600;800',
     'Atkinson Hyperlegible': 'Atkinson+Hyperlegible:wght@400;700', Poppins: 'Poppins:wght@400;600;800', Merriweather: 'Merriweather:wght@400;700;900', 'Comic Neue': 'Comic+Neue:wght@400;700' };
   const fontLoaded = new Set();
@@ -153,8 +153,9 @@ window.Look = (() => {
     }
     function burst({ x = .5, y = .4, count = 160, spread = 1, shapes = ['rect', 'circle', 'star'] } = {}) {
       ensure();
-      const D = dpr();
-      canvas.width = Math.round(innerWidth * D); canvas.height = Math.round(innerHeight * D);
+      const D = dpr() * (ENV.tv ? .6 : 1), w = Math.round(innerWidth * D), h = Math.round(innerHeight * D);
+      canvas.style.display = '';
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       count = Math.round(count * (ENV.confettiAmount || 1));
       const cx = x * canvas.width, cy = y * canvas.height;
       for (let i = 0; i < count; i++) {
@@ -174,13 +175,14 @@ window.Look = (() => {
       parts = parts.filter((p) => p.life > 0 && p.y < canvas.height + 50);
       for (const p of parts) {
         p.vy += p.g; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= .004;
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = Math.min(1, p.life * 2); ctx.fillStyle = p.c;
+        const co = Math.cos(p.rot), si = Math.sin(p.rot);
+        ctx.setTransform(co, si, -si, co, p.x, p.y); ctx.globalAlpha = Math.min(1, p.life * 2); ctx.fillStyle = p.c;
         if (p.shape === 'circle') { ctx.beginPath(); ctx.arc(0, 0, p.r / 2, 0, 6.28); ctx.fill(); }
         else if (p.shape === 'star') star(ctx, p.r * .7);
         else ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2);
-        ctx.restore();
       }
-      raf = parts.length ? requestAnimationFrame(loop) : (ctx.clearRect(0, 0, canvas.width, canvas.height), null);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      raf = parts.length ? requestAnimationFrame(loop) : (canvas.style.display = 'none', null);
     }
     return { burst };
   })();

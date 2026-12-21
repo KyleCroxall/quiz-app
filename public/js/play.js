@@ -24,6 +24,7 @@
       snow: look.snow && p.snow,
     });
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).getPropertyValue('--bg2').trim() || '#2b0609';
+    document.body.classList.toggle('village', look.design === 'village');
     document.title = look.title;
   }
   const buzz = (pattern) => { if (prefs().buzz && navigator.vibrate) try { navigator.vibrate(pattern); } catch {} };
@@ -164,6 +165,12 @@
       };
       chatEl.addEventListener('click', (e) => { const b = e.target.closest('[data-st]'); if (b) sendChat({ sticker: b.dataset.st }); });
     }
+    // In the village, some stickers do something to the houses on the TV.
+    let tip = chatEl.querySelector('.chat-tip');
+    if (S.look && S.look.design === 'village' && S.phase === 'lobby') {
+      if (!tip) { tip = document.createElement('p'); tip.className = 'chat-tip'; chatEl.appendChild(tip); }
+      tip.textContent = '❄️ throws a snowball, 🥳 sets off a firework, 🎁 drops a present. Watch the TV!';
+    } else if (tip) tip.remove();
     container.appendChild(chatEl);
     if (chatFocused) chatEl.querySelector('#chatin').focus();
   }
@@ -209,7 +216,7 @@
       ${S.phase !== 'reading' ? '' : open ? '<div class="listen">🔊 Being read out – answer whenever you’re ready!</div>' : '<div class="listen">🔊 Listen to the question…</div>'}
       ${locked ? `<div class="locked">🔒 Locked in! Waiting for everyone…</div>` : ''}
       <div class="answers ${open ? '' : 'wait'} ${locked ? 'chosen' : ''}" id="ans">
-        ${q.options.map((o, i) => `<button class="o${i} ${choice === i ? 'mine' : ''}" data-i="${i}" style="animation-delay:${i * 0.06}s" ${!open || locked ? 'disabled' : ''}><span class="letter">${LETTERS[i]}</span><span>${esc(o)}</span></button>`).join('')}
+        ${q.options.map((o, i) => `<button class="cracker o${i} ${choice === i ? 'mine' : ''}" data-i="${i}" style="animation-delay:${i * 0.06}s" ${!open || locked ? 'disabled' : ''}><i class="ck l"></i><i class="ck r"></i><span class="letter">${LETTERS[i]}</span><span>${esc(o)}</span></button>`).join('')}
       </div>`;
     if (open && !locked) {
       view.querySelector('#ans').onclick = (e) => {
@@ -262,7 +269,7 @@
         ${S.fact ? `<div class="panel card fact-p">💡 ${esc(S.fact)}</div>` : ''}
       </div>
       <div class="answers result chosen">
-        ${q.options.map((o, i) => `<button disabled class="o${i} ${i === S.correct ? 'right' : ''} ${you.answer === i ? 'mine' + (i !== S.correct ? ' wrongpick' : '') : ''}"><span class="letter">${LETTERS[i]}</span><span>${esc(o)}</span></button>`).join('')}
+        ${q.options.map((o, i) => `<button disabled class="cracker o${i} ${i === S.correct ? 'right pulled' : ''} ${you.answer === i ? 'mine' + (i !== S.correct ? ' wrongpick' : '') : ''}"><i class="ck l"></i><i class="ck r"></i><span class="letter">${LETTERS[i]}</span><span>${esc(o)}</span></button>`).join('')}
       </div>`;
   }
 
