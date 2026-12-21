@@ -23,7 +23,7 @@ It works on Fire TV devices that run **Fire OS 6, 7 or 8**, which covers most st
    ```
    node firetv\serve-apk.js
    ```
-   It prints an address like `http://192.168.1.113:8080/quiz.apk`.
+   It prints an address like `http://192.168.1.50:8080/quiz.apk`.
 4. **Install it.** In Downloader, type that address and press Go, then Install, then Open.
 
 You only do this once. "The Great Christmas Quiz" then appears in your Fire TV apps (it's under **Your Apps & Channels → See all**, and you can move it to the front).

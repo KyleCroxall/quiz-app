@@ -22,12 +22,14 @@
 
   // ---------------------------------------------------------------- what can be focused
   var SEL = 'button, a[href], input, select, textarea, summary, label.switch, label.pack, [tabindex]';
-  var MEMORY_ATTRS = ['data-k', 'data-pack', 'data-tab', 'data-act', 'data-theme-pick', 'data-del-pack', 'data-start', 'data-again', 'data-open-settings'];
+  var MEMORY_ATTRS = ['data-k', 'data-pack', 'data-tab', 'data-act', 'data-theme-pick', 'data-del-pack', 'data-start', 'data-again', 'data-open-settings', 'data-card', 'data-mp', 'data-mp-all', 'data-mp-count', 'data-mp-go', 'data-mp-close'];
 
   function isVisible(el) {
     if (el.disabled) return false;
     if (el.matches('.switch input, .pack input, input[type=file], [hidden]')) return false; // reached through their label
     if (el.closest('.hidden, .controls.idle, [hidden]')) return false;
+    if (el.matches('#village .card') && !el.closest('.s-lobby')) return false; // the village's own buttons wait off-screen during a game
+    if (el.matches('#village [data-again]') && !el.closest('.s-final')) return false;
     var r = el.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) return false;
     var cs = getComputedStyle(el);
@@ -49,6 +51,7 @@
     if (!el) return;
     if (!el.matches('button, a, input, select, textarea, summary') && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
     el.focus({ preventScroll: true });
+    if (el.closest('#village')) return; // the village always fits the screen; scrolling to a button would push the whole street upwards
     if (!quiet || !inView(el)) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
   function inView(el) {
@@ -57,7 +60,7 @@
   }
   function defaultTarget(list) {
     var pick = function (sel) { for (var i = 0; i < list.length; i++) if (list[i].matches(sel)) return list[i]; return null; };
-    return pick('.start-overlay button') || pick('.settings-modal .tab.active') || pick('[data-start]') || pick('[data-again]') ||
+    return pick('.start-overlay button') || pick('.settings-modal .tab.active') || pick('#village .card.on') || pick('[data-start]') || pick('[data-again]') ||
       pick('.controls [data-act="next"]') || list[0];
   }
 
@@ -82,13 +85,21 @@
   new MutationObserver(function () {
     var hintEl = document.querySelector('.start-row .hint');
     if (hintEl && !hintEl.dataset.tv) { hintEl.dataset.tv = '1'; hintEl.innerHTML = 'or press <kbd>⏩</kbd> on the remote'; }
+    var pause = document.querySelector('.paused kbd, .pause kbd, [class*="pause"] kbd');
+    if (pause && !pause.dataset.tv) { pause.dataset.tv = '1'; pause.parentNode.innerHTML = 'Press <kbd data-tv="1">⏯</kbd> on the remote to carry on'; }
     // A menu just opened (or closed): put the highlight in it.
     var l = layer();
     if (l !== lastLayer) {
       var opened = l !== document && lastLayer !== null;
       lastLayer = l;
       if (opened && lastKeyAt) { focusEl(defaultTarget(candidates())); return; }
+      if (l === document && lastKeyAt && !current()) { // a menu closed: back to the village card it came from
+        var card = document.querySelector('#village .card.on');
+        if (card && isVisible(card)) { focusEl(card); return; }
+      }
     }
+    var again = l === document && document.querySelector('#village .s-final.won [data-again]');
+    if (again && !current() && isVisible(again)) { focusEl(again); return; } // the winner is out: OK goes back to the village
     if (current() || !memory || !lastKeyAt || Date.now() - lastKeyAt > 15000) return;
     var t = layer().querySelector(memory.sel);
     if (t && memory.label) t = t.closest('label');
@@ -96,6 +107,10 @@
   }).observe(body, { childList: true, subtree: true });
 
   // ---------------------------------------------------------------- moving around
+  // Up and down go to the nearest row, even when it starts further along (a wide box beside its label), then to the nearest thing in that row.
+  function sideways(a, b, overlap, off) {
+    return overlap ? 0 : Math.max(b.left - a.right, a.left - b.right, 0) + Math.abs(off) * 0.02;
+  }
   function move(dir) {
     var list = candidates();
     if (!list.length) return;
@@ -107,14 +122,16 @@
       if (el === cur || el.contains(cur) || cur.contains(el)) return;
       var b = el.getBoundingClientRect(), bx = b.left + b.width / 2, by = b.top + b.height / 2;
       var overlapV = b.top < a.bottom - 2 && b.bottom > a.top + 2, overlapH = b.left < a.right - 2 && b.right > a.left + 2;
+      if ((dir === 'up' || dir === 'down') && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > Math.min(a.height, b.height) / 2) return; // it's beside this one, not above or below
       var main, cross;
       if (dir === 'right') { if (bx <= ax + 2) return; main = Math.max(0, b.left - a.right) + (bx - ax) * 0.1; cross = overlapV ? 0 : Math.abs(by - ay); }
       else if (dir === 'left') { if (bx >= ax - 2) return; main = Math.max(0, a.left - b.right) + (ax - bx) * 0.1; cross = overlapV ? 0 : Math.abs(by - ay); }
-      else if (dir === 'down') { if (by <= ay + 2) return; main = Math.max(0, b.top - a.bottom) + (by - ay) * 0.1; cross = overlapH ? 0 : Math.abs(bx - ax); }
-      else { if (by >= ay - 2) return; main = Math.max(0, a.top - b.bottom) + (ay - by) * 0.1; cross = overlapH ? 0 : Math.abs(bx - ax); }
+      else if (dir === 'down') { if (by <= ay + 2) return; main = Math.max(0, b.top - a.bottom) + (by - ay) * 0.1; cross = sideways(a, b, overlapH, bx - ax); }
+      else { if (by >= ay - 2) return; main = Math.max(0, a.top - b.bottom) + (ay - by) * 0.1; cross = sideways(a, b, overlapH, bx - ax); }
       var score = main + cross * 2;
       if (score < bestScore) { bestScore = score; best = el; }
     });
+    if (!best && cur.matches('#village .card') && (dir === 'left' || dir === 'right')) best = list.filter(function (el) { return el.matches('#village .card'); })[dir === 'right' ? 0 : 6]; // round the end, as on the laptop
     if (best) focusEl(best);
   }
 
@@ -179,7 +196,7 @@
     if (window.Settings && Settings.isOpen()) { Settings.close(); return; }
     if (window.MusicPicker && MusicPicker.isOpen()) { MusicPicker.close(); return; }
     var el = current();
-    if (el && !el.closest('.start-overlay')) {
+    if (el && !el.closest('.start-overlay, #village .card')) { // a village card is always highlighted, so Back there means leave
       el.blur();
       if (controls) controls.classList.add('idle');
       return;

@@ -14,6 +14,7 @@ const songs = require('./lib/songs');
 const pictures = require('./lib/pictures');
 const weather = require('./lib/weather');
 const makeFame = require('./lib/fame');
+const L = require('./lib/lines');
 
 const PORT = Number(process.env.PORT) || 3000;
 // Brandfetch logo service (free, for showing logos in the logo quiz). A client ID is public by design: it goes in image links.
@@ -41,6 +42,8 @@ const LOCKED_IN_GAME = ['selectedPacks', 'questionCount', 'lanHost', 'adminPassw
 
 const DEFAULT_SETTINGS = {
   title: 'The Great Christmas Quiz',
+  readChat: true,         // the quizmaster reads lobby messages out (one at a time, never a queue)
+  design: 'classic',      // how the TV looks: 'classic' or 'village' (the snowy village)
   hallOfFame: true,       // show the podium of most wins this Christmas in the lobby
   chat: true,             // phones can send messages and stickers to the TV between questions
   weatherPlace: 'Scunthorpe', // town for the weather in the lobby ('' = don't show the weather)
@@ -203,6 +206,7 @@ app.get('/api/network', (req, res) => res.json({ addresses: lanAddresses(), port
 const players = new Map(); // token -> player
 const socketsByToken = new Map(); // token -> Set(socket)
 const game = {
+  lineSeed: Math.floor(Math.random() * 1000),
   phase: 'lobby', // lobby | intro | reading | answering | reveal | scores | final
   questions: [],
   qIndex: -1,
@@ -263,28 +267,46 @@ function nameList(names) {
 
 function setSpeech(key, text) {
   game.speech = text ? { key, text, voice: !!settings.voiceEnabled } : null;
-  if (text && settings.voiceEnabled) tts.prefetch(text, settings.voice, settings.voiceRate);
+  prefetchSpeech(text);
+}
+
+function prefetchSpeech(text) {
+  if (text && settings.voiceEnabled) for (const x of L.pieces(text, settings.voiceRate)) tts.prefetch(x.text, settings.voice, x.rate);
+}
+// Which line of each set comes next: moves on every question, and starts somewhere new each game. With jokes off it's always the plain one.
+const turn = (i = game.qIndex) => (settings.banter ? (game.lineSeed || 0) + i : 0);
+// For remarks that can't be made ahead: works through the whole list before any comes round again, even over several games.
+const said = {};
+function quip(key, vars) {
+  if (!settings.banter) return L.say(key, 0, vars);
+  said[key] = (said[key] ?? Math.floor(Math.random() * 1000)) + 1;
+  return L.say(key, said[key], vars);
+}
+// The openers of the scoreboard and the finale have no names in them, so they can be made ahead after all.
+function prefetchQuip(key) {
+  said[key] ??= Math.floor(Math.random() * 1000);
+  prefetchSpeech(L.say(key, settings.banter ? said[key] + 1 : 0));
 }
 
 function questionSpeech(q, i, total) {
-  if (q.song) return `Song ${i + 1}${i + 1 === total ? ', the final song' : ''}. [pause] Name that tune!`;
-  if (q.picture) {
-    const word = q.picture.domain ? 'Logo' : q.picture.file ? 'Flag' : 'Picture';
-    let p = `${word} ${i + 1}${i + 1 === total ? `, the final ${word.toLowerCase()}` : ''}. ${q.category}. [pause] ${q.question}`;
-    if (settings.readOptions) p += ` [pause] Is it ${q.options.map((o, k) => `${k === q.options.length - 1 ? 'or ' : ''}${o}`).join(', ')}?`;
-    return p;
-  }
-  let s = `Question ${i + 1}${i + 1 === total ? ', the final question' : ''}. ${q.category}. [pause] ${q.question}`;
-  if (settings.readOptions) {
-    const opts = q.options.map((o, k) => `${k === q.options.length - 1 ? 'or ' : ''}${LETTERS[k]}: ${o}`);
-    s += ` [pause] Is it ${opts.join('. ')}?`;
-  }
-  return s;
+  const at = i === 0 ? 'first' : i + 1 === total ? 'last' : 'next';
+  if (q.song) return L.say(at + 'Song', turn(i));
+  // The category is only mentioned when it changes, sometimes with a remark.
+  const before = game.questions[i - 1];
+  const fresh = !before || before.category !== q.category;
+  const again = game.questions.slice(0, i).filter((x) => x.category === q.category).length; // a different remark each time it comes round
+  const joke = fresh && settings.banter && turn(i) % 3 !== 2 ? L.topic(q.category, (game.lineSeed || 0) + again) : '';
+  const cat = !fresh ? '' : joke ? '~' + joke : L.plain(q.category) + '.';
+  const opts = !settings.readOptions ? '' : q.options.length === 2 ? `${L.plain(L.options(q.options))}?` : L.say('options', turn(i), { opts: L.options(q.options) });
+  return L.join(L.say(at, turn(i), { n: i + 1 }), cat, L.plain(q.question), opts);
 }
+// The first thing said at the reveal. Known in advance, so it's made early and starts straight away.
+const answerSpeech = (q, i) => (q.song ? L.say('song', turn(i), q.song) : L.say('answer', turn(i), { a: String(q.picture ? q.picture.name : q.options[q.answer]).replace(/[.!]+$/, '') }));
 
 function prefetchQuestion(i) {
   const q = game.questions[i];
-  if (q && settings.voiceEnabled) tts.prefetch(questionSpeech(q, i, game.questions.length), settings.voice, settings.voiceRate);
+  if (!q || !settings.voiceEnabled) return;
+  prefetchSpeech(L.join(questionSpeech(q, i, game.questions.length), answerSpeech(q, i), settings.readFacts && !q.song ? L.plain(q.fact) : ''));
 }
 
 // Keep True/False order and "All/None of the above" last; otherwise shuffle options.
@@ -312,10 +334,8 @@ function songsKnownMissing(song) { const h = songs.peek(song); return !!(h && !h
 // The welcome speech. Kept short (the TV counts down to the first question while it's spoken), and made
 // ahead of time in the lobby so it starts the moment Start is pressed.
 function introText(mode, n) {
-  if (mode === 'music') return `Welcome to the music quiz! ${n} songs. Good luck!`;
-  if (mode === 'pictures') return `Welcome to the picture quiz! ${n} pictures. Good luck!`;
-  if (mode === 'logos') return `Welcome to the logo quiz! ${n} logos. Good luck!`;
-  return `Welcome to ${settings.title}! ${n} questions. Good luck!`;
+  const key = { music: 'welcomeMusic', pictures: 'welcomePictures', logos: 'welcomeLogos', mix: 'welcomeMix' }[mode] || 'welcomeQuiz';
+  return '~' + L.say(key, turn(0), { n, title: settings.title }).replace(/\b1 (question|song|picture|logo)s\b/, '1 $1');
 }
 // "Get ready": the TV counts down 7, 6, 5… and the first question comes at zero (or as soon as the welcome finishes, if it runs over).
 const INTRO_MS = 7000;
@@ -329,12 +349,12 @@ let introsMade = '';
 function prefetchIntros() {
   if (!settings.voiceEnabled) return;
   for (const [mode, M] of Object.entries(MODES)) {
-    const pool = packs.getQuestions((settings[M.packs] || []).filter((id) => (packs.typeOf(id) || 'questions') === M.type)).length;
+    const pool = packs.getQuestions(idsFor(mode)).length;
     const n = Math.max(1, Math.min(Number(settings[M.count]) || 20, pool));
     const text = introText(mode, n), sig = `${text}|${settings.voice}|${settings.voiceRate}`;
     if (!pool || introsMade.includes(sig)) continue;
     introsMade = (introsMade + '\n' + sig).slice(-3000);
-    tts.prefetch(text, settings.voice, settings.voiceRate);
+    prefetchSpeech(text);
   }
 }
 
@@ -344,23 +364,42 @@ const MODES = {
   music: { packs: 'musicPacks', count: 'musicQuestionCount', type: 'music', none: 'Tick at least one music pack in Settings → Music quiz first.' },
   pictures: { packs: 'picturePacks', count: 'pictureQuestionCount', type: 'pictures', none: 'Pick at least one picture category first.' },
   logos: { packs: 'logoPacks', count: 'logoQuestionCount', type: 'logos', none: 'Pick at least one logo category first.' },
+  mix: { count: 'questionCount', none: 'Pick at least one question pack first.' }, // party mix: a bit of everything that's ticked
 };
+const ROUNDS = ['quiz', 'music', 'pictures', 'logos'];
+const idsFor = (mode) => (mode === 'mix' ? ROUNDS.flatMap(idsFor) : (settings[MODES[mode].packs] || []).filter((id) => (packs.typeOf(id) || 'questions') === MODES[mode].type));
+const kindOf = (q) => (q.song ? 'music' : q.picture ? (q.picture.domain ? 'logos' : 'pictures') : 'quiz');
+// Party mix: take turns between the kinds (in a new random order each time round), so no kind crowds out the rest.
+function mixUp(list) {
+  const by = ROUNDS.map((k) => list.filter((q) => kindOf(q) === k)).filter((l) => l.length);
+  const out = [];
+  while (by.some((l) => l.length)) for (const l of shuffle(by.filter((x) => x.length))) out.push(l.shift());
+  return out;
+}
+// A stand-in of the same kind, when a song or photo can't be found: one that's ready to show, if there is one.
+function takeSpare(kind) {
+  const ready = (q) => (q.song ? songs.known(q.song) : q.picture.domain || q.picture.file || pictures.known(q.picture));
+  let i = (game.spares || []).findIndex((q) => kindOf(q) === kind && ready(q));
+  if (i < 0) i = (game.spares || []).findIndex((q) => kindOf(q) === kind);
+  if (i < 0) return null;
+  game.standIns++; // so the TV asks the new question too
+  return game.spares.splice(i, 1)[0];
+}
 function startGame(mode = 'quiz') {
   if (!MODES[mode]) mode = 'quiz';
   const M = MODES[mode];
-  const music = mode === 'music';
-  const ids = settings[M.packs] || [];
-  const pool = packs.getQuestions(ids.filter((id) => (packs.typeOf(id) || 'questions') === M.type), { showArtist: !!settings.musicShowArtist });
+  const pool = packs.getQuestions(idsFor(mode), { showArtist: !!settings.musicShowArtist });
   if (!pool.length) return { error: M.none };
   const seen = new Set();
   const keyOfQ = (q) => (q.song ? `${q.song.artist}|${q.song.title}` : q.picture ? 'pic|' + q.picture.name : q.question).toLowerCase();
   const unique = shuffle(pool).filter((q) => { const k = keyOfQ(q); if (seen.has(k)) return false; seen.add(k); return true; })
     .filter((q) => !q.song || songs.known(q.song) || !songsKnownMissing(q.song)) // skip songs we know have no clip
     .filter((q) => !q.picture || q.picture.domain || q.picture.file || !pictures.missing(q.picture)); // and pictures whose page has no free photo (any more)
+  if (!unique.length) return { error: pool[0].song ? 'None of those songs has a clip. Check the internet connection.' : 'None of those has a photo. Check the internet connection.' };
   const fresh = unique.filter((q) => !usedIds.has(q.id));
   const old = unique.filter((q) => usedIds.has(q.id));
   const count = Math.max(1, Math.min(Number(settings[M.count]) || 20, unique.length));
-  const ordered = [...fresh, ...old];
+  const ordered = mode === 'mix' ? mixUp([...fresh, ...old]) : [...fresh, ...old];
   const chosen = ordered.slice(0, count);
   game.spares = ordered.slice(count).filter((q) => q.song || q.picture); // stand-ins for songs/pictures that can't be found
   // Look this game's clips and photos up first, in playing order (ahead of any background look-ups).
@@ -373,7 +412,9 @@ function startGame(mode = 'quiz') {
   game.speechDone = new Set();
   game.phase = 'intro';
   game.fameDone = false;
+  game.standIns = 0;
   game.mode = mode;
+  game.leaderId = null;
   setSpeech('intro', introText(mode, game.questions.length));
   prefetchQuestion(0);
   game.introWaiting = false;
@@ -396,8 +437,11 @@ function nextQuestion() {
   game.shownAt = Date.now();
   game.openAt = 0;
   game.timeLimit = Number(settings.timeLimit) || 20;
-  setSpeech(`q${game.qIndex}`, questionSpeech(q, game.qIndex, game.questions.length));
+  game.askKey = `q${game.qIndex}${game.standIns ? `s${game.standIns}` : ''}`;
+  setSpeech(game.askKey, questionSpeech(q, game.qIndex, game.questions.length));
   prefetchQuestion(game.qIndex + 1);
+  if (players.size > 1 && game.qIndex === game.questions.length - 1) { prefetchQuip('end'); prefetchQuip('bye'); }
+  else if (players.size > 1 && (game.qIndex + 1) % (Number(settings.scoreboardEvery) || Infinity) === 0) prefetchQuip('scores');
   const words = (q.question + ' ' + q.options.join(' ')).split(/\s+/).length;
   schedule(openAnswers, Math.min(60000, 8000 + words * 500)); // fallback
   broadcast();
@@ -411,7 +455,7 @@ function openAnswers() {
     if (!q.clipWaitUntil) { q.clipWaitUntil = Date.now() + 15000; songs.resolve(q.song, true).then(() => broadcast()); }
     const failed = songsKnownMissing(q.song) || Date.now() > q.clipWaitUntil;
     if (!failed) return schedule(openAnswers, 400); // still looking it up
-    const spare = (game.spares || []).shift();
+    const spare = takeSpare('music');
     if (spare) { game.questions[game.qIndex] = shuffleOptions(spare); songs.resolve(spare.song, true); game.qIndex--; return nextQuestion(); }
     // No stand-in left: play it without a clip rather than stall the game.
   }
@@ -420,17 +464,41 @@ function openAnswers() {
     const failed = pictures.missing(q.picture) || Date.now() > q.picWaitUntil;
     if (!failed) return schedule(openAnswers, 400); // still looking it up
     // No photo after all: swap in another one and ask that instead (the question number stays the same).
-    const spare = (game.spares || []).shift();
-    if (spare) { game.questions[game.qIndex] = shuffleOptions(spare); pictures.resolve(spare.picture, true); game.qIndex--; return nextQuestion(); }
+    const spare = takeSpare('pictures');
+    if (spare) { game.questions[game.qIndex] = shuffleOptions(spare); if (!spare.picture.file) pictures.resolve(spare.picture, true); game.qIndex--; return nextQuestion(); }
   }
   game.phase = 'answering';
   game.openAt = Date.now();
   game.deadline = game.openAt + game.timeLimit * 1000;
   schedule(revealAnswer, game.timeLimit * 1000 + 300);
+  revealIfAllIn(); // everyone may have answered while it was being read out
+  broadcast();
+  clearTimeout(game.nudge);
+  if (settings.banter && !q.song) nudge(game.qIndex);
+}
+// Something to say while people dither: teases the last one or two to answer.
+function nudge(at) {
+  if (game.phase !== 'answering' || game.qIndex !== at) return;
+  const wait = game.openAt + Math.max(6000, game.timeLimit * 550) - Date.now(); // (a pause moves openAt on)
+  if (game.paused || wait > 0) { game.nudge = setTimeout(() => nudge(at), Math.max(300, wait)); return; }
+  if (game.deadline - Date.now() < 3500) return;
+  const live = connectedPlayers(), left = live.filter((p) => p.answer == null);
+  let text = '';
+  if (live.length > 2 && left.length === 1) text = quip('waiting', { name: left[0].name });
+  else if (live.length > 3 && left.length === 2) text = quip('waitingTwo', { names: nameList(left.map((p) => p.name)) });
+  else if (live.length > 1 && left.length === live.length) text = quip('quiet');
+  if (!text) return;
+  setSpeech(`n${at}`, '~' + text);
   broadcast();
 }
 
 const acceptingAnswers = () => game.phase === 'answering' || (game.phase === 'reading' && settings.answerDuringReading);
+// Nobody left to wait for: on to the answer.
+function revealIfAllIn() {
+  if (!acceptingAnswers()) return;
+  const live = connectedPlayers();
+  if (live.length && live.every((x) => x.answer != null)) schedule(revealAnswer, 500);
+}
 
 function revealAnswer() {
   clearTimer();
@@ -443,6 +511,8 @@ function revealAnswer() {
   const windowMs = (game.openAt || Date.now()) - start + game.timeLimit * 1000;
   const counts = q.options.map(() => 0);
   const right = [], wrong = [];
+  const leader = sortedPlayers()[0]; // before this question's points
+  const runs = new Map([...players.values()].map((p) => [p, p.streak]));
   for (const p of players.values()) {
     if (p.answer == null) { p.streak = 0; p.lastCorrect = null; p.lastGain = 0; continue; }
     counts[p.answer]++;
@@ -468,21 +538,35 @@ function revealAnswer() {
   game.reveal = { counts, fastest: right[0]?.id || null };
   game.phase = 'reveal';
 
-  // Music: name the song and artist, and keep it short so the song can be heard playing on.
-  let text = q.song ? `It's ${q.song.title}, by ${q.song.artist}!` : q.picture ? `It's ${q.picture.name}!` : `The answer is ${LETTERS[q.answer]}: ${q.options[q.answer]}.`;
-  if (settings.banter) {
-    const total = right.length + wrong.length;
-    if (total > 1 && right.length === total) text += ' Everyone got that one, well done!';
-    else if (total > 0 && right.length === 0) text += ' Nobody got that one!';
-    else if (right.length === 1 && total > 2) text += ` Only ${right[0].name} got that right!`;
-    else if (right.length > 1 && right[0]) text += ` Fastest finger was ${right[0].name}.`;
-    const hot = right.filter((p) => p.streak >= 3).sort((a, b) => b.streak - a.streak)[0];
-    if (hot) text += ` ${hot.name} is on fire, with ${hot.streak} in a row!`;
-  }
-  if (settings.readFacts && q.fact && !q.song) text += ` [pause] ${q.fact}`;
+  let text = answerSpeech(q, game.qIndex);
+  if (settings.banter) text = L.join(text, ...remarks(q, right, wrong, counts, leader, runs).map((x) => '~' + x));
+  if (settings.readFacts && q.fact && !q.song) text = L.join(text, L.plain(q.fact));
   setSpeech(`r${game.qIndex}`, text);
   if (settings.autoAdvance) schedule(afterReveal, settings.voiceEnabled ? 40000 : 9000);
   broadcast();
+}
+
+// One remark about how the room did, and sometimes a second about somebody in particular.
+function remarks(q, right, wrong, counts, leader, runs) {
+  const total = right.length + wrong.length, out = [];
+  if (!total) return out;
+  const room = Math.max(total, connectedPlayers().length); // counts anyone who didn't answer in time
+  if (room === 1) return [quip(right.length ? 'soloRight' : 'soloWrong')];
+  const topWrong = counts.map((n, i) => ({ n, i })).filter((x) => x.i !== q.answer).sort((a, b) => b.n - a.n)[0];
+  if (right.length === room) out.push(quip('everyone'));
+  else if (!right.length) out.push(quip('nobody'));
+  else if (right.length === 1 && room > 2) out.push(quip('only', { name: right[0].name }));
+  else if (topWrong && topWrong.n >= 2 && topWrong.n >= right.length) out.push(quip('fooled', { k: topWrong.n, a: q.options[topWrong.i] }));
+  else if (room > 2 && turn() % 3 === 0) out.push(quip('split'));
+  else out.push(quip('fastest', { name: right[0].name }));
+  const hot = right.filter((p) => p.streak >= 3).sort((a, b) => b.streak - a.streak)[0];
+  const fell = wrong.filter((p) => runs.get(p) >= 3).sort((a, b) => runs.get(b) - runs.get(a))[0];
+  const late = right.find((p) => game.openAt && p.answeredAt > game.deadline - 2000);
+  if (fell) out.push(quip('broken', { name: fell.name, k: runs.get(fell) }));
+  else if (hot && (hot.streak === 3 || hot.streak % 2)) out.push(quip('streak', { name: hot.name, k: hot.streak }));
+  else if (late) out.push(quip('close', { name: late.name }));
+  else if (leader && leader.score > 0 && right.length > 1 && wrong.includes(leader)) out.push(quip('leaderSlip', { name: leader.name }));
+  return out;
 }
 
 function afterReveal() {
@@ -498,10 +582,15 @@ function showScores() {
   clearTimer();
   game.phase = 'scores';
   const list = sortedPlayers();
-  let text = `Let's take a look at the scores after ${game.qIndex + 1} ${{ music: 'songs', pictures: 'pictures', logos: 'logos' }[game.mode] || 'questions'}.`;
-  if (list.length && list[0].score > 0) {
+  let text = list.length === 1 ? quip('soloScores', { name: list[0].name, pts: pts(list[0].score) }) : quip('scores');
+  if (list.length > 1 && list[0].score > 0) {
     const leaders = list.filter((p) => p.score === list[0].score);
-    text += leaders.length > 1 ? ` It's neck and neck at the top between ${nameList(leaders.map((p) => p.name))}!` : ` ${leaders[0].name} is in the lead with ${pts(list[0].score)}.`;
+    const changed = game.leaderId && leaders.length === 1 && leaders[0].id !== game.leaderId;
+    text = L.join(text, leaders.length > 1 ? '~' + quip('tie', { names: nameList(leaders.map((p) => p.name)) })
+      : '~' + quip(changed ? 'newLead' : 'lead', { name: leaders[0].name, pts: pts(leaders[0].score) }));
+    game.leaderId = leaders.length === 1 ? leaders[0].id : null;
+    const tail = list[list.length - 1];
+    if (settings.banter && list.length > 2 && tail.connected && tail.score < list[list.length - 2].score) text = L.join(text, '~' + quip('tail', { name: tail.name }));
   }
   setSpeech(`s${game.qIndex}`, text);
   if (settings.autoAdvance) schedule(nextQuestion, settings.voiceEnabled ? 30000 : 9000);
@@ -512,21 +601,20 @@ function finish() {
   clearTimer();
   game.phase = 'final';
   const list = sortedPlayers();
-  let text = `That's the end of the quiz!`;
-  if (list.length >= 3) text += ` In third place, with ${pts(list[2].score)}, ${list[2].name}. [pause] In second place, with ${pts(list[1].score)}, ${list[1].name}.`;
-  else if (list.length === 2) text += ` In second place, with ${pts(list[1].score)}, ${list[1].name}.`;
-  if (list.length) {
-    const winners = list.filter((p) => p.score === list[0].score);
-    text += winners.length > 1
-      ? ` [pause] And it's a tie! Our joint champions are ${nameList(winners.map((p) => p.name))}!`
-      : ` [pause] And the winner of ${settings.title}, with ${pts(list[0].score)}, is ... ${list[0].name}!`;
-  }
+  const level = (p) => list.filter((x) => x.score === p.score); // everyone on the same score shares the place
+  const winners = list.length ? level(list[0]) : [];
+  const place = (key, p) => quip(key, { name: nameList(level(p).map((x) => x.name)), pts: pts(p.score) });
   // Count the game for the hall of fame (once), and cheer a winner who's won before.
   const wins = game.fameDone ? null : fame.record(list);
   game.fameDone = true;
-  const n = wins && list.length && wins[list[0].name];
-  if (n > 1 && list.filter((p) => p.score === list[0].score).length === 1) text += ` That's ${n === 2 ? 'two wins' : n + ' wins'} this Christmas!`;
-  text += ' Merry Christmas everyone!';
+  const n = wins && list.length && winners.length === 1 && wins[list[0].name];
+  // The @ cues tell the TV when to show each place on the podium.
+  const text = list.length === 1 ? `@p1 ~${place('soloEnd', list[0])}` : L.join(quip('end'),
+    list[2] && list[2].score < list[1].score && `@p3 ${place('third', list[2])}`,
+    list[1] && winners.length === 1 && `@p2 ${place('second', list[1])}`,
+    winners.length > 1 ? `@p1 ~${quip('joint', { names: nameList(winners.map((p) => p.name)) })}` : list[0] && `@p1 ~${place('winner', list[0])}`,
+    n > 1 && '~' + quip('again', { k: n }),
+    '~' + quip('bye'));
   setSpeech('final', text);
   broadcast();
 }
@@ -539,6 +627,8 @@ function backToLobby() {
   game.paused = false;
   game.speech = null;
   for (const p of players.values()) { p.answer = null; }
+  game.lineSeed = Math.floor(Math.random() * 1000);
+  prefetchIntros();
   broadcast();
 }
 
@@ -567,7 +657,7 @@ function resume() {
   const shift = Date.now() - game.pausedAt;
   game.paused = false;
   if (game.phase === 'answering' || game.phase === 'intro') { game.deadline += shift; game.openAt += shift; }
-  if (game.phase === 'answering' || game.phase === 'reading') game.shownAt += shift;
+  if (game.phase === 'answering' || game.phase === 'reading') { game.shownAt += shift; for (const p of players.values()) if (p.answer != null) p.answeredAt += shift; }
   if (game.timerFn) schedule(game.timerFn, game.pausedRemaining);
   broadcast();
 }
@@ -577,9 +667,9 @@ function speechFinished(key) {
   if (!game.speech || game.speech.key !== key || game.speechDone.has(key)) return;
   game.speechDone.add(key);
   if (key === 'intro' && game.phase === 'intro') { if (game.introWaiting) schedule(nextQuestion, 300); }
-  else if (key === `q${game.qIndex}` && game.phase === 'reading') schedule(openAnswers, 400);
-  else if (key === `r${game.qIndex}` && game.phase === 'reveal' && settings.autoAdvance) schedule(afterReveal, currentQ()?.song ? 9000 : 3500); // let the song play on a while
-  else if (key === `s${game.qIndex}` && game.phase === 'scores' && settings.autoAdvance) schedule(nextQuestion, 3500);
+  else if (key === game.askKey && game.phase === 'reading') schedule(openAnswers, 250);
+  else if (key === `r${game.qIndex}` && game.phase === 'reveal' && settings.autoAdvance) schedule(afterReveal, currentQ()?.song ? 6500 : settings.voiceEnabled ? 1200 : 3000); // let the song play on a while
+  else if (key === `s${game.qIndex}` && game.phase === 'scores' && settings.autoAdvance) schedule(nextQuestion, settings.voiceEnabled ? 1800 : 3500);
 }
 
 // ---------------------------------------------------------------- views
@@ -594,7 +684,7 @@ const showQuestion = () => ['reading', 'answering', 'reveal'].includes(game.phas
 const pts = (n) => (n === 1 ? '1 point' : `${n} points`);
 const lookSettings = () => ({
   title: settings.title, theme: settings.theme, headingFont: settings.headingFont, bodyFont: settings.bodyFont,
-  phoneScale: settings.phoneScale, snow: settings.snow, lights: settings.lights,
+  phoneScale: settings.phoneScale, snow: settings.snow, lights: settings.lights, design: settings.design,
   // Quick game settings on the phone join screen (changeable only before a game starts).
   quick: { scoring: settings.scoring, questionCount: settings.questionCount, timeLimit: settings.timeLimit, open: game.phase === 'lobby' },
 });
@@ -636,9 +726,9 @@ async function hostView() {
     speech: game.speech,
     total: game.questions.length, mode: game.mode || 'quiz',
     // The next two songs' clips, so the TV can download them ahead and play without a pause.
-    upcomingClips: game.mode === 'music' ? game.questions.slice(game.qIndex + 1, game.qIndex + 3).map((x) => x.song && songs.known(x.song)).filter(Boolean) : [],
+    upcomingClips: ['music', 'mix'].includes(game.mode) ? game.questions.slice(game.qIndex + 1, game.qIndex + 3).map((x) => x.song && songs.known(x.song)).filter(Boolean) : [],
     // The next two photos, so the TV can download them ahead.
-    upcomingPictures: ['pictures', 'logos'].includes(game.mode) ? game.questions.slice(game.qIndex + 1, game.qIndex + 3)
+    upcomingPictures: ['pictures', 'logos', 'mix'].includes(game.mode) ? game.questions.slice(game.qIndex + 1, game.qIndex + 3)
       .map((x) => x.picture && (x.picture.domain ? logoUrl(x.picture.domain) : x.picture.file ? fileUrl(x.picture.file) : pictures.known(x.picture)?.url)).filter(Boolean) : [],
     usedCount: usedIds.size,
     packs: packs.summaries(),
@@ -701,6 +791,9 @@ function attach(socket, token) {
   p.connected = true;
 }
 
+// Fit to show and to say: no control characters or |, and no emoji cut in half (which would stop the TV talking).
+const cleanName = (s) => String(s || '').replace(/[|\s\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, 16).replace(/[\ud800-\udfff]/gu, '').trim();
+
 io.on('connection', (socket) => {
   socket.on('host:hello', () => { socket.join('hosts'); socket.data.host = true; broadcast(); });
   socket.on('player:hello', () => { socket.join('lobbyless'); socket.emit('look', lookSettings()); });
@@ -711,7 +804,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('player:join', ({ name, avatar } = {}, ack) => {
-    name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 16);
+    name = cleanName(name);
     if (!name) return ack?.({ ok: false, error: 'Please enter a name' });
     const taken = new Set([...players.values()].map((p) => p.name.toLowerCase()));
     let finalName = name, n = 2;
@@ -732,7 +825,7 @@ io.on('connection', (socket) => {
     const p = players.get(socket.data.token);
     if (!p) return;
     if (avatar) p.avatar = String(avatar).slice(0, 8);
-    if (name) p.name = String(name).replace(/\s+/g, ' ').trim().slice(0, 16) || p.name;
+    if (name) p.name = cleanName(name) || p.name;
     broadcast();
   });
 
@@ -746,8 +839,7 @@ io.on('connection', (socket) => {
     p.answeredAt = Date.now();
     ack?.({ ok: true });
     io.to('hosts').emit('fx', { type: 'answered', id: p.id });
-    const live = connectedPlayers();
-    if (live.length && live.every((x) => x.answer != null)) schedule(revealAnswer, 900);
+    revealIfAllIn();
     broadcast();
   });
 
@@ -768,7 +860,7 @@ io.on('connection', (socket) => {
 
   socket.on('player:leave', () => {
     const token = socket.data.token;
-    if (token) { players.delete(token); socketsByToken.delete(token); broadcast(); }
+    if (token) { players.delete(token); socketsByToken.delete(token); revealIfAllIn(); broadcast(); }
   });
 
   // --- host controls
@@ -795,7 +887,7 @@ io.on('connection', (socket) => {
   });
   // Phones can change the look and music any time, but not what the game is made of while one is running.
   const adminLocked = () => socket.data.admin && game.phase !== 'lobby';
-  socket.on('host:start', hostOnly((o, ack) => ack?.(startGame(o && MODES[o.mode] ? o.mode : 'quiz'))));
+  socket.on('host:start', hostOnly((o, ack) => { const r = startGame(o && MODES[o.mode] ? o.mode : 'quiz'); ack?.(r); }));
   socket.on('host:next', hostOnly(() => hostNext()));
   socket.on('host:pause', hostOnly(() => (game.paused ? resume() : pause())));
   socket.on('host:end', hostOnly(() => backToLobby()));
@@ -808,6 +900,7 @@ io.on('connection', (socket) => {
         socketsByToken.delete(token);
       }
     }
+    revealIfAllIn();
     broadcast();
   }));
   socket.on('host:resetScores', hostOnly(() => {
@@ -835,10 +928,7 @@ io.on('connection', (socket) => {
       const p = players.get(token);
       if (p) p.connected = false;
       // Last remaining answer may now complete the round.
-      if (acceptingAnswers()) {
-        const live = connectedPlayers();
-        if (live.length && live.every((x) => x.answer != null)) schedule(revealAnswer, 900);
-      }
+      revealIfAllIn();
       broadcast();
     }
   });

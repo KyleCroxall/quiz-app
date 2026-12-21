@@ -41,6 +41,9 @@ public final class Game {
     private final Env env;
     private Weather weather;
     private Fame fame;
+    private Lines lines;
+    private int lineSeed = new java.util.Random().nextInt(1000);
+    private String leaderId;
     private boolean fameDone;
     void resetFame() { fame.reset(); broadcast(); }
     public void startWeather() { weather.setPlace(str("weatherPlace")); }
@@ -56,6 +59,8 @@ public final class Game {
     static JSONObject defaults() {
         return Js.o(
             "title", "The Great Christmas Quiz",
+            "readChat", true,       // the quizmaster reads lobby messages out (one at a time, never a queue)
+            "design", "classic",    // how the TV looks: "classic" or "village" (the snowy village)
             "hallOfFame", true,     // show the podium of most wins this Christmas in the lobby
             "chat", true,           // phones can send messages and stickers to the TV between questions
             "weatherPlace", "Scunthorpe", // town for the weather in the lobby ("" = don't show it)
@@ -176,6 +181,7 @@ public final class Game {
         settingsFile = new File(data, "settings.json");
         usedFile = new File(data, "used-questions.json");
         fame = new Fame(data);
+        lines = new Lines(env);
         settings = Js.copy(defaults);
         try {
             JSONObject saved = Js.parseObject(Js.readText(settingsFile));
@@ -349,32 +355,54 @@ public final class Game {
 
     private void setSpeech(String key, String text) {
         speech = text != null ? Js.o("key", key, "text", text, "voice", on("voiceEnabled")) : null;
-        if (text != null && on("voiceEnabled")) tts.prefetch(text, str("voice"), str("voiceRate"));
+        prefetchSpeech(text);
+    }
+
+    // Which line of each set comes next: moves on every question, and starts somewhere new each game. With jokes off it's always the plain one.
+    private int turn(int i) { return on("banter") ? lineSeed + i : 0; }
+    // For remarks that can't be made ahead: works through the whole list before any comes round again, even over several games.
+    private final Map<String, Integer> said = new java.util.HashMap<>();
+    private String quip(String key, Object... kv) {
+        if (!on("banter")) return lines.say(key, 0, kv);
+        Integer was = said.get(key);
+        int n = (was == null ? rnd.nextInt(1000) : was) + 1;
+        said.put(key, n);
+        return lines.say(key, n, kv);
+    }
+    // The openers of the scoreboard and the finale have no names in them, so they can be made ahead after all.
+    private void prefetchQuip(String key) {
+        if (!said.containsKey(key)) said.put(key, rnd.nextInt(1000));
+        prefetchSpeech(lines.say(key, on("banter") ? said.get(key) + 1 : 0));
     }
 
     private String questionSpeech(GQ q, int i, int total) {
-        if (q.song != null) return "Song " + (i + 1) + (i + 1 == total ? ", the final song" : "") + ". [pause] Name that tune!";
-        if (q.picture != null) {
-            String word = !q.picture.domain.isEmpty() ? "Logo" : !q.picture.file.isEmpty() ? "Flag" : "Picture";
-            StringBuilder p = new StringBuilder(word + " " + (i + 1) + (i + 1 == total ? ", the final " + word.toLowerCase(Locale.ROOT) : "") + ". " + q.category + ". [pause] " + q.question);
-            if (on("readOptions")) {
-                List<String> opts = new ArrayList<>();
-                for (int k = 0; k < q.options.size(); k++) opts.add((k == q.options.size() - 1 ? "or " : "") + q.options.get(k));
-                p.append(" [pause] Is it ").append(Js.join(opts, ", ")).append("?");
-            }
-            return p.toString();
-        }
-        StringBuilder s = new StringBuilder("Question " + (i + 1) + (i + 1 == total ? ", the final question" : "") + ". " + q.category + ". [pause] " + q.question);
-        if (on("readOptions")) {
-            List<String> opts = new ArrayList<>();
-            for (int k = 0; k < q.options.size(); k++) opts.add((k == q.options.size() - 1 ? "or " : "") + LETTERS.charAt(k) + ": " + q.options.get(k));
-            s.append(" [pause] Is it ").append(Js.join(opts, ". ")).append("?");
-        }
-        return s.toString();
+        String at = i == 0 ? "first" : i + 1 == total ? "last" : "next";
+        if (q.song != null) return lines.say(at + "Song", turn(i));
+        // The category is only mentioned when it changes, sometimes with a remark.
+        boolean fresh = i == 0 || !String.valueOf(q.category).equals(String.valueOf(questions.get(i - 1).category));
+        int again = 0; // a different remark each time it comes round
+        for (GQ x : questions.subList(0, i)) if (String.valueOf(q.category).equals(String.valueOf(x.category))) again++;
+        String joke = fresh && on("banter") && turn(i) % 3 != 2 ? lines.topic(q.category, lineSeed + again) : "";
+        String cat = !fresh ? "" : !joke.isEmpty() ? "~" + joke : Lines.plain(q.category) + ".";
+        String opts = !on("readOptions") ? "" : q.options.size() == 2 ? Lines.plain(Lines.options(q.options)) + "?" : lines.say("options", turn(i), "opts", Lines.options(q.options));
+        return Lines.join(lines.say(at, turn(i), "n", i + 1), cat, Lines.plain(q.question), opts);
+    }
+
+    /** The first thing said at the reveal. Known in advance, so it's made early and starts straight away. */
+    private String answerSpeech(GQ q, int i) {
+        if (q.song != null) return lines.say("song", turn(i), "title", q.song.title, "artist", q.song.artist);
+        return lines.say("answer", turn(i), "a", (q.picture != null ? q.picture.name : q.options.get(q.answer)).replaceAll("[.!]+$", ""));
+    }
+
+    private void prefetchSpeech(String text) {
+        if (text == null || text.isEmpty() || !on("voiceEnabled")) return;
+        for (String[] x : Lines.pieces(text, str("voiceRate"))) tts.prefetch(x[0], str("voice"), x[1]);
     }
 
     private void prefetchQuestion(int i) {
-        if (i >= 0 && i < questions.size() && on("voiceEnabled")) tts.prefetch(questionSpeech(questions.get(i), i, questions.size()), str("voice"), str("voiceRate"));
+        if (i < 0 || i >= questions.size()) return;
+        GQ q = questions.get(i);
+        prefetchSpeech(Lines.join(questionSpeech(q, i, questions.size()), answerSpeech(q, i), on("readFacts") && q.song == null ? Lines.plain(q.fact) : ""));
     }
 
     // ---------------------------------------------------------------- transitions
@@ -396,10 +424,8 @@ public final class Game {
     // The welcome speech. Kept short (the TV counts down to the first question while it's spoken), and made
     // ahead of time in the lobby so it starts the moment Start is pressed.
     private String introText(String m, int n) {
-        if ("music".equals(m)) return "Welcome to the music quiz! " + n + " songs. Good luck!";
-        if ("pictures".equals(m)) return "Welcome to the picture quiz! " + n + " pictures. Good luck!";
-        if ("logos".equals(m)) return "Welcome to the logo quiz! " + n + " logos. Good luck!";
-        return "Welcome to " + str("title") + "! " + n + " questions. Good luck!";
+        String key = "music".equals(m) ? "welcomeMusic" : "pictures".equals(m) ? "welcomePictures" : "logos".equals(m) ? "welcomeLogos" : "mix".equals(m) ? "welcomeMix" : "welcomeQuiz";
+        return "~" + lines.say(key, turn(0), "n", n, "title", str("title")).replaceFirst("\\b1 (question|song|picture|logo)s\\b", "1 $1");
     }
     // "Get ready": the TV counts down 7, 6, 5… and the first question comes at zero (or as soon as the welcome finishes, if it runs over).
     private static final long INTRO_MS = 7000;
@@ -425,8 +451,38 @@ public final class Game {
         try { domain = java.net.URLEncoder.encode(domain, "UTF-8"); } catch (Exception ignored) {}
         return "https://cdn.brandfetch.io/domain/" + domain + "/w/400/h/400/icon/fallback/404?c=" + BRANDFETCH_CLIENT_ID;
     }
+    private static final String[] ROUNDS = {"quiz", "music", "pictures", "logos"};
+    private static String kindOf(Packs.Song song, Packs.Item pic) { return song != null ? "music" : pic == null ? "quiz" : !pic.domain.isEmpty() ? "logos" : "pictures"; }
+    // Party mix: take turns between the kinds (in a new random order each time round), so no kind crowds out the rest.
+    private List<Packs.Ref> mixUp(List<Packs.Ref> list) {
+        List<List<Packs.Ref>> by = new ArrayList<>();
+        for (String k : ROUNDS) {
+            List<Packs.Ref> l = new ArrayList<>();
+            for (Packs.Ref r : list) if (kindOf(r.q.song, r.q.picture).equals(k)) l.add(r);
+            by.add(new java.util.LinkedList<>(l));
+        }
+        List<Packs.Ref> out = new ArrayList<>();
+        while (out.size() < list.size()) { shuffle(by); for (List<Packs.Ref> l : by) if (!l.isEmpty()) out.add(l.remove(0)); }
+        return out;
+    }
+    private int standIns;
+    private String askKey = "";
+    /** A stand-in of the same kind, when a song or photo can't be found: one that's ready to show, if there is one. */
+    private GQ takeSpare(String kind) {
+        GQ any = null;
+        for (GQ g : spares) {
+            if (!kindOf(g.song, g.picture).equals(kind)) continue;
+            if (any == null) any = g;
+            if (g.song != null ? songs.known(g.song) != null : g.picture.direct() || pictures.known(g.picture) != null) { any = g; break; }
+        }
+        if (any == null) return null;
+        spares.remove(any);
+        standIns++; // so the TV asks the new question too
+        return any;
+    }
     private List<String> idsFor(String m) {
         List<String> ids = new ArrayList<>();
+        if ("mix".equals(m)) { for (String k : ROUNDS) ids.addAll(idsFor(k)); return ids; } // party mix: a bit of everything that's ticked
         for (String id : packsFor(m)) { String t = packs.typeOf(id); if (typeFor(m).equals(t == null ? "questions" : t)) ids.add(id); }
         return ids;
     }
@@ -434,18 +490,18 @@ public final class Game {
     /** Makes the three possible welcome speeches in the background, so Start is instant. */
     public void prefetchIntros() {
         if (!on("voiceEnabled")) return;
-        for (String m : new String[]{"quiz", "music", "pictures", "logos"}) {
+        for (String m : new String[]{"quiz", "music", "pictures", "logos", "mix"}) {
             int pool = packs.getQuestions(idsFor(m)).size();
             if (pool == 0) continue;
             String text = introText(m, Math.max(1, Math.min(Js.intOr(s(countKeyFor(m)), 20), pool)));
-            if (introsMade.add(text + "|" + str("voice") + "|" + str("voiceRate"))) tts.prefetch(text, str("voice"), str("voiceRate"));
+            if (introsMade.add(text + "|" + str("voice") + "|" + str("voiceRate"))) prefetchSpeech(text);
         }
     }
 
     // mode: "quiz" (the question packs), "music" ("Name that tune" with the music packs) or "pictures" ("Who is this?").
     private JSONObject startGame(String wantMode) {
-        if (!"music".equals(wantMode) && !"pictures".equals(wantMode) && !"logos".equals(wantMode)) wantMode = "quiz";
-        boolean music = "music".equals(wantMode), pics = "pictures".equals(wantMode) || "logos".equals(wantMode);
+        if (!"music".equals(wantMode) && !"pictures".equals(wantMode) && !"logos".equals(wantMode) && !"mix".equals(wantMode)) wantMode = "quiz";
+        boolean music = "music".equals(wantMode), pics = "pictures".equals(wantMode) || "logos".equals(wantMode), mix = "mix".equals(wantMode);
         List<Packs.Ref> pool = packs.getQuestions(idsFor(wantMode), on("musicShowArtist"));
         if (pool.isEmpty()) return Js.o("error", music ? "Tick at least one music pack in Settings → Music quiz first." : pics ? ("logos".equals(wantMode) ? "Pick at least one logo category first." : "Pick at least one picture category first.") : "Pick at least one question pack first.");
         shuffle(pool);
@@ -461,11 +517,12 @@ public final class Game {
         List<Packs.Ref> ordered = new ArrayList<>();
         for (Packs.Ref r : unique) if (!usedIds.contains(r.id)) ordered.add(r);
         for (Packs.Ref r : unique) if (usedIds.contains(r.id)) ordered.add(r);
+        if (mix) ordered = mixUp(ordered);
         int count = Math.max(1, Math.min(Js.intOr(s(countKeyFor(wantMode)), 20), unique.size()));
         questions = new ArrayList<>();
         for (Packs.Ref r : ordered.subList(0, count)) questions.add(toGQ(r));
         spares = new ArrayList<>();
-        if (music || pics) for (Packs.Ref r : ordered.subList(count, ordered.size())) spares.add(toGQ(r));
+        if (music || pics || mix) for (Packs.Ref r : ordered.subList(count, ordered.size())) if (r.q.song != null || r.q.picture != null) spares.add(toGQ(r));
         // Look this game's clips up first, in playing order (ahead of any background look-ups).
         for (int i = questions.size() - 1; i >= 0; i--) if (questions.get(i).song != null) songs.resolve(questions.get(i).song, true);
         for (GQ g : questions) if (g.picture != null && !g.picture.direct()) pictures.resolve(g.picture, true);
@@ -476,6 +533,8 @@ public final class Game {
         speechDone = new HashSet<>();
         phase = "intro";
         fameDone = false;
+        standIns = 0;
+        leaderId = null;
         setSpeech("intro", introText(mode, questions.size()));
         prefetchQuestion(0);
         introWaiting = false;
@@ -498,8 +557,12 @@ public final class Game {
         shownAt = now();
         openAt = 0;
         timeLimit = Js.intOr(s("timeLimit"), 20);
-        setSpeech("q" + qIndex, questionSpeech(q, qIndex, questions.size()));
+        askKey = "q" + qIndex + (standIns > 0 ? "s" + standIns : "");
+        setSpeech(askKey, questionSpeech(q, qIndex, questions.size()));
         prefetchQuestion(qIndex + 1);
+        int every = Js.intOr(s("scoreboardEvery"), 0);
+        if (players.size() > 1 && qIndex == questions.size() - 1) { prefetchQuip("end"); prefetchQuip("bye"); }
+        else if (players.size() > 1 && every > 0 && (qIndex + 1) % every == 0) prefetchQuip("scores");
         int words = (q.question + " " + Js.join(q.options, " ")).trim().split("\\s+").length;
         schedule(this::openAnswers, Math.min(60000, 8000 + words * 500)); // fallback
         broadcast();
@@ -513,8 +576,8 @@ public final class Game {
             if (q.clipWaitUntil == 0) { q.clipWaitUntil = now() + 15000; songs.resolve(q.song, true); }
             boolean failed = songs.missing(q.song) || now() > q.clipWaitUntil;
             if (!failed) { schedule(this::openAnswers, 400); return; } // still looking it up
-            if (!spares.isEmpty()) {
-                GQ spare = spares.remove(0);
+            GQ spare = takeSpare("music");
+            if (spare != null) {
                 songs.resolve(spare.song, true);
                 questions.set(qIndex, spare);
                 qIndex--;
@@ -528,9 +591,9 @@ public final class Game {
             boolean failed = pictures.missing(q.picture) || now() > q.clipWaitUntil;
             if (!failed) { schedule(this::openAnswers, 400); return; } // still looking it up
             // No photo after all: swap in another one and ask that instead (the question number stays the same).
-            if (!spares.isEmpty()) {
-                GQ spare = spares.remove(0);
-                if (spare.picture != null) pictures.resolve(spare.picture, true);
+            GQ spare = takeSpare("pictures");
+            if (spare != null) {
+                if (!spare.picture.direct()) pictures.resolve(spare.picture, true);
                 questions.set(qIndex, spare);
                 qIndex--;
                 nextQuestion();
@@ -541,6 +604,27 @@ public final class Game {
         openAt = now();
         deadline = openAt + timeLimit * 1000L;
         schedule(this::revealAnswer, timeLimit * 1000L + 300);
+        checkAllAnswered(); // everyone may have answered while it was being read out
+        broadcast();
+        if (nudge != null) nudge.cancel(false);
+        if (on("banter") && q.song == null) nudge(qIndex);
+    }
+
+    // Something to say while people dither: teases the last one or two to answer.
+    private ScheduledFuture<?> nudge;
+    private void nudge(int at) {
+        if (!"answering".equals(phase) || qIndex != at) return;
+        long wait = openAt + Math.max(6000, timeLimit * 550L) - now(); // (a pause moves openAt on)
+        if (paused || wait > 0) { nudge = exec.schedule(() -> nudge(at), Math.max(300, wait), TimeUnit.MILLISECONDS); return; }
+        if (deadline - now() < 3500) return;
+        List<Player> live = connectedPlayers(), left = new ArrayList<>();
+        for (Player p : live) if (p.answer == null) left.add(p);
+        String text = "";
+        if (live.size() > 2 && left.size() == 1) text = quip("waiting", "name", left.get(0).name);
+        else if (live.size() > 3 && left.size() == 2) text = quip("waitingTwo", "names", nameList(names(left)));
+        else if (live.size() > 1 && left.size() == live.size()) text = quip("quiet");
+        if (text.isEmpty()) return;
+        setSpeech("n" + at, "~" + text);
         broadcast();
     }
 
@@ -559,6 +643,10 @@ public final class Game {
         double windowMs = (openAt != 0 ? openAt : now()) - start + timeLimit * 1000.0;
         int[] counts = new int[q.options.size()];
         List<Player> right = new ArrayList<>(), wrong = new ArrayList<>();
+        List<Player> before = sortedPlayers();
+        Player leader = before.isEmpty() ? null : before.get(0); // before this question's points
+        Map<Player, Integer> runs = new java.util.HashMap<>();
+        for (Player p : players.values()) runs.put(p, p.streak);
         for (Player p : players.values()) {
             if (p.answer == null) { p.streak = 0; p.lastCorrect = null; p.lastGain = 0; continue; }
             counts[p.answer]++;
@@ -588,22 +676,40 @@ public final class Game {
         reveal = Js.o("counts", c, "fastest", right.isEmpty() ? null : right.get(0).id);
         phase = "reveal";
 
-        // Music: name the song and artist, and keep it short so the song can be heard playing on.
-        StringBuilder text = new StringBuilder(q.song != null ? "It's " + q.song.title + ", by " + q.song.artist + "!" : q.picture != null ? "It's " + q.picture.name + "!" : "The answer is " + LETTERS.charAt(q.answer) + ": " + q.options.get(q.answer) + ".");
-        if (on("banter")) {
-            int total = right.size() + wrong.size();
-            if (total > 1 && right.size() == total) text.append(" Everyone got that one, well done!");
-            else if (total > 0 && right.isEmpty()) text.append(" Nobody got that one!");
-            else if (right.size() == 1 && total > 2) text.append(" Only ").append(right.get(0).name).append(" got that right!");
-            else if (right.size() > 1) text.append(" Fastest finger was ").append(right.get(0).name).append(".");
-            Player hot = null;
-            for (Player p : right) if (p.streak >= 3 && (hot == null || p.streak > hot.streak)) hot = p;
-            if (hot != null) text.append(" ").append(hot.name).append(" is on fire, with ").append(hot.streak).append(" in a row!");
-        }
-        if (on("readFacts") && q.fact != null && !q.fact.isEmpty() && q.song == null) text.append(" [pause] ").append(q.fact);
-        setSpeech("r" + qIndex, text.toString());
+        String text = answerSpeech(q, qIndex);
+        if (on("banter")) for (String x : remarks(q, right, wrong, counts, leader, runs)) text = Lines.join(text, "~" + x);
+        if (on("readFacts") && q.fact != null && !q.fact.isEmpty() && q.song == null) text = Lines.join(text, Lines.plain(q.fact));
+        setSpeech("r" + qIndex, text);
         if (on("autoAdvance")) schedule(this::afterReveal, on("voiceEnabled") ? 40000 : 9000);
         broadcast();
+    }
+
+    // One remark about how the room did, and sometimes a second about somebody in particular.
+    private List<String> remarks(GQ q, List<Player> right, List<Player> wrong, int[] counts, Player leader, Map<Player, Integer> runs) {
+        int total = right.size() + wrong.size();
+        List<String> out = new ArrayList<>();
+        if (total == 0) return out;
+        int room = Math.max(total, connectedPlayers().size()); // counts anyone who didn't answer in time
+        if (room == 1) { out.add(quip(right.isEmpty() ? "soloWrong" : "soloRight")); return out; }
+        int top = -1;
+        for (int i = 0; i < counts.length; i++) if (i != q.answer && (top < 0 || counts[i] > counts[top])) top = i;
+        if (right.size() == room) out.add(quip("everyone"));
+        else if (right.isEmpty()) out.add(quip("nobody"));
+        else if (right.size() == 1 && room > 2) out.add(quip("only", "name", right.get(0).name));
+        else if (top >= 0 && counts[top] >= 2 && counts[top] >= right.size()) out.add(quip("fooled", "k", counts[top], "a", q.options.get(top)));
+        else if (room > 2 && turn(qIndex) % 3 == 0) out.add(quip("split"));
+        else out.add(quip("fastest", "name", right.get(0).name));
+        Player hot = null, fell = null, late = null;
+        for (Player p : right) {
+            if (p.streak >= 3 && (hot == null || p.streak > hot.streak)) hot = p;
+            if (late == null && openAt != 0 && p.answeredAt > deadline - 2000) late = p;
+        }
+        for (Player p : wrong) if (runs.get(p) >= 3 && (fell == null || runs.get(p) > runs.get(fell))) fell = p;
+        if (fell != null) out.add(quip("broken", "name", fell.name, "k", runs.get(fell)));
+        else if (hot != null && (hot.streak == 3 || hot.streak % 2 == 1)) out.add(quip("streak", "name", hot.name, "k", hot.streak));
+        else if (late != null) out.add(quip("close", "name", late.name));
+        else if (leader != null && leader.score > 0 && right.size() > 1 && wrong.contains(leader)) out.add(quip("leaderSlip", "name", leader.name));
+        return out;
     }
 
     private void afterReveal() {
@@ -619,14 +725,19 @@ public final class Game {
         clearTimer();
         phase = "scores";
         List<Player> list = sortedPlayers();
-        StringBuilder text = new StringBuilder("Let's take a look at the scores after " + (qIndex + 1) + ("music".equals(mode) ? " songs." : "pictures".equals(mode) ? " pictures." : "logos".equals(mode) ? " logos." : " questions."));
-        if (!list.isEmpty() && list.get(0).score > 0) {
+        String text = list.size() == 1 ? quip("soloScores", "name", list.get(0).name, "pts", pts(list.get(0).score)) : quip("scores");
+        if (list.size() > 1 && list.get(0).score > 0) {
             List<Player> leaders = new ArrayList<>();
             for (Player p : list) if (p.score == list.get(0).score) leaders.add(p);
-            if (leaders.size() > 1) text.append(" It's neck and neck at the top between ").append(nameList(names(leaders))).append("!");
-            else text.append(" ").append(leaders.get(0).name).append(" is in the lead with ").append(pts(list.get(0).score)).append(".");
+            Player top = leaders.get(0);
+            boolean changed = leaderId != null && leaders.size() == 1 && !top.id.equals(leaderId);
+            text = Lines.join(text, "~" + (leaders.size() > 1 ? quip("tie", "names", nameList(names(leaders)))
+                    : quip(changed ? "newLead" : "lead", "name", top.name, "pts", pts(top.score))));
+            leaderId = leaders.size() == 1 ? top.id : null;
+            Player tail = list.get(list.size() - 1);
+            if (on("banter") && list.size() > 2 && tail.connected && tail.score < list.get(list.size() - 2).score) text = Lines.join(text, "~" + quip("tail", "name", tail.name));
         }
-        setSpeech("s" + qIndex, text.toString());
+        setSpeech("s" + qIndex, text);
         if (on("autoAdvance")) schedule(this::nextQuestion, on("voiceEnabled") ? 30000 : 9000);
         broadcast();
     }
@@ -635,23 +746,28 @@ public final class Game {
         clearTimer();
         phase = "final";
         List<Player> list = sortedPlayers();
-        StringBuilder text = new StringBuilder("That's the end of the quiz!");
-        if (list.size() >= 3) text.append(" In third place, with ").append(pts(list.get(2).score)).append(", ").append(list.get(2).name)
-                .append(". [pause] In second place, with ").append(pts(list.get(1).score)).append(", ").append(list.get(1).name).append(".");
-        else if (list.size() == 2) text.append(" In second place, with ").append(pts(list.get(1).score)).append(", ").append(list.get(1).name).append(".");
-        if (!list.isEmpty()) {
-            List<Player> winners = new ArrayList<>();
-            for (Player p : list) if (p.score == list.get(0).score) winners.add(p);
-            if (winners.size() > 1) text.append(" [pause] And it's a tie! Our joint champions are ").append(nameList(names(winners))).append("!");
-            else text.append(" [pause] And the winner of ").append(str("title")).append(", with ").append(pts(list.get(0).score)).append(", is ... ").append(list.get(0).name).append("!");
-            // Count the game for the hall of fame (once), and cheer a winner who's won before.
-            int n = fameDone ? 0 : fame.record(list);
-            fameDone = true;
-            if (n > 1 && winners.size() == 1) text.append(" That's ").append(n == 2 ? "two wins" : n + " wins").append(" this Christmas!");
-        }
-        text.append(" Merry Christmas everyone!");
-        setSpeech("final", text.toString());
+        List<Player> winners = list.isEmpty() ? list : level(list, list.get(0));
+        // Count the game for the hall of fame (once), and cheer a winner who's won before.
+        int n = fameDone || list.isEmpty() ? 0 : fame.record(list);
+        fameDone = true;
+        // The @ cues tell the TV when to show each place on the podium.
+        String text = list.size() == 1 ? "@p1 ~" + place("soloEnd", list, 0) : Lines.join(quip("end"),
+                list.size() > 2 && list.get(2).score < list.get(1).score ? "@p3 " + place("third", list, 2) : "",
+                list.size() > 1 && winners.size() == 1 ? "@p2 " + place("second", list, 1) : "",
+                winners.size() > 1 ? "@p1 ~" + quip("joint", "names", nameList(names(winners))) : list.isEmpty() ? "" : "@p1 ~" + place("winner", list, 0),
+                n > 1 && winners.size() == 1 ? "~" + quip("again", "k", n) : "",
+                "~" + quip("bye"));
+        setSpeech("final", text);
         broadcast();
+    }
+    /** Everyone on the same score shares the place. */
+    private static List<Player> level(List<Player> list, Player with) {
+        List<Player> out = new ArrayList<>();
+        for (Player p : list) if (p.score == with.score) out.add(p);
+        return out;
+    }
+    private String place(String key, List<Player> list, int i) {
+        return quip(key, "name", nameList(names(level(list, list.get(i)))), "pts", pts(list.get(i).score));
     }
 
     private void backToLobby() {
@@ -662,6 +778,8 @@ public final class Game {
         paused = false;
         speech = null;
         for (Player p : players.values()) p.answer = null;
+        lineSeed = new java.util.Random().nextInt(1000);
+        prefetchIntros();
         broadcast();
     }
 
@@ -696,7 +814,7 @@ public final class Game {
         long shift = now() - pausedAt;
         paused = false;
         if ("answering".equals(phase) || "intro".equals(phase)) { deadline += shift; openAt += shift; }
-        if ("answering".equals(phase) || "reading".equals(phase)) shownAt += shift;
+        if ("answering".equals(phase) || "reading".equals(phase)) { shownAt += shift; for (Player p : players.values()) if (p.answer != null) p.answeredAt += shift; }
         if (timerFn != null) schedule(timerFn, pausedRemaining);
         broadcast();
     }
@@ -706,9 +824,9 @@ public final class Game {
         if (speech == null || key == null || !key.equals(speech.optString("key")) || speechDone.contains(key)) return;
         speechDone.add(key);
         if (key.equals("intro") && "intro".equals(phase)) { if (introWaiting) schedule(this::nextQuestion, 300); }
-        else if (key.equals("q" + qIndex) && "reading".equals(phase)) schedule(this::openAnswers, 400);
-        else if (key.equals("r" + qIndex) && "reveal".equals(phase) && on("autoAdvance")) schedule(this::afterReveal, currentQ() != null && currentQ().song != null ? 9000 : 3500); // let the song play on a while
-        else if (key.equals("s" + qIndex) && "scores".equals(phase) && on("autoAdvance")) schedule(this::nextQuestion, 3500);
+        else if (key.equals(askKey) && "reading".equals(phase)) schedule(this::openAnswers, 250);
+        else if (key.equals("r" + qIndex) && "reveal".equals(phase) && on("autoAdvance")) schedule(this::afterReveal, currentQ() != null && currentQ().song != null ? 6500 : on("voiceEnabled") ? 1200 : 3000); // let the song play on a while
+        else if (key.equals("s" + qIndex) && "scores".equals(phase) && on("autoAdvance")) schedule(this::nextQuestion, on("voiceEnabled") ? 1800 : 3500);
     }
 
     // ---------------------------------------------------------------- views
@@ -725,7 +843,7 @@ public final class Game {
 
     private JSONObject lookSettings() {
         return Js.o("title", s("title"), "theme", s("theme"), "headingFont", s("headingFont"), "bodyFont", s("bodyFont"),
-                "phoneScale", s("phoneScale"), "snow", s("snow"), "lights", s("lights"),
+                "phoneScale", s("phoneScale"), "snow", s("snow"), "lights", s("lights"), "design", s("design"),
                 // Quick game settings on the phone join screen (changeable only before a game starts).
                 "quick", Js.o("scoring", s("scoring"), "questionCount", s("questionCount"), "timeLimit", s("timeLimit"), "open", "lobby".equals(phase)));
     }
@@ -766,7 +884,7 @@ public final class Game {
 
     private JSONArray upcomingPictures() {
         JSONArray out = new JSONArray();
-        if (!"pictures".equals(mode) && !"logos".equals(mode)) return out;
+        if (!"pictures".equals(mode) && !"logos".equals(mode) && !"mix".equals(mode)) return out;
         for (int i = qIndex + 1; i < Math.min(questions.size(), qIndex + 3); i++) {
             GQ g = questions.get(i);
             if (g.picture != null && !g.picture.domain.isEmpty()) { out.put(logoUrl(g.picture.domain)); continue; }
@@ -779,7 +897,7 @@ public final class Game {
 
     private JSONArray upcomingClips() {
         JSONArray out = new JSONArray();
-        if (!"music".equals(mode)) return out;
+        if (!"music".equals(mode) && !"mix".equals(mode)) return out;
         for (int i = qIndex + 1; i < Math.min(questions.size(), qIndex + 3); i++) {
             GQ g = questions.get(i);
             String u = g.song == null ? null : songs.known(g.song);
@@ -888,11 +1006,24 @@ public final class Game {
         p.connected = true;
     }
 
+    // Nobody left to wait for: on to the answer.
     private void checkAllAnswered() {
+        if (!acceptingAnswers()) return;
         List<Player> live = connectedPlayers();
         if (live.isEmpty()) return;
         for (Player x : live) if (x.answer == null) return;
-        schedule(this::revealAnswer, 900);
+        schedule(this::revealAnswer, 500);
+    }
+
+    // Fit to show and to say: no control characters or |, and no emoji cut in half (which would stop the TV talking).
+    private static String cleanName(String s) {
+        s = s.replaceAll("[|\\s\\u0000-\\u001f\\u007f]+", " ").trim();
+        StringBuilder b = new StringBuilder();
+        for (int i = 0, end = Math.min(16, s.length()), c; i < end; i += Character.charCount(c)) {
+            c = s.codePointAt(i);
+            if (i + Character.charCount(c) <= end && !(c >= 0xD800 && c <= 0xDFFF)) b.appendCodePoint(c);
+        }
+        return b.toString().trim();
     }
 
     /** Handles a message from a browser. Runs on the game thread. */
@@ -919,8 +1050,7 @@ public final class Game {
                 return;
             }
             case "player:join": {
-                String name = Js.str(d.opt("name")).replaceAll("\\s+", " ").trim();
-                if (name.length() > 16) name = name.substring(0, 16);
+                String name = cleanName(Js.str(d.opt("name")));
                 if (name.isEmpty()) { reply(ack, Js.o("ok", false, "error", "Please enter a name")); return; }
                 Set<String> taken = new HashSet<>();
                 for (Player p : players.values()) taken.add(p.name.toLowerCase(Locale.ROOT));
@@ -945,8 +1075,7 @@ public final class Game {
                 if (p == null) return;
                 if (Js.truthy(d.opt("avatar"))) { String av = Js.str(d.opt("avatar")); p.avatar = av.length() > 8 ? av.substring(0, 8) : av; }
                 if (Js.truthy(d.opt("name"))) {
-                    String nm = Js.str(d.opt("name")).replaceAll("\\s+", " ").trim();
-                    if (nm.length() > 16) nm = nm.substring(0, 16);
+                    String nm = cleanName(Js.str(d.opt("name")));
                     if (!nm.isEmpty()) p.name = nm;
                 }
                 broadcast();
@@ -986,7 +1115,7 @@ public final class Game {
             }
             case "player:leave": {
                 String token = conn.token;
-                if (token != null) { players.remove(token); socketsByToken.remove(token); broadcast(); }
+                if (token != null) { players.remove(token); socketsByToken.remove(token); checkAllAnswered(); broadcast(); }
                 return;
             }
             case "player:quickSettings": {
@@ -1026,6 +1155,7 @@ public final class Game {
                     Set<Conn> set = socketsByToken.remove(e.getKey());
                     if (set != null) for (Conn c : set) c.emit("kicked", null);
                 }
+                checkAllAnswered();
                 broadcast();
                 break;
             }
@@ -1081,7 +1211,7 @@ public final class Game {
             Player p = players.get(token);
             if (p != null) p.connected = false;
             // Last remaining answer may now complete the round.
-            if (acceptingAnswers()) checkAllAnswered();
+            checkAllAnswered();
             broadcast();
         }
     }

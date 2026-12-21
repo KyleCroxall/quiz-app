@@ -1,0 +1,6 @@
+/* The village's townspeople and traffic (village-town.js). Every moving part is a zero-sized div sitting on its joint;
+   its drawing hangs off it, so transforms always turn about the joint. */
+.tn-lane{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.tn-act{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.tn-p{position:absolute;width:0;height:0;transform-origin:0 0}
+.tn-s{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;display:block}

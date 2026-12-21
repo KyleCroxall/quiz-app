@@ -37,6 +37,7 @@ public final class Tts {
     private static final String GEC_VERSION = "2-143.0.3650.96";
     private static final String UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0";
     private static final String ORIGIN = "chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold";
+    private static final String STAND_IN = "en-GB-OliverNeural";
     private static final long MAX_CACHE_BYTES = 150L * 1024 * 1024;
 
     // Hand-picked voices that sound the most natural for a quiz host.
@@ -46,6 +47,8 @@ public final class Tts {
         {"en-GB-ThomasNeural", "Thomas – British male (calm)"},
         {"en-GB-LibbyNeural", "Libby – British female (bright)"},
         {"en-GB-MaisieNeural", "Maisie – British girl"},
+        {"en-GB-OliverNeural", "Oliver – British male"},
+        {"en-GB-HollieNeural", "Hollie – British female"},
         {"en-IE-ConnorNeural", "Connor – Irish male"},
         {"en-IE-EmilyNeural", "Emily – Irish female"},
         {"en-US-AndrewMultilingualNeural", "Andrew – American male (very natural)"},
@@ -61,8 +64,10 @@ public final class Tts {
 
     private final Env env;
     private final File dir;
-    private final ExecutorService pool = Executors.newFixedThreadPool(2);
+    private final ExecutorService pool = Executors.newFixedThreadPool(4);
+    private final ExecutorService waiters = Executors.newCachedThreadPool(); // prefetches wait here, so they can never fill the pool that does the work
     private final Map<String, Future<File>> inflight = new ConcurrentHashMap<>();
+    private final Map<String, File> standIns = new ConcurrentHashMap<>(); // lines the stand-in had to read, until the next restart (never saved as the chosen voice's)
     private volatile JSONObject voiceCache;
 
     public Tts(Env env) {
@@ -94,9 +99,11 @@ public final class Tts {
         if (t.isEmpty()) throw new IllegalArgumentException("No text");
         final String v = voice == null || voice.isEmpty() ? "en-GB-RyanNeural" : voice;
         final String r = rate == null || rate.isEmpty() ? "+0%" : rate;
-        final String key = sha1(v + "|" + r + "|" + t);
+        final String key = sha1("trimmed|" + v + "|" + r + "|" + t);
         final File file = new File(dir, key + ".mp3");
         if (file.exists()) { file.setLastModified(System.currentTimeMillis()); return file; }
+        final File other = standIns.get(key);
+        if (other != null && other.exists()) return other;
         Future<File> f;
         synchronized (inflight) {
             f = inflight.get(key);
@@ -106,14 +113,16 @@ public final class Tts {
                         Exception last = null;
                         for (int attempt = 0; attempt < 3; attempt++) {
                             try {
-                                byte[] mp3 = synthOnce(t, v, r);
+                                byte[] mp3 = trimEnd(synthOnce(t, attempt < 2 ? v : STAND_IN, r)); // last try: a stand-in voice, in case the chosen one has been withdrawn
                                 if (mp3.length < 400) throw new IOException("Empty audio");
-                                Js.writeBytes(file, mp3);
+                                File to = attempt < 2 ? file : new File(dir, sha1("trimmed|" + STAND_IN + "|" + r + "|" + t) + ".mp3");
+                                Js.writeBytes(to, mp3);
+                                if (to != file) standIns.put(key, to);
                                 pruneCache();
-                                return file;
+                                return to;
                             } catch (Exception e) {
                                 last = e;
-                                Thread.sleep(400L * (attempt + 1));
+                                if (attempt < 2) Thread.sleep(400L * (attempt + 1));
                             }
                         }
                         throw last;
@@ -134,7 +143,7 @@ public final class Tts {
 
     /** Warm the cache in the background (errors ignored). */
     public void prefetch(final String text, final String voice, final String rate) {
-        pool.execute(() -> {
+        waiters.execute(() -> {
             try { getSpeechFile(text, voice, rate); } catch (Exception ignored) {}
         });
     }
@@ -178,6 +187,24 @@ public final class Tts {
         return p.length >= 2 ? p[0] + "-" + p[1] : "en-US";
     }
 
+    // Recordings end with 0.3 to 1.3 seconds of silence, depending on the voice and the length. This leaves about 0.1, so the pieces of a
+    // speech follow on evenly. Every frame of the mp3 is 288 bytes (24 ms), with how loud it is in its header, so there's no need to decode it.
+    // The end of the last word is the last place with three frames in a row above a whisper. (lib/tts.js does exactly the same.)
+    private static final int FRAME = 288, WHISPER = 130, KEEP = 4;
+    static byte[] trimEnd(byte[] b) {
+        if (b.length % FRAME != 0) return b;
+        int n = b.length / FRAME, run = 0;
+        for (int i = n - 1; i >= 0; i--) {
+            int o = i * FRAME;
+            if ((b[o] & 255) != 0xff || (b[o + 1] & 255) != 0xf3) return b; // not the format we asked for: leave it alone
+            boolean empty = (b[o + 5] & 0x7f) == 0 && (b[o + 6] & 255) >> 3 == 0;
+            int gain = (b[o + 7] & 3) << 6 | (b[o + 8] & 255) >> 2;
+            run = !empty && gain >= WHISPER ? run + 1 : 0;
+            if (run == 3) return Arrays.copyOf(b, Math.min(n, i + 3 + KEEP) * FRAME);
+        }
+        return b;
+    }
+
     byte[] synthOnce(String text, String voice, String rate) throws Exception {
         try {
             return synthConnect(text, voice, rate);
@@ -204,7 +231,7 @@ public final class Tts {
         h.put("Origin", ORIGIN);
         h.put("Pragma", "no-cache");
         h.put("Cache-Control", "no-cache");
-        WsClient ws = WsClient.connect(url, h, 20000);
+        WsClient ws = WsClient.connect(url, h, 6000);
         try {
             ws.sendText("Content-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n"
                     + "{\"context\":{\"synthesis\":{\"audio\":{\"metadataoptions\":{\"sentenceBoundaryEnabled\":\"false\",\"wordBoundaryEnabled\":\"false\"},"
@@ -253,7 +280,8 @@ public final class Tts {
         Set<String> featuredIds = new HashSet<>();
         for (String[] v : FEATURED) {
             featuredIds.add(v[0]);
-            if (all.length() == 0 || available.contains(v[0])) featured.add(Js.o("id", v[0], "label", v[1]));
+            if (all.length() == 0 || available.contains(v[0]) || v[0].startsWith("en-GB")) // the British ones still work, though Microsoft no longer lists them
+                 featured.add(Js.o("id", v[0], "label", v[1]));
         }
         List<JSONObject> others = new ArrayList<>();
         for (int i = 0; i < all.length(); i++) {

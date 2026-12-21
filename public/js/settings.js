@@ -21,6 +21,7 @@ window.Settings = (() => {
       case 'look': return `
         ${field('Quiz title', `<input type="text" data-k="title" value="${esc(s.title)}" maxlength="60">`)}
         ${field('Weather in the lobby', `<input type="text" data-k="weatherPlace" value="${esc(s.weatherPlace || '')}" maxlength="60" placeholder="Your town, e.g. Leeds">`, 'Shows the current weather under the title. Leave empty to hide it. (Only the town name is sent, to the free Open-Meteo weather service.)')}
+        ${field('TV design', select('design', s.design || 'classic', [['classic', '🎄 Classic'], ['village', '🏘️ Christmas village (new)']]), 'Changes how the TV looks, with matching answer buttons on the phones. You can switch back and forth whenever you like. The village has its own colours, so the theme below only affects Classic and the phones.')}
         ${field('Theme', `<div class="theme-swatches">${Look.THEMES.map((t) => `<button class="swatch ${t.id === s.theme ? 'active' : ''}" data-theme-pick="${t.id}" style="background:${t.bg};${t.id === 'candy' ? 'color:#3a0d12;text-shadow:none' : ''}"><span style="position:absolute;top:.4rem;right:.5rem;width:14px;height:14px;border-radius:50%;background:${t.accent}"></span>${t.name}</button>`).join('')}</div>`)}
         ${field('Heading font', select('headingFont', s.headingFont, Look.HEADING_FONTS.map((f) => [f, f, `font-family:${Look.fontStack(f)}`])), `<span style="font-family:${Look.fontStack(s.headingFont)};font-size:1.6em">Merry Christmas!</span>`)}
         ${field('Question & answer font', select('bodyFont', s.bodyFont, Look.BODY_FONTS.map((f) => [f, f, `font-family:${Look.fontStack(f)}`])), `<span style="font-family:${Look.fontStack(s.bodyFont)};font-size:1.1em">What is the capital of Australia?</span> Lexend and Atkinson Hyperlegible are the easiest to read.`)}
@@ -41,6 +42,7 @@ window.Settings = (() => {
         ${field('Speaking speed', select('voiceRate', s.voiceRate, [['-20%', 'Slow'], ['-10%', 'Relaxed'], ['-5%', 'Normal (a touch slower)'], ['+0%', 'Normal'], ['+10%', 'Brisk']]))}
         ${field('Read out the options', toggle('readOptions', s.readOptions), '"Is it A: …, B: …, or C: …?"')}
         ${field('Read fun facts after answers', toggle('readFacts', s.readFacts))}
+        ${field('Read chat messages aloud', toggle('readChat', s.readChat !== false), 'In the lobby. One message at a time: if lots arrive at once, only the odd one is read, and spam and repeats are skipped.')}
         ${field('Quizmaster banter', toggle('banter', s.banter), 'Fastest finger, "nobody got that one", winning streaks…')}`;
       }
       case 'musicq': {

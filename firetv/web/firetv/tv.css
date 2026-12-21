@@ -58,3 +58,21 @@ body.tv .logo-q .logo-stage { will-change: transform; }
 body.tv .pic-frame img { will-change: opacity; }
 body.tv .option.correct::after { box-shadow: none; }
 body.tv .sleigh { will-change: transform; }
+
+/* ---------- The Christmas village on the Fire TV stick ----------
+   Every moving thing is its own layer, and every layer is work on every frame. So: nothing moves where nobody can see it,
+   things that have finished moving stop being layers, and as little as possible is blended over the whole screen. */
+body.tv #village.baked #dim, body.tv #village.baked #skyDusk { display: none; }
+body.tv #tv.night #skyDusk { visibility: hidden; transition: visibility 0s 1.3s; }
+body.tv #village.baked .night #aurora { opacity: .55; } body.tv #village.baked .s-q #aurora { opacity: .3; }
+body.tv #tree .a, body.tv #swag .a { animation: none; }
+body.tv #tv:not(.s-lobby):not(.s-final) :is(#tree, #swag) .b, body.tv #tv.visit :is(#tree, #swag) .b, body.tv #tv.won #swag .b { animation: none; }
+body.tv #tv.s-q #aurora, body.tv #tv.s-scores #aurora { animation: none; }
+body.tv #tv.s-q .fall div, body.tv #tv:not(.snowing) .snow div, body.tv #tv:not(.raining) .rain div, body.tv #village.lite .fall div { animation: none; will-change: auto; }
+body.tv #village.lite .fall { visibility: hidden !important; } body.tv #village.lite #aurora { animation: none; }
+body.tv #village.lite .puff, body.tv #village .house:nth-child(n+7) .puff, body.tv #tv.visit .puff, body.tv #tv.won .puff { display: none; }
+body.tv #village .house.set, body.tv #village #dim { will-change: auto; }
+body.tv #village .house.set .rise, body.tv #village .gift.set { animation: none; }
+body.tv #village .house.set:not(.off) .lit, body.tv #village .house.set:not(.off) .face1 { animation: none; opacity: 1; }
+body.tv #tv:not(.s-scores) .bob { animation: none; }
+body.tv #tv:not(.s-final) #fw { display: none; }

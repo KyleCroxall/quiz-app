@@ -27,8 +27,10 @@
     offset = s.serverNow - Date.now();
     prev = S;
     S = s;
+    applyDesign();
     applyLook();
     applyMusic();
+    trackStats();
     render();
     handleSpeech();
     Settings.update(s);
@@ -36,8 +38,11 @@
     document.getElementById('paused').classList.toggle('hidden', !s.paused);
   });
   socket.on('fx', (fx) => {
+    if (fx.type === 'answered' && !firstIn) firstIn = fx.id;
     if (fx.type === 'join') {
       Music.sfx('join');
+      lobbyQuietSince = Date.now();
+      if (V) { if (S?.phase === 'lobby' && S.settings.voiceEnabled && unlocked) greet(fx.name); return; } // a house goes up instead
       const d = document.createElement('div');
       d.className = 'join-pop';
       d.textContent = `${fx.avatar || '🎅'} ${fx.name} joined!`;
@@ -51,7 +56,24 @@
   });
 
   // Messages and stickers sent from phones: bubbles at the bottom right (a few at a time), stickers float up the screen.
+  // Reads a lobby message out, but never lets them pile up: it only speaks if it's quiet, waits between messages,
+  // and skips repeats, shouting, keyboard-mashing and very long ones. Everything still shows on screen.
+  let chatSaidAt = 0;
+  const chatSaid = new Map(); // name -> { text, at }
+  function readChat(fx) {
+    const st = S?.settings, t = Date.now();
+    if (!S || !fx.text || S.phase !== 'lobby' || !unlocked || !st.voiceEnabled || st.readChat === false || talking || t - chatSaidAt < 6000) return;
+    const words = fx.text.replace(/https?:\S+/gi, '').replace(/[^\p{L}\p{N}\s'’.,!?£%-]/gu, ' ').replace(/(.)\1{2,}/gu, '$1$1').replace(/([!?.,])\1+/g, '$1').replace(/\s+/g, ' ').trim();
+    const last = chatSaid.get(fx.name), key = words.toLowerCase();
+    if (words.length < 2 || words.length > 80 || !/[aeiouy0-9]/i.test(words) || /[^\s]{16,}/.test(words) || /(\b\S+\b)(\s+\1){2,}/i.test(words)) return;
+    if (last && (last.text === key || t - last.at < 20000)) return; // nobody gets to hog the microphone
+    chatSaidAt = t; chatSaid.set(fx.name, { text: key, at: t });
+    if (chatSaid.size > 60) chatSaid.clear();
+    greetChain = speak('~' + `${fx.name} says, ${words}`.replace(/\|/g, ' ')).then(() => { chatSaidAt = Date.now(); }); // a greeting waits its turn instead of cutting it off
+  }
   function showChat(fx) {
+    readChat(fx);
+    if (V && Village.chat(fx)) { if (fx.text) Music.sfx('answered'); return; }
     let feed = document.querySelector('.chat-feed');
     if (!feed) { feed = document.createElement('div'); feed.className = 'chat-feed'; document.body.appendChild(feed); }
     if (fx.text) {
@@ -73,9 +95,48 @@
     }
   }
 
+  // The village design (js/village.js) is only loaded when it's switched on in Settings.
+  let V = null, villageLoading = false, villageReady = false;
+  function applyDesign() {
+    const want = S.settings.design === 'village';
+    if (want && !villageReady) {
+      if (villageLoading) return;
+      villageLoading = true;
+      const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/css/village.css';
+      const js = document.createElement('script'); js.src = '/js/village.js';
+      const ready = () => { if (villageReady || !window.Village || !css.sheet) return; villageReady = true; Village.init({ emit, start, openPicker, openSettings, sfx: (n) => Music.sfx(n), state: () => S, now }); applyDesign(); applyLook(); render(); };
+      js.onload = css.onload = ready;
+      js.onerror = css.onerror = () => { css.remove(); js.remove(); setTimeout(() => { villageLoading = false; }, 5000); }; // Classic carries on; it tries again later
+      document.head.append(css, js);
+      return;
+    }
+    const next = want ? window.Village : null; // (only set up once it has fully loaded)
+    if (next === V) return;
+    V = next;
+    document.body.classList.toggle('village', want);
+    if (villageReady) Village.on(want);
+    app.innerHTML = '';
+    screenKey = ''; // draw the current screen again in the new design
+  }
+  // Counts for the awards at the end (village design).
+  let stats = new Map(), firstIn = null;
+  const stat = (id) => { if (!stats.has(id)) stats.set(id, { first: 0, wrong: 0, best: 0, low: 0 }); return stats.get(id); };
+  function trackStats() {
+    if (S.phase === 'intro' && prev?.phase !== 'intro') { stats = new Map(); firstIn = null; }
+    if (S.phase === 'reading' && prev?.phase !== 'reading') firstIn = null;
+    if (S.phase !== 'reveal' || prev?.phase === 'reveal') return;
+    for (const p of S.players) {
+      const x = stat(p.id);
+      if (p.answer != null && !p.correct) x.wrong++;
+      if (p.id === firstIn && p.correct) x.first++;
+      x.best = Math.max(x.best, p.streak);
+      x.low = Math.max(x.low, p.rank);
+    }
+  }
+
   function applyLook() {
     const st = S.settings;
-    Look.apply({ theme: st.theme, headingFont: st.headingFont, bodyFont: st.bodyFont, snow: st.snow, lights: st.lights }, { scale: st.tvScale });
+    Look.apply({ theme: st.theme, headingFont: st.headingFont, bodyFont: st.bodyFont, snow: st.snow && !V, lights: st.lights && !V }, { scale: st.tvScale });
     document.body.style.setProperty('--menu-scale', st.menuScale ?? 1);
     document.body.style.setProperty('--controls-scale', st.controlsScale ?? 1);
     document.title = `${st.title} – TV`;
@@ -87,13 +148,14 @@
   }
 
   // ---------------------------------------------------------------- speech
-  let audio = null, speechSeq = 0, spokenKey = null, greetChain = Promise.resolve(), talking = false;
-  let speechEndsAt = 0; // when the current speech should finish (for the "Get ready" countdown)
+  let clips = [], speechSeq = 0, spokenKey = null, greetChain = Promise.resolve(), talking = false, hush = null;
   const setTalking = (on) => { talking = on; if (window.Tune) Tune.speaking(on); };
 
   function stopSpeech() {
     speechSeq++;
-    if (audio) { audio.pause(); audio.src = ''; audio = null; }
+    if (hush) hush();
+    for (const c of clips) { c.pause(); c.src = ''; }
+    clips = [];
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     Music.duck(false);
     setTalking(false);
@@ -111,29 +173,66 @@
     });
   }
 
+  // A speech is a few short pieces with | between them (see lib/lines.js). Each has its own recording, played back to back:
+  // the next one is loading while this one plays. The server trims them, so playing one after the other leaves about a third of a second between words.
+  const BEAT = 250; // a little longer after a question (the options are next) and before each place on the podium
+  const lively = (rate) => { const n = (parseInt(rate, 10) || 0) + 7; return `${n < 0 ? '' : '+'}${n}%`; };
+  let onCue = null; // the finale listens for "p3", "p2", "p1"
   function speak(text) {
     stopSpeech();
-    const seq = speechSeq;
+    const seq = speechSeq, st = S?.settings || {};
     Music.duck(true);
     setTalking(true);
-    const st = S?.settings || {};
-    speechEndsAt = 0; // unknown until the audio says how long it is
-    const url = `/api/tts?text=${encodeURIComponent(text)}&voice=${encodeURIComponent(st.voice || '')}&rate=${encodeURIComponent(st.voiceRate || '+0%')}`;
-    return new Promise((resolve) => {
-      let finished = false;
-      const finish = () => { if (finished) return; finished = true; clearTimeout(safety); if (seq === speechSeq) { Music.duck(false); setTalking(false); } resolve(seq === speechSeq); };
-      const safety = setTimeout(finish, Math.max(10000, text.length * 140));
-      const fallback = () => {
-        if (seq !== speechSeq || finished) return finish();
-        speechEndsAt = performance.now() + 1500 + text.length * 70; // the backup voice: a guess
-        browserSpeak(text).then(finish);
+    const parts = String(text).split('|').map((t) => {
+      const [, cue, rest] = t.trim().match(/^(?:@(\w+) )?([^]*)$/);
+      const live = rest[0] === '~', words = live ? rest.slice(1) : rest;
+      return { cue, words, url: `/api/tts?text=${encodeURIComponent(words)}&voice=${encodeURIComponent(st.voice || '')}&rate=${encodeURIComponent(live ? lively(st.voiceRate) : st.voiceRate || '+0%')}` };
+    }).filter((x) => x.words);
+    const clip = (i) => { const p = parts[i]; if (p && !p.audio) { p.audio = new Audio(); p.audio.preload = 'auto'; p.audio.src = p.url; clips.push(p.audio); } return p && p.audio; };
+    let patience = 6000; // how long a piece may take to start (or stall) before moving on; much less once one has failed
+    const playPiece = (i) => new Promise((resolve) => {
+      const a = clip(i), words = parts[i].words;
+      let over = false, backup = false, started = false, watch = 0;
+      const watchFor = (fn, ms) => { clearTimeout(watch); watch = setTimeout(fn, ms); };
+      const finish = () => {
+        if (over) return;
+        over = true; hush = null;
+        clearTimeout(watch);
+        a.onended = a.onerror = a.onplaying = a.ontimeupdate = null;
+        a.pause();
+        if (backup && 'speechSynthesis' in window) speechSynthesis.cancel();
+        resolve();
       };
-      audio = new Audio(url);
-      audio.onended = finish;
-      audio.ontimeupdate = () => { if (audio && isFinite(audio.duration)) speechEndsAt = performance.now() + (audio.duration - audio.currentTime) * 1000; };
-      audio.onerror = fallback;
-      audio.play().catch(fallback);
+      hush = finish; // a speech that's cut off ends there and then
+      // No recording: the browser's own voice reads it. If it had already started, carry on with the next piece instead of saying it twice.
+      const fallback = () => {
+        if (over || backup) return;
+        patience = 1500;
+        if (started) return finish();
+        backup = true;
+        a.pause();
+        clip(i + 1);
+        watchFor(finish, Math.max(10000, words.length * 140));
+        browserSpeak(words).then(finish);
+      };
+      a.onended = finish;
+      a.onerror = fallback;
+      a.onplaying = () => clip(i + 1);
+      a.ontimeupdate = () => { if (backup || !a.currentTime) return; started = true; watchFor(finish, 6000); };
+      watchFor(fallback, patience);
+      if (parts[i].cue && onCue) onCue(parts[i].cue);
+      a.play().catch(fallback);
     });
+    return (async () => {
+      for (let i = 0; i < parts.length && seq === speechSeq; i++) {
+        if (i && (parts[i].cue || /\?\W*$/.test(parts[i - 1].words))) await new Promise((r) => setTimeout(r, BEAT));
+        if (seq === speechSeq) await playPiece(i);
+      }
+      if (seq !== speechSeq) return false;
+      Music.duck(false);
+      setTalking(false);
+      return true;
+    })();
   }
 
   function handleSpeech() {
@@ -145,17 +244,35 @@
     if (!sp.voice) {
       stopSpeech();
       const ms = sp.key.startsWith('q') ? Math.min(9000, Math.max(3000, sp.text.length * 40)) : sp.key === 'intro' ? 3000 : 2500;
-      speechEndsAt = performance.now() + ms;
       setTimeout(done, ms);
       return;
     }
     speak(sp.text).then((completed) => { if (completed) done(); });
   }
 
+  // One at a time, but if a few people arrive while it's talking they're welcomed together, so it never falls behind.
+  let arrivals = [];
   function greet(name) {
-    const lines = [`Welcome, ${name}!`, `Hello ${name}, merry Christmas!`, `${name} has joined the party!`, `Ho ho ho, it's ${name}!`];
-    greetChain = greetChain.then(() => (S.phase === 'lobby' ? speak(lines[Math.floor(Math.random() * lines.length)]) : null));
+    arrivals.push(name.replace(/\|/g, ' '));
+    if (arrivals.length > 1) return; // already waiting to be said
+    greetChain = greetChain.then(async () => {
+      while (arrivals.length && S.phase === 'lobby') {
+        const names = arrivals.splice(0, arrivals.length > 2 ? 6 : 1);
+        await speak('~' + (names.length > 1 ? `Welcome, ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}!` : Lines.greet[S.settings.banter ? greeted++ % Lines.greet.length : 0].replace('{name}', () => names[0])));
+      }
+      arrivals = [];
+    });
   }
+  let Lines = { greet: ['Welcome, {name}!'], idle: [] }, greeted = Math.floor(Math.random() * 50), idled = Math.floor(Math.random() * 50);
+  fetch('/lines.json').then((r) => r.json()).then((l) => { Lines = l; }).catch(() => {});
+  // While everyone's waiting in the lobby, the quizmaster pipes up now and then.
+  let lobbyQuietSince = Date.now();
+  setInterval(() => {
+    if (!S || S.phase !== 'lobby' || talking || !unlocked || !S.players.length || Settings.isOpen() || picker) { lobbyQuietSince = Date.now(); return; }
+    if (!S.settings.voiceEnabled || !S.settings.banter || !Lines.idle.length || Date.now() - lobbyQuietSince < 80000) return;
+    lobbyQuietSince = Date.now();
+    greetChain = speak('~' + Lines.idle[idled++ % Lines.idle.length]);
+  }, 5000);
 
   // ---------------------------------------------------------------- rendering
   function render() {
@@ -164,8 +281,10 @@
     const fresh = key !== screenKey;
     screenKey = key;
     document.body.dataset.screen = key.startsWith('q') ? 'q' : key;
+    if (Music.mood) Music.mood(V && key.startsWith('q') ? 'question' : null);
     if (fresh && window.Tune) Tune.unmount();
-    if (S.phase === 'lobby') return fresh ? buildLobby() : updateLobby();
+    if (V) { if (fresh) app.innerHTML = ''; V.screen(S, fresh); }
+    if (S.phase === 'lobby') return V ? (app.innerHTML = '') : fresh ? buildLobby() : updateLobby();
     if (S.phase === 'intro') return fresh && buildIntro();
     if (key.startsWith('q')) { if (fresh) buildQuestion(); return updateQuestion(); }
     if (S.phase === 'scores') return fresh && buildScores();
@@ -294,6 +413,7 @@
     boardScores = new Map();
     boardOrder = [];
     Music.sfx('fanfare');
+    if (V) return V.intro(S);
     app.innerHTML = `
       <section class="screen intro">
         <h1>Get ready!</h1>
@@ -347,9 +467,10 @@
         <div data-fact></div>
         <div class="answer-strip" data-strip></div>
       </section>`;
-    requestAnimationFrame(() => app.querySelector('.qprog div').style.width = `${((q.index + 1) / q.total) * 100}%`);
+    requestAnimationFrame(() => { const bar = app.querySelector('.qprog div'); if (bar) bar.style.width = `${((q.index + 1) / q.total) * 100}%`; });
     if (q.music) { app.querySelector('.question').classList.add('music-q'); Tune.mount(app.querySelector('[data-tune]')); }
     if (q.picture) app.querySelector('.question').classList.add('picture-q', ...(q.picture.logo ? ['logo-q'] : q.picture.flag ? ['flag-q'] : []));
+    if (V) V.dress(app);
     Music.sfx('whoosh');
     lastTick = null;
     cancelAnimationFrame(timerRaf);
@@ -389,7 +510,7 @@
     if (S.question.picture) updatePicture(S.question.picture);
     (S.upcomingPictures || []).forEach(preloadPicture);
 
-    strip.innerHTML = S.players.filter((p) => p.connected || p.answered).map((p) => {
+    if (V) V.strip(strip, reveal); else strip.innerHTML = S.players.filter((p) => p.connected || p.answered).map((p) => {
       let cls = p.answered ? 'done' : '';
       if (reveal && p.answer != null && !p.correct) cls = 'wrong';
       if (reveal && p.answer == null) cls = '';
@@ -416,6 +537,7 @@
 
   // ---- leaderboard
   function buildScores() {
+    if (V) { V.race(S, boardScores); boardScores = new Map(S.players.map((p) => [p.id, p.score])); return; }
     const list = S.players.slice(0, 10);
     const order = boardOrder.length ? [...list].sort((a, b) => (boardOrder.indexOf(a.id) + 1 || 99) - (boardOrder.indexOf(b.id) + 1 || 99)) : list;
     app.innerHTML = `<section class="screen scores"><h1>🏆 Leaderboard</h1><div class="board" data-board></div></section>`;
@@ -450,6 +572,8 @@
 
   // ---- final podium
   function buildFinal() {
+    const spoken = S.settings.voiceEnabled && unlocked;
+    if (V) { onCue = V.finale(S, stats, spoken); return; }
     const list = S.players;
     const pod = (p, place) => p ? `<div class="pod p${place}" data-place="${place}"><div class="av">${esc(p.avatar)}</div><div class="nm">${esc(p.name)}</div><div class="sc">${p.score} pts</div><div class="block">${place}</div></div>` : '';
     app.innerHTML = `
@@ -460,17 +584,18 @@
         <button class="btn again" data-again>🎄 Back to the lobby</button>
       </section>`;
     app.querySelector('[data-again]').onclick = () => emit('host:end');
-    const show = (place, ms, big) => setTimeout(() => {
+    const reveal = (place, big) => {
       const el = app.querySelector(`[data-place="${place}"]`);
-      if (!el || S.phase !== 'final') return;
+      if (!el || S.phase !== 'final' || el.classList.contains('show')) return;
       el.classList.add('show');
       Music.sfx(big ? 'fanfare' : 'reveal');
       const r = el.getBoundingClientRect();
       Look.Confetti.burst({ x: (r.left + r.width / 2) / innerWidth, y: r.top / innerHeight, count: big ? 260 : 80, spread: big ? 1.2 : .7 });
-    }, ms);
-    show(3, 3500); show(2, 8000); show(1, 13500, true);
-    setTimeout(() => S.phase === 'final' && Look.Confetti.burst({ x: .2, y: .3, count: 150 }), 15000);
-    setTimeout(() => S.phase === 'final' && Look.Confetti.burst({ x: .8, y: .3, count: 150 }), 15600);
+      if (big) for (const [x, ms] of [[.2, 1500], [.8, 2100]]) setTimeout(() => S.phase === 'final' && Look.Confetti.burst({ x, y: .3, count: 150 }), ms);
+    };
+    // Each place appears as the quizmaster names it (or on a timer, if the voice is off or slow).
+    onCue = (c) => { const n = Number(c[1]); if (n === 1) { reveal(3); reveal(2); } reveal(n, n === 1); };
+    [[3, 3500], [2, 8000], [1, 13500]].forEach(([n, ms]) => setTimeout(() => reveal(n, n === 1), spoken ? ms + 14000 : ms));
   }
 
   // ---------------------------------------------------------------- picture quiz
@@ -538,14 +663,28 @@
     logos: { type: 'logos', key: 'logoPacks', countKey: 'logoQuestionCount', title: '🏷️ Logo quiz', unit: 'logos', all: 'All categories',
       blurb: 'Pick one or more categories. The logos are mixed together.', none: 'Pick at least one category', label: (n) => n },
   };
+  const isFlags = (id) => id.startsWith('flags-of-');
+  PICKERS.flags = { ...PICKERS.pictures, mode: 'pictures', title: '🚩 Flag quiz', unit: 'flags', all: 'The whole world', only: isFlags, blurb: 'Pick one or more parts of the world.', none: 'Pick at least one part of the world', label: (n) => n.replace(/^Flags of (the )?/, '') };
+  PICKERS.faces = { ...PICKERS.pictures, mode: 'pictures', only: (id) => !isFlags(id) };
   let picker = null, pickerMode = 'music';
+  const pickable = (P) => S.packs.filter((p) => p.type === P.type && (!P.only || P.only(p.id)));
   function openPicker(mode) {
     if (picker) return;
     pickerMode = mode;
     const P = PICKERS[mode];
+    if (P.only) { // keep this card's own choice, and leave the other kind out of this game
+      let mine = (S.settings[P.key] || []).filter(P.only);
+      try { if (!mine.length) mine = JSON.parse(localStorage.getItem('pick-' + mode) || '[]'); } catch { mine = []; }
+      const known = pickable(P).map((p) => p.id);
+      mine = mine.filter((id) => known.includes(id));
+      const other = (S.settings[P.key] || []).filter((id) => !P.only(id));
+      if (other.length) try { localStorage.setItem(mode === 'flags' ? 'pick-faces' : 'pick-flags', JSON.stringify(other)); } catch {}
+      const patch = { [P.key]: mine.length ? mine : known };
+      Object.assign(S.settings, patch); emit('host:settings', patch);
+    }
     const set = (patch) => { Object.assign(S.settings, patch); emit('host:settings', patch); };
     picker = document.createElement('div');
-    picker.className = `modal-back settings-modal music-picker ${mode}-picker`;
+    picker.className = `modal-back settings-modal music-picker ${P.mode || mode}-picker`;
     document.body.appendChild(picker);
     renderPicker();
     picker.addEventListener('click', (e) => {
@@ -560,7 +699,7 @@
         renderPicker();
         picker.querySelector(`[data-mp="${keep}"]`)?.focus();
       } else if (b.dataset.mpAll !== undefined) {
-        const all = S.packs.filter((p) => p.type === P.type).map((p) => p.id);
+        const all = pickable(P).map((p) => p.id);
         set({ [P.key]: (S.settings[P.key] || []).length === all.length ? [] : all });
         renderPicker();
       } else if (b.dataset.mpCount) {
@@ -569,7 +708,7 @@
       } else if (b.dataset.mpGo !== undefined) {
         if (!(S.settings[P.key] || []).length) return Look.toast(P.none, 2500);
         closePicker();
-        start(mode);
+        start(P.mode || mode);
       } else if (b.dataset.mpClose !== undefined) closePicker();
     });
     setTimeout(() => picker?.querySelector('[data-mp-go]')?.focus(), 50);
@@ -577,7 +716,7 @@
   function renderPicker() {
     if (!picker) return;
     const P = PICKERS[pickerMode];
-    const list = S.packs.filter((p) => p.type === P.type);
+    const list = pickable(P);
     const sel = new Set(S.settings[P.key] || []);
     const total = list.filter((p) => sel.has(p.id)).reduce((a, p) => a + p.count, 0);
     const n = S.settings[P.countKey] || 15;
@@ -605,7 +744,7 @@
     Music.unlock();
     emit('host:start', { mode }, (r) => r?.error && Look.toast(r.error, 4000));
   }
-  function next() { if (S.phase === 'lobby') return start(); emit('host:next'); }
+  function next() { if (S.phase === 'lobby') return V ? V.press() : start(); emit('host:next'); }
   function toggleMusic() { musicMuted = !musicMuted; applyMusic(); Look.toast(musicMuted ? '🔇 Music off' : '🎵 Music on'); }
   function fullscreen() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {}); }
 
@@ -648,7 +787,7 @@
 
   // Santa's sleigh flies past now and then.
   setInterval(() => {
-    if (!S || !['lobby', 'scores', 'intro'].includes(S.phase) || document.querySelector('.sleigh')) return;
+    if (!S || V || !['lobby', 'scores', 'intro'].includes(S.phase) || document.querySelector('.sleigh')) return;
     const s = document.createElement('div');
     s.className = 'sleigh';
     s.style.top = (8 + Math.random() * 18) + 'vh';

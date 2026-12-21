@@ -1,0 +1,5 @@
+/* The village folk (village-folk.js). Every moving part is a zero-sized div sitting on its joint;
+   its drawing hangs off it, so transforms always turn about the joint. */
+.fk-act{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;pointer-events:none}
+.fk-p{position:absolute;width:0;height:0;transform-origin:0 0}
+.fk-s{position:absolute;left:0;top:0;overflow:visible;display:block}
