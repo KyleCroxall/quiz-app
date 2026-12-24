@@ -3,7 +3,7 @@
 // After that each one is a single picture sliding past a little window, so a Fire TV can have a dozen of them about at once.
 // The regulars have names, habits and opinions. Scenes: Crowd.scene('lobby' | 'question' | 'scores' | 'final' | 'off').
 window.Crowd = (function () {
-  var T = window.Town && Town.kit, F, layers = null, tv = false, dead = true, ctx = function () { return {}; }, scene = 'off', level = 2, scale = 1;
+  var T = window.Town && Town.kit, F, rail = null, halt = 0, layers = null, tv = false, dead = true, ctx = function () { return {}; }, scene = 'off', level = 2, scale = 1;
   var RAD = Math.PI / 180, LIN = 'linear', CREAM = '#fff4df';
   function rand(a, b) { return a + Math.random() * (b - a); }
   function pick(a) { return a[Math.random() * a.length | 0]; }
@@ -277,7 +277,7 @@ window.Crowd = (function () {
 
   /* ---------- who walks where. Lanes: behind the houses, past the doors, along the road ---------- */
   var LANES = {
-    lobby: { back: { l: 'back', y: 676, k: .48 }, door: { l: 'door', y: 703, k: .6 }, far: { l: 'front', y: 822, k: .84, talk: 1 }, near: { l: 'front', y: 872, k: .92 } },
+    lobby: { back: { l: 'back', y: 676, k: .48 }, door: { l: 'door', y: 703, k: .6 }, far: { l: 'front', y: 832, k: .82, talk: 1 }, near: { l: 'front', y: 874, k: .9 } },
     question: { far: { l: 'front', y: 906, k: .74 } },
     scores: {}, final: { far: { l: 'front', y: 884, k: .9 } }
   };
@@ -353,7 +353,7 @@ window.Crowd = (function () {
     d.innerHTML = '<svg class="cw-pic" style="left:1240px;top:440px" width="780" height="400" viewBox="1240 440 780 400"><defs><linearGradient id="cwh" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b6e2"/><stop offset=".6" stop-color="#dcdbf4"/><stop offset="1" stop-color="#e2e1f7"/></linearGradient></defs>' +
       '<path d="M2020 452L' + HILL.map(function (p) { return p.join(' '); }).join('L') + 'L1250 726Q1500 742 2020 742z" fill="url(#cwh)"/><path d="M1975 492Q1700 660 1420 719M1985 506Q1720 672 1470 722" stroke="#a9a5d8" stroke-width="3" fill="none" opacity=".7"/>' +
       '<g fill="#fff" opacity=".5"><path d="M1800 640q50-14 90-34l-20 26q-40 14-70 8z"/><path d="M1650 700q40-6 70-16l-14 16z"/></g>' +
-      '<ellipse cx="1650" cy="772" rx="238" ry="37" fill="#fbfbff"/><ellipse cx="1650" cy="770" rx="222" ry="31" fill="#8fb4dc"/><ellipse cx="1642" cy="768" rx="206" ry="26" fill="#b4d6f0"/><path d="M1500 762q60-12 110-6M1600 782q70 6 130-3M1720 758q50 2 84 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
+      '<ellipse cx="1650" cy="772" rx="238" ry="37" fill="#fbfbff"/><ellipse cx="1650" cy="770" rx="222" ry="31" fill="#8fb4dc"/><ellipse cx="1642" cy="768" rx="206" ry="26" fill="#b4d6f0"/><ellipse cx="1590" cy="765" rx="120" ry="15" fill="#5fe0b0" opacity=".3"/><ellipse cx="1720" cy="770" rx="96" ry="13" fill="#a987f0" opacity=".32"/><ellipse cx="1500" cy="768" rx="42" ry="9" fill="#ffd27a" opacity=".5"/><path d="M1500 762q60-12 110-6M1600 782q70 6 130-3M1720 758q50 2 84 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
     layers.back.appendChild(d); return d;
   }
   var land = null;
@@ -412,17 +412,36 @@ window.Crowd = (function () {
     var q = Math.min(tv ? 1 : 1.6, scale), img = new Image(); img.onload = function () { var c = document.createElement('canvas'); c.width = w * q; c.height = h * q; c.style.width = w + 'px'; c.style.height = h + 'px'; c.className = 'cw-pic'; c.getContext('2d').drawImage(img, 0, 0, w * q, h * q); then(pics[name] = c); };
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w * q + '" height="' + h * q + '" viewBox="0 0 ' + w + ' ' + h + '">' + svg + '</svg>');
   }
-  function carriage(x, c) { var s = '<path d="M' + x + ' 24q0-6 6-6h74q6 0 6 6v32h-86z" fill="' + c + '"/><path d="M' + (x - 2) + ' 20q4-7 12-7h66q8 0 12 7z" fill="#eef0fb"/>', i; for (i = 0; i < 4; i++) s += '<rect x="' + (x + 8 + i * 19) + '" y="27" width="13" height="14" rx="2" fill="#ffe08a"/>'; return s + '<path d="M' + x + ' 47h86" stroke="#ffcf6b" stroke-width="2"/><circle cx="' + (x + 18) + '" cy="58" r="6" fill="#1c1840"/><circle cx="' + (x + 68) + '" cy="58" r="6" fill="#1c1840"/><path d="M' + (x + 86) + ' 54h8" stroke="#1c1840" stroke-width="4"/>'; }
-  var TRAIN = carriage(2, '#a33a44') + carriage(96, '#2f6b5b') + carriage(190, '#a33a44') + '<path d="M284 34h30v22h-30z" fill="#6b4430"/><path d="M286 34q6-9 13-2 7-8 13 2z" fill="#d8443f"/><path d="M314 54h8" stroke="#1c1840" stroke-width="4"/>' +
-    '<path d="M322 18h28v38h-28z" fill="#2f6b5b"/><path d="M318 18h36" stroke="#eef0fb" stroke-width="6" stroke-linecap="round"/><rect x="328" y="25" width="15" height="13" rx="2" fill="#ffe08a"/><path d="M350 30h44q8 4 8 13t-8 13h-44z" fill="#255d4c"/><path d="M362 30v26M380 30v26" stroke="#ffcf6b" stroke-width="2.5"/><path d="M382 30l-3-16h14l-3 16z" fill="#1c1840"/><path d="M400 56l14 0-12-14z" fill="#d8443f"/><circle cx="402" cy="38" r="5" fill="#fff1bd"/><circle cx="334" cy="56" r="8" fill="#1c1840"/><circle cx="356" cy="56" r="8" fill="#1c1840"/><circle cx="380" cy="57" r="7" fill="#1c1840"/><path d="M334 56h24" stroke="#cfd0ee" stroke-width="2.5"/>';
+  function carriage(x, c) {
+    var s = '<path d="M' + (x + 86) + ' 54h8" stroke="#1c1840" stroke-width="4"/><path d="M' + x + ' 24q0-6 6-6h74q6 0 6 6v32h-86z" fill="' + c + '"/><path d="M' + x + ' 42h86v14h-86z" fill="#231a48" opacity=".2"/><path d="M' + (x - 2) + ' 21q4-9 14-9h62q10 0 14 9-6 4-12 0-7 4-14 0-8 4-16 0-8 4-16 0-7 4-14 0-6 3-18 0z" fill="#f4f5ff"/>', i;
+    for (i = 0; i < 4; i++) s += '<rect x="' + (x + 7 + i * 19) + '" y="26" width="14" height="15" rx="2.500" fill="#ffe08a"/>' + ((x + i) % 3 ? '<path d="M' + (x + 9 + i * 19) + ' 41q0-6 5-6t5 6z" fill="#5b3a5e"/><circle cx="' + (x + 14 + i * 19) + '" cy="33" r="3" fill="' + ['#f6cba6', '#9c6642', '#e5b087', '#7a4e33'][i] + '"/>' : '');
+    return s + '<path d="M' + x + ' 45h86" stroke="#ffcf6b" stroke-width="2"/>' + wheel(x + 18, 6) + wheel(x + 30, 6) + wheel(x + 57, 6) + wheel(x + 69, 6);
+  }
+  var LOCO = '<path d="M314 54h8" stroke="#1c1840" stroke-width="4"/><path d="M322 18h28v38h-28z" fill="#2f6b5b"/><path d="M322 18h9v38h-9z" fill="#231a48" opacity=".2"/><path d="M318 17q18-7 36 0" stroke="#eef0fb" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="329" y="25" width="15" height="13" rx="2" fill="#ffe08a"/><circle cx="337" cy="31" r="3.600" fill="#f6cba6"/><path d="M333 29q4-6 8 0z" fill="#1c1840"/><path d="M350 28h44q9 4 9 14t-9 14h-44z" fill="#2f7a68"/><path d="M350 46h52q-2 9-8 10h-44z" fill="#231a48" opacity=".22"/><path d="M362 28v28M380 28v28" stroke="#ffcf6b" stroke-width="2.500"/><path d="M383 29l-3-15h-3v-4h18v4h-3l-3 15z" fill="#1c1840"/><path d="M364 28q0-7 5-7t5 7z" fill="#ffcf6b"/><path d="M400 56l16 5-12-19z" fill="#d8443f"/><circle cx="404" cy="40" r="7" fill="none" stroke="#3f8a4d" stroke-width="3.500"/><circle cx="404" cy="40" r="4" fill="#fff1bd"/><circle cx="404" cy="48" r="2" fill="#d8443f"/><path d="M334 56h24" stroke="#cfd0ee" stroke-width="2.500"/>' + wheel(334, 8) + wheel(357, 8) + wheel(381, 7);
+  function wheel(x, r) { return '<circle cx="' + x + '" cy="' + (64 - r) + '" r="' + r + '" fill="#1c1840"/><circle cx="' + x + '" cy="' + (64 - r) + '" r="' + (r - 2.500) + '" fill="#a8323a"/><circle cx="' + x + '" cy="' + (64 - r) + '" r="1.800" fill="#ffcf6b"/>'; }
+  /* The railway is part of a big circle (rail, from village.js). Each vehicle is stood on it at its own angle, 64 down being the top of the rails;
+     then the whole train only has to turn about the middle of that circle to run along it, wheels on the rails all the way. */
+  function onRails(mid, art) { var R = rail.r, d = mid - 210; return '<g transform="rotate(' + (d / R / RAD) + ' 210 ' + (64 + R) + ') translate(' + -d + ' 0)">' + art + '</g>'; }
+  function trainArt() {
+    return '<defs><linearGradient id="hb"><stop offset="0" stop-color="#fff1bd" stop-opacity=".55"/><stop offset="1" stop-color="#fff1bd" stop-opacity="0"/></linearGradient></defs><path d="M408 38L500 20V66L408 46z" fill="url(#hb)"/>' +
+      onRails(45, carriage(2, '#a33a44')) + onRails(139, carriage(96, '#2f6b5b')) + onRails(233, carriage(190, '#a33a44')) +
+      onRails(299, '<path d="M280 54h8" stroke="#1c1840" stroke-width="4"/><path d="M284 36h30v20h-30z" fill="#6b4430"/><path d="M286 26h11v11h-11z" fill="#3f8a6d"/><path d="M291 26v11" stroke="#ffcf6b" stroke-width="2.500"/><path d="M299 22h12v15h-12z" fill="#d8443f"/><path d="M305 22v15M299 29h12" stroke="#fff4df" stroke-width="2"/><path d="M283 36h32" stroke="#eef0fb" stroke-width="3" stroke-linecap="round"/>' + wheel(291, 6) + wheel(307, 6)) + onRails(364, LOCO);
+  }
   var trainAt = 0, balloonAt = 0;
   function train() {
-    if (pics.trainOn) return; pics.trainOn = 1;
-    picture('train', 420, 68, TRAIN, function (cv) {
-      var d = document.createElement('div'), i, D = 30000; d.className = 'cw-go'; d.appendChild(cv); cv.style.left = '-420px'; cv.style.top = '-66px';
-      for (i = 0; i < (tv ? 3 : 5); i++) { var p = document.createElement('div'); p.className = 'cw-pic'; p.style.cssText = 'left:-42px;top:-66px;width:26px;height:20px;border-radius:50%;background:#d9d6f2;opacity:0'; d.appendChild(p); p.animate([{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { opacity: .8, offset: .12 }, { transform: 'translate(-150px,-46px) scale(2.3)', opacity: 0 }], { duration: 2600, iterations: Infinity, delay: -i * 2600 / (tv ? 3 : 5) }); }
-      layers.far.appendChild(d); live.push(d);
-      d.animate([{ transform: 'translate(-20px,592px)' }, { transform: 'translate(620px,583px)', offset: .3 }, { transform: 'translate(1380px,590px)', offset: .7 }, { transform: 'translate(2400px,586px)' }], { duration: D, fill: 'both' }).onfinish = function () { drop(d); };
+    if (pics.trainOn || !rail) return; pics.trainOn = 1;
+    picture('train', 500, 72, trainArt(), function (cv) {
+      if (scene === 'off') { pics.trainOn = 0; return; }
+      var d = document.createElement('div'), i, n = tv ? 3 : 5, R = rail.r, stop = chance(.7); d.className = 'cw-go'; d.appendChild(cv); cv.style.left = '-210px'; cv.style.top = '-64px'; d.style.transformOrigin = '0 ' + R + 'px';
+      /* the signal drops, and shows green till it has gone by */
+      var g = document.createElement('div'); g.className = 'cw-pic'; g.style.cssText = 'left:995px;top:' + (rail.y - 43) + 'px;width:10px;height:10px;border-radius:50%;background:#7dffa8;box-shadow:0 0 9px 3px rgba(125,255,168,.6)'; layers.far.appendChild(g);
+      for (i = 0; i < n; i++) { var p = document.createElement('div'); p.className = 'cw-pic'; p.style.cssText = 'left:163px;top:-66px;width:26px;height:20px;border-radius:50%;background:#dcd9f4;opacity:0'; d.appendChild(p); p.animate([{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { opacity: .8, offset: .12 }, { transform: 'translate(-150px,-46px) scale(2.3)', opacity: 0 }], { duration: 2600, iterations: Infinity, delay: -i * 2600 / n }); }
+      layers.far.appendChild(d); live.push(d); d.sign = g; d.stays = 1;
+      function at(x) { return { transform: 'translate(' + rail.x + 'px,' + rail.y + 'px) rotate(' + Math.asin((x - rail.x) / R) / RAD + 'deg)' }; }
+      function mark(x, o, e) { var f = at(x); f.offset = o; if (e) f.easing = e; return f; }
+      /* most of them call at the halt: the carriages by the platform */
+      var fr = stop ? [mark(-300, 0, 'cubic-bezier(.2,.55,.45,1)'), mark(halt + 72, .26), mark(halt + 72, .4, 'cubic-bezier(.5,0,.85,.75)'), mark(halt + 640, .6), mark(2480, 1)] : [at(-300), at(2480)];
+      d.animate(fr, { duration: stop ? 42000 : 32000, fill: 'both' }).onfinish = function () { drop(d); };
     });
   }
   var BALLOON = '<path d="M70 4c40 0 62 30 62 62 0 38-32 58-44 84H52C40 124 8 104 8 66 8 34 30 4 70 4z" fill="#d8443f"/><path d="M70 4c18 0 28 30 28 62 0 38-12 58-18 84H60c-6-26-18-46-18-84C42 34 52 4 70 4z" fill="#fff4df"/><path d="M70 4c5 0 9 30 9 62 0 38-4 58-5 84h-8c-1-26-5-46-5-84 0-32 4-62 9-62z" fill="#3f8a6d"/><path d="M8 66q62 26 124 0l-1 12q-61 26-122 0z" fill="#ffcf6b"/><path d="M8 66C8 34 30 4 70 4 40 20 30 60 44 110 24 96 8 88 8 66z" fill="#231a48" opacity=".16"/><path d="M54 152l4 26M86 152l-4 26" stroke="#fff4df" stroke-width="2.5"/><path d="M52 176h36l-4 24H56z" fill="#a8714e"/><path d="M52 176h36v6H52z" fill="#6b4430"/><circle cx="70" cy="166" r="8" fill="#f6cba6"/><path d="M60 164q2-14 12-16l10-6-1 20q-10-4-21 2z" fill="#3f8a6d"/><circle cx="83" cy="142" r="3" fill="#ffcf6b"/><path d="M78 172l12-10" stroke="#3f8a6d" stroke-width="5" stroke-linecap="round"/><circle cx="91" cy="161" r="3.500" fill="#f6cba6"/>';
@@ -434,8 +453,8 @@ window.Crowd = (function () {
       d.animate([{ transform: 'translate(' + x + 'px,640px) scale(.7)' }, { transform: 'translate(' + (x + 70) + 'px,330px) scale(.76)', offset: .45, easing: 'ease-in-out' }, { transform: 'translate(' + (x + 190) + 'px,-230px) scale(.86)' }], { duration: 46000, fill: 'both' }).onfinish = function () { drop(d); };
     });
   }
-  var live = [], news = null;
-  function drop(d) { var i = live.indexOf(d); if (i >= 0) live.splice(i, 1); (d.getAnimations ? d.getAnimations({ subtree: true }) : []).forEach(function (a) { a.onfinish = null; a.cancel(); }); d.remove(); pics.trainOn = pics.balloonOn = 0; live.forEach(function (e) { if (e.contains(pics.train)) pics.trainOn = 1; if (e.contains(pics.balloon)) pics.balloonOn = 1; }); }
+  var live = [], news = null, leaving = false; /* (a train carries on when the screen changes: it's on the same hills) */
+  function drop(d) { if (d.sign) d.sign.remove(); var i = live.indexOf(d); if (i >= 0) live.splice(i, 1); (d.getAnimations ? d.getAnimations({ subtree: true }) : []).forEach(function (a) { a.onfinish = null; a.cancel(); }); d.remove(); pics.trainOn = pics.balloonOn = 0; live.forEach(function (e) { if (e.contains(pics.train)) pics.trainOn = 1; if (e.contains(pics.balloon)) pics.balloonOn = 1; }); }
 
   /* ---------- spectators: on the scores they line the bottom, at the end they come running ---------- */
   function spectators() {
@@ -465,14 +484,14 @@ window.Crowd = (function () {
       if (t > balloonAt && level > 1) { balloonAt = t + rand(120000, 180000); balloon(); }
       skaters();
     } else if (scene === 'question' && t > hillAt) { hillAt = t + rand(9000, 16000); if (!out.some(function (b) { return b.hill; })) dash();
-    } else if (scene === 'question' && t > trainAt && level > 1) { trainAt = t + rand(80000, 130000); train(); }
+    } else if (scene !== 'final' && t > trainAt) { trainAt = t + rand(70000, 120000); train(); }
     if ((scene === 'lobby' || scene === 'question') && passers < crowdSize() && t > passAt) { passAt = t + (scene === 'lobby' ? rand(700, 2400) : rand(1200, 3600)); passer(); }
   }
-  function clear() { clearTimeout(timer); timer = 0; waiting = []; skating = false; out.slice().forEach(function (b) { b.end(); }); live.slice().forEach(drop); pond = []; passers = 0; if (land) { land.remove(); land = null; } }
+  function clear() { clearTimeout(timer); timer = 0; waiting = []; skating = false; out.slice().forEach(function (b) { b.end(); }); live.slice().forEach(function (d) { if (!d.stays || !level || leaving) drop(d); }); pond = []; passers = 0; if (land) { land.remove(); land = null; } }
 
   return {
     init: function (l, o) {
-      layers = l; tv = !!o.tv; ctx = o.ctx || ctx; F = window.Folk && Folk.kit;
+      layers = l; tv = !!o.tv; ctx = o.ctx || ctx; rail = o.rail; halt = o.halt; F = window.Folk && Folk.kit;
       dead = true; var got = tv ? fetch(SHEET + 'sheets.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { sheets = j; }).catch(function () {}) : Promise.resolve();
       return got.then(function () { dead = !T || !F || !ALL.length || !Element.prototype.animate || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); });
     },
@@ -480,7 +499,7 @@ window.Crowd = (function () {
     scene: function (name) {
       if (dead || !layers) return;
       if (!LANES[name]) name = 'off'; if (name === scene) return;
-      var early = scene === 'off'; clear(); scene = name; won = false; if (name === 'off' || !level) return;
+      var early = scene === 'off'; leaving = name === 'off'; clear(); leaving = false; scene = name; won = false; if (name === 'off' || !level) return;
       var t = performance.now();
       if (name === 'lobby') { land = scenery(); hillAt = t + 600; meetAt = t + rand(12000, 20000); trainAt = t + rand(9000, 16000); balloonAt = t + rand(30000, 50000); passAt = 0; for (var i = 0; i < Math.min(4, crowdSize()); i++) passer({ seek: 1 }); }
       else if (name === 'question') { passAt = t + 1800; hillAt = t + rand(3000, 9000); }
@@ -557,6 +576,16 @@ window.Crowd = (function () {
       return '<svg viewBox="' + b[0] + ' ' + b[1] + ' ' + (b[2] - b[0]) + ' ' + (b[3] - b[1]) + '">' + draw(st.el, c.t0, 0, 0) + '</svg>';
     },
     count: function () { return { out: out.length, bank: bank.length, waiting: waiting.length, level: level, passers: passers, mb: r2(bank.reduce(function (n, b) { return n + b.cv.width * b.cv.height * 4 / 1e6; }, 0)) }; },
-    now: { dash: dash, sledger: sledger, meeting: meeting, train: train, balloon: balloon, passer: passer }
+    now: { chase: function (layer, line) { /* Scout across the hills, and Tariq after him */
+      var pair = ['Scout', 'Tariq'].map(called); if (dead || !level || pair.some(function (p) { return !p || out4(p); })) return false; pair.forEach(function (p) { take(p.n); });
+      var dir = pick([1, -1]), here = scene, K = .46;
+      pair.forEach(function (p, i) { sprite(p.n, K, recipe(p), function (s) {
+        if (scene !== here) { s.busy = false; return; }
+        var b = new Body(s, layer, 1), f = [], N = 26, j, x, a = dir > 0 ? -70 : 1990, z = 1920 - a; b.who = p; b.hill = 1; b.face(dir).clip('walk'); if (b.flick) b.flick.playbackRate = i ? 1.7 : 1.9;
+        for (j = 0; j <= N; j++) { x = a + (z - a) * j / N; f.push({ transform: 'translate(' + r2(x) + 'px,' + r2(line(x) + 5) + 'px)' }); }
+        b.move(f, 13000, { delay: i * 1300 }).onfinish = function () { b.end(); };
+      }); });
+      return true; },
+      dash: dash, sledger: sledger, meeting: meeting, train: train, balloon: balloon, passer: passer }
   };
 })();
