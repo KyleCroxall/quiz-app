@@ -1,0 +1,1509 @@
+{
+  "id": "christmas-hard",
+  "name": "Christmas: Know It All",
+  "emoji": "🎅",
+  "description": "Christmas questions for people who think they know it all.",
+  "author": "Built in",
+  "questions": [
+    {
+      "category": "Christmas Songs",
+      "question": "Whose music, first written to honour the printer Gutenberg, became 'Hark! The Herald Angels Sing'?",
+      "options": [
+        "Handel",
+        "Schubert",
+        "Mendelssohn",
+        "Haydn"
+      ],
+      "answer": "Mendelssohn",
+      "fact": "Charles Wesley's words came first. They once began 'Hark! how all the welkin rings'."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which poet wrote the words of 'In the Bleak Midwinter'?",
+      "options": [
+        "Elizabeth Barrett Browning",
+        "Christina Rossetti",
+        "Emily Brontë",
+        "Emily Dickinson"
+      ],
+      "answer": "Christina Rossetti",
+      "fact": "The best-known tune came later, from Gustav Holst."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Who wrote both 'Once in Royal David's City' and 'All Things Bright and Beautiful'?",
+      "options": [
+        "Isaac Watts",
+        "Charles Wesley",
+        "Cecil Frances Alexander",
+        "John Henry Newman"
+      ],
+      "answer": "Cecil Frances Alexander",
+      "fact": "Cecil was a woman, and both appeared in her 1848 hymn book for children."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which tune did two astronauts play in space on harmonica and bells in December 1965?",
+      "options": [
+        "White Christmas",
+        "Frosty the Snowman",
+        "Silent Night",
+        "Jingle Bells"
+      ],
+      "answer": "Jingle Bells",
+      "fact": "They first reported a mystery object, flying from north to south: Santa."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which festive song was written in 1962 as a plea for peace during the Cuban Missile Crisis?",
+      "options": [
+        "Mary's Boy Child",
+        "Little Drummer Boy",
+        "Silver Bells",
+        "Do You Hear What I Hear?"
+      ],
+      "answer": "Do You Hear What I Hear?",
+      "fact": "It was written by a husband and wife, Noël Regney and Gloria Shayne."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "What was the weather like in Hollywood when 'Let It Snow!' was written in 1945?",
+      "options": [
+        "A heatwave",
+        "A blizzard",
+        "Thick fog",
+        "A thunderstorm"
+      ],
+      "answer": "A heatwave",
+      "fact": "The writers dreamed up a snowy song to keep cool one sweltering July."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which composer gave 'O Little Town of Bethlehem' the folk tune usually sung in Britain?",
+      "options": [
+        "Ralph Vaughan Williams",
+        "Edward Elgar",
+        "Benjamin Britten",
+        "Gustav Holst"
+      ],
+      "answer": "Ralph Vaughan Williams",
+      "fact": "The tune is called Forest Green, after the Surrey village where he heard it."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "In 'The Twelve Days of Christmas', calling birds were once 'colly birds'. What did 'colly' mean?",
+      "options": [
+        "Speckled",
+        "Singing",
+        "Black",
+        "Small"
+      ],
+      "answer": "Black",
+      "fact": "It comes from the same word as coal, so they were probably blackbirds."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "'Carol of the Bells' began life as a New Year song from which country?",
+      "options": [
+        "Finland",
+        "Ukraine",
+        "Poland",
+        "Austria"
+      ],
+      "answer": "Ukraine",
+      "fact": "The original is about a swallow bringing a family good luck for the year ahead."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "The music for 'O Holy Night' was written by the composer of which ballet?",
+      "options": [
+        "Giselle",
+        "Romeo and Juliet",
+        "Coppélia",
+        "The Nutcracker"
+      ],
+      "answer": "Giselle",
+      "fact": "Adolphe Adam wrote the carol's tune in 1847, six years after Giselle."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "The real 'Good King Wenceslas' ruled in what is now which country?",
+      "options": [
+        "Czech Republic",
+        "Poland",
+        "Austria",
+        "Hungary"
+      ],
+      "answer": "Czech Republic",
+      "fact": "He was really a duke, and the tune was first used for a spring carol."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which song kept 'Fairytale of New York' off Christmas number one in 1987?",
+      "options": [
+        "China in Your Hand",
+        "Mistletoe and Wine",
+        "Never Gonna Give You Up",
+        "Always on My Mind"
+      ],
+      "answer": "Always on My Mind",
+      "fact": "The Pet Shop Boys were covering a song that Elvis released in 1972."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which single has been the UK Christmas number one twice, in 1975 and 1991, by the same band?",
+      "options": [
+        "Another Brick in the Wall",
+        "Mull of Kintyre",
+        "Bohemian Rhapsody",
+        "Merry Xmas Everybody"
+      ],
+      "answer": "Bohemian Rhapsody",
+      "fact": "Queen's second win came just weeks after the death of Freddie Mercury."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which group did Mr Blobby beat to the 1993 Christmas number one?",
+      "options": [
+        "Boyzone",
+        "Take That",
+        "East 17",
+        "Blur"
+      ],
+      "answer": "Take That",
+      "fact": "Take That's 'Babe' was already at number one, but Blobby barged back past it."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Who had the UK Christmas number one in 2000?",
+      "options": [
+        "Bob the Builder",
+        "Steps",
+        "Westlife",
+        "Teletubbies"
+      ],
+      "answer": "Bob the Builder",
+      "fact": "Bob kept Westlife off the top with 'Can We Fix It?'."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which comedian had the 1971 Christmas number one with a song about a milkman?",
+      "options": [
+        "Des O'Connor",
+        "Ken Dodd",
+        "Benny Hill",
+        "Charlie Drake"
+      ],
+      "answer": "Benny Hill",
+      "fact": "'Ernie' drove the fastest milk cart in the West."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which band had the 1979 Christmas number one?",
+      "options": [
+        "The Boomtown Rats",
+        "Pink Floyd",
+        "The Police",
+        "Wings"
+      ],
+      "answer": "Pink Floyd",
+      "fact": "'Another Brick in the Wall (Part 2)' is still one of the least festive winners."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Who had the 1980 Christmas number one with a song about their grandma?",
+      "options": [
+        "The Smurfs",
+        "St Winifred's School Choir",
+        "Clive Dunn",
+        "Little Jimmy Osmond"
+      ],
+      "answer": "St Winifred's School Choir",
+      "fact": "The Stockport choir had already sung on Brian and Michael's 'Matchstalk Men'."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which act had three UK Christmas number ones in a row from 1996?",
+      "options": [
+        "Westlife",
+        "Boyzone",
+        "Robson & Jerome",
+        "Spice Girls"
+      ],
+      "answer": "Spice Girls",
+      "fact": "They matched a run set by the Beatles from 1963 to 1965."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which group beat Popstars rivals One True Voice to the 2002 Christmas number one?",
+      "options": [
+        "Sugababes",
+        "Atomic Kitten",
+        "Girls Aloud",
+        "Hear'Say"
+      ],
+      "answer": "Girls Aloud",
+      "fact": "'Sound of the Underground' was the girls' very first single."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Which song beat The Darkness to Christmas number one in 2003?",
+      "options": [
+        "Somethin' Stupid",
+        "Mad World",
+        "Stop Living the Lie",
+        "Leave Right Now"
+      ],
+      "answer": "Mad World",
+      "fact": "The gloomy winner had been a much faster hit for Tears for Fears in 1982."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "In which year did Wham!'s 'Last Christmas' first become the UK Christmas number one?",
+      "options": [
+        "2017",
+        "1984",
+        "2021",
+        "2023"
+      ],
+      "answer": "2023",
+      "fact": "It took 39 years. Band Aid had kept it at number two in 1984."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Who sang the first line on the original Band Aid single in 1984?",
+      "options": [
+        "Bono",
+        "Boy George",
+        "George Michael",
+        "Paul Young"
+      ],
+      "answer": "Paul Young",
+      "fact": "Kylie Minogue sang it on the 1989 version."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "In which film did Bing Crosby first sing 'White Christmas'?",
+      "options": [
+        "High Society",
+        "Going My Way",
+        "Holiday Inn",
+        "White Christmas"
+      ],
+      "answer": "Holiday Inn",
+      "fact": "The 1942 film gave the hotel chain its name too."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Who first recorded 'Santa Baby', in 1953?",
+      "options": [
+        "Eartha Kitt",
+        "Marilyn Monroe",
+        "Peggy Lee",
+        "Doris Day"
+      ],
+      "answer": "Eartha Kitt",
+      "fact": "Kylie Minogue and Madonna have both had a go at it since."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "How old was Brenda Lee when she recorded 'Rockin' Around the Christmas Tree'?",
+      "options": [
+        "21",
+        "25",
+        "17",
+        "13"
+      ],
+      "answer": "13",
+      "fact": "At 78, she finally took it to number one in America."
+    },
+    {
+      "category": "Christmas Songs",
+      "question": "Where did Slade record 'Merry Xmas Everybody', during a 1973 heatwave?",
+      "options": [
+        "Wolverhampton",
+        "New York",
+        "Los Angeles",
+        "London"
+      ],
+      "answer": "New York",
+      "fact": "They sang the chorus in a corridor outside the studio to get the echo."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "What is the name of the angel in It's a Wonderful Life?",
+      "options": [
+        "Ernie",
+        "Clarence",
+        "Harold",
+        "Gabriel"
+      ],
+      "answer": "Clarence",
+      "fact": "Clarence Odbody is an 'angel, second class', still waiting for his wings."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "The gangster film Kevin watches in Home Alone is not real. What is it called?",
+      "options": [
+        "Guns Before Dawn",
+        "Dirty Rotten Gangsters",
+        "Angels with Filthy Souls",
+        "The Big Heist"
+      ],
+      "answer": "Angels with Filthy Souls",
+      "fact": "It was shot just for Home Alone and spoofs a real 1938 James Cagney film."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "In Home Alone 2, which New York hotel does Kevin check into?",
+      "options": [
+        "The Plaza",
+        "The Algonquin",
+        "The Ritz",
+        "The Waldorf Astoria"
+      ],
+      "answer": "The Plaza",
+      "fact": "He gets the room with his dad's credit card."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Which of these is NOT one of the elves' four main food groups in the film Elf?",
+      "options": [
+        "Chocolate",
+        "Syrup",
+        "Candy canes",
+        "Candy corn"
+      ],
+      "answer": "Chocolate",
+      "fact": "The fourth is simply candy."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Which comedian plays Papa Elf in Elf?",
+      "options": [
+        "Leslie Nielsen",
+        "Bob Newhart",
+        "Ed Asner",
+        "Steve Martin"
+      ],
+      "answer": "Bob Newhart",
+      "fact": "Ed Asner is in the film as well, playing Santa."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Which Muppet plays Charles Dickens in The Muppet Christmas Carol?",
+      "options": [
+        "Sam Eagle",
+        "Fozzie Bear",
+        "Gonzo",
+        "Rowlf the Dog"
+      ],
+      "answer": "Gonzo",
+      "fact": "Gonzo was picked because he seemed the least likely choice."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Who play the ghostly Marley brothers in The Muppet Christmas Carol?",
+      "options": [
+        "Statler and Waldorf",
+        "Bunsen and Beaker",
+        "Gonzo and Rizzo",
+        "Bert and Ernie"
+      ],
+      "answer": "Statler and Waldorf",
+      "fact": "The book has only one Marley. The film gave him a brother called Robert."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Which British actor made his film debut in Die Hard?",
+      "options": [
+        "Jeremy Irons",
+        "Charles Dance",
+        "Gary Oldman",
+        "Alan Rickman"
+      ],
+      "answer": "Alan Rickman",
+      "fact": "He was 41 when filming began, and had mostly worked on the stage."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Which of these is NOT one of the three rules in Gremlins?",
+      "options": [
+        "Never feed it after midnight",
+        "Don't get it wet",
+        "Never wake it up",
+        "Keep it out of bright light"
+      ],
+      "answer": "Never wake it up",
+      "fact": "The cuddly creature you have to look after is called a mogwai."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Who directed The Nightmare Before Christmas?",
+      "options": [
+        "Tim Burton",
+        "Nick Park",
+        "John Lasseter",
+        "Henry Selick"
+      ],
+      "answer": "Henry Selick",
+      "fact": "Tim Burton came up with the story and produced it."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "In The Holiday, Kate Winslet's snowy cottage is in which county?",
+      "options": [
+        "Oxfordshire",
+        "Surrey",
+        "Kent",
+        "Yorkshire"
+      ],
+      "answer": "Surrey",
+      "fact": "The cottage was only a shell, put up in a field in the village of Shere."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Who sang 'Walking in the Air' in The Snowman?",
+      "options": [
+        "Peter Auty",
+        "Charlotte Church",
+        "Aled Jones",
+        "David Bowie"
+      ],
+      "answer": "Peter Auty",
+      "fact": "Aled Jones had the hit single three years later, so he often gets the credit."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Which channel first showed The Snowman, in 1982?",
+      "options": [
+        "Channel 4",
+        "ITV",
+        "BBC One",
+        "BBC Two"
+      ],
+      "answer": "Channel 4",
+      "fact": "Channel 4 was less than two months old at the time."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Which rock star filmed an introduction to The Snowman?",
+      "options": [
+        "Mick Jagger",
+        "Phil Collins",
+        "Paul McCartney",
+        "David Bowie"
+      ],
+      "answer": "David Bowie",
+      "fact": "He finds the snowman's scarf in a drawer in an attic."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "In Love Actually, which sea creature does Emma Thompson's daughter play in the nativity?",
+      "options": [
+        "A crab",
+        "An octopus",
+        "A starfish",
+        "A lobster"
+      ],
+      "answer": "A lobster",
+      "fact": "There was more than one lobster at the birth of Jesus, it turns out."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "In which city is the 2009 film Nativity! set?",
+      "options": [
+        "Leicester",
+        "Derby",
+        "Coventry",
+        "Birmingham"
+      ],
+      "answer": "Coventry",
+      "fact": "Martin Freeman plays the teacher putting on the show at St Bernadette's."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Which studio co-produced Arthur Christmas with Sony?",
+      "options": [
+        "Studio Ghibli",
+        "DreamWorks",
+        "Pixar",
+        "Aardman"
+      ],
+      "answer": "Aardman",
+      "fact": "The Bristol studio is better known for Wallace and Gromit."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Which toy is Arnold Schwarzenegger desperate to buy in Jingle All the Way?",
+      "options": [
+        "Turbo Man",
+        "Robo Ranger",
+        "Captain Steel",
+        "Rocket Rex"
+      ],
+      "answer": "Turbo Man",
+      "fact": "Real Turbo Man dolls were sold in the shops when the film came out."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "In which month did Miracle on 34th Street open in New York in 1947?",
+      "options": [
+        "September",
+        "June",
+        "November",
+        "December"
+      ],
+      "answer": "June",
+      "fact": "The studio boss thought more people went to the pictures in warm weather."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Where do Father Ted and his fellow priests get lost in the Christmas special?",
+      "options": [
+        "A ghost train",
+        "A lingerie department",
+        "An ice rink",
+        "A car park"
+      ],
+      "answer": "A lingerie department",
+      "fact": "Ted leads them out like soldiers on a daring mission."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "What is Ebenezer Blackadder like at the start of Blackadder's Christmas Carol?",
+      "options": [
+        "Rich and famous",
+        "Young and foolish",
+        "Mean and grumpy",
+        "Kind and generous"
+      ],
+      "answer": "Kind and generous",
+      "fact": "The spirit accidentally shows him that being bad pays better."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "What makes the Trotters millionaires in the 1996 Only Fools and Horses special?",
+      "options": [
+        "A lottery ticket",
+        "An old watch",
+        "A Ming vase",
+        "A lost painting"
+      ],
+      "answer": "An old watch",
+      "fact": "It had been lying about in their garage for years, and sold for £6.2 million."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "What did Den hand Angie in the famous 1986 EastEnders Christmas episode?",
+      "options": [
+        "The keys to the Vic",
+        "A train ticket",
+        "Divorce papers",
+        "A diamond ring"
+      ],
+      "answer": "Divorce papers",
+      "fact": "Around 30 million people were said to have watched."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Which newsreader amazed viewers by dancing with Morecambe and Wise in 1976?",
+      "options": [
+        "Jan Leeming",
+        "Anna Ford",
+        "Angela Rippon",
+        "Moira Stuart"
+      ],
+      "answer": "Angela Rippon",
+      "fact": "She had trained as a ballet dancer as a girl."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Which conductor was introduced as 'Mr Andrew Preview' by Morecambe and Wise in 1971?",
+      "options": [
+        "Leonard Bernstein",
+        "André Previn",
+        "Malcolm Sargent",
+        "Simon Rattle"
+      ],
+      "answer": "André Previn",
+      "fact": "London taxi drivers were still calling him 'Mr Preview' years later."
+    },
+    {
+      "category": "Christmas Films & Telly",
+      "question": "Which singer starred in the 2007 Doctor Who Christmas special?",
+      "options": [
+        "Sophie Ellis-Bextor",
+        "Dannii Minogue",
+        "Cheryl Cole",
+        "Kylie Minogue"
+      ],
+      "answer": "Kylie Minogue",
+      "fact": "She played a waitress on a spaceship called the Titanic."
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "In A Christmas Carol, what is the name of Scrooge's sister?",
+      "options": [
+        "Fan",
+        "Caroline",
+        "Belle",
+        "Martha"
+      ],
+      "answer": "Fan",
+      "fact": "She is the mother of Scrooge's cheerful nephew, Fred."
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "When A Christmas Carol begins, how long has Jacob Marley been dead?",
+      "options": [
+        "Seven years",
+        "Twelve years",
+        "One year",
+        "Twenty years"
+      ],
+      "answer": "Seven years",
+      "fact": "He died on Christmas Eve, seven years to the day."
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "What does Scrooge send to the Cratchits on Christmas morning?",
+      "options": [
+        "A goose",
+        "A barrel of oysters",
+        "A plum pudding",
+        "A turkey"
+      ],
+      "answer": "A turkey",
+      "fact": "It is so big that he has to pay for a cab to deliver it."
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "How much is Bob Cratchit paid each week?",
+      "options": [
+        "Fifteen shillings",
+        "Five shillings",
+        "Two pounds",
+        "Five guineas"
+      ],
+      "answer": "Fifteen shillings",
+      "fact": "Dickens jokes that Bob earns fifteen 'Bob' a week, slang for shillings."
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "What did Dickens call the five chapters of A Christmas Carol?",
+      "options": [
+        "Verses",
+        "Peals",
+        "Staves",
+        "Chimes"
+      ],
+      "answer": "Staves",
+      "fact": "A stave is a verse of a song, to match the word 'carol'."
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "Roughly how long did Dickens take to write A Christmas Carol?",
+      "options": [
+        "Two years",
+        "Six months",
+        "Six days",
+        "Six weeks"
+      ],
+      "answer": "Six weeks",
+      "fact": "The first 6,000 copies had sold out by Christmas Eve."
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "Where does Scrooge first see Marley's ghostly face?",
+      "options": [
+        "At his window",
+        "On his door knocker",
+        "In a mirror",
+        "In his soup"
+      ],
+      "answer": "On his door knocker",
+      "fact": "Dickens says it glowed like 'a bad lobster in a dark cellar'."
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "Which Christmas story did Dickens publish the year after A Christmas Carol?",
+      "options": [
+        "The Chimes",
+        "The Gift of the Magi",
+        "The Signal-Man",
+        "The Snow Queen"
+      ],
+      "answer": "The Chimes",
+      "fact": "It is about a poor old messenger and some bells with goblins in them."
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "Which two ragged children hide under the robe of the Ghost of Christmas Present?",
+      "options": [
+        "Sorrow and Despair",
+        "Hunger and Cold",
+        "Ignorance and Want",
+        "Greed and Envy"
+      ],
+      "answer": "Ignorance and Want",
+      "fact": "The ghost warns Scrooge to beware of the boy, Ignorance, most of all."
+    },
+    {
+      "category": "A Christmas Carol",
+      "question": "Which Dickens novel features a merry Christmas at Dingley Dell?",
+      "options": [
+        "The Pickwick Papers",
+        "Bleak House",
+        "David Copperfield",
+        "Nicholas Nickleby"
+      ],
+      "answer": "The Pickwick Papers",
+      "fact": "It has dancing, mistletoe and Mr Pickwick falling through the ice."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "In which country do people hang spiders' webs on the Christmas tree for luck?",
+      "options": [
+        "Portugal",
+        "Ukraine",
+        "Scotland",
+        "Belgium"
+      ],
+      "answer": "Ukraine",
+      "fact": "In the folk tale, a poor family's webs turned to silver and gold."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "What do Norwegians traditionally hide on Christmas Eve?",
+      "options": [
+        "Mirrors",
+        "Brooms",
+        "Spoons",
+        "Candles"
+      ],
+      "answer": "Brooms",
+      "fact": "It stops witches and evil spirits from stealing them for a ride."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "How do many people in Caracas, Venezuela, travel to early Christmas services?",
+      "options": [
+        "On horseback",
+        "On stilts",
+        "By canoe",
+        "On roller skates"
+      ],
+      "answer": "On roller skates",
+      "fact": "Roads are closed to cars so that everybody can skate safely."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "In Catalonia, what cheeky figure is hidden in the nativity scene?",
+      "options": [
+        "A king picking his nose",
+        "A donkey blowing a kiss",
+        "A man going to the toilet",
+        "A shepherd with no clothes"
+      ],
+      "answer": "A man going to the toilet",
+      "fact": "He is called the caganer, and he is meant to bring good luck."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "In Iceland, what should you get before Christmas to be safe from the giant Yule Cat?",
+      "options": [
+        "New clothes",
+        "A haircut",
+        "A lump of coal",
+        "A pet mouse"
+      ],
+      "answer": "New clothes",
+      "fact": "Even a new pair of socks will do."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "What do Icelanders traditionally give each other on Christmas Eve?",
+      "options": [
+        "Candles",
+        "Books",
+        "Hats",
+        "Honey"
+      ],
+      "answer": "Books",
+      "fact": "The rush of new titles each autumn is known as the Christmas Book Flood."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "At a Polish Christmas Eve supper, who is the empty place at the table for?",
+      "options": [
+        "The village priest",
+        "Father Christmas",
+        "An unexpected guest",
+        "The youngest child"
+      ],
+      "answer": "An unexpected guest",
+      "fact": "Hay goes under the tablecloth too, as a reminder of the manger."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "In Oaxaca, Mexico, which vegetable is carved into figures on 23 December?",
+      "options": [
+        "Carrots",
+        "Pumpkins",
+        "Radishes",
+        "Turnips"
+      ],
+      "answer": "Radishes",
+      "fact": "The Night of the Radishes includes whole nativity scenes."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "In the Alps, which horned creature goes about with St Nicholas to scare naughty children?",
+      "options": [
+        "Krampus",
+        "Rübezahl",
+        "Grendel",
+        "Wolpertinger"
+      ],
+      "answer": "Krampus",
+      "fact": "On Krampus Night, 5 December, people dress up as him and run about the streets."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "Which cartoon star do millions of Swedes watch on TV every Christmas Eve?",
+      "options": [
+        "Popeye",
+        "Donald Duck",
+        "Bugs Bunny",
+        "Tom and Jerry"
+      ],
+      "answer": "Donald Duck",
+      "fact": "The same Disney show has gone out at 3pm since around 1960."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "From which country does Sinterklaas arrive by boat, according to Dutch tradition?",
+      "options": [
+        "Finland",
+        "Turkey",
+        "Spain",
+        "Iceland"
+      ],
+      "answer": "Spain",
+      "fact": "He turns up by steamboat in November, along with his horse."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "In Greece, what was traditionally decorated instead of a Christmas tree?",
+      "options": [
+        "A donkey",
+        "A fishing rod",
+        "A well",
+        "A boat"
+      ],
+      "answer": "A boat",
+      "fact": "St Nicholas is the patron saint of sailors."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "What do many Finns like to do before dark on Christmas Eve?",
+      "options": [
+        "Go ice fishing",
+        "Have a sauna",
+        "Swap shoes",
+        "Climb a hill"
+      ],
+      "answer": "Have a sauna",
+      "fact": "People once believed that spirits used the sauna after sunset."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "What kind of skull is carried from door to door in the Welsh custom of Mari Lwyd?",
+      "options": [
+        "A stag's",
+        "A ram's",
+        "A horse's",
+        "A bull's"
+      ],
+      "answer": "A horse's",
+      "fact": "The people inside have to win a battle of rhymes to keep her out."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "What is 6 January known as in parts of Ireland, when mums get the day off?",
+      "options": [
+        "Women's Christmas",
+        "Ladies' Night",
+        "Mothers' Rest",
+        "Queens' Day"
+      ],
+      "answer": "Women's Christmas",
+      "fact": "In Irish it is Nollaig na mBan, and the men are meant to do the housework."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "In Denmark, what do you win for finding the whole almond in your rice pudding?",
+      "options": [
+        "A wooden spoon",
+        "A chocolate coin",
+        "A silver thimble",
+        "A marzipan pig"
+      ],
+      "answer": "A marzipan pig",
+      "fact": "Good players hide the almond in their cheek so that everyone keeps eating."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "The bright red pohutukawa is known as which country's Christmas tree?",
+      "options": [
+        "Hawaii",
+        "Chile",
+        "South Africa",
+        "New Zealand"
+      ],
+      "answer": "New Zealand",
+      "fact": "It blooms in time for a summer Christmas."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "What is Spain's famous El Gordo, drawn just before Christmas?",
+      "options": [
+        "A bull race",
+        "A lottery",
+        "A raffle for a ham",
+        "A football cup"
+      ],
+      "answer": "A lottery",
+      "fact": "Its name means 'the fat one', and schoolchildren sing out the numbers."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "Which country's carols and countdown begin on 1 September, in the 'Ber' months?",
+      "options": [
+        "The Philippines",
+        "Ireland",
+        "Brazil",
+        "Lebanon"
+      ],
+      "answer": "The Philippines",
+      "fact": "Homes are lit up with star-shaped lanterns called parols."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "Which country's official postcode for Santa is H0H 0H0?",
+      "options": [
+        "Canada",
+        "The United States",
+        "Sweden",
+        "Finland"
+      ],
+      "answer": "Canada",
+      "fact": "Volunteers help to answer more than a million letters a year."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "Which part of Canada sends Boston a giant Christmas tree every year?",
+      "options": [
+        "Quebec",
+        "Ontario",
+        "Nova Scotia",
+        "Newfoundland"
+      ],
+      "answer": "Nova Scotia",
+      "fact": "It is a thank-you for Boston's help after an explosion in Halifax in 1917."
+    },
+    {
+      "category": "Christmas Around the World",
+      "question": "On which date does the Russian Orthodox Church celebrate Christmas?",
+      "options": [
+        "13 December",
+        "7 January",
+        "6 December",
+        "1 January"
+      ],
+      "answer": "7 January",
+      "fact": "It still uses the old Julian calendar, which is now 13 days behind ours."
+    },
+    {
+      "category": "Christmas History",
+      "question": "What was Tom Smith, inventor of the Christmas cracker, by trade?",
+      "options": [
+        "A firework maker",
+        "A toymaker",
+        "A sweet maker",
+        "A printer"
+      ],
+      "answer": "A sweet maker",
+      "fact": "Early crackers were a twist on his bon-bons, which came wrapped in paper."
+    },
+    {
+      "category": "Christmas History",
+      "question": "Henry Cole, who had the first Christmas card made, was the founding boss of which museum?",
+      "options": [
+        "Natural History Museum",
+        "British Museum",
+        "Ashmolean",
+        "Victoria and Albert"
+      ],
+      "answer": "Victoria and Albert",
+      "fact": "He was so busy that he had cards printed to save writing letters."
+    },
+    {
+      "category": "Christmas History",
+      "question": "The man who first put electric lights on a Christmas tree worked with which inventor?",
+      "options": [
+        "Guglielmo Marconi",
+        "Nikola Tesla",
+        "Thomas Edison",
+        "Alexander Graham Bell"
+      ],
+      "answer": "Thomas Edison",
+      "fact": "Edward Johnson's tree had 80 red, white and blue bulbs, in 1882."
+    },
+    {
+      "category": "Christmas History",
+      "question": "Which queen put up a Christmas tree at Windsor in 1800, long before Victoria?",
+      "options": [
+        "Adelaide",
+        "Caroline",
+        "Anne",
+        "Charlotte"
+      ],
+      "answer": "Charlotte",
+      "fact": "It was a yew, covered in sweets, toys and candles for a children's party."
+    },
+    {
+      "category": "Christmas History",
+      "question": "Which writer wrote the first royal Christmas broadcast, read by George V?",
+      "options": [
+        "J. M. Barrie",
+        "Rudyard Kipling",
+        "George Bernard Shaw",
+        "A. A. Milne"
+      ],
+      "answer": "Rudyard Kipling",
+      "fact": "The King read it live from a small room at Sandringham."
+    },
+    {
+      "category": "Christmas History",
+      "question": "In which year was the Queen's Christmas message first shown on television?",
+      "options": [
+        "1953",
+        "1957",
+        "1962",
+        "1969"
+      ],
+      "answer": "1957",
+      "fact": "It was live, and some viewers picked up American police radio over the top."
+    },
+    {
+      "category": "Christmas History",
+      "question": "From which country did the Queen give her Christmas message in 1953?",
+      "options": [
+        "Canada",
+        "India",
+        "Kenya",
+        "New Zealand"
+      ],
+      "answer": "New Zealand",
+      "fact": "She was in Auckland, on a tour of the Commonwealth that lasted six months."
+    },
+    {
+      "category": "Christmas History",
+      "question": "Why was there no Christmas broadcast from the Queen in 1969?",
+      "options": [
+        "There was a BBC strike",
+        "She had lost her voice",
+        "The film was damaged",
+        "She'd been on TV enough"
+      ],
+      "answer": "She'd been on TV enough",
+      "fact": "A documentary about the royals had been on that year, so she sent a letter."
+    },
+    {
+      "category": "Christmas History",
+      "question": "When do the Royal Family traditionally open their presents?",
+      "options": [
+        "Christmas morning",
+        "Twelfth Night",
+        "Christmas Eve",
+        "Boxing Day"
+      ],
+      "answer": "Christmas Eve",
+      "fact": "It is a German custom that goes back to Victoria and Albert's time."
+    },
+    {
+      "category": "Christmas History",
+      "question": "Who was crowned in Westminster Abbey on Christmas Day 1066?",
+      "options": [
+        "William the Conqueror",
+        "William Rufus",
+        "Harold Godwinson",
+        "Edward the Confessor"
+      ],
+      "answer": "William the Conqueror",
+      "fact": "Guards outside mistook the cheering for a riot and set fire to nearby houses."
+    },
+    {
+      "category": "Christmas History",
+      "question": "Which scientist was born on Christmas Day 1642, by the calendar of the time?",
+      "options": [
+        "Edmond Halley",
+        "Robert Hooke",
+        "Isaac Newton",
+        "Galileo"
+      ],
+      "answer": "Isaac Newton",
+      "fact": "By the calendar we use today, his birthday was 4 January 1643."
+    },
+    {
+      "category": "Christmas History",
+      "question": "What did four Scottish students take from Westminster Abbey on Christmas Day 1950?",
+      "options": [
+        "Robert Burns's bust",
+        "The Stone of Destiny",
+        "The Crown Jewels",
+        "A royal throne"
+      ],
+      "answer": "The Stone of Destiny",
+      "fact": "They drove off with it in a Ford Anglia. It broke in two on the way."
+    },
+    {
+      "category": "Christmas History",
+      "question": "On which Apollo mission did astronauts orbit the Moon on Christmas Eve 1968?",
+      "options": [
+        "Apollo 8",
+        "Apollo 11",
+        "Apollo 7",
+        "Apollo 13"
+      ],
+      "answer": "Apollo 8",
+      "fact": "The crew took the famous 'Earthrise' photo that same day."
+    },
+    {
+      "category": "Christmas History",
+      "question": "Which leader resigned on TV on Christmas Day 1991?",
+      "options": [
+        "Helmut Kohl",
+        "Mikhail Gorbachev",
+        "Lech Walesa",
+        "Margaret Thatcher"
+      ],
+      "answer": "Mikhail Gorbachev",
+      "fact": "The Soviet flag came down over the Kremlin that very night."
+    },
+    {
+      "category": "Christmas History",
+      "question": "What did the first ever text message, sent in December 1992, say?",
+      "options": [
+        "Merry Christmas",
+        "Can you hear me?",
+        "Hello world",
+        "Testing, testing"
+      ],
+      "answer": "Merry Christmas",
+      "fact": "Neil Papworth typed it on a computer, as phones couldn't yet send them."
+    },
+    {
+      "category": "Christmas History",
+      "question": "In which decade did Christmas Day become a public holiday in Scotland?",
+      "options": [
+        "The 1920s",
+        "The 1900s",
+        "The 1850s",
+        "The 1950s"
+      ],
+      "answer": "The 1950s",
+      "fact": "Until 1958, plenty of Scots went to work as normal and saved it for Hogmanay."
+    },
+    {
+      "category": "Christmas History",
+      "question": "Rudolph first appeared in 1939 in a free booklet given away by what?",
+      "options": [
+        "A petrol station",
+        "A toothpaste maker",
+        "A radio station",
+        "A department store"
+      ],
+      "answer": "A department store",
+      "fact": "Robert L. May wrote it for Montgomery Ward. The song came ten years later."
+    },
+    {
+      "category": "Christmas History",
+      "question": "Which American general crossed the icy Delaware River on Christmas night 1776?",
+      "options": [
+        "Andrew Jackson",
+        "George Washington",
+        "Robert E. Lee",
+        "Ulysses S. Grant"
+      ],
+      "answer": "George Washington",
+      "fact": "His surprise attack at Trenton the next morning was a turning point in the war."
+    },
+    {
+      "category": "Christmas History",
+      "question": "Which military command began tracking Santa after a child rang the wrong number in 1955?",
+      "options": [
+        "The Royal Navy",
+        "The Royal Air Force",
+        "The French army",
+        "America's air defence"
+      ],
+      "answer": "America's air defence",
+      "fact": "A newspaper advert had invited children to phone Father Christmas."
+    },
+    {
+      "category": "Odd But True",
+      "question": "What did robins on Christmas cards originally stand for, according to a popular story?",
+      "options": [
+        "Soldiers",
+        "Carol singers",
+        "Postmen",
+        "Choirboys"
+      ],
+      "answer": "Postmen",
+      "fact": "Early postmen wore red coats and were nicknamed 'robins'."
+    },
+    {
+      "category": "Odd But True",
+      "question": "How much snow must fall on 25 December for the Met Office to call it a white Christmas?",
+      "options": [
+        "One centimetre",
+        "One inch",
+        "One snowflake",
+        "Enough to cover the grass"
+      ],
+      "answer": "One snowflake",
+      "fact": "It has to be seen to fall within the 24 hours of Christmas Day."
+    },
+    {
+      "category": "Odd But True",
+      "question": "Why might all of Santa's reindeer really be female?",
+      "options": [
+        "They keep antlers in winter",
+        "Only females can pull sleighs",
+        "Males are too heavy",
+        "Males sleep all winter"
+      ],
+      "answer": "They keep antlers in winter",
+      "fact": "Adult males usually drop theirs around the start of winter."
+    },
+    {
+      "category": "Odd But True",
+      "question": "The X in 'Xmas' comes from a letter in which alphabet?",
+      "options": [
+        "Greek",
+        "Arabic",
+        "Hebrew",
+        "Russian"
+      ],
+      "answer": "Greek",
+      "fact": "It is chi, the first letter of 'Christ' in Greek, and has been used for centuries."
+    },
+    {
+      "category": "Odd But True",
+      "question": "What does the name Bethlehem mean in Hebrew?",
+      "options": [
+        "Gate of kings",
+        "Place of peace",
+        "City of stars",
+        "House of bread"
+      ],
+      "answer": "House of bread",
+      "fact": "In Arabic, the name means 'house of meat'."
+    },
+    {
+      "category": "Odd But True",
+      "question": "According to the Bible, how many wise men visited Jesus?",
+      "options": [
+        "Twelve",
+        "It doesn't say",
+        "Seven",
+        "Three"
+      ],
+      "answer": "It doesn't say",
+      "fact": "People settled on three because there were three gifts."
+    },
+    {
+      "category": "Odd But True",
+      "question": "Which of these is actually mentioned in the Bible's account of the Nativity?",
+      "options": [
+        "An ox",
+        "A manger",
+        "A donkey",
+        "An innkeeper"
+      ],
+      "answer": "A manger",
+      "fact": "The animals and the grumpy innkeeper were all added later."
+    },
+    {
+      "category": "Odd But True",
+      "question": "How does mistletoe grow in the wild?",
+      "options": [
+        "On other trees",
+        "On sea cliffs",
+        "Under hedges",
+        "On river banks"
+      ],
+      "answer": "On other trees",
+      "fact": "It is partly a parasite, taking water from the tree that it lives on."
+    },
+    {
+      "category": "Odd But True",
+      "question": "The poinsettia is named after Joel Poinsett, who sent it to America. What was he?",
+      "options": [
+        "A diplomat",
+        "A florist",
+        "A priest",
+        "A pirate"
+      ],
+      "answer": "A diplomat",
+      "fact": "He was the first United States minister to Mexico, and a keen gardener."
+    },
+    {
+      "category": "Odd But True",
+      "question": "How were Norfolk turkeys' feet protected on the long walk to London markets?",
+      "options": [
+        "With wax and feathers",
+        "With straw sandals",
+        "With knitted socks",
+        "With tar or little boots"
+      ],
+      "answer": "With tar or little boots",
+      "fact": "The birds set off in the autumn and took weeks to get there."
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "What is traditionally made on Stir-up Sunday?",
+      "options": [
+        "Mince pies",
+        "Mulled wine",
+        "Christmas pudding",
+        "Gingerbread"
+      ],
+      "answer": "Christmas pudding",
+      "fact": "It is the last Sunday before Advent, and everybody should give it a stir."
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "How many desserts are served at a traditional Christmas in Provence, France?",
+      "options": [
+        "13",
+        "24",
+        "3",
+        "7"
+      ],
+      "answer": "13",
+      "fact": "They stand for Jesus and the twelve apostles."
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "What do Americans call brandy butter?",
+      "options": [
+        "Snow butter",
+        "Holiday cream",
+        "Hard sauce",
+        "Drunk custard"
+      ],
+      "answer": "Hard sauce",
+      "fact": "It is stiff when cold, then melts over the hot pudding."
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "What was an old-fashioned sugar plum?",
+      "options": [
+        "A baked apple",
+        "A plum jam tart",
+        "A sugar-coated seed or nut",
+        "A plum dipped in sugar"
+      ],
+      "answer": "A sugar-coated seed or nut",
+      "fact": "It was named after its size and shape. There was no plum in it."
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "Which drink caused a riot at America's West Point military academy in 1826?",
+      "options": [
+        "Hot chocolate",
+        "Eggnog",
+        "Mulled cider",
+        "Sherry"
+      ],
+      "answer": "Eggnog",
+      "fact": "Cadets had smuggled in whiskey to pep up their Christmas party."
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "Which dish has its own carol, sung at a yearly feast at The Queen's College, Oxford?",
+      "options": [
+        "Stuffed goose",
+        "Roast swan",
+        "Figgy pudding",
+        "Boar's head"
+      ],
+      "answer": "Boar's head",
+      "fact": "Legend says a student choked an attacking boar with a book of Aristotle."
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "What kind of cake is a Christmas favourite in Japan?",
+      "options": [
+        "Strawberry sponge",
+        "Coffee and walnut",
+        "Lemon drizzle",
+        "Chocolate log"
+      ],
+      "answer": "Strawberry sponge",
+      "fact": "Its red and white looks festive, and the colours match the Japanese flag too."
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "Which city is panettone said to come from?",
+      "options": [
+        "Palermo",
+        "Naples",
+        "Rome",
+        "Milan"
+      ],
+      "answer": "Milan",
+      "fact": "Its name comes from the local word for bread."
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "Which German city is famous for its lebkuchen, a kind of Christmas gingerbread?",
+      "options": [
+        "Hamburg",
+        "Cologne",
+        "Nuremberg",
+        "Berlin"
+      ],
+      "answer": "Nuremberg",
+      "fact": "Bakers there have been making it since the Middle Ages."
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "Norway's lutefisk is dried fish soaked in what, before days of rinsing?",
+      "options": [
+        "Vinegar",
+        "Lye",
+        "Seawater",
+        "Beer"
+      ],
+      "answer": "Lye",
+      "fact": "Lye is strong enough to be used for making soap. The result is like jelly."
+    },
+    {
+      "category": "Christmas Food & Drink",
+      "question": "In an old custom, mince pies were made in the shape of what?",
+      "options": [
+        "A star",
+        "A fish",
+        "A candle",
+        "A manger"
+      ],
+      "answer": "A manger",
+      "fact": "Some even had a little pastry baby Jesus on the top."
+    }
+  ]
+}
