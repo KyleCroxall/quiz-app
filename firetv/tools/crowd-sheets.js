@@ -1,5 +1,5 @@
 // Paints the village crowd once and saves the strips in public/crowd, so a Fire TV only has to load them.
-// Run it again after changing how anyone looks (village-crowd.js, village-town.js, village-folk.js):
+// Run it again after changing how anyone looks (village-cast.js, village-crowd.js, village-town.js, village-folk.js):
 //   node firetv/tools/crowd-sheets.js [address of a running quiz]     (needs Chrome, and Node 22 or later)
 const { spawn } = require('child_process'), http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 const site = process.argv[2] || 'http://localhost:3000', out = path.join(__dirname, '../../public/crowd');
@@ -14,7 +14,7 @@ const get = (u) => new Promise((r, j) => http.get(u, (x) => { let b = ''; x.on('
   const page = await new Promise((r) => {
     ws.onmessage = (m) => { m = JSON.parse(m.data); if (m.id === 1) r(m.result); };
     ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { awaitPromise: true, returnByValue: true, expression: `(async () => {
-      for (const f of ['village-folk', 'village-town', 'village-crowd']) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = '${site}/js/' + f + '.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+      for (const f of ['village-folk', 'village-town', 'village-cast', 'village-crowd']) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = '${site}/js/' + f + '.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
       await Crowd.init({}, { tv: false }); const all = {};
       await Crowd.paintSheets((name, meta, cv) => { all[name] = { ...meta, data: cv.toDataURL('image/webp', .9) }; });
       return all;

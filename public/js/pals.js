@@ -2,7 +2,7 @@
 // Everyone tapped goes in this phone's album. An elf also runs from phone to phone (the server decides whose): catch him quickly!
 // They keep out of the way while someone is choosing an answer.
 window.Pals = (() => {
-  const FILES = ['village-folk', 'village-town', 'village-crowd'];
+  const FILES = ['village-folk', 'village-town', 'village-cast', 'village-crowd'];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let api = null, box = null, ready = false, loading = false, S = null, timer = null, now = null, elf = null, key = '', lastWho = '', saidHint = false, busyPainting = 0;
   const pick = (a) => a[Math.floor(Math.random() * a.length)], rand = (a, b) => a + Math.random() * (b - a);
