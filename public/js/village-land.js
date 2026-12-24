@@ -67,6 +67,27 @@ window.Land = (function () {
       return 6500;
     },
     chase: function () { return window.Crowd && Crowd.now.chase && Crowd.now.chase(layers.mid, L.toy) ? 14000 : 0; },
+    rocket: function () { // (the hills sit 30 px higher in the lobby) one small step for an elf: flips over, lands on its tail on top of the moon, plants a candy cane, goes home
+      var T = 17000, d = put(layers.far, svg(80, 150,
+        '<g class="fire" style="transform-origin:40px 128px"><path d="M30 128q10 58 20 0z" fill="#ff9a3d"/><path d="M34 128q6 36 12 0z" fill="#fff0b0"/></g>' +
+        '<path d="M28 112L12 137h7l15-15zM52 112l16 25h-7L46 122z" fill="#c33d3a"/>' +
+        '<path d="M27 128V46q0-22 13-30 13 8 13 30v82z" fill="#f4f1fb"/><path d="M44 19q9 9 9 27v82h-7z" fill="#cfcbe6"/>' +
+        '<path d="M27 122l26-13v9l-20 10h-6zM27 104l26-13v9l-26 13zM27 86l26-13v9L27 95z" fill="#d8443f"/>' +
+        '<circle cx="40" cy="58" r="11" fill="#2f8a57"/><circle cx="40" cy="58" r="7.500" fill="#ffd873"/><circle cx="40" cy="59" r="4.500" fill="#f0b98d"/><path d="M35 57l5-7 5 7z" fill="#2f8a57"/><circle cx="33" cy="52" r="1.800" fill="#e2504c"/><circle cx="48" cy="54" r="1.800" fill="#e2504c"/><circle cx="40" cy="69" r="2.200" fill="#e2504c"/>' +
+        '<path d="M28 36Q30 8 52 4q-3 10 1 32z" fill="#d8443f"/><rect x="24" y="33" width="32" height="8" rx="4" fill="#fff"/><circle cx="54" cy="5" r="5.500" fill="#fff"/>')),
+        k = ' scale(.72)', at = function (x, y, r) { return tr(x - 40, y - 107, ' rotate(' + r + 'deg)' + k); }, flag, i;
+      d.style.transformOrigin = '40px 137px'; d.style.width = '80px'; d.style.height = '150px';
+      d.querySelector('.fire').animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .15 }, { opacity: 1, offset: .19 }, { opacity: 1, offset: .355 }, { opacity: 0, offset: .37 }, { opacity: 0, offset: .74 }, { opacity: 1, offset: .76 }, { opacity: 1, offset: 1 }], { duration: T, fill: 'both' });
+      for (i = 0; i < 2; i++) (function (t) { setTimeout(function () { // moon dust, or possibly icing sugar
+        if (dead || scene !== 'lobby') return;
+        [-1, 1].forEach(function (q) { var c = put(layers.far, svg(30, 16, '<path d="M2 14q0-7 7-7 3-7 10-4 9 0 9 11z" fill="#fff" opacity=".85"/>')); go(c, [{ transform: tr(1255, 134, ' scale(.4)'), opacity: 1 }, { transform: tr(1255 + 42 * q, 138, ' scale(1.2)'), opacity: 0 }], 1300, { easing: 'ease-out' }); });
+      }, t); })(i ? T * .75 : T * .35);
+      flag = put(layers.far, svg(20, 34, '<path d="M8 33V11q0-7 6-7 5 0 5 6" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/><path d="M8 33V11q0-7 6-7 5 0 5 6" fill="none" stroke="#d8443f" stroke-width="4.500" stroke-dasharray="4 5"/>'));
+      flag.style.transformOrigin = '8px 34px';
+      go(flag, [{ transform: tr(1298, 120, ' rotate(24deg) scale(0)'), offset: 0 }, { transform: tr(1298, 120, ' rotate(24deg) scale(0)'), offset: .33 }, { transform: tr(1298, 120, ' rotate(24deg) scale(1.25)'), offset: .36 }, { transform: tr(1298, 120, ' rotate(24deg)'), offset: .38 }, { transform: tr(1298, 120, ' rotate(24deg)'), opacity: 1, offset: .94 }, { transform: tr(1298, 120, ' rotate(24deg)'), opacity: 0, offset: 1 }], T + 6000);
+      go(d, [{ transform: at(960, -60, 74), offset: 0, easing: 'linear' }, { transform: at(1190, -10, 68), offset: .13, easing: 'ease-in-out' }, { transform: at(1262, 22, -7), offset: .21, easing: 'ease-in-out' }, { transform: at(1270, 70, 2), offset: .29, easing: 'cubic-bezier(.2,.7,.4,1)' }, { transform: at(1270, 118, 0), offset: .36 }, { transform: at(1270, 118, 0), offset: .75, easing: 'cubic-bezier(.6,0,.9,.5)' }, { transform: at(1290, -60, 9), offset: 1 }], T);
+      return T;
+    },
     saucer: function () { // the one nobody will believe you saw
       var x = rand(1180, 1330), y = L.hill(x) + 22, d = put(layers.far, svg(120, 150, '<path class="beam" d="M42 34L22 146H98L78 34z" fill="#bff5e0" opacity=".28"/><g class="pud"><circle cx="60" cy="136" r="10" fill="#5b3225"/><path d="M50 134q0-10 10-10t10 10q-4 4-7-1-4 5-7 0-3 4-6 1z" fill="#fff4df"/><circle cx="60" cy="123" r="2.600" fill="#d8443f"/></g><path d="M40 20q0-18 20-18t20 18z" fill="#bfe6ff" opacity=".85"/><circle cx="60" cy="13" r="5" fill="#8fe0b0"/><path d="M55 9q5-10 9-2z" fill="#d8443f"/><ellipse cx="60" cy="24" rx="38" ry="11" fill="#cfd3ea"/><ellipse cx="60" cy="21" rx="30" ry="6" fill="#eef0fb"/><circle cx="32" cy="26" r="3" fill="#ff7d6e"/><circle cx="46" cy="31" r="3" fill="#ffcf6b"/><circle cx="60" cy="33" r="3" fill="#8fe0b0"/><circle cx="74" cy="31" r="3" fill="#8fd6ff"/><circle cx="88" cy="26" r="3" fill="#ff7d6e"/>', -60, -150));
       d.querySelector('.beam').animate([{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: .3, offset: .34 }, { opacity: .3, offset: .68 }, { opacity: 0, offset: .71 }, { opacity: 0 }], { duration: 11000, fill: 'both' });
@@ -77,7 +98,7 @@ window.Land = (function () {
   };
   /* what may happen where, and how often */
   var WHAT = {
-    lobby: { first: 6000, gap: [7000, 14000], pool: ['skier', 'puff', 'torches', 'deer', 'owl', 'peek', 'skier', 'snowball', 'chase', 'puff'], rare: 'saucer' },
+    lobby: { first: 6000, gap: [7000, 14000], pool: ['skier', 'puff', 'torches', 'deer', 'owl', 'peek', 'skier', 'snowball', 'chase', 'puff', 'rocket'], rare: 'saucer' },
     question: { first: 9000, gap: [16000, 30000], pool: ['puff', 'chase', 'puff', 'peek'] },
     scores: { first: 1500, gap: [7000, 12000], pool: ['puff', 'peek', 'chase'] },
     final: { first: 5000, gap: [9000, 16000], pool: ['owl', 'puff', 'torches'] }

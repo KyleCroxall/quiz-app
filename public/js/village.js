@@ -487,9 +487,9 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     if (!visiting && Date.now() > nextVisit && Date.now() - quietSince > 25000) visit();
   }, 3000);
   // On a slow TV, thin the crowd out rather than let it stutter: time the frames now and then and ease off (or back up) a step.
-  // The TV starts with a smaller crowd and earns the rest; once it has struggled, it never goes back up.
-  let level = TV ? 1 : 2, slow = 0, quick = 0, most = 2;
-  const crowd = () => { if (window.Folk && Folk.limit) Folk.limit(level); if (window.Town && Town.limit) Town.limit(level); if (window.Crowd) Crowd.limit(level); if (window.Land) Land.limit(level); root.classList.toggle('lite', level < 1); };
+  // The TV starts with a smaller crowd and earns the rest; once it has struggled, it waits a few minutes before trying more again.
+  let level = TV ? 1 : 2, slow = 0, quick = 0, most = 2, retry = 0;
+  const crowd = () => { if (window.Folk && Folk.limit) Folk.limit(level); if (window.Town && Town.limit) Town.limit(level); if (window.Crowd) Crowd.limit(Math.max(1, level)); /* (never an empty street) */ if (window.Land) Land.limit(level); root.classList.toggle('lite', level < 1); };
   function gauge() {
     if (!active || screenName !== 'lobby' || document.hidden || blocked()) return;
     let n = 0; const t0 = performance.now();
@@ -498,12 +498,12 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
       if (t - t0 < 2000) return requestAnimationFrame(f);
       const fps = n * 1000 / (t - t0);
       slow = fps < 36 ? slow + 1 : 0; quick = fps > 54 ? quick + 1 : 0;
-      if (level > 0 && (slow >= 2 || fps < 22)) { level--; most = level; slow = quick = 0; }
+      if (level > 0 && (slow >= 2 || fps < 22)) { level--; most = level; slow = quick = 0; clearTimeout(retry); retry = setTimeout(() => { most = Math.min(2, most + 1); }, 180000); }
       else if (quick >= 3 && level < most) { level++; quick = 0; }
       crowd();
     });
   }
-  if (!calm) setInterval(gauge, 10000);
+  if (!calm) { setInterval(gauge, 10000); if (TV) setTimeout(gauge, 5000); }
   const sceneOf = () => ({ lobby: 'lobby', q: 'question', scores: 'scores', final: 'final' }[screenName] || 'off');
   const folk = (scene) => { if (window.Folk) Folk.scene(scene); if (window.Town) Town.scene(scene === 'lobby' ? 'lobby' : 'off'); if (window.Crowd) Crowd.scene(scene); if (window.Land) Land.scene(scene); };
 
@@ -780,7 +780,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
   }
   // When the lobby opens: the village in the dark, the lamps come on one by one, a spark climbs round and round the tree, and at the star everything lights up.
   function switchOn() {
-    if (calm || root.classList.contains('lite')) return flicker();
+    if (calm || TV || root.classList.contains('lite')) return flicker(); // (too much at once for a Fire TV stick)
     const hush = $('#hush'), sp = $('#spark'), top = [MX, 401], el = (cls, html = '') => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; sp.append(e); return e; };
     tv.classList.add('hushed'); hush.style.display = 'block'; flicker();
     const N = 44, path = [], turns = 3.25; for (let i = 0; i <= N; i++) { const t = i / N, a = t * turns * 2 * Math.PI; path.push({ transform: `translate(${(MX + Math.sin(a) * (128 * (1 - t) + 2)).toFixed(1)}px,${(700 - (700 - top[1]) * t + Math.cos(a) * 14 * (1 - t)).toFixed(1)}px)`, opacity: 1 }); }
@@ -800,10 +800,12 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
   function coronation(w) {
     if (calm) return;
     const g = $('#glory'), spin = (e, f, ms) => e.animate(f, { duration: ms, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+    if (!TV) { // the crown is enough for a Fire TV stick
     g.innerHTML = `<div class="sun"><img alt="" src="${rays()}"></div><div class="beam" style="left:300px"><i></i></div><div class="beam" style="left:1620px"><i></i></div>`;
     const [sun, a, b] = g.children; sun.firstChild.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 90000, iterations: Infinity });
     sun.animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 1400, delay: 1500, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'both' });
     [a, b].forEach((e, i) => { e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 500, fill: 'both' }); spin(e.firstChild, [{ transform: `rotate(${i ? -42 : 6}deg)` }, { transform: `rotate(${i ? -4 : 44}deg)` }], 5200 + i * 700); });
+    }
     const c = document.createElement('div'); c.className = 'crowned';
     c.innerHTML = '<svg viewBox="0 0 120 92"><path d="M10 78L2 24l27 24L44 8l16 30L76 8l15 40 27-24-8 54z" fill="#ffcf6b"/><path d="M60 38L76 8l15 40 27-24-8 54H60z" fill="#e0a03a" opacity=".5"/><path d="M9 70h102l-2 16q-49 9-98 0z" fill="#fff4df"/><circle cx="2" cy="22" r="6" fill="#ff7d6e"/><circle cx="44" cy="7" r="6.500" fill="#8fe0b0"/><circle cx="76" cy="7" r="6.500" fill="#8fd6ff"/><circle cx="118" cy="22" r="6" fill="#ff7d6e"/><circle cx="60" cy="62" r="7" fill="#d8443f"/><circle cx="32" cy="63" r="5" fill="#5f9bc4"/><circle cx="88" cy="63" r="5" fill="#3f8a6d"/><path d="M20 58l-4-20" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>'; w.el.querySelector('.rise').append(c);
     c.animate([{ transform: 'translateY(-620px) rotate(-26deg)', easing: 'cubic-bezier(.5,0,.9,.55)' }, { transform: 'translateY(0) rotate(5deg)', offset: .5, easing: 'cubic-bezier(.2,.7,.4,1)' }, { transform: 'translateY(-46px) rotate(-7deg)', offset: .68, easing: 'cubic-bezier(.6,0,.9,.5)' }, { transform: 'translateY(0) rotate(3deg)', offset: .84, easing: 'ease-out' }, { transform: 'translateY(-9px)', offset: .92 }, { transform: 'none' }], { duration: 1500, delay: 900, fill: 'both' });
