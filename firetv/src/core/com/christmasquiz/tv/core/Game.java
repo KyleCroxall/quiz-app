@@ -62,6 +62,7 @@ public final class Game {
             "readChat", true,       // the quizmaster reads lobby messages out (one at a time, never a queue)
             "design", "classic",    // how the TV looks: "classic" or "village" (the snowy village)
             "hallOfFame", true,     // show the podium of most wins this Christmas in the lobby
+            "pals", true,           // Christmas characters pop up on the phones, and an elf runs from phone to phone
             "chat", true,           // phones can send messages and stickers to the TV between questions
             "weatherPlace", "Scunthorpe", // town for the weather in the lobby ("" = don't show it)
             "theme", "classic",
@@ -97,7 +98,8 @@ public final class Game {
             "logoPacks", new JSONArray(Arrays.asList("food-drink", "shops-supermarkets", "tv-film-entertainment", "tech-apps", "cars-travel", "fashion-sport", "money-phones-services", "famous-brands")), // the logo quiz
             "logoQuestionCount", 15,
             "answerDuringReading", false,
-            "selectedPacks", Js.arr(java.util.Arrays.asList("pub-quiz-classics", "christmas-crackers")),
+            "selectedPacks", Js.arr(java.util.Arrays.asList("pub-quiz-tough", "christmas-crackers")),
+            "toughPack", true,      // the harder pub quiz has been offered (see the constructor)
             "lanHost", "");
     }
 
@@ -126,7 +128,7 @@ public final class Game {
     static final class Player {
         long lastChat;
         String token, id, name, avatar;
-        int score, streak, correctCount, lastGain;
+        int score, streak, correctCount, lastGain, catches;
         Integer answer;
         long answeredAt, joinedAt;
         Boolean lastCorrect;
@@ -181,6 +183,7 @@ public final class Game {
         settingsFile = new File(data, "settings.json");
         usedFile = new File(data, "used-questions.json");
         fame = new Fame(data);
+        exec.scheduleAtFixedRate(() -> { try { if ("lobby".equals(phase) && elfId == 0) elfLoose(0); } catch (Exception ignored) {} }, 50, 50, TimeUnit.SECONDS);
         lines = new Lines(env);
         settings = Js.copy(defaults);
         try {
@@ -188,6 +191,13 @@ public final class Game {
             for (Iterator<String> it = saved.keys(); it.hasNext(); ) { String k = it.next(); Js.put(settings, k, saved.opt(k)); }
             // 1.6.0 saved an empty town before anyone chose one: use the starting town instead, until one is typed in Settings.
             if (!saved.optBoolean("weatherChosen") && str("weatherPlace").isEmpty()) Js.put(settings, "weatherPlace", defaults.opt("weatherPlace"));
+            // Once only: anyone playing with the classics gets the harder pub quiz instead. The classics can be ticked again in Settings.
+            if (!saved.optBoolean("toughPack") && Js.strings(saved.optJSONArray("selectedPacks")).contains("pub-quiz-classics")) {
+                Set<String> ids = new LinkedHashSet<>();
+                for (String id : Js.strings(saved.optJSONArray("selectedPacks"))) ids.add("pub-quiz-classics".equals(id) ? "pub-quiz-tough" : id);
+                Js.put(settings, "selectedPacks", Js.arr(new ArrayList<>(ids)));
+                saveSettings();
+            }
         } catch (Exception ignored) {}
         try {
             usedIds = new LinkedHashSet<>(Js.strings(new JSONArray(Js.readText(usedFile))));
@@ -527,7 +537,7 @@ public final class Game {
         for (int i = questions.size() - 1; i >= 0; i--) if (questions.get(i).song != null) songs.resolve(questions.get(i).song, true);
         for (GQ g : questions) if (g.picture != null && !g.picture.direct()) pictures.resolve(g.picture, true);
         mode = wantMode;
-        for (Player p : players.values()) { p.score = 0; p.streak = 0; p.correctCount = 0; p.answer = null; p.lastGain = 0; p.lastCorrect = null; }
+        for (Player p : players.values()) { p.score = 0; p.streak = 0; p.correctCount = 0; p.catches = 0; p.answer = null; p.lastGain = 0; p.lastCorrect = null; }
         qIndex = -1;
         paused = false;
         speechDone = new HashSet<>();
@@ -681,6 +691,7 @@ public final class Game {
         if (on("readFacts") && q.fact != null && !q.fact.isEmpty() && q.song == null) text = Lines.join(text, Lines.plain(q.fact));
         setSpeech("r" + qIndex, text);
         if (on("autoAdvance")) schedule(this::afterReveal, on("voiceEnabled") ? 40000 : 9000);
+        if (rnd.nextBoolean()) elfLoose(1500);
         broadcast();
     }
 
@@ -739,6 +750,7 @@ public final class Game {
         }
         setSpeech("s" + qIndex, text);
         if (on("autoAdvance")) schedule(this::nextQuestion, on("voiceEnabled") ? 30000 : 9000);
+        elfLoose(1200);
         broadcast();
     }
 
@@ -830,9 +842,37 @@ public final class Game {
     }
 
     // ---------------------------------------------------------------- views
+    // ---------------------------------------------------------------- the runaway elf
+    // Between questions an elf hops from phone to phone until somebody taps him. The TV hears how it went.
+    // Catching him never changes the scores: there's a prize for it at the end instead.
+    private static final List<String> ELF_PHASES = Arrays.asList("lobby", "reveal", "scores");
+    private static final int ELF_STAYS = 3400;
+    private int elfRuns, elfId; // elfId 0: he isn't on anybody's phone
+    private String elfPlayer;
+    private ScheduledFuture<?> elfTimer;
+    private void elfLoose(long delay) {
+        if (elfId != 0) return; // (already out: he carries on)
+        if (elfTimer != null) elfTimer.cancel(false);
+        if (on("pals")) elfTimer = exec.schedule(() -> elfHop(null, 0), delay, TimeUnit.MILLISECONDS);
+    }
+    private void elfHop(String from, int hops) {
+        elfId = 0;
+        List<Player> live = connectedPlayers();
+        if (!ELF_PHASES.contains(phase) || paused || !on("pals") || live.isEmpty()) return;
+        if (hops > Math.min(4, live.size())) { toHosts("fx", Js.o("type", "elf", "got", false)); return; }
+        List<Player> others = new ArrayList<>();
+        for (Player p : live) if (!p.id.equals(from)) others.add(p);
+        if (others.isEmpty()) others = live;
+        Player p = others.get(rnd.nextInt(others.size()));
+        elfId = ++elfRuns; elfPlayer = p.id;
+        Set<Conn> set = socketsByToken.get(p.token);
+        if (set != null) for (Conn c : set) c.emit("fx", Js.o("type", "elf", "id", elfId, "ms", ELF_STAYS));
+        elfTimer = exec.schedule(() -> elfHop(p.id, hops + 1), ELF_STAYS + 500, TimeUnit.MILLISECONDS); // (a little grace for a slow phone)
+    }
+
     private JSONObject publicPlayer(Player p, boolean includeAnswer, List<Player> sorted) {
         JSONObject j = Js.o("id", p.id, "name", p.name, "avatar", p.avatar, "score", p.score, "streak", p.streak, "connected", p.connected,
-                "answered", p.answer != null, "rank", rankOf(p, sorted), "correctCount", p.correctCount);
+                "answered", p.answer != null, "rank", rankOf(p, sorted), "correctCount", p.correctCount, "catches", p.catches);
         if (includeAnswer) { Js.put(j, "answer", p.answer); Js.put(j, "correct", p.lastCorrect); Js.put(j, "gain", p.lastGain); }
         return j;
     }
@@ -843,7 +883,7 @@ public final class Game {
 
     private JSONObject lookSettings() {
         return Js.o("title", s("title"), "theme", s("theme"), "headingFont", s("headingFont"), "bodyFont", s("bodyFont"),
-                "phoneScale", s("phoneScale"), "snow", s("snow"), "lights", s("lights"), "design", s("design"),
+                "phoneScale", s("phoneScale"), "snow", s("snow"), "lights", s("lights"), "design", s("design"), "pals", on("pals"),
                 // Quick game settings on the phone join screen (changeable only before a game starts).
                 "quick", Js.o("scoring", s("scoring"), "questionCount", s("questionCount"), "timeLimit", s("timeLimit"), "open", "lobby".equals(phase)));
     }
@@ -1111,6 +1151,17 @@ public final class Game {
                 p.lastChat = now();
                 toHosts("fx", Js.o("type", "chat", "name", p.name, "avatar", p.avatar, "text", t, "sticker", s));
                 reply(ack, Js.o("ok", true));
+                return;
+            }
+            case "player:elf": {
+                Player p = conn.token == null ? null : players.get(conn.token);
+                if (p == null || elfId == 0 || Js.intOr(d.opt("id"), -1) != elfId || !p.id.equals(elfPlayer)) { reply(ack, Js.o("ok", false)); return; }
+                elfId = 0;
+                if (elfTimer != null) elfTimer.cancel(false);
+                p.catches++;
+                toHosts("fx", Js.o("type", "elf", "got", true, "name", p.name, "avatar", p.avatar, "catches", p.catches));
+                reply(ack, Js.o("ok", true, "catches", p.catches));
+                broadcast();
                 return;
             }
             case "player:leave": {

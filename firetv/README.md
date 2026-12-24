@@ -67,6 +67,7 @@ On a phone or laptop on the same Wi-Fi, open `http://<fire-tv-address>:3000/impo
 `firetv\build.ps1` produces `firetv\dist\ChristmasQuiz-FireTV-<version>.apk`. It needs:
 
 - a JDK
+- After changing how the villagers look (`village-crowd.js`, `village-town.js` or `village-folk.js`), run `node firetv/tools/crowd-sheets.js` with a quiz running, so the Fire TV's ready-painted pictures in `public/crowd` match.
 - Android build tools in `C:\Development\android-sdk` (or set `ANDROID_SDK`):
   - `build-tools\35.0.0`
   - `platforms\android-30` and `platforms\android-25`

@@ -1,0 +1,8 @@
+/* The village crowd (village-crowd.js): each person is a strip of little pictures, painted once, slid past a window one step at a time.
+   Two transforms a head, so a stick can show a whole street of them. */
+.cw-go{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.cw-win{position:absolute;overflow:hidden}
+.cw-win canvas,.cw-win img{max-width:none;position:absolute;left:0;top:0;display:block}
+.cw-pic{position:absolute;display:block}
+.cw-say{position:absolute;transform:translateX(-50%);padding:9px 18px 10px;border-radius:14px;background:#fff4df;color:#2b2140;font-weight:800;font-size:27px;line-height:1.15;white-space:nowrap;text-align:center;box-shadow:0 3px 0 rgba(43,33,64,.25)}
+.cw-say::after{content:'';position:absolute;left:var(--tail,50%);top:100%;margin-left:-9px;border:9px solid transparent;border-top:15px solid #fff4df;border-bottom:0}
