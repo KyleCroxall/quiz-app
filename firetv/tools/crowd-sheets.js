@@ -9,7 +9,7 @@ const get = (u) => new Promise((r, j) => http.get(u, (x) => { let b = ''; x.on('
 (async () => {
   const ch = spawn(chrome, ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + prof, '--mute-audio', '--no-first-run', site + '/admin.html'], { stdio: 'ignore' });
   let tab; for (let i = 0; i < 40 && !tab; i++) { try { tab = (await get(`http://127.0.0.1:${port}/json`)).find((x) => x.type === 'page'); } catch {} await wait(250); }
-  await wait(1500);
+  await wait(4000); // (the page has to have opened, even on a busy computer)
   const ws = new WebSocket(tab.webSocketDebuggerUrl); await new Promise((r) => { ws.onopen = r; });
   const page = await new Promise((r) => {
     ws.onmessage = (m) => { m = JSON.parse(m.data); if (m.id === 1) r(m.result); };
