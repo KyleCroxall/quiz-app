@@ -215,6 +215,7 @@ window.Town = (function () {
     return s;
   }
   function headArt(w) {
+    if (w.face) return w.face + (w.topper || ''); /* (animals and other surprises bring their own: village-cast.js) */
     var h = w.hair, sk = w.sk, s = hairBack(w), c = w.hatc, d = dk(c);
     s += E(2.500, -92.500, 14.500, 14, sk) + (w.hat === 'hijab' || w.do === 'long' || w.do === 'bob' ? '' : E(-7.500, -89.500, 3.200, 4, sk) + E(-7.300, -89.300, 1.600, 2.200, w.nose));
     /* fringe */
@@ -231,7 +232,7 @@ window.Town = (function () {
     if (w.beard === 'tache' || w.beard === 'full') s += D('M9-86Q4-88.500 0-84 5-82 9-84 13-82 17-85 14-88 9-86z', w.beard === 'full' ? dk(h, .1) : h);
     s += L('M.5-96.500q2.500-2 4.600-.6M12-97.200q2-1 3.600.5', w.old ? GREY[1] : dk(h, .3), 1.500);
     if (w.glasses) s += '<g fill="none" stroke="' + (w.old ? GOLD : INK) + '" stroke-width="1.400"><circle cx="4" cy="-91.500" r="4.700"/><circle cx="14" cy="-91.500" r="4.400"/><path d="M-1-92l-7-1"/></g>';
-    return s + (w.loose ? '' : hatArt(w));
+    return s + (w.loose ? '' : hatArt(w)) + (w.topper || '');
   }
   function hatArt(w) {
     var c = w.hatc, d = dk(c), s = '';
@@ -254,7 +255,7 @@ window.Town = (function () {
     if (w.hat === 'crown') s += D('M-12-99L-14-114-6-108 2-117 9-108 18-114 17-99Q3-103-12-99z', GOLD) + C(2, -104, 2, RED) + C(10, -104, 1.700, '#3f8a6d') + C(-6, -103.500, 1.700, '#5f9bc4');
     return s;
   }
-  function eyesArt(w) { return E(4.500, -91.500, 2.100, 2.900, INK) + E(14, -91.500, 2, 2.900, INK) + C(5.300, -92.600, .8, '#fff') + C(14.800, -92.600, .8, '#fff'); }
+  function eyesArt(w) { return w.peep != null ? w.peep : E(4.500, -91.500, 2.100, 2.900, INK) + E(14, -91.500, 2, 2.900, INK) + C(5.300, -92.600, .8, '#fff') + C(14.800, -92.600, .8, '#fff'); }
 
   function bodyArt(w) {
     var c = w.coat, d = dk(c), s = '', t = w.trim;
@@ -278,8 +279,11 @@ window.Town = (function () {
       s += [[-10, -72, 9], [2, -74, 10], [11, -69, 8], [-14, -60, 9.500], [0, -58, 13], [13, -57, 9.500], [-12, -46, 9.500], [0, -43, 10.500], [12, -46, 9]].map(function (q) { return C(q[0], q[1], q[2], SNOW); }).join('') + L('M-14-62q4 5 8 0M-6-50q4 5 8 0M4-64q4 5 8 0M8-49q3 4 6 0M-15-47q3 4 6 0', SNOWD, 2);
     }
     if (w.wide !== 1) s = G('scale(' + w.wide + ' 1)', s);
+    if (w.torso) s = w.torso;
     if (w.apron) s += D('M-3-72h12l5 34q-10 4-20 1z', CREAM);
     if (w.strap) s += L('M-10-78L14-50', w.strap, 3);
+    if (w.vest) s += w.vest;
+    if (w.nude) return s;
     if (w.scarf && w.hat !== 'hijab') s += D('M-12-79Q0-71 14-79q4 4 1 8Q0-64-13-71-15-76-12-79z', w.scarf) + D('M4-73l8-1 3 17-9 2z', dk(w.scarf, .14)) + L('M6.500-57l-.5 3M9.500-57.500v3M12.500-58l.7 3', dk(w.scarf, .14), 1.600);
     else if (w.hat !== 'hijab') s += D('M-10-79Q0-73 12-79l1 4Q0-69-11-75z', d);
     return s;
@@ -299,7 +303,7 @@ window.Town = (function () {
   }
   function legArt(w, h, far, part) {
     var c = far ? dk(w.legc, .3) : w.legc, b = far ? dk(w.boot, .35) : w.boot, k = w.skirt ? 7 : 10;
-    var up = L('M' + h + '-41V-22', c, k), lo = L('M' + h + '-22V-10', c, k - .5) + D('M' + (h - 6) + '-15.500h11.500q0 6 6 7.500 6 1.500 5.500 8H' + (h - 6) + 'q-1.500-8 0-15.500z', b) + B(h - 7, -17.500, 13.500, 4.500, 2.200, far ? dk('#e8d3b0', .3) : '#e8d3b0');
+    var up = L('M' + h + '-41V-22', c, k), lo = L('M' + h + '-22V-10', c, k - .5) + D('M' + (h - 6) + '-15.500h11.500q0 6 6 7.500 6 1.500 5.500 8H' + (h - 6) + 'q-1.500-8 0-15.500z', b) + B(h - 7, -17.500, 13.500, 4.500, 2.200, far ? dk(w.cuff || '#e8d3b0', .3) : w.cuff || '#e8d3b0');
     return part === 1 ? up : part === 2 ? lo : up + lo;
   }
   var KNEES = true;
@@ -372,7 +376,7 @@ window.Town = (function () {
     { c: '#3a3048', d: '#2b2140', ear: '#2b2140', L: 18, len: 15, w: 18, s: .95, tail: 'plume', col: '#5f9bc4', bib: 1 }];
   function dog(par, x, o) {
     o = o || {};
-    var c = DOGS[o.k != null ? o.k : Math.random() * DOGS.length | 0], L0 = c.L, a = new Actor(par, x, { L: L0, th: 30, T: 480, sh: c.len + 10, lift: .68, ride: o.ride, s: c.s, toe: 2, heel: 1 }), b = a.bob, y = -L0 - 6, e = c.len;
+    var c = o.c || DOGS[o.k != null ? o.k : Math.random() * DOGS.length | 0], L0 = c.L, a = new Actor(par, x, { L: L0, th: 30, T: 480, sh: c.len + 10, lift: .68, ride: o.ride, s: c.s, toe: 2, heel: 1 }), b = a.bob, y = -L0 - 6, e = c.len;
     a.dumb = 1; a.c = c;
     function lg(h, far) { var k = far ? dk(c.d, .22) : c.c; return P(b, h, -L0, L('M' + h + ' ' + (-L0 - 1) + 'V-4', k, 6.500) + L('M' + h + '-3h3.500', k, 6)); }
     var ff = lg(e + 1, 1), fb = lg(-e + 4, 1), nf = lg(e - 4), nb = lg(-e);
@@ -381,7 +385,7 @@ window.Town = (function () {
     P(b, 0, y, L('M' + -e + ' ' + y + 'H' + e, c.c, c.w) + SH('M' + (-e - c.w / 2) + ' ' + (y + 1) + 'Q0 ' + (y + 6) + ' ' + (e + 8) + ' ' + (y + 2) + 'q-3 ' + (c.w / 2 - 2.500) + '-8 ' + (c.w / 2 - 1) + 'H' + -e + 'q-8 0-' + c.w / 2 + '-' + (c.w / 2) + 'z') + (c.bib ? D('M' + (e - 1) + ' ' + (y - 8) + 'q11 3 9 11-3 7-10 6z', '#f7f0e4') : '') +
       (c.coat ? D('M' + (-e + 1) + ' ' + (y - c.w / 2 - 1.500) + 'H' + (e - 3) + 'l1 ' + (c.w * .82) + 'Q0 ' + (y + c.w * .52) + ' ' + (-e - 1) + ' ' + (y + c.w * .36) + 'z', c.coat) + L('M' + (-e * .45) + ' ' + (y - c.w / 2) + 'v' + c.w * .8 + 'M' + e * .35 + ' ' + (y - c.w / 2) + 'v' + c.w * .8, dk(c.coat), 2) : ''));
     var hx = e + 3, hy = y - 5;
-    a.head = P(b, hx, hy, L('M' + hx + ' ' + (hy + 2) + 'l3-7', c.c, 11) + L('M' + (hx - 4) + ' ' + (hy + 1) + 'q6 4 11 1', c.col, 3.600) + C(hx + 4, hy + 5, 2.200, GOLD) + E(hx + 6, hy - 11, 9.500, 9, c.c) + (c.patch ? D('M' + (hx + 4) + ' ' + (hy - 20) + 'q9-1 11 7-3 8-9 6-6-4-2-13z', c.ear) : '') + E(hx + 15, hy - 8.500, 7, 5.200, c.bib ? '#f7f0e4' : c.c) + E(hx + 20.500, hy - 11, 2.800, 2.400, INK) + L('M' + (hx + 18) + ' ' + (hy - 6) + 'q-3 2.500-7 .5', c.c === '#3a3048' ? '#8f86a8' : INK, 1.400) + D('M' + (hx + 12) + ' ' + (hy - 5) + 'q4 1 4-.5 .500 6-2 6t-2-5.500z', '#ee7a7c') +
+    a.head = P(b, hx, hy, c.head ? c.head(hx, hy) : L('M' + hx + ' ' + (hy + 2) + 'l3-7', c.c, 11) + L('M' + (hx - 4) + ' ' + (hy + 1) + 'q6 4 11 1', c.col, 3.600) + C(hx + 4, hy + 5, 2.200, GOLD) + E(hx + 6, hy - 11, 9.500, 9, c.c) + (c.patch ? D('M' + (hx + 4) + ' ' + (hy - 20) + 'q9-1 11 7-3 8-9 6-6-4-2-13z', c.ear) : '') + E(hx + 15, hy - 8.500, 7, 5.200, c.bib ? '#f7f0e4' : c.c) + E(hx + 20.500, hy - 11, 2.800, 2.400, INK) + L('M' + (hx + 18) + ' ' + (hy - 6) + 'q-3 2.500-7 .5', c.c === '#3a3048' ? '#8f86a8' : INK, 1.400) + D('M' + (hx + 12) + ' ' + (hy - 5) + 'q4 1 4-.5 .500 6-2 6t-2-5.500z', '#ee7a7c') +
       E(hx + 9.500, hy - 13, 1.900, 2.500, c.bib ? '#120c22' : INK) + C(hx + 10.200, hy - 14, .8, '#fff') + D('M' + (hx - 1) + ' ' + (hy - 18) + 'q6-3 8 2 0 11-6 12-6-3-2-14z', c.ear));
     a.neck = { x: (hx + 3) * c.s, y: (hy) * c.s };
     return a;
@@ -1158,7 +1162,7 @@ window.Town = (function () {
     play: function (name, o) { return STORIES.concat(VEHICLES).indexOf(name) >= 0 && start(name, o); },
     names: ORDER.slice(),
     /* for the crowd (village-crowd.js) */
-    kit: { who: who, person: person, dog: dog, P: P, B: B, C: C, D: D, E: E, L: L, G: G, box: box, dk: dk, carry: carryArt, sledge: sledgeArt, sit: sitLegs, handAt: handAt, Tie: Tie, knees: function (on) { KNEES = on; } },
+    kit: { SKIN: SKIN, dogs: DOGS, who: who, person: person, dog: dog, P: P, B: B, C: C, D: D, E: E, L: L, G: G, box: box, dk: dk, carry: carryArt, sledge: sledgeArt, sit: sitLegs, handAt: handAt, Tie: Tie, knees: function (on) { KNEES = on; } },
     limit: function (n) {
       n = n > 1 ? 2 : n > 0 ? 1 : 0;
       if (n < level) clearAll(n ? live.filter(function (a) { return a.name !== 'carols' && a.name !== 'nativity' && a.n <= (tv ? 16 : 20); }).sort(function (a, b) { return a.n - b.n; })[0] : null);

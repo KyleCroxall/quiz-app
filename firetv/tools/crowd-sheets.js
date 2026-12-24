@@ -1,5 +1,5 @@
 // Paints the village crowd once and saves the strips in public/crowd, so a Fire TV only has to load them.
-// Run it again after changing how anyone looks (village-crowd.js, village-town.js, village-folk.js):
+// Run it again after changing how anyone looks (village-cast.js, village-crowd.js, village-town.js, village-folk.js):
 //   node firetv/tools/crowd-sheets.js [address of a running quiz]     (needs Chrome, and Node 22 or later)
 const { spawn } = require('child_process'), http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 const site = process.argv[2] || 'http://localhost:3000', out = path.join(__dirname, '../../public/crowd');
@@ -9,14 +9,14 @@ const get = (u) => new Promise((r, j) => http.get(u, (x) => { let b = ''; x.on('
 (async () => {
   const ch = spawn(chrome, ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + prof, '--mute-audio', '--no-first-run', site + '/admin.html'], { stdio: 'ignore' });
   let tab; for (let i = 0; i < 40 && !tab; i++) { try { tab = (await get(`http://127.0.0.1:${port}/json`)).find((x) => x.type === 'page'); } catch {} await wait(250); }
-  await wait(1500);
+  await wait(4000); // (the page has to have opened, even on a busy computer)
   const ws = new WebSocket(tab.webSocketDebuggerUrl); await new Promise((r) => { ws.onopen = r; });
   const page = await new Promise((r) => {
     ws.onmessage = (m) => { m = JSON.parse(m.data); if (m.id === 1) r(m.result); };
     ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { awaitPromise: true, returnByValue: true, expression: `(async () => {
-      for (const f of ['village-folk', 'village-town', 'village-crowd']) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = '${site}/js/' + f + '.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+      for (const f of ['village-folk', 'village-town', 'village-cast', 'village-crowd']) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = '${site}/js/' + f + '.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
       await Crowd.init({}, { tv: false }); const all = {};
-      await Crowd.paintSheets((name, meta, cv) => { all[name] = { ...meta, data: cv.toDataURL('image/webp', .9) }; });
+      await Crowd.paintSheets((name, meta, cv) => { all[name] = { ...meta, data: cv.toDataURL('image/webp', .84) }; });
       return all;
     })()` } }));
   });
