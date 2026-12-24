@@ -1,4 +1,4 @@
-"""Draws the app icon and the Fire TV home-screen banner (run once; the PNGs are committed)."""
+"""Draws the old square app icon. The Fire TV home screen shows res/drawable-xhdpi/tv_icon.png: the Fire Stick uses the icon, not the banner, for apps from outside its store, so the icon itself is wide."""
 import os
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -88,5 +88,4 @@ for folder, size in [("mipmap-mdpi", 48), ("mipmap-hdpi", 72), ("mipmap-xhdpi", 
     os.makedirs(os.path.join(RES, folder), exist_ok=True)
     icon(size * 4).resize((size, size), Image.LANCZOS).save(os.path.join(RES, folder, "ic_launcher.png"))
 os.makedirs(os.path.join(RES, "drawable-xhdpi"), exist_ok=True)
-banner(1280, 720).resize((320, 180), Image.LANCZOS).save(os.path.join(RES, "drawable-xhdpi", "banner.png"))
 print("icons written")
