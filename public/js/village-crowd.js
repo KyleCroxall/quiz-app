@@ -443,7 +443,7 @@ window.Crowd = (function () {
       if (scene === 'off') { pics.trainOn = 0; return; }
       var d = document.createElement('div'), i, n = tv ? 3 : 5, R = rail.r, stop = chance(.7); d.className = 'cw-go'; d.appendChild(cv); cv.style.left = -210 * BIG + 'px'; cv.style.top = -64 * BIG + 'px'; d.style.transformOrigin = '0 ' + R + 'px';
       /* the signal drops, and shows green till it has gone by */
-      var g = document.createElement('div'); g.className = 'cw-pic'; g.style.cssText = 'left:995px;top:' + (rail.y - 57) + 'px;width:10px;height:10px;border-radius:50%;background:#7dffa8;box-shadow:0 0 9px 3px rgba(125,255,168,.6)'; layers.far.appendChild(g);
+      var g = document.createElement('div'); g.className = 'cw-pic'; g.style.cssText = 'left:995px;top:' + (rail.y - 60) + 'px;width:10px;height:10px;border-radius:50%;background:#7dffa8;box-shadow:0 0 9px 3px rgba(125,255,168,.6)'; layers.far.appendChild(g);
       for (i = 0; i < n; i++) { var p = document.createElement('div'); p.className = 'cw-pic'; p.style.cssText = 'left:200px;top:-84px;width:32px;height:25px;border-radius:50%;background:#dcd9f4;opacity:0'; d.appendChild(p); p.animate([{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { opacity: .8, offset: .12 }, { transform: 'translate(-150px,-46px) scale(2.3)', opacity: 0 }], { duration: 2600, iterations: Infinity, delay: -i * 2600 / n }); }
       layers.far.appendChild(d); live.push(d); d.sign = g; d.stays = 1;
       function at(x) { return { transform: 'translate(' + rail.x + 'px,' + rail.y + 'px) rotate(' + Math.asin((x - rail.x) / R) / RAD + 'deg)' }; }

@@ -18,7 +18,7 @@ window.Village = (() => {
  <canvas id="skyNight" class="layer" data-w="1920" data-h="1080" data-q=".5"></canvas>
  <canvas id="aurora" class="layer" data-w="2080" data-h="560" data-q=".25"></canvas>
  <div id="santa"></div><div id="fw"></div><div id="folkSky" class="folk"></div>
- <div id="far" class="layer pan"><canvas class="day" data-w="2200" data-y="330" data-h="840" data-q=".6"></canvas><canvas class="night" data-w="2200" data-y="330" data-h="840" data-q=".6"></canvas><div id="crowdFar" class="folk"></div></div>
+ <div id="far" class="layer pan"><canvas class="day" data-w="2200" data-y="310" data-h="840" data-q=".6"></canvas><canvas class="night" data-w="2200" data-y="310" data-h="840" data-q=".6"></canvas><div id="crowdFar" class="folk"></div></div>
  <div id="mid" class="layer pan"><div id="mist"></div><div id="midBack" class="folk"></div><canvas class="day" data-w="2200" data-y="470" data-h="840" data-q=".75"></canvas><canvas class="night" data-w="2200" data-y="470" data-h="840" data-q=".75"></canvas><div id="midLife" class="folk"></div></div>
  <div id="folkBack" class="folk pan"></div>
  <canvas id="ground" class="layer pan" data-w="1920" data-y="700" data-h="1200" data-q=".5"></canvas>
@@ -66,14 +66,14 @@ const tile=(w,h,d)=>{const k=document.createElement('canvas');k.width=w;k.height
   // ---- the lie of the land. Everything that stands on it or runs along it (village-land.js, the train in village-crowd.js) uses the same lines.
   const bump = (x, m, w) => Math.exp(-(((x - m) / w) ** 2));
   const LAND = {
-    ridge: (x) => 490 + Math.sin(x / 170 + 1) * 34 + Math.sin(x / 61) * 13 + Math.sin(x / 420) * 46 - 96 * bump(x, 1335, 150),
+    ridge: (x) => 474 + Math.sin(x / 170 + 1) * 34 + Math.sin(x / 61) * 13 + Math.sin(x / 420) * 46 - 96 * bump(x, 1335, 150),
     hill: (x) => railY(x) + 13 + Math.sin(x / 170) * 4 + 92 * bump(x, 1240, 118), // the railway runs along the top of this one, but for a dip
     mid: (x) => 672 + Math.sin(x / 260 + .6) * 24 + Math.sin(x / 75) * 6,
     toy: (x) => Math.min(686 + Math.sin(x / 260 + .6) * 24 + Math.sin(x / 75) * 6, 706), // the present train's little line (village-folk.js drives it)
     // The railway is one long, very gentle curve: part of a circle, so a train that turns about its middle is always exactly on the rails.
-    rail: { x: 960, y: 528, r: 20000 }, halt: 300, panes: {}, trees: [], smoke: [],
-    lift: [[1000, 508], [1318, 398]], // the cable car
-    piste: [[1326, 400], [1286, 420], [1312, 440], [1252, 459], [1270, 480], [1200, 500], [1212, 522], [1170, 552]],
+    rail: { x: 960, y: 508, r: 20000 }, halt: 300, panes: {}, trees: [], smoke: [],
+    lift: [[1000, 490], [1318, 382]], // the cable car
+    piste: [[1326, 384], [1286, 404], [1312, 424], [1252, 443], [1270, 464], [1200, 484], [1212, 504], [1170, 534]],
   };
   const railY = (x) => { const { x: m, y, r } = LAND.rail; return y + r - Math.sqrt(r * r - (x - m) ** 2); };
   // Lit things are painted with the day, then again (with a glow round them) on top of the night.
@@ -105,36 +105,36 @@ const tile=(w,h,d)=>{const k=document.createElement('canvas');k.width=w;k.height
     c.fillStyle = S; c.beginPath(); c.ellipse(x + 56, y + 3, 72, 6, 0, 0, 7); c.fill();
   }
   // The railway: a high snowy bank, a stone viaduct over the dip, a dark bed with sleepers across it, and two bright rails (the train's wheels are on the near one).
-  function rails(c, near = '#ffffff', far = '#c9cff2') { line(c, far, 2.6, (x) => railY(x) - 6.5); line(c, near, 3.8, (x) => railY(x) + 1.9); }
+  function rails(c, near = '#ffffff', far = '#c9cff2') { line(c, far, 3.4, (x) => railY(x) - 9.5); line(c, near, 5, (x) => railY(x) + 2.5); }
   function railway(c) {
     const deep = (x) => LAND.hill(x) - railY(x), N = 46; let a = 1240, b = 1240;
     while (deep(a) > 24) a -= 4; while (deep(b) > 24) b += 4;
-    const n = Math.round((b - a) / N), w = (b - a) / n, T = 14;
+    const n = Math.round((b - a) / N), w = (b - a) / n, T = 19;
     // the bank: bright on top, falling away in long scoops of shade
-    const g = c.createLinearGradient(0, 535, 0, 600); g.addColorStop(0, '#fbfaff'); g.addColorStop(.45, '#d9d3f0'); g.addColorStop(1, 'rgba(164,147,207,0)');
-    [[0, a + 4], [b - 4, 2200]].forEach(([p, q]) => { c.fillStyle = g; c.beginPath(); c.moveTo(p, railY(p) + 4); for (let x = p; x <= q; x += 8) c.lineTo(x, railY(x) + 4); for (let x = q; x >= p; x -= 8) c.lineTo(x, railY(x) + 58 + Math.sin(x / 31) * 7 + Math.sin(x / 11) * 2); c.fill(); });
-    c.strokeStyle = 'rgba(120,106,176,.28)'; c.lineWidth = 3; c.lineCap = 'round'; for (let x = 12; x < 2200; x += 34) if (x < a - 10 || x > b + 10) { const y = railY(x) + 19; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x - 3, y + 9, x - 11, y + 17); c.stroke(); }
+    const g = c.createLinearGradient(0, LAND.rail.y + 8, 0, LAND.rail.y + 84); g.addColorStop(0, '#fbfaff'); g.addColorStop(.45, '#d9d3f0'); g.addColorStop(1, 'rgba(164,147,207,0)');
+    [[0, a + 4], [b - 4, 2200]].forEach(([p, q]) => { c.fillStyle = g; c.beginPath(); c.moveTo(p, railY(p) + 4); for (let x = p; x <= q; x += 8) c.lineTo(x, railY(x) + 4); for (let x = q; x >= p; x -= 8) c.lineTo(x, railY(x) + 76 + Math.sin(x / 31) * 7 + Math.sin(x / 11) * 2); c.fill(); });
+    c.strokeStyle = 'rgba(120,106,176,.28)'; c.lineWidth = 3; c.lineCap = 'round'; for (let x = 12; x < 2200; x += 34) if (x < a - 10 || x > b + 10) { const y = railY(x) + 27; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x - 3, y + 9, x - 11, y + 17); c.stroke(); }
     // the viaduct
     c.fillStyle = '#8b7db9'; c.beginPath(); c.moveTo(a - 8, railY(a) + 4); c.lineTo(b + 8, railY(b) + 4); c.lineTo(b + 8, LAND.hill(b) + 8);
     for (let i = n - 1; i >= 0; i--) { const x0 = a + i * w + 5, x1 = a + (i + 1) * w - 5, m = (x0 + x1) / 2, r = (x1 - x0) / 2, t = railY(m) + T + 5, f = (x) => Math.max(LAND.hill(x) + 6, t + 2); c.lineTo(x1, f(x1)); c.lineTo(x1, Math.min(f(x1), t + r)); c.arc(m, t + r, r, 0, Math.PI, true); c.lineTo(x0, f(x0)); }
     c.lineTo(a - 8, LAND.hill(a) + 8); c.closePath(); c.fill();
     c.strokeStyle = 'rgba(241,239,255,.7)'; c.lineWidth = 2.4; for (let i = 0; i < n; i++) { const m = a + (i + .5) * w, r = w / 2 - 5; c.beginPath(); c.arc(m, railY(m) + T + 5 + r, r + 2.5, Math.PI * 1.06, Math.PI * 1.94); c.stroke(); }
-    line(c, '#fbfaff', 5, (x) => railY(x) + 13.5, a - 10, b + 10); // snow along the parapet
+    line(c, '#fbfaff', 6, (x) => railY(x) + 17, a - 10, b + 10); // snow along the parapet
     // the bed, the sleepers and the rails
-    c.lineCap = 'butt'; line(c, '#fdfcff', 9, (x) => railY(x) + 9); line(c, '#9f94cc', 17, (x) => railY(x) - 1.5);
-    c.fillStyle = '#3d2c4a'; for (let x = 4; x < 2200; x += 15) { const y = railY(x); c.beginPath(); c.moveTo(x + 1.5, y - 9.5); c.lineTo(x + 7.5, y - 9.5); c.lineTo(x + 7, y + 7); c.lineTo(x - .5, y + 7); c.fill(); }
+    c.lineCap = 'butt'; line(c, '#fdfcff', 11, (x) => railY(x) + 13); line(c, '#b3a9d8', 24, (x) => railY(x) - 2);
+    c.fillStyle = '#3d2c4a'; for (let x = 4; x < 2200; x += 19) { const y = railY(x); c.beginPath(); c.moveTo(x + 2, y - 13); c.lineTo(x + 10, y - 13); c.lineTo(x + 9, y + 9.5); c.lineTo(x - 1, y + 9.5); c.fill(); }
     rails(c);
     // telegraph poles, on the far side
     const poles = []; for (let x = 40; x < 2200; x += 148) if (Math.abs(x - LAND.halt) > 150) poles.push(x);
-    c.strokeStyle = '#4b3f78'; poles.forEach((x) => { const y = railY(x) - 10; c.lineWidth = 3.4; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 64); c.stroke(); c.lineWidth = 2.4; c.beginPath(); c.moveTo(x - 9, y - 58); c.lineTo(x + 9, y - 58); c.moveTo(x - 7, y - 50); c.lineTo(x + 7, y - 50); c.stroke(); });
+    c.strokeStyle = '#4b3f78'; poles.forEach((x) => { const y = railY(x) - 13; c.lineWidth = 3.4; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 64); c.stroke(); c.lineWidth = 2.4; c.beginPath(); c.moveTo(x - 9, y - 58); c.lineTo(x + 9, y - 58); c.moveTo(x - 7, y - 50); c.lineTo(x + 7, y - 50); c.stroke(); });
     c.lineWidth = 1.3; c.strokeStyle = 'rgba(75,63,120,.8)'; c.beginPath(); poles.forEach((x, i) => { const q = poles[i + 1]; if (q) [68, 60].forEach((h) => { c.moveTo(x, railY(x) - h); c.quadraticCurveTo((x + q) / 2, railY((x + q) / 2) - h + 15, q, railY(q) - h); }); }); c.stroke();
     // the halt, behind the line: a platform, a waiting room with the fire lit, and a lamp at each end
-    const h = LAND.halt, y = railY(h) - 9, k = 1.3; c.fillStyle = '#6c5f9f'; c.fillRect(h - 134, y - 9, 268, 10); c.fillStyle = '#fbfaff'; c.fillRect(h - 138, y - 13, 276, 6);
+    const h = LAND.halt, y = railY(h) - 12, k = 1.3; c.fillStyle = '#6c5f9f'; c.fillRect(h - 134, y - 9, 268, 10); c.fillStyle = '#fbfaff'; c.fillRect(h - 138, y - 13, 276, 6);
     c.fillStyle = '#a3566a'; c.fillRect(h - 40 * k, y - 12 - 33 * k, 80 * k, 33 * k); c.fillStyle = 'rgba(35,26,72,.2)'; c.fillRect(h, y - 12 - 33 * k, 40 * k, 33 * k); poly(c, '#fbfaff', [h - 54 * k, y - 10 - 31 * k], [h - 40 * k, y - 10 - 51 * k], [h + 40 * k, y - 10 - 51 * k], [h + 54 * k, y - 10 - 31 * k]); c.fillStyle = '#6b4430'; c.fillRect(h - 54 * k, y - 10 - 32 * k, 108 * k, 4);
     [-33, -19, 12, 26].forEach((d) => pane(c, h + d * k, y - 13 - 23 * k, 8.5 * k, 12 * k, 22)); c.fillStyle = '#3a2f66'; c.fillRect(h - 6 * k, y - 13 - 22 * k, 12 * k, 22 * k);
     [-118, 118].forEach((d) => { c.strokeStyle = '#2b2140'; c.lineWidth = 3; c.beginPath(); c.moveTo(h + d, y - 11); c.lineTo(h + d, y - 48); c.stroke(); pane(c, h + d - 4.5, y - 58, 9, 10, 30); });
     // signals, one each way
-    [[1000, 1], [520, -1]].forEach(([x, d]) => { const t = railY(x) - 9; c.strokeStyle = '#f4f2ff'; c.lineWidth = 3.6; c.beginPath(); c.moveTo(x, t); c.lineTo(x, t - 58); c.stroke(); c.save(); c.translate(x, t - 56); c.rotate(-.35 * d); c.fillStyle = '#d8443f'; c.fillRect(d > 0 ? 0 : -23, -4, 23, 8); c.fillStyle = '#fff'; c.fillRect(d > 0 ? 14 : -18, -4, 4, 8); c.restore(); c.fillStyle = '#ff6a5e'; c.beginPath(); c.arc(x, t - 43, 3.6, 0, 7); c.fill(); });
+    [[1000, 1], [520, -1]].forEach(([x, d]) => { const t = railY(x) - 12; c.strokeStyle = '#f4f2ff'; c.lineWidth = 3.6; c.beginPath(); c.moveTo(x, t); c.lineTo(x, t - 58); c.stroke(); c.save(); c.translate(x, t - 56); c.rotate(-.35 * d); c.fillStyle = '#d8443f'; c.fillRect(d > 0 ? 0 : -23, -4, 23, 8); c.fillStyle = '#fff'; c.fillRect(d > 0 ? 14 : -18, -4, 4, 8); c.restore(); c.fillStyle = '#ff6a5e'; c.beginPath(); c.arc(x, t - 43, 3.6, 0, 7); c.fill(); });
   }
   function paintFar(c) {
     hill(LAND.ridge)(c, '#b3a0d3', '#6f5fa3', 420);
@@ -153,7 +153,7 @@ const tile=(w,h,d)=>{const k=document.createElement('canvas');k.width=w;k.height
     line(c, 'rgba(255,248,235,.5)', 3, (x) => LAND.hill(x) + 1.5);
     for (let i = 0; i < 80; i++) { const x = R(0, 2200), y = LAND.hill(x); if (Math.abs(x - 1240) > 190 && Math.abs(x - 700) > 90 && Math.abs(x - LAND.halt) > 70) pine(c, x, y + 10, R(30, 62), '#4b4286', 'rgba(226,222,250,.5)'); }
     railway(c); church(c, 650, 592);
-    [[466, 0, 1], [502, 8, .9], [826, 10, .9], [866, 2, 1.05], [1610, 8, 1], [1660, 2, .9], [1930, 6, 1], [1970, 0, 1]].forEach(([x, d, s], i) => cottage(c, x, railY(x) + 58 + d, s, ['#7d5b8f', '#6b5a96', '#5f6aa6'][i % 3]));
+    [[466, 0, 1], [502, 8, .9], [826, 10, .9], [866, 2, 1.05], [1610, 8, 1], [1660, 2, .9], [1930, 6, 1], [1970, 0, 1]].forEach(([x, d, s], i) => cottage(c, x, railY(x) + 76 + d, s, ['#7d5b8f', '#6b5a96', '#5f6aa6'][i % 3]));
     [[1190, .9], [1262, 1]].forEach(([x, s], i) => cottage(c, x, LAND.hill(x) + 26, s, ['#7d5b8f', '#5f6aa6'][i % 2]));
   }
   function paintMid(c) {
