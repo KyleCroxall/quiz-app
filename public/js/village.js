@@ -38,7 +38,7 @@ window.Village = (() => {
  <div id="race"><h2></h2><div id="lanes"></div><div id="restline"></div></div>
  <div id="fin"><h2></h2><p></p><div class="plaque" id="pl2"></div><div class="plaque" id="pl3"></div><div id="aw"></div><div id="finfoot"><span></span><button data-again tabindex="0">Back to the village</button></div></div>
  <div id="ui"><h1></h1><div id="wx"></div><div id="champ"></div></div>
- <div id="row"><div id="quiet">The village is quiet. Scan the code to move in.</div><div id="cards"></div><div id="foot"><span id="info"></span></div></div>
+ <div id="row"><div id="quiet"><b>The village is quiet. Scan the code to move in!</b></div><div id="cards"></div><div id="foot"><span id="info"></span></div></div>
 </div></div>`;
 
   // ---------------------------------------------------------------- painting (once)
@@ -437,7 +437,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     const wx = w && w.icon ? `${w.text}, ${w.temp}°C in ${w.place}` : '';
     if (!visiting) $('#wx').textContent = [wx, sleeps()].filter(Boolean).join('. ');
     const top = S.fame && S.fame.top[0];
-    $('#champ').textContent = top ? `Reigning champion: ${top.name}, ${top.wins} ${top.wins === 1 ? 'win' : 'wins'}` : '';
+    if (!visiting) $('#champ').textContent = top ? `Reigning champion: ${top.name}, ${top.wins} ${top.wins === 1 ? 'win' : 'wins'}` : '';
     const img = $('#qr img');
     if (S.qr && img.src !== S.qr) img.src = S.qr;
     $('#board .url').textContent = S.joinUrl.replace(/^http:\/\//, '');
@@ -459,7 +459,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
   }
 
   // Every few minutes, when nobody's busy, the camera wanders off to see what's going on elsewhere.
-  let visiting = false, quietSince = Date.now(), nextVisit = Date.now() + 75000, placeNo = Math.floor(Math.random() * 3), placeEl = null, placeName = '', held = ''; // held: the view somebody chose with Up and Down, which then stays
+  let visiting = false, quietSince = Date.now(), nextVisit = Date.now() + 75000, placeNo = Math.floor(Math.random() * 3), placeEl = null, placeName = '', hint = 0, held = ''; // held: the view somebody chose with Up and Down, which then stays
   function visit(name) {
     if (!window.Places || visiting || screenName !== 'lobby') return false;
     const n = name || Places.names[placeNo++ % Places.names.length];
@@ -473,6 +473,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     later(() => { if (!held) goHome(); }, 27000);
     return true;
   }
+  if (TV) setTimeout(() => window.Places && Places.ready(), 4000);
   // Up and Down on the lobby's buttons: the village, then each of the other places, round and round.
   function flick(d) {
     if (!active || !window.Places || screenName !== 'lobby' || blocked()) return false;
@@ -485,7 +486,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
       $('#place').replaceChildren(placeEl); placeEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350 });
       $('#wx').textContent = Places.title(n);
     }
-    if (n !== 'home') $('#champ').textContent = 'Press Up or Down to change the view';
+    $('#info').textContent = 'Press Up or Down to change the view'; clearTimeout(hint); hint = setTimeout(() => pick(sel), 5000);
     return true;
   }
   function goHome() {
@@ -513,8 +514,8 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
       n++;
       if (t - t0 < 2000) return requestAnimationFrame(f);
       const fps = n * 1000 / (t - t0);
-      slow = fps < 36 ? slow + 1 : 0; quick = fps > 54 ? quick + 1 : 0;
-      if (level > 0 && (slow >= 2 || fps < 22)) { level--; most = level; slow = quick = 0; clearTimeout(retry); retry = setTimeout(() => { most = Math.min(2, most + 1); }, 180000); }
+      slow = fps < (TV ? 46 : 36) ? slow + 1 : 0; quick = fps > 54 ? quick + 1 : 0;
+      if (level > 0 && (slow >= (TV ? 1 : 2) || fps < 22)) { level--; most = level; slow = quick = 0; clearTimeout(retry); retry = setTimeout(() => { most = Math.min(2, most + 1); }, 180000); }
       else if (quick >= 3 && level < most) { level++; quick = 0; }
       crowd();
     });

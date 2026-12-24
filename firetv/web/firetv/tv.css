@@ -1,15 +1,15 @@
 /* Fire TV edition: remote-control highlight and hints. */
 body.tv :focus { outline: none; }
 body.tv .tv-focus {
-  outline: .2em solid #ffd54a !important;
-  outline-offset: .15em;
-  box-shadow: 0 0 0 .45em rgba(255, 213, 74, .3), 0 0 1.4em rgba(255, 213, 74, .55) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 .13em rgba(255, 255, 255, .92), 0 .4em 1.1em rgba(10, 6, 30, .55) !important; /* a lift and a fine white edge, like the rest of the Fire TV */
   border-radius: .5em;
 }
 body.tv .controls button.tv-focus { transform: scale(1.15); border-radius: 50%; }
 body.tv label.switch.tv-focus { border-radius: 999px; }
 body.tv .settings-modal .tab.tv-focus { transform: translateY(-2px); }
-body.tv .settings-modal select.tv-focus, body.tv .settings-modal input.tv-focus { border-color: #ffd54a; }
+body.tv .settings-modal select.tv-focus, body.tv .settings-modal input.tv-focus { border-color: #fff; }
+body.tv .btn.tv-focus { transform: scale(1.05); }
 
 .tv-hint {
   display: none;
@@ -65,7 +65,8 @@ body.tv .sleigh { will-change: transform; }
 body.tv #village.baked #skyDusk { display: none; }
 body.tv #tv.night #skyDusk { visibility: hidden; transition: visibility 0s 1.3s; }
 body.tv #tv.night .day { visibility: hidden; transition: visibility 0s 1.3s; }
-body.tv #tv:not(.s-lobby) #mist, body.tv #village.lite #mist { animation: none; }
+body.tv #tv.visit #aurora { animation: none; }
+body.tv #tv:not(.s-lobby) #mist, body.tv #tv.visit #mist, body.tv #village.lite #mist { animation: none; }
 body.tv #tree .a, body.tv #swag .a { animation: none; }
 body.tv #tv:not(.s-lobby):not(.s-final) :is(#tree, #swag) .b, body.tv #tv.visit :is(#tree, #swag) .b, body.tv #tv.won #swag .b { animation: none; }
 body.tv #tv.s-q #aurora, body.tv #tv.s-scores #aurora { animation: none; }

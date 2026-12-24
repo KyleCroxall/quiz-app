@@ -110,7 +110,6 @@ body.tv #tree .a, body.tv #tree .b, body.tv #swag .a, body.tv #swag .b { animati
 .nolights #swag, .won #swag { opacity: 0; }
 #village .gift { position: absolute; width: 44px; height: 44px; animation: v-gift .6s .9s cubic-bezier(.3, 1.7, .5, 1) both; }
 @keyframes v-gift { from { transform: translateY(-240px) rotate(-60deg); opacity: 0; } 40% { opacity: 1; } }
-#quiet { position: absolute; left: 0; width: 1920px; top: 726px; text-align: center; font-size: 38px; font-weight: 800; color: #3f3a6b; opacity: 0; transition: opacity .4s; }
 
 #village .thing { position: absolute; text-align: center; will-change: transform; z-index: 6; pointer-events: none; }
 #village .thing > div, #village .thing svg, #village .thing img { display: block; width: 100%; height: 100%; } #village .thing .chute { position: absolute; left: -40%; top: -165%; width: 180%; height: 180%; }
@@ -130,15 +129,18 @@ body.tv .s-q .fall { visibility: hidden !important; } /* nothing to steal power 
 @keyframes v-drift { from { transform: translateX(-160px) scaleY(.9); } to { transform: translateX(0) scaleY(1.12); } }
 #santa { position: absolute; left: 0; top: 0; width: 420px; height: 110px; animation: v-fly 34s linear 5s infinite both; will-change: transform; }
 @keyframes v-fly { 0% { transform: translate(120px, 660px) rotate(-24deg) scale(.5); } 30%, 100% { transform: translate(2050px, -260px) rotate(-24deg) scale(.62); } }
-#tv:not(.s-lobby):not(.s-intro) #santa { display: none; }
+#tv:not(.s-lobby):not(.s-intro) #santa, body.tv .visit #santa { display: none; }
 
 /* menu */
-#row { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+#row { z-index: 3; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+#quiet { position: absolute; left: 0; width: 1920px; top: 782px; text-align: center; opacity: 0; transition: opacity .4s; }
+#quiet b { display: inline-block; padding: 12px 40px 14px; border-radius: 18px; background: #c4363a; color: #fff4df; font-size: 38px; line-height: 1.15; font-weight: 900; box-shadow: inset 0 -5px 0 rgba(60, 8, 24, .3), 0 8px 18px rgba(30, 22, 84, .4); }
 #village .card { position: absolute; top: 880px; width: 236px; height: 140px; padding: 0; border: 0; border-radius: 14px; background: var(--cream); color: var(--ink); font: 900 33px/1 var(--body-font); cursor: pointer; pointer-events: auto; transition: transform .28s cubic-bezier(.3, 1.5, .5, 1); will-change: transform; }
 #village .card svg { display: block; width: 236px; height: 92px; border-radius: 14px 14px 0 0; }
 #village .card span { display: block; line-height: 46px; }
-#village .card::before { content: ""; position: absolute; inset: -9px; border-radius: 22px; border: 7px solid var(--gold); opacity: 0; transition: opacity .16s; }
-#village .card.on { transform: translateY(-6px) scale(1.07); z-index: 2; } #village .card.on::before { opacity: 1; }
+#village .card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 14px; box-shadow: 0 16px 30px 4px rgba(30, 22, 84, .6); opacity: 0; transition: opacity .16s; }
+#village .card::after { content: ""; position: absolute; inset: 0; border-radius: 14px; background: rgba(52, 44, 104, .3); transition: opacity .16s; } /* the rest sit back a little, so the chosen one stands out without a frame */
+#village .card.on { transform: translateY(-10px) scale(1.12); z-index: 2; } #village .card.on::before { opacity: 1; } #village .card.on::after { opacity: 0; }
 #village .card:focus, body.tv #village .card.tv-focus { outline: none !important; box-shadow: none !important; border-radius: 14px; }
 #foot { position: absolute; left: 80px; right: 80px; top: 1028px; font-size: 32px; line-height: 1.15; font-weight: 800; color: #332d5c; text-align: center; white-space: nowrap; }
 #info { display: block; overflow: hidden; text-overflow: ellipsis; }
@@ -273,7 +275,7 @@ body.village .answer-strip.many { top: calc(822px * var(--s)); }
 #pl2, #pl3, #aw { z-index: 4; } /* Santa flies behind the plaques */
 .ck-bang { will-change: transform, opacity; }
 body.tv.village .options.revealed .option.correct { animation: none; }
-body.tv.village #fin button.tv-focus { outline-color: #2b2140 !important; box-shadow: 0 0 0 14px #fff4df !important; }
+body.tv.village #fin button.tv-focus { box-shadow: 0 12px 26px rgba(20, 14, 56, .55) !important; }
 #board .face b { white-space: nowrap; }
 body.village .settings-modal .body { scrollbar-width: none; } body.village .settings-modal .body::-webkit-scrollbar { display: none; }
 body.village .music-picker .mp { padding: .45em .5em; } body.village .music-picker .mp .mp-em { font-size: 1.55em; } body.village .music-picker .body { padding-top: .8em; padding-bottom: .8em; } body.village .music-picker .mp-row { margin-top: .7em; }

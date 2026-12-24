@@ -395,13 +395,19 @@ window.Places = (() => {
     const el = document.createElement('div');
     el.className = 'pl-place pl-' + name;
     el.innerHTML = p.life();
-    const k = document.createElement('canvas');
-    k.width = 1920; k.height = 1080; k.className = 'pl-scene';
-    p.scene(k.getContext('2d'));
+    const ready = tv && pics[PLACES[name] ? name : 'pond'];
+    const k = ready && ready.ok ? ready.cloneNode() : canvas(p);
+    k.className = 'pl-scene';
     el.insertBefore(k, el.firstChild);
     return el;
   }
+  function canvas(p) { const k = document.createElement('canvas'); k.width = 1920; k.height = 1080; p.scene(k.getContext('2d')); return k; }
+  /* Drawing a scene holds a Fire TV up for a good third of a second, so it shows ready-made pictures of them instead, fetched before anybody asks.
+     After changing a scene, save a new picture: picture(name) gives it as a data address, for public/places/<name>.webp */
+  const pics = {};
+  const ready = () => Object.keys(PLACES).forEach((n, k) => { if (pics[n]) return; const i = pics[n] = new Image(); i.src = `/places/${n}.webp`; i.decode().then(() => { i.ok = true; setTimeout(() => build(n, { tv: true }), 400 * k); }, () => {}); }); // (the first go at building one is slow as well, so that's done early too)
+  const picture = n => canvas(PLACES[n]).toDataURL('image/webp', .92);
   /* there are no timers, so holding the animations where they are is all it takes */
   const stop = el => { if (el) el.classList.add('pl-stop'); };
-  return { names: Object.keys(PLACES), build, stop, title: n => (PLACES[n] || PLACES.pond).title };
+  return { names: Object.keys(PLACES), build, stop, ready, picture, title: n => (PLACES[n] || PLACES.pond).title };
 })();
