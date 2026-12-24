@@ -19,16 +19,18 @@ window.Village = (() => {
  <canvas id="aurora" class="layer" data-w="2080" data-h="560" data-q=".25"></canvas>
  <div id="santa"></div><div id="fw"></div><div id="folkSky" class="folk"></div>
  <canvas id="far" class="layer pan" data-w="2200" data-y="380" data-h="840" data-q=".6"></canvas>
+ <div id="crowdFar" class="folk pan"></div>
  <canvas id="mid" class="layer pan" data-w="2200" data-y="470" data-h="840" data-q=".75" style="transform-origin:50% 230px"></canvas>
  <div id="folkBack" class="folk pan"></div>
  <div id="dim" class="layer"></div>
  <canvas id="ground" class="layer pan" data-w="1920" data-y="700" data-h="1200" data-q=".5"></canvas>
- <div id="street" class="layer pan"><div id="swag"></div><div id="tree"></div><div id="houses"></div><div id="gifts"></div><div id="things"></div></div>
+ <div id="street" class="layer pan"><div id="crowdBack" class="folk"></div><div id="swag"></div><div id="tree"></div><div id="houses"></div><div id="crowdDoor" class="folk"></div><div id="gifts"></div><div id="things"></div></div>
  <div id="place" class="pan"></div>
  <div id="dest" class="pan"><h2></h2><div id="bill"><div class="leg" style="left:150px"></div><div class="leg" style="right:150px"></div><div class="pic"></div>${cap()}</div><p></p></div>
  <div id="count"><small>Starting in</small><b></b></div>
  <div id="board" class="pan"><div class="post" style="left:44px"></div><div class="post" style="right:44px"></div>
   <div class="face">${cap()}<b>Scan to move in</b><div id="qr"><img alt="QR code"><span aria-hidden="true">🎅</span></div><div class="url"></div><div class="wifi"></div></div></div>
+ <div id="crowd" class="folk"></div>
  <div id="town" class="folk"></div>
  <div id="folkFront" class="folk"></div>
  <div class="fall snow"><div id="s2" style="--dx:-110px;animation-duration:14s"></div></div>
@@ -255,7 +257,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     $('#board .url').textContent = S.joinUrl.replace(/^http:\/\//, '');
     $('#board .wifi').textContent = S.wifi ? `Wi-Fi: ${S.wifi}` : 'On the home Wi-Fi';
     $('#info').textContent = CARDS[sel].info(st);
-    if (syncHouses()) { quietSince = Date.now(); if (visiting) goHome(); if (window.Town) Town.react('join'); }
+    if (syncHouses()) { quietSince = Date.now(); if (visiting) goHome(); if (window.Town) Town.react('join'); if (window.Crowd && here.length) Crowd.greet(here[here.length - 1].p.name); }
     holdFocus();
   }
   function sky() {
@@ -301,7 +303,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
   // On a slow TV, thin the crowd out rather than let it stutter: time the frames now and then and ease off (or back up) a step.
   // The TV starts with a smaller crowd and earns the rest; once it has struggled, it never goes back up.
   let level = TV ? 1 : 2, slow = 0, quick = 0, most = 2;
-  const crowd = () => { if (window.Folk && Folk.limit) Folk.limit(level); if (window.Town && Town.limit) Town.limit(level); root.classList.toggle('lite', level < 1); };
+  const crowd = () => { if (window.Folk && Folk.limit) Folk.limit(level); if (window.Town && Town.limit) Town.limit(level); if (window.Crowd) Crowd.limit(level); root.classList.toggle('lite', level < 1); };
   function gauge() {
     if (!active || screenName !== 'lobby' || document.hidden || blocked()) return;
     let n = 0; const t0 = performance.now();
@@ -316,7 +318,8 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     });
   }
   if (!calm) setInterval(gauge, 10000);
-  const folk = (scene) => { if (window.Folk) Folk.scene(scene); if (window.Town) Town.scene(scene === 'lobby' ? 'lobby' : 'off'); };
+  const sceneOf = () => ({ lobby: 'lobby', q: 'question', scores: 'scores', final: 'final' }[screenName] || 'off');
+  const folk = (scene) => { if (window.Folk) Folk.scene(scene); if (window.Town) Town.scene(scene === 'lobby' ? 'lobby' : 'off'); if (window.Crowd) Crowd.scene(scene); };
 
   // Stickers from the phones do things in the village: snowballs, fireworks, presents. The rest puff out of your chimney.
   const wait = (a) => new Promise((r) => { a.onfinish = a.oncancel = r; });
@@ -396,6 +399,9 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     return true;
   }
 
+  // The runaway elf, back from the phones.
+  const elf = (fx) => active && window.Crowd && Crowd.elf(fx);
+
   // ---------------------------------------------------------------- the billboard at the start of a game
   const MODE_CARD = { quiz: 'quiz', mix: 'mix', music: 'music', pictures: 'pictures', logos: 'logos' };
   const GEE = { quiz: 'Phones at the ready', mix: 'Hats on, here we go', music: 'Ears at the ready', pictures: 'Eyes on the telly', flags: 'Around the world we go', logos: 'Shopping done yet?' };
@@ -474,7 +480,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
       if (c.dataset.r !== String(p.correctCount)) { c.dataset.r = p.correctCount; c.querySelector('.bulbs').innerHTML = string([[9, 66], [60, 15], [111, 66]], p.correctCount, 12, 4); }
       if (reveal && p.gain && !c.querySelector('.gain')) c.insertAdjacentHTML('beforeend', `<span class="gain">+${nf(p.gain)}</span>`);
     }
-    if (reveal && list.some((p) => p.correct) && window.Folk) Folk.cheer();
+    if (reveal && list.some((p) => p.correct)) { if (window.Folk) Folk.cheer(); if (window.Crowd) Crowd.cheer(); }
   }
   const place = (p) => { const i = here.findIndex((h) => h.id === p.id); return i < 0 ? 99 : i; };
 
@@ -522,6 +528,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     const times = (n) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
     const all = [
       ['Fastest fingers', best((x) => x.first, 1), (n) => `first ${times(n)}`],
+      ['Elf catcher', best((x, p) => p.catches || 0, 1), (n) => `caught him ${times(n)}`],
       ['Best comeback', best((x, p) => x.low - p.rank, 2), (n) => `up ${n} places`],
       ['Hottest streak', best((x) => x.best, 3), (n) => `${n} in a row`],
       ['Most confidently wrong', best((x) => x.wrong, 1), (n) => times(n)],
@@ -558,7 +565,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
       tv.classList.add('won');
       if (w && !tied) w.el.classList.add('star');
       $('#street').style.transform = `translate(${960 - x * z}px,${800 - BASE * z}px) scale(${z})`;
-      api.sfx('fanfare');
+      api.sfx('fanfare'); if (window.Crowd) Crowd.cheer(true);
       Look.Confetti.burst({ x: .5, y: .35, count: TV ? 140 : 260, spread: 1.2 });
       if (w && !tied) later(() => delivery(w), 2600);
       later(() => Look.Confetti.burst({ x: .2, y: .3, count: TV ? 80 : 150 }), 1500);
@@ -601,7 +608,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
       $('#street').style.transform = '';
       here.forEach((h) => h.el.classList.remove('star'));
       tv.className = 's-' + name;
-      folk({ lobby: 'lobby', q: 'question', scores: 'scores', final: 'final' }[name] || 'off');
+      folk(sceneOf());
     }
     sky();
     if (name === 'lobby') lobby(); else if (fresh) syncHouses();
@@ -611,6 +618,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     const s = Math.min(innerWidth / 1920, innerHeight / 1080), x = (innerWidth - 1920 * s) / 2, y = (innerHeight - 1080 * s) / 2;
     $('#fit').style.transform = `translate(${x}px,${y}px) scale(${s})`;
     const st = document.body.style;
+    if (window.Crowd) Crowd.size(s);
     st.setProperty('--s', s); st.setProperty('--ox', x + 'px'); st.setProperty('--oy', y + 'px');
   }
 
@@ -640,10 +648,11 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     addEventListener('resize', fit); fit(); pick(0);
     const cr = document.createElement('link'); cr.rel = 'stylesheet'; cr.href = '/css/crackers.css'; document.head.append(cr);
     // The characters and places are extras: the village works without them.
-    if (!calm) for (const n of ['folk', 'town', 'places']) {
+    if (!calm) for (const n of ['folk', 'town', 'crowd', 'places']) {
       const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `/css/village-${n}.css`; document.head.append(l);
-      const s = document.createElement('script'); s.src = `/js/village-${n}.js`; document.head.append(s);
-      if (n !== 'places') s.onload = () => { if (n === 'folk') Folk.init({ back: $('#folkBack'), front: $('#folkFront'), sky: $('#folkSky') }, { tv: TV }); else Town.init($('#town'), { tv: TV, doors: () => here.map((h) => ({ x: h.x, k: zoom })) }); if (active && screenName) folk({ lobby: 'lobby', q: 'question', scores: 'scores', final: 'final' }[screenName] || 'off'); crowd(); };
+      const s = document.createElement('script'); s.async = false; s.src = `/js/village-${n}.js`; document.head.append(s); // (in order: the crowd needs the first two)
+      if (n === 'crowd') { s.onload = () => { Crowd.init({ far: $('#crowdFar'), back: $('#crowdBack'), door: $('#crowdDoor'), front: $('#crowd') }, { tv: TV, ctx: () => ({ names: here.map((h) => h.p.name), busy: blocked() || !!root.querySelector('.say') }) }).then(() => { fit(); crowd(); if (active && screenName) folk(sceneOf()); }); }; continue; }
+      if (n !== 'places') s.onload = () => { if (n === 'folk') Folk.init({ back: $('#folkBack'), front: $('#folkFront'), sky: $('#folkSky') }, { tv: TV }); else Town.init($('#town'), { tv: TV, doors: () => here.map((h) => ({ x: h.x, k: zoom })) }); if (active && screenName) folk(sceneOf()); crowd(); };
     }
   }
   function on(yes) {
@@ -654,5 +663,5 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     if (!yes) folk('off');
   }
 
-  return { init, on, screen, chat, intro, dress, strip, race, finale, press, visit, home: goHome };
+  return { init, on, screen, chat, elf, intro, dress, strip, race, finale, press, visit, home: goHome };
 })();

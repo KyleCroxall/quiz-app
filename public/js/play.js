@@ -11,7 +11,7 @@
   let token = store.get('token', null);
   let S = null, look = null, offset = 0, viewKey = '', joined = false, pending = null, raf = null;
   let avatar = store.get('avatar', Look.AVATARS[Math.floor(Math.random() * 8)]);
-  const prefs = () => ({ scale: store.get('scale', null), font: store.get('font', ''), contrast: store.get('contrast', false), snow: store.get('snow', true), buzz: store.get('buzz', true) });
+  const prefs = () => ({ scale: store.get('scale', null), font: store.get('font', ''), contrast: store.get('contrast', false), snow: store.get('snow', true), buzz: store.get('buzz', true), pals: store.get('pals', true) });
 
   function applyLook() {
     if (!look) return;
@@ -29,6 +29,8 @@
   }
   const buzz = (pattern) => { if (prefs().buzz && navigator.vibrate) try { navigator.vibrate(pattern); } catch {} };
 
+  Pals.init({ store, buzz, on: () => prefs().pals, emit: (...a) => socket.emit(...a) }); // characters that pop up now and then
+
   // ---------------------------------------------------------------- connection
   socket.on('connect', () => {
     document.getElementById('offline').classList.add('hidden');
@@ -38,7 +40,7 @@
   });
   socket.on('disconnect', () => document.getElementById('offline').classList.remove('hidden'));
   socket.on('look', (l) => { look = l; applyLook(); if (!joined && viewKey === 'join') renderQuick(); });
-  socket.on('kicked', () => { token = null; store.set('token', null); joined = false; S = null; Look.toast('You were removed from the game'); showJoin(); });
+  socket.on('kicked', () => { token = null; store.set('token', null); joined = false; S = null; Pals.stop(); Look.toast('You were removed from the game'); showJoin(); });
   socket.on('state', (s) => {
     offset = s.serverNow - Date.now();
     const old = S;
@@ -51,7 +53,9 @@
     document.getElementById('meScore').textContent = s.you.score.toLocaleString();
     document.getElementById('pausedP').classList.toggle('hidden', !s.paused);
     render(old);
+    Pals.state(s);
   });
+  socket.on('fx', (fx) => Pals.fx(fx));
 
   // ---------------------------------------------------------------- join
   function showJoin() {
@@ -191,9 +195,11 @@
           <p style="margin:.1em 0 .6em;font-weight:800">Change your festive face</p>
           <div class="avatars" id="avs">${Look.AVATARS.map((a) => `<button type="button" class="${a === S.you.avatar ? 'sel' : ''}" data-av="${a}">${a}</button>`).join('')}</div>
         </div>
+        <div class="panel card album hidden" id="album"></div>
         <p class="muted" style="font-size:.9em">Tip: tap ⚙️ to make the text bigger</p>
       </div>`;
     mountChat(view.querySelector('.center'));
+    Pals.album(view.querySelector('#album'));
     view.querySelector('#avs').onclick = (e) => {
       const b = e.target.closest('[data-av]');
       if (!b) return;
@@ -309,6 +315,7 @@
             <small>Lexend and Atkinson Hyperlegible are designed to be extra easy to read.</small></div>
           <div class="field"><label class="row" style="justify-content:space-between">High contrast <span class="switch"><input type="checkbox" id="contrast" ${p.contrast ? 'checked' : ''}><span></span></span></label></div>
           <div class="field"><label class="row" style="justify-content:space-between">Falling snow <span class="switch"><input type="checkbox" id="snowT" ${p.snow ? 'checked' : ''}><span></span></span></label></div>
+          <div class="field"><label class="row" style="justify-content:space-between">Characters popping up <span class="switch"><input type="checkbox" id="palsT" ${p.pals ? 'checked' : ''}><span></span></span></label></div>
           <div class="field"><label class="row" style="justify-content:space-between">Vibrate <span class="switch"><input type="checkbox" id="buzzT" ${p.buzz ? 'checked' : ''}><span></span></span></label></div>
           <div class="field"><label>Name</label><div class="row"><input type="text" id="rename" maxlength="16" value="${esc(S?.you.name || store.get('name', ''))}" style="flex:1"><button class="btn ghost" data-rename>Save</button></div></div>
           <div class="field"><button class="btn ghost" data-reset>Reset to TV defaults</button> <button class="btn danger" data-leave>Leave game</button></div>
@@ -327,12 +334,13 @@
       if (b.dataset.reset !== undefined) { ['scale', 'font', 'contrast'].forEach((k) => store.set(k, k === 'contrast' ? false : null)); store.set('snow', true); applyLook(); el.remove(); openSettings(); }
       if (b.dataset.rename !== undefined) { const n = el.querySelector('#rename').value.trim(); if (n) { store.set('name', n); socket.emit('player:update', { name: n }); Look.toast('Name updated'); } }
       if (b.dataset.leave !== undefined && confirm('Leave the game? Your score will be lost.')) {
-        socket.emit('player:leave'); token = null; store.set('token', null); joined = false; S = null; el.remove(); viewKey = ''; showJoin();
+        socket.emit('player:leave'); token = null; store.set('token', null); joined = false; S = null; Pals.stop(); el.remove(); viewKey = ''; showJoin();
       }
     };
     el.querySelector('#font').onchange = (e) => { store.set('font', e.target.value); applyLook(); };
     el.querySelector('#contrast').onchange = (e) => { store.set('contrast', e.target.checked); applyLook(); };
     el.querySelector('#snowT').onchange = (e) => { store.set('snow', e.target.checked); applyLook(); };
+    el.querySelector('#palsT').onchange = (e) => { store.set('pals', e.target.checked); if (S) Pals.state(S); };
     el.querySelector('#buzzT').onchange = (e) => store.set('buzz', e.target.checked);
   }
 

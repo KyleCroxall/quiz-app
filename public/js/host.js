@@ -53,6 +53,7 @@
     }
     if (fx.type === 'answered') Music.sfx('answered');
     if (fx.type === 'chat') showChat(fx);
+    if (fx.type === 'elf') elfNews(fx);
   });
 
   // Messages and stickers sent from phones: bubbles at the bottom right (a few at a time), stickers float up the screen.
@@ -70,6 +71,15 @@
     chatSaidAt = t; chatSaid.set(fx.name, { text: key, at: t });
     if (chatSaid.size > 60) chatSaid.clear();
     greetChain = speak('~' + `${fx.name} says, ${words}`.replace(/\|/g, ' ')).then(() => { chatSaidAt = Date.now(); }); // a greeting waits its turn instead of cutting it off
+  }
+  // The elf who runs from phone to phone: somebody caught him, or he got away.
+  function elfNews(fx) {
+    if (fx.got) Music.sfx('answered');
+    if (V && Village.elf(fx)) return;
+    if (!fx.got) return;
+    const d = document.createElement('div');
+    d.className = 'join-pop elf-pop'; d.textContent = `🧝 ${fx.name} caught the elf!`;
+    document.body.appendChild(d); setTimeout(() => d.remove(), 2300);
   }
   function showChat(fx) {
     readChat(fx);

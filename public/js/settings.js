@@ -42,6 +42,7 @@ window.Settings = (() => {
         ${field('Speaking speed', select('voiceRate', s.voiceRate, [['-20%', 'Slow'], ['-10%', 'Relaxed'], ['-5%', 'Normal (a touch slower)'], ['+0%', 'Normal'], ['+10%', 'Brisk']]))}
         ${field('Read out the options', toggle('readOptions', s.readOptions), '"Is it A: …, B: …, or C: …?"')}
         ${field('Read fun facts after answers', toggle('readFacts', s.readFacts))}
+        ${field('Characters on the phones', toggle('pals', s.pals !== false), 'Villagers and Christmas characters pop up on everyone’s phones, and a cheeky elf runs from phone to phone. They never cover the answers while someone is choosing.')}
         ${field('Read chat messages aloud', toggle('readChat', s.readChat !== false), 'In the lobby. One message at a time: if lots arrive at once, only the odd one is read, and spam and repeats are skipped.')}
         ${field('Quizmaster banter', toggle('banter', s.banter), 'Fastest finger, "nobody got that one", winning streaks…')}`;
       }

@@ -35,10 +35,18 @@ Each phone also has its own ⚙️ for text size, font, high contrast, snow and 
 
 The TV has two designs. **Classic** is the original and the default. To try the other, go to Settings → Look & text → **TV design** and pick **Christmas village**. You can switch back whenever you like, and nothing else changes.
 
-- Everyone who joins gets their own house on a snowy street, with villagers, elves and visitors passing by. Now and then the TV drops in on the frozen pond, Santa's workshop or the reindeer stable.
+- Everyone who joins gets their own house on a snowy street. The regulars (Norman, Brenda, PC Holly and friends) wander past, stop for a chat and turn out to cheer the winner, and there's a sledging hill, a skating pond and a steam train. Now and then the TV drops in on the frozen pond, Santa's workshop or the reindeer stable.
 - Answers are Christmas crackers, on the TV and on the phones. Each has its own colour, pattern and ornament, and the right one goes bang.
 - Houses light up as people answer and gain decorations with each right answer. The scores are a sleigh race, and the winner gets fireworks and a delivery from Santa.
 - Some stickers do things to the village: ❄️ throws a snowball, 🥳 sets off a firework and 🎁 drops a present.
+
+## Characters on the phones
+
+In both designs, villagers and Christmas characters pop up on everyone's phones with something to say, but never while someone is choosing an answer. Tap one and they join that phone's album of friends.
+
+Between questions a cheeky elf runs from phone to phone. Tap him in time and the TV hears about it. Catching him doesn't change the scores, but in the village design there's an **Elf catcher** award at the end.
+
+To turn them off for everyone, use **Characters on the phones** in Settings; each phone has its own switch under ⚙️ too.
 
 ## Party mix
 

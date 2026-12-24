@@ -1,0 +1,16 @@
+/* Characters on the phones (pals.js) */
+#pals { position: fixed; inset: 0; z-index: 6; overflow: hidden; pointer-events: none; }
+#pals .cw-win { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#pals .cw-say { font-size: 17px; white-space: normal; width: max-content; max-width: min(62vw, 270px); padding: 8px 14px; }
+#pals .pal-elf .cw-win { filter: drop-shadow(0 0 10px #ffe08a); }
+.pal-flake { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #fff; }
+.pal-hint { position: fixed; z-index: 7; left: 50%; bottom: 18vh; transform: translateX(-50%); padding: .5em 1.1em; border-radius: 999px; background: #d8443f; color: #fff; font-weight: 900; font-size: 20px; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 0 rgba(0, 0, 0, .25); }
+.album { width: 100%; text-align: center; }
+.album h3 { margin: .1em 0 .15em; font-size: 1.05em; }
+.album p { margin: 0 0 .6em; font-size: .85em; }
+.album .faces { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.album .faces div { min-width: 0; padding: 6px 2px 5px; border-radius: 12px; background: rgba(255, 244, 223, .1); }
+.album .faces svg { display: block; width: 100%; height: 62px; }
+.album .faces small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.1; font-weight: 800; }
+.album .faces .no svg { filter: brightness(0); opacity: .35; }
+.album .faces .no small { opacity: .5; }

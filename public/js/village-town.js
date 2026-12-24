@@ -35,7 +35,7 @@ window.Town = (function () {
   function Part(par, x, y, art) {
     this.jx = x; this.jy = y; this.k = []; this.p = { x: 0, y: 0, r: 0, sx: 1, sy: 1, o: 1 };
     var e = this.el = document.createElement('div');
-    e.className = 'tn-p';
+    e.className = 'tn-p'; e._p = this; this.art = art || '';
     e.style.left = (x - (par.jx || 0)) + 'px'; e.style.top = (y - (par.jy || 0)) + 'px';
     if (art) e.innerHTML = '<svg class="tn-s" width="1" height="1"><g transform="translate(' + -x + ' ' + -y + ')">' + art + '</g></svg>';
     par.el.appendChild(e);
@@ -388,6 +388,22 @@ window.Town = (function () {
   }
   function wagtail(a, t0, t1, amp) { a.tail.wag(t0, 150, Math.max(2, Math.round((t1 - t0) / 300) * 2), { r: amp || 26 }, { r: -(amp || 26) * .6 }); }
 
+  /* something under the arm */
+  function carryArt(w, carry) {
+    var front = '';
+    if (carry === 'gift') front = L('M-6-72Q-9-60 0-56L10-55', dk(w.coat, .08), 9.500) + box(16, -46, 25, 21, other(BRIGHT, w.coat), CREAM) + C(12, -52, 5, w.glove);
+    if (carry === 'wreath') front = '<circle cx="3" cy="-50" r="13" fill="none" stroke="#2f7a55" stroke-width="8"/>' + L('M-7-58l5 5M1-65l3 5M13-58l-4 3M12-44l-4-2M-6-42l4-2', '#255d4c', 2.400) + C(-8, -51, 2, RED) + C(9, -60, 2, RED) + C(11, -43, 2, RED) + D('M3-40l-8 8 3 1 5-6 5 6 3-1z', RED) + L('M-6-72Q-8-64-2-62', dk(w.coat, .08), 9.500) + C(1, -62, 5, w.glove);
+    if (carry === 'bread') front = L('M-14-52L22-82', '#c98a4b', 8) + L('M-3-62l4 2M4-68l4 2M11-74l4 2', '#f3d3a0', 1.800) + D('M-19-54l9-8 12 13-9 8z', '#e8d3b0') + L('M-6-72Q-10-58-2-56', dk(w.coat, .08), 9.500) + C(2, -56, 5, w.glove);
+    if (carry === 'cup') front = L('M-6-72Q-9-58 0-56L13-62', dk(w.coat, .08), 9.500) + D('M13-74h11l-1.500 14h-8z', CREAM) + B(12, -76, 13, 3.500, 1.500, w.trim) + C(17, -63, 5, w.glove);
+    if (carry === 'bag') front = L('M-6-72Q-8-58-1-50', dk(w.coat, .08), 9.500) + C(0, -48, 5, w.glove) + bag(1, -45, 22, 25, other(BRIGHT, w.coat));
+    if (carry === 'stack') front = L('M-6-72Q-9-58 0-50L14-48', dk(w.coat, .08), 9.500) + box(18, -44, 32, 19, '#c4574f', CREAM) + box(17, -63, 27, 17, '#3f8a6d', GOLD) + box(19, -80, 21, 15, '#7a6cc0', CREAM) + C(9, -47, 5, w.glove);
+    if (carry === 'lantern') front = L('M-6-72Q-4-60 4-58L15-62', dk(w.coat, .08), 9.500) + C(18, -63, 5, w.glove) + L('M19-60v7', INK, 2) + C(19, -42, 17, '#ffe08a', .28) + B(12, -53, 14, 20, 3, INK) + B(14.500, -50, 9, 14, 2, '#ffe08a');
+    if (carry === 'tree') front = D('M-34-70L-30-92 30-80 34-66 22-58z', '#2f7a55') + D('M-52-84L-28-96-20-66-50-70z', '#255d4c') + D('M-66-80L-44-92-38-68-62-70z', '#2f7a55') + D('M30-80h14v9H32z', WOODD) + L('M-6-72Q0-62 10-66', dk(w.coat, .08), 9.500) + C(13, -67, 5, w.glove);
+    if (carry === 'lights') front = L('M-6-72Q-10-58 0-54L14-56', dk(w.coat, .08), 9.500) + L('M4-60q10-12 18 0t-10 14 12 8-4 16q-14 6-8 16', '#2f5d4c', 2.400) + C(8, -65, 2.800, '#ff6a5e') + C(21, -58, 2.800, GOLD) + C(12, -47, 2.800, '#7ac6ff') + C(24, -40, 2.800, '#8fe08a') + C(19, -26, 2.800, '#ff6a5e') + C(11, -12, 2.800, GOLD) + C(15, -57, 5, w.glove);
+    if (carry === 'phone') front = L('M-6-72Q-9-58 0-56L12-64', dk(w.coat, .08), 9.500) + B(13, -76, 8, 13, 2, INK) + B(12, -75, 2.500, 11, 1, '#bfe6ff') + C(14, -64, 5, w.glove);
+    return front;
+  }
+
   /* ---------- the stories ---------- */
   var STORY = {}, INFO = {}, ORDER = [];
   function def(name, info, f) { STORY[name] = f; INFO[name] = info; ORDER.push(name); }
@@ -395,10 +411,7 @@ window.Town = (function () {
   /* someone out for a walk: something under the arm, a look round, a wave, a check of the time */
   def('stroll', {}, function (g) {
     var w = who(), carry = pick(['', '', 'gift', 'wreath', 'bread', 'cup']), front = '', t, a, arms = {};
-    if (carry === 'gift') front = L('M-6-72Q-9-60 0-56L10-55', dk(w.coat, .08), 9.500) + box(16, -46, 25, 21, other(BRIGHT, w.coat), CREAM) + C(12, -52, 5, w.glove);
-    if (carry === 'wreath') front = '<circle cx="3" cy="-50" r="13" fill="none" stroke="#2f7a55" stroke-width="8"/>' + L('M-7-58l5 5M1-65l3 5M13-58l-4 3M12-44l-4-2M-6-42l4-2', '#255d4c', 2.400) + C(-8, -51, 2, RED) + C(9, -60, 2, RED) + C(11, -43, 2, RED) + D('M3-40l-8 8 3 1 5-6 5 6 3-1z', RED) + L('M-6-72Q-8-64-2-62', dk(w.coat, .08), 9.500) + C(1, -62, 5, w.glove);
-    if (carry === 'bread') front = L('M-14-52L22-82', '#c98a4b', 8) + L('M-3-62l4 2M4-68l4 2M11-74l4 2', '#f3d3a0', 1.800) + D('M-19-54l9-8 12 13-9 8z', '#e8d3b0') + L('M-6-72Q-10-58-2-56', dk(w.coat, .08), 9.500) + C(2, -56, 5, w.glove);
-    if (carry === 'cup') front = L('M-6-72Q-9-58 0-56L13-62', dk(w.coat, .08), 9.500) + D('M13-74h11l-1.500 14h-8z', CREAM) + B(12, -76, 13, 3.500, 1.500, w.trim) + C(17, -63, 5, w.glove);
+    front = carryArt(w, carry);
     if (carry) arms.an = 0;
     a = person(g, g.A, w, { an: arms.an, front: front || 0 });
     if (chance(.45)) { t = a.to(0, g.Z); a.gaze(0, t); return t; }
@@ -721,26 +734,6 @@ window.Town = (function () {
     return e;
   });
 
-  def('wheels', {}, function (g) {
-    var w = who(pick(['man', 'woman', 'oldwoman', 'girl']), { skirt: '' }), kid = w.kid, R = 19, ch = other(BRIGHT, w.coat, '#fff4df'), a, t, e, i;
-    if (kid) w.s = .78;
-    a = person(g, g.A, w, { sit: 13, an: 0, side: 0, sh: 27, under: E(9, -5, 5, 5, dk('#4a4568')) + L('M-17-62V-24H14L20-7H28', dk(ch, .35), 3.600) + L('M-17-62h-7', INK, 3.600) + B(-19, -58, 6, 32, 3, ch) });
-    a.legs = [[], []];
-    P(a.bob, 0, 0, L('M-2-32H16', dk(w.legc, .2), 11) + L('M16-32L19-14', w.legc, 9) + D('M13-15h10q1 5 7 6 4 2 3 4H13z', w.boot) + D('M-14-36Q4-41 21-36l3 18Q4-13-13-20z', ch) + L('M-13-25Q4-19 23-23M-14-31Q4-26 22-30', CREAM, 1.800, .7));
-    if (chance(.6)) P(a.bob, 0, 0, box(11, -36, 22, 16, other(BRIGHT, w.coat, ch), CREAM));
-    P(a.bob, 0, 0, C(25, -4.500, 4.500, INK) + C(25, -4.500, 1.800, CREAM));
-    var spokes = ''; for (i = 0; i < 8; i++) spokes += 'M-4-' + R + 'L' + r2(-4 + Math.cos(i * Math.PI / 4) * (R - 2)) + ' ' + r2(-R + Math.sin(i * Math.PI / 4) * (R - 2));
-    var wh = P(a.bob, -4, -R, '<circle cx="-4" cy="-19" r="17.500" fill="#fff" opacity=".12"/><circle cx="-4" cy="-19" r="17.500" fill="none" stroke="' + INK + '" stroke-width="3.400"/>' + L(spokes, '#b9b3cc', 1.200) + '<circle cx="-4" cy="-19" r="14" fill="none" stroke="' + GOLD + '" stroke-width="1.800" stroke-dasharray="5 4"/>' + C(-4, -19, 3, ch));
-    a.an = P(a.bob, -6, -59, G('translate(0 13)', armArt(w, -6))); a.an.set({ r: 20 });
-    function roll(t0, x, d) { a.root.go(t0, 0, {}); a.root.go(t0, d, { x: x }, LIN); wh.go(t0, 0, {}); wh.go(t0, d, { r: wh.p.r + (x - a.x) / (R * a.s) / RAD }, LIN); for (var s = t0; s < t0 + d - 500; s += 1150) { a.an.go(s, 460, { r: -42 }).go(s + 460, 480, { r: 20 }); a.tor.go(s, 460, { r: 6 }).go(s + 460, 480, { r: 0 }); } a.x = x; return t0 + d; }
-    var v = .1; t = roll(0, g.X, (g.X - g.A) / v); a.gaze(0, t - 300);
-    a.bob.go(t, 160, { r: 2.500 }, OUT).go(t + 160, 260, { r: 0 }, BACK); a.blink(t, t + 2600); a.head.go(t + 200, 260, { sx: .85, r: -6 }); a.an.go(t, 260, { r: 0 }).go(t + 1900, 260, { r: 20 }); a.af.go(t + 260, 340, { r: -118, sy: 1.15 }, BACK).wag(t + 620, 190, 6, { r: -150 }, { r: -116 }); a.af.go(t + 1800, 320, { r: -4, sy: 1 }); a.head.go(t + 1900, 260, { sx: 1, r: 0 });
-    t += 2300;
-    /* and a wheelie, because you can */
-    if (!w.old) { a.bob.go(t, 260, { r: -15, x: -2, y: -2 }, BACK).go(t + 900, 260, { r: 0, x: 0, y: 0 }, IN).go(t + 1160, 90, { sy: .97 }).go(t + 1250, 160, { sy: 1 }); a.an.go(t, 200, { r: -35 }).go(t + 1000, 240, { r: 20 }); t += 1450; }
-    e = roll(t, g.Z, (g.Z - a.x) / v); a.gaze(t, e); return e;
-  });
-
   /* a gust of wind has other ideas about that hat */
   def('gust', { min: 420, max: 850 }, function (g) {
     var w = who(pick(['man', 'woman', 'oldman']), { hat: pick(['bobble', 'cap', 'santa']), loose: 1, do: 'short', glasses: false }), a = person(g, g.A, w, {}), on = P(a.head, 3, -104, hatArt(w)), t, u, e, i, hs = w.hs * w.s;
@@ -981,7 +974,7 @@ window.Town = (function () {
   var layer = null, lanes = null, tv = false, dead = true, scene = 'off', level = 2, timer = 0, live = [], queue = [], vqueue = [], last = '', vlast = '', nextAt = 0, vehAt = 0, want = 3, doors = null;
 
   /* how many moving parts each one takes [normally, on a TV stick] */
-  var COST = { stroll: [10, 8], couple: [18, 14], parentchild: [17, 13], dogwalk: [20, 18], shopping: [20, 16], slip: [14, 13], sledge: [17, 15], postman: [12, 10], carols: [33, 19], chat: [20, 16], snowball: [24, 18], slide: [12, 11], grandad: [11, 9], jogger: [11, 9], pizza: [13, 11], turkey: [17, 15], wheels: [8, 8], gust: [14, 12], nativity: [34, 19], car: [6, 6], postvan: [7, 7], plough: [12, 8], bus: [7, 7], icecream: [8, 8], sleigh: [9, 9], bicycle: [11, 11] };
+  var COST = { stroll: [10, 8], couple: [18, 14], parentchild: [17, 13], dogwalk: [20, 18], shopping: [20, 16], slip: [14, 13], sledge: [17, 15], postman: [12, 10], carols: [33, 19], chat: [20, 16], snowball: [24, 18], slide: [12, 11], grandad: [11, 9], jogger: [11, 9], pizza: [13, 11], turkey: [17, 15], gust: [14, 12], nativity: [34, 19], car: [6, 6], postvan: [7, 7], plough: [12, 8], bus: [7, 7], icecream: [8, 8], sleigh: [9, 9], bicycle: [11, 11] };
   function now() { return performance.now(); }
   /* whoever is about to walk off the edge no longer counts: their place can be taken.
      (their own clock, not the wall's: it stands still whenever the page is not being drawn) */
@@ -1164,6 +1157,8 @@ window.Town = (function () {
     },
     play: function (name, o) { return STORIES.concat(VEHICLES).indexOf(name) >= 0 && start(name, o); },
     names: ORDER.slice(),
+    /* for the crowd (village-crowd.js) */
+    kit: { who: who, person: person, dog: dog, P: P, B: B, C: C, D: D, E: E, L: L, G: G, box: box, dk: dk, carry: carryArt, sledge: sledgeArt, sit: sitLegs, handAt: handAt, Tie: Tie, knees: function (on) { KNEES = on; } },
     limit: function (n) {
       n = n > 1 ? 2 : n > 0 ? 1 : 0;
       if (n < level) clearAll(n ? live.filter(function (a) { return a.name !== 'carols' && a.name !== 'nativity' && a.n <= (tv ? 16 : 20); }).sort(function (a, b) { return a.n - b.n; })[0] : null);

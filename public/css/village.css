@@ -16,13 +16,13 @@
 #street, #dest, #place { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 #street { transform-origin: 0 0; } #mid { transform-origin: 50% 700px; }
 #dest { transform: translateX(2050px); visibility: hidden; } #place { transform: translateX(2050px); }
-.s-intro #far, .visit #far { transform: translateX(-90px); } .s-intro #mid, .visit #mid, .s-intro #folkBack, .visit #folkBack { transform: translateX(-260px); }
+.s-intro #far, .visit #far { transform: translateX(-90px); } .s-intro #crowdFar, .visit #crowdFar { transform: translateX(-160px); } .s-intro #mid, .visit #mid, .s-intro #folkBack, .visit #folkBack { transform: translateX(-260px); }
 .s-intro #street, .visit #street { transform: translateX(-2050px); }
 .s-intro #dest { transform: none; visibility: visible; } .visit #place { transform: none; }
 .s-lobby:not(.visit) #ground, .s-final #ground { transform: translateY(-45px); } .s-lobby:not(.visit) #mid { transform: translateY(-45px); } .s-lobby:not(.visit) #far { transform: translateY(-30px); }
 .s-q #folkFront { transform: translateY(-158px); } /* they walk behind the little houses, clear of the names */
-.s-q #far { transform: translateY(120px); } .s-q #mid, .s-q #folkBack { transform: translateY(190px); } .s-q #ground { transform: translateY(170px); } .s-q #street { transform: translateY(1000px); }
-.s-scores #far { transform: translateY(330px); } .s-scores #mid, .s-scores #folkBack { transform: translateY(400px); } .s-scores #ground { transform: translateY(430px); } .s-scores #street { transform: translateY(1000px); }
+.s-q #crowdFar { transform: translateY(190px); } .s-q #far { transform: translateY(120px); } .s-q #mid, .s-q #folkBack { transform: translateY(190px); } .s-q #ground { transform: translateY(170px); } .s-q #street { transform: translateY(1000px); }
+.s-scores #crowdFar { transform: translateY(400px); } .s-scores #far { transform: translateY(330px); } .s-scores #mid, .s-scores #folkBack { transform: translateY(400px); } .s-scores #ground { transform: translateY(430px); } .s-scores #street { transform: translateY(1000px); }
 .s-q #street, .s-scores #street { visibility: hidden; transition: transform 1.5s cubic-bezier(.65, 0, .2, 1), visibility 0s 1.5s; }
 .won #mid { transform: scale(1.07); } .won #street { will-change: auto; }
 #board { transition: transform 1.2s cubic-bezier(.65, 0, .2, 1); } #tv:not(.s-lobby) #board { transform: translateY(-900px); }

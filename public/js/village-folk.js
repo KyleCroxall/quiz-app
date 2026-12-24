@@ -25,7 +25,7 @@ window.Folk = (function () {
   function Part(par, x, y, art) {
     this.jx = x; this.jy = y; this.k = []; this.p = { x: 0, y: 0, r: 0, sx: 1, sy: 1, o: 1 };
     var e = this.el = document.createElement('div');
-    e.className = 'fk-p';
+    e.className = 'fk-p'; e._p = this;
     e.style.left = (x - (par.jx || 0)) + 'px'; e.style.top = (y - (par.jy || 0)) + 'px';
     this.art = art || '';
     par.el.appendChild(e);
@@ -1117,6 +1117,7 @@ window.Folk = (function () {
     /* how many acts may be on at once: 2 usually, 1 on a struggling device, 0 for none */
     limit: function (n) { n = Math.max(0, Math.min(2, n | 0)); if (n === limit) return; limit = n; if (!n) clearAll(); },
     names: Object.keys(A),
+    kit: { elf: elf, santa: santa, mrs: mrs, snowman: snowman, penguin: penguin, reindeer: reindeer, ginger: ginger, robin: robin, STEP: STEP, bound: bound, flap: flap, face: face, P: P },
     /* everyone about does two little jumps with their arms up */
     cheer: function () {
       if (dead) return;

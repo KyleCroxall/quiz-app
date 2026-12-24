@@ -1,0 +1,2433 @@
+{
+ "id": "pub-quiz-tough",
+ "name": "Pub Quiz: A Bit Harder",
+ "emoji": "🧠",
+ "description": "Proper pub quiz questions that make you think. Harder than the classics, but never silly.",
+ "author": "Quizmaster Claude",
+ "questions": [
+  {
+   "category": "Geography",
+   "question": "What is the capital of Slovenia?",
+   "options": [
+    "Ljubljana",
+    "Bratislava",
+    "Zagreb",
+    "Sarajevo"
+   ],
+   "answer": "Ljubljana",
+   "fact": "Ljubljana's symbol is a dragon, and four of them guard its most famous bridge."
+  },
+  {
+   "category": "Geography",
+   "question": "Which is the only English county to border just one other county?",
+   "options": [
+    "Cornwall",
+    "Kent",
+    "Norfolk",
+    "Cumbria"
+   ],
+   "answer": "Cornwall",
+   "fact": "Cornwall's only neighbour is Devon. The rest is sea."
+  },
+  {
+   "category": "Geography",
+   "question": "Which country has the most time zones, counting its overseas territories?",
+   "options": [
+    "France",
+    "Russia",
+    "The United States",
+    "China"
+   ],
+   "answer": "France",
+   "fact": "France has 12, thanks to islands scattered all over the world."
+  },
+  {
+   "category": "Geography",
+   "question": "What is the capital of Kazakhstan?",
+   "options": [
+    "Astana",
+    "Almaty",
+    "Tashkent",
+    "Bishkek"
+   ],
+   "answer": "Astana",
+   "fact": "It was called Nur-Sultan from 2019 to 2022, then changed back to Astana."
+  },
+  {
+   "category": "Geography",
+   "question": "Which African country was once called Abyssinia?",
+   "options": [
+    "Ethiopia",
+    "Sudan",
+    "Eritrea",
+    "Somalia"
+   ],
+   "answer": "Ethiopia",
+   "fact": "Ethiopia also has its own calendar, with 13 months in a year."
+  },
+  {
+   "category": "Geography",
+   "question": "Which sea lies between Italy and Croatia?",
+   "options": [
+    "The Adriatic",
+    "The Aegean",
+    "The Ionian",
+    "The Tyrrhenian"
+   ],
+   "answer": "The Adriatic",
+   "fact": "Venice sits at the top of the Adriatic."
+  },
+  {
+   "category": "Geography",
+   "question": "What is the second highest mountain in the world?",
+   "options": [
+    "K2",
+    "Kangchenjunga",
+    "Lhotse",
+    "Makalu"
+   ],
+   "answer": "K2",
+   "fact": "K2 is on the border of Pakistan and China, and is thought to be much harder to climb than Everest."
+  },
+  {
+   "category": "Geography",
+   "question": "Which South American country is named after a line of latitude?",
+   "options": [
+    "Ecuador",
+    "Colombia",
+    "Peru",
+    "Suriname"
+   ],
+   "answer": "Ecuador",
+   "fact": "Ecuador is simply the Spanish word for equator."
+  },
+  {
+   "category": "Geography",
+   "question": "What is the most southerly capital city in the world?",
+   "options": [
+    "Wellington",
+    "Canberra",
+    "Buenos Aires",
+    "Cape Town"
+   ],
+   "answer": "Wellington",
+   "fact": "It's about 400 miles further south than Canberra or Buenos Aires."
+  },
+  {
+   "category": "Geography",
+   "question": "Which is the only US state with a one-syllable name?",
+   "options": [
+    "Maine",
+    "Maryland",
+    "Texas",
+    "Vermont"
+   ],
+   "answer": "Maine",
+   "fact": "Maine is also the only state that borders just one other state."
+  },
+  {
+   "category": "Geography",
+   "question": "In which county is Stonehenge?",
+   "options": [
+    "Wiltshire",
+    "Somerset",
+    "Dorset",
+    "Hampshire"
+   ],
+   "answer": "Wiltshire",
+   "fact": "Wiltshire is also home to the even bigger stone circle at Avebury."
+  },
+  {
+   "category": "Geography",
+   "question": "Which two countries share the island of Hispaniola?",
+   "options": [
+    "Haiti and the Dominican Republic",
+    "Cuba and Jamaica",
+    "Trinidad and Tobago",
+    "Puerto Rico and Cuba"
+   ],
+   "answer": "Haiti and the Dominican Republic",
+   "fact": "Columbus landed there on his first voyage in 1492."
+  },
+  {
+   "category": "Geography",
+   "question": "What is the largest city in Switzerland?",
+   "options": [
+    "Zurich",
+    "Geneva",
+    "Bern",
+    "Basel"
+   ],
+   "answer": "Zurich",
+   "fact": "Zurich is the largest, but Bern is where the government sits."
+  },
+  {
+   "category": "Geography",
+   "question": "Which strait separates Alaska from Russia?",
+   "options": [
+    "The Bering Strait",
+    "The Denmark Strait",
+    "The Cook Strait",
+    "The Hudson Strait"
+   ],
+   "answer": "The Bering Strait",
+   "fact": "In the middle, a Russian island and an American island are only about two and a half miles apart."
+  },
+  {
+   "category": "Geography",
+   "question": "What is the currency of Poland?",
+   "options": [
+    "Zloty",
+    "Koruna",
+    "Forint",
+    "Leu"
+   ],
+   "answer": "Zloty",
+   "fact": "The word zloty means golden."
+  },
+  {
+   "category": "Geography",
+   "question": "Which island is the largest in the Mediterranean?",
+   "options": [
+    "Sicily",
+    "Sardinia",
+    "Cyprus",
+    "Crete"
+   ],
+   "answer": "Sicily",
+   "fact": "Sicily only just beats Sardinia."
+  },
+  {
+   "category": "Geography",
+   "question": "Which Scottish city stands on the River Tay?",
+   "options": [
+    "Dundee",
+    "Stirling",
+    "Inverness",
+    "Aberdeen"
+   ],
+   "answer": "Dundee",
+   "fact": "The Tay carries more water than any other river in the UK."
+  },
+  {
+   "category": "Geography",
+   "question": "Which country's flag is the only national flag that isn't a rectangle or a square?",
+   "options": [
+    "Nepal",
+    "Bhutan",
+    "Switzerland",
+    "Sri Lanka"
+   ],
+   "answer": "Nepal",
+   "fact": "Nepal's flag is two triangles, one on top of the other."
+  },
+  {
+   "category": "Geography",
+   "question": "In which country is the ancient temple of Angkor Wat?",
+   "options": [
+    "Cambodia",
+    "Thailand",
+    "Vietnam",
+    "Myanmar"
+   ],
+   "answer": "Cambodia",
+   "fact": "Angkor Wat appears on Cambodia's national flag."
+  },
+  {
+   "category": "Geography",
+   "question": "What is the longest river entirely in England?",
+   "options": [
+    "The Thames",
+    "The Trent",
+    "The Severn",
+    "The Great Ouse"
+   ],
+   "answer": "The Thames",
+   "fact": "The Severn is longer, but it begins in Wales."
+  },
+  {
+   "category": "Geography",
+   "question": "Which country is home to the most active volcanoes on land in Europe?",
+   "options": [
+    "Iceland",
+    "Italy",
+    "Greece",
+    "Portugal"
+   ],
+   "answer": "Iceland",
+   "fact": "Iceland sits where two of the Earth's plates are pulling apart."
+  },
+  {
+   "category": "Geography",
+   "question": "Which capital city stands on the River Tagus?",
+   "options": [
+    "Lisbon",
+    "Madrid",
+    "Rome",
+    "Paris"
+   ],
+   "answer": "Lisbon",
+   "fact": "The Tagus is the longest river in Spain and Portugal."
+  },
+  {
+   "category": "Geography",
+   "question": "On which river does the city of York stand?",
+   "options": [
+    "The Ouse",
+    "The Aire",
+    "The Tees",
+    "The Derwent"
+   ],
+   "answer": "The Ouse",
+   "fact": "The Vikings called the city Jorvik."
+  },
+  {
+   "category": "Geography",
+   "question": "Which river does the Clifton Suspension Bridge cross?",
+   "options": [
+    "The Avon",
+    "The Severn",
+    "The Wye",
+    "The Exe"
+   ],
+   "answer": "The Avon",
+   "fact": "Isambard Kingdom Brunel designed it but died before it was finished."
+  },
+  {
+   "category": "History",
+   "question": "In which year did the General Strike take place in Britain?",
+   "options": [
+    "1926",
+    "1918",
+    "1931",
+    "1945"
+   ],
+   "answer": "1926",
+   "fact": "It lasted nine days, from 4 to 12 May."
+  },
+  {
+   "category": "History",
+   "question": "Which king was on the throne when the Second World War ended?",
+   "options": [
+    "George VI",
+    "George V",
+    "Edward VIII",
+    "Edward VII"
+   ],
+   "answer": "George VI",
+   "fact": "He was the father of Queen Elizabeth II."
+  },
+  {
+   "category": "History",
+   "question": "Which English king was nicknamed 'Longshanks'?",
+   "options": [
+    "Edward I",
+    "Richard I",
+    "Henry V",
+    "John"
+   ],
+   "answer": "Edward I",
+   "fact": "He was about six foot two, which was very tall in the 1200s."
+  },
+  {
+   "category": "History",
+   "question": "Who was British Prime Minister when the Second World War broke out?",
+   "options": [
+    "Neville Chamberlain",
+    "Winston Churchill",
+    "Stanley Baldwin",
+    "Clement Attlee"
+   ],
+   "answer": "Neville Chamberlain",
+   "fact": "Churchill took over in May 1940."
+  },
+  {
+   "category": "History",
+   "question": "Which battle of 1485 ended the reign of Richard III?",
+   "options": [
+    "Bosworth Field",
+    "Naseby",
+    "Towton",
+    "Agincourt"
+   ],
+   "answer": "Bosworth Field",
+   "fact": "His body was found under a car park in Leicester in 2012."
+  },
+  {
+   "category": "History",
+   "question": "Who was the first Roman Catholic to be elected President of the United States?",
+   "options": [
+    "John F. Kennedy",
+    "Ronald Reagan",
+    "Richard Nixon",
+    "Harry S. Truman"
+   ],
+   "answer": "John F. Kennedy",
+   "fact": "Joe Biden became the second, 60 years later."
+  },
+  {
+   "category": "History",
+   "question": "What was the first name of the 'Unsinkable' Mrs Brown who survived the Titanic?",
+   "options": [
+    "Margaret",
+    "Dorothy",
+    "Eleanor",
+    "Beatrice"
+   ],
+   "answer": "Margaret",
+   "fact": "She's known as Molly today, but nobody called her that while she was alive."
+  },
+  {
+   "category": "History",
+   "question": "Which English king abdicated in 1936?",
+   "options": [
+    "Edward VIII",
+    "George V",
+    "Edward VII",
+    "George VI"
+   ],
+   "answer": "Edward VIII",
+   "fact": "He gave up the throne to marry Wallis Simpson."
+  },
+  {
+   "category": "History",
+   "question": "In which city was the Titanic built?",
+   "options": [
+    "Belfast",
+    "Southampton",
+    "Liverpool",
+    "Glasgow"
+   ],
+   "answer": "Belfast",
+   "fact": "She was built at the Harland and Wolff shipyard."
+  },
+  {
+   "category": "History",
+   "question": "Which explorer led the first expedition to reach the South Pole, in 1911?",
+   "options": [
+    "Roald Amundsen",
+    "Robert Falcon Scott",
+    "Ernest Shackleton",
+    "Fridtjof Nansen"
+   ],
+   "answer": "Roald Amundsen",
+   "fact": "The Norwegian team beat Captain Scott by about five weeks."
+  },
+  {
+   "category": "History",
+   "question": "Who was the last Tsar of Russia?",
+   "options": [
+    "Nicholas II",
+    "Alexander III",
+    "Peter the Great",
+    "Ivan the Terrible"
+   ],
+   "answer": "Nicholas II",
+   "fact": "He and George V were cousins, and looked almost identical."
+  },
+  {
+   "category": "History",
+   "question": "Which country was ruled by the shoguns?",
+   "options": [
+    "Japan",
+    "China",
+    "Korea",
+    "Mongolia"
+   ],
+   "answer": "Japan",
+   "fact": "The last shogun stepped down in 1867."
+  },
+  {
+   "category": "History",
+   "question": "Where was Napoleon first sent into exile, in 1814?",
+   "options": [
+    "Elba",
+    "St Helena",
+    "Corsica",
+    "Malta"
+   ],
+   "answer": "Elba",
+   "fact": "He escaped after less than a year. The second time, they sent him to St Helena."
+  },
+  {
+   "category": "History",
+   "question": "Which Prime Minister introduced the National Health Service in 1948?",
+   "options": [
+    "Clement Attlee",
+    "Winston Churchill",
+    "Harold Macmillan",
+    "Anthony Eden"
+   ],
+   "answer": "Clement Attlee",
+   "fact": "His health minister, Aneurin Bevan, did most of the work."
+  },
+  {
+   "category": "History",
+   "question": "What was the name of Lord Nelson's flagship at the Battle of Trafalgar?",
+   "options": [
+    "HMS Victory",
+    "HMS Bounty",
+    "HMS Endeavour",
+    "HMS Temeraire"
+   ],
+   "answer": "HMS Victory",
+   "fact": "You can still go aboard her in Portsmouth."
+  },
+  {
+   "category": "History",
+   "question": "Which wife of Henry VIII outlived him?",
+   "options": [
+    "Catherine Parr",
+    "Jane Seymour",
+    "Catherine of Aragon",
+    "Catherine Howard"
+   ],
+   "answer": "Catherine Parr",
+   "fact": "Anne of Cleves, whom he divorced, outlived him too."
+  },
+  {
+   "category": "History",
+   "question": "The Peterloo Massacre of 1819 took place in which city?",
+   "options": [
+    "Manchester",
+    "Leeds",
+    "Birmingham",
+    "Sheffield"
+   ],
+   "answer": "Manchester",
+   "fact": "Its name was a bitter joke about the Battle of Waterloo, four years earlier."
+  },
+  {
+   "category": "History",
+   "question": "Which year is known for the Wall Street Crash?",
+   "options": [
+    "1929",
+    "1919",
+    "1935",
+    "1939"
+   ],
+   "answer": "1929",
+   "fact": "The worst day is remembered as Black Tuesday."
+  },
+  {
+   "category": "History",
+   "question": "What was the Roman name for the city of Bath?",
+   "options": [
+    "Aquae Sulis",
+    "Eboracum",
+    "Deva",
+    "Camulodunum"
+   ],
+   "answer": "Aquae Sulis",
+   "fact": "Eboracum was York, Deva was Chester and Camulodunum was Colchester."
+  },
+  {
+   "category": "History",
+   "question": "Which dynasty ruled England immediately before the Tudors?",
+   "options": [
+    "The House of York",
+    "The House of Lancaster",
+    "The Stuarts",
+    "The Normans"
+   ],
+   "answer": "The House of York",
+   "fact": "Henry VII then married Elizabeth of York to join the two sides."
+  },
+  {
+   "category": "History",
+   "question": "Who led the Peasants' Revolt of 1381?",
+   "options": [
+    "Wat Tyler",
+    "Guy Fawkes",
+    "Jack Cade",
+    "Robert Kett"
+   ],
+   "answer": "Wat Tyler",
+   "fact": "They were furious about a new poll tax."
+  },
+  {
+   "category": "History",
+   "question": "In which country did the Boxer Rebellion take place?",
+   "options": [
+    "China",
+    "South Africa",
+    "India",
+    "Ireland"
+   ],
+   "answer": "China",
+   "fact": "The rebels practised martial arts, so foreigners called them Boxers."
+  },
+  {
+   "category": "History",
+   "question": "Which country did Germany invade on 1 September 1939?",
+   "options": [
+    "Poland",
+    "France",
+    "Czechoslovakia",
+    "Belgium"
+   ],
+   "answer": "Poland",
+   "fact": "Britain declared war two days later."
+  },
+  {
+   "category": "History",
+   "question": "Which US state was bought from Russia in 1867?",
+   "options": [
+    "Alaska",
+    "Hawaii",
+    "Oregon",
+    "California"
+   ],
+   "answer": "Alaska",
+   "fact": "It cost about two cents an acre."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "What is the chemical symbol for silver?",
+   "options": [
+    "Ag",
+    "Si",
+    "Sv",
+    "Al"
+   ],
+   "answer": "Ag",
+   "fact": "It comes from argentum, the Latin word for silver."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "Which planet spins on its side?",
+   "options": [
+    "Uranus",
+    "Neptune",
+    "Saturn",
+    "Venus"
+   ],
+   "answer": "Uranus",
+   "fact": "Each pole gets about 42 years of sunlight, then 42 years of darkness."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "What is the largest internal organ in the human body?",
+   "options": [
+    "The liver",
+    "The lungs",
+    "The stomach",
+    "The heart"
+   ],
+   "answer": "The liver",
+   "fact": "It can grow back even after most of it has been removed."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "Which vitamin does your skin make in sunlight?",
+   "options": [
+    "Vitamin D",
+    "Vitamin C",
+    "Vitamin A",
+    "Vitamin K"
+   ],
+   "answer": "Vitamin D",
+   "fact": "In a British winter, there isn't enough sun to make much of it."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "What is the collective noun for a group of flamingos?",
+   "options": [
+    "A flamboyance",
+    "A blush",
+    "A parade",
+    "A paddling"
+   ],
+   "answer": "A flamboyance",
+   "fact": "They're pink because of the food they eat."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "What is the only bird that can fly backwards for any distance?",
+   "options": [
+    "The hummingbird",
+    "The kestrel",
+    "The swift",
+    "The kingfisher"
+   ],
+   "answer": "The hummingbird",
+   "fact": "Its wings beat in a figure of eight."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "What do you call a female fox?",
+   "options": [
+    "A vixen",
+    "A sow",
+    "A jill",
+    "A doe"
+   ],
+   "answer": "A vixen",
+   "fact": "A male is called a dog fox, and the young are cubs or kits."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "Which metal is liquid at room temperature?",
+   "options": [
+    "Mercury",
+    "Lead",
+    "Tin",
+    "Zinc"
+   ],
+   "answer": "Mercury",
+   "fact": "Its old name was quicksilver."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "What is a baby hare called?",
+   "options": [
+    "A leveret",
+    "A kit",
+    "A pup",
+    "A cygnet"
+   ],
+   "answer": "A leveret",
+   "fact": "Hares are born with fur and their eyes open, ready to run."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "How many legs does a lobster have, counting its claws?",
+   "options": [
+    "10",
+    "8",
+    "6",
+    "12"
+   ],
+   "answer": "10",
+   "fact": "Lobsters also taste with their feet."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "Which part of the eye gives it its colour?",
+   "options": [
+    "The iris",
+    "The pupil",
+    "The cornea",
+    "The retina"
+   ],
+   "answer": "The iris",
+   "fact": "Iris was the Greek goddess of the rainbow."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "What is the most abundant element in the universe?",
+   "options": [
+    "Hydrogen",
+    "Helium",
+    "Oxygen",
+    "Carbon"
+   ],
+   "answer": "Hydrogen",
+   "fact": "It makes up about three quarters of all normal matter."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "Which tree do conkers come from?",
+   "options": [
+    "The horse chestnut",
+    "The sweet chestnut",
+    "The beech",
+    "The sycamore"
+   ],
+   "answer": "The horse chestnut",
+   "fact": "The World Conker Championships are held in Northamptonshire."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "What does a lepidopterist study?",
+   "options": [
+    "Butterflies and moths",
+    "Beetles",
+    "Birds' eggs",
+    "Leaves"
+   ],
+   "answer": "Butterflies and moths",
+   "fact": "The name comes from the Greek for scaly wings."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "In which part of the body is the scaphoid bone?",
+   "options": [
+    "The wrist",
+    "The foot",
+    "The ear",
+    "The knee"
+   ],
+   "answer": "The wrist",
+   "fact": "It's the wrist bone people break most often, usually when putting out a hand to stop a fall."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "What is dry ice made of?",
+   "options": [
+    "Carbon dioxide",
+    "Nitrogen",
+    "Ammonia",
+    "Helium"
+   ],
+   "answer": "Carbon dioxide",
+   "fact": "It turns straight from a solid into a gas, without melting."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "What sort of creature is a pipistrelle?",
+   "options": [
+    "A bat",
+    "A bird",
+    "A moth",
+    "A mouse"
+   ],
+   "answer": "A bat",
+   "fact": "It's Britain's most common bat, and weighs about as much as a 20p piece."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "Which scientist gave his name to the unit of electrical resistance?",
+   "options": [
+    "Georg Ohm",
+    "James Watt",
+    "Alessandro Volta",
+    "Michael Faraday"
+   ],
+   "answer": "Georg Ohm",
+   "fact": "The symbol for it is the Greek letter omega."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "What was the name of the first animal to orbit the Earth?",
+   "options": [
+    "Laika",
+    "Ham",
+    "Félicette",
+    "Belka"
+   ],
+   "answer": "Laika",
+   "fact": "She was a stray dog from the streets of Moscow."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "Which planet has the shortest day?",
+   "options": [
+    "Jupiter",
+    "Mercury",
+    "Mars",
+    "Earth"
+   ],
+   "answer": "Jupiter",
+   "fact": "The biggest planet spins all the way round in under 10 hours."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "What is a group of owls called?",
+   "options": [
+    "A parliament",
+    "A convocation",
+    "A murder",
+    "A charm"
+   ],
+   "answer": "A parliament",
+   "fact": "A charm is a group of goldfinches, and a convocation is a group of eagles."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "How many chambers does a human heart have?",
+   "options": [
+    "Four",
+    "Two",
+    "Three",
+    "Six"
+   ],
+   "answer": "Four",
+   "fact": "A fish manages with just two."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "Which British snake is venomous?",
+   "options": [
+    "The adder",
+    "The grass snake",
+    "The smooth snake",
+    "The slow worm"
+   ],
+   "answer": "The adder",
+   "fact": "The slow worm isn't a snake at all. It's a lizard with no legs."
+  },
+  {
+   "category": "Science & Nature",
+   "question": "Roughly how long is an elephant pregnant for?",
+   "options": [
+    "22 months",
+    "9 months",
+    "12 months",
+    "16 months"
+   ],
+   "answer": "22 months",
+   "fact": "It's the longest pregnancy of any mammal."
+  },
+  {
+   "category": "Sport",
+   "question": "Which country won the first football World Cup in 1930?",
+   "options": [
+    "Uruguay",
+    "Brazil",
+    "Argentina",
+    "Italy"
+   ],
+   "answer": "Uruguay",
+   "fact": "They were the hosts too, and beat Argentina 4-2 in the final."
+  },
+  {
+   "category": "Sport",
+   "question": "Which footballer won the Golden Boot at the 1986 World Cup?",
+   "options": [
+    "Gary Lineker",
+    "Diego Maradona",
+    "Emilio Butragueño",
+    "Peter Shilton"
+   ],
+   "answer": "Gary Lineker",
+   "fact": "He was never shown a yellow or red card in his whole career."
+  },
+  {
+   "category": "Sport",
+   "question": "In which sport would you compete for the Webb Ellis Cup?",
+   "options": [
+    "Rugby union",
+    "Cricket",
+    "Hockey",
+    "Rowing"
+   ],
+   "answer": "Rugby union",
+   "fact": "It's named after the schoolboy who's said to have picked up the ball and run with it."
+  },
+  {
+   "category": "Sport",
+   "question": "In which city are the headquarters of the International Olympic Committee?",
+   "options": [
+    "Lausanne",
+    "Geneva",
+    "Paris",
+    "Athens"
+   ],
+   "answer": "Lausanne",
+   "fact": "The Olympic Museum is there too, beside Lake Geneva."
+  },
+  {
+   "category": "Sport",
+   "question": "Which football ground is known as the Theatre of Dreams?",
+   "options": [
+    "Old Trafford",
+    "Anfield",
+    "Villa Park",
+    "Stamford Bridge"
+   ],
+   "answer": "Old Trafford",
+   "fact": "Sir Bobby Charlton came up with the nickname."
+  },
+  {
+   "category": "Sport",
+   "question": "Which British athlete won Olympic gold in both the 5,000 and 10,000 metres in 2012?",
+   "options": [
+    "Mo Farah",
+    "Greg Rutherford",
+    "Sebastian Coe",
+    "Steve Cram"
+   ],
+   "answer": "Mo Farah",
+   "fact": "He did it again in Rio four years later."
+  },
+  {
+   "category": "Sport",
+   "question": "How many points is a try worth in rugby union?",
+   "options": [
+    "Five",
+    "Four",
+    "Three",
+    "Seven"
+   ],
+   "answer": "Five",
+   "fact": "It was worth nothing at first. It just earned you a try at a kick."
+  },
+  {
+   "category": "Sport",
+   "question": "Which horse won the Grand National three times in the 1970s?",
+   "options": [
+    "Red Rum",
+    "Shergar",
+    "Desert Orchid",
+    "Aldaniti"
+   ],
+   "answer": "Red Rum",
+   "fact": "Red Rum is buried by the winning post at Aintree."
+  },
+  {
+   "category": "Sport",
+   "question": "What is the highest possible checkout in darts?",
+   "options": [
+    "170",
+    "180",
+    "167",
+    "161"
+   ],
+   "answer": "170",
+   "fact": "It takes two treble twenties and the bullseye."
+  },
+  {
+   "category": "Sport",
+   "question": "In which year did England host football's European Championship and lose the semi-final on penalties?",
+   "options": [
+    "1996",
+    "1992",
+    "2000",
+    "1988"
+   ],
+   "answer": "1996",
+   "fact": "Gareth Southgate missed the penalty, then managed England 20 years later."
+  },
+  {
+   "category": "Sport",
+   "question": "In golf, what is the term for three under par on a hole?",
+   "options": [
+    "An albatross",
+    "An eagle",
+    "A condor",
+    "A birdie"
+   ],
+   "answer": "An albatross",
+   "fact": "Americans call it a double eagle."
+  },
+  {
+   "category": "Sport",
+   "question": "Which British driver won the Formula One title in 1996?",
+   "options": [
+    "Damon Hill",
+    "Nigel Mansell",
+    "Jenson Button",
+    "David Coulthard"
+   ],
+   "answer": "Damon Hill",
+   "fact": "He and his dad Graham were the first father and son to both be champion."
+  },
+  {
+   "category": "Sport",
+   "question": "How many players are in a rugby league team?",
+   "options": [
+    "13",
+    "15",
+    "11",
+    "12"
+   ],
+   "answer": "13",
+   "fact": "Rugby league split from rugby union in 1895."
+  },
+  {
+   "category": "Sport",
+   "question": "Which sport has events called the keirin and the omnium?",
+   "options": [
+    "Track cycling",
+    "Fencing",
+    "Speed skating",
+    "Rowing"
+   ],
+   "answer": "Track cycling",
+   "fact": "In the keirin, the riders follow a motorbike to begin with."
+  },
+  {
+   "category": "Sport",
+   "question": "Which grand slam tennis tournament is played on clay?",
+   "options": [
+    "The French Open",
+    "The US Open",
+    "The Australian Open",
+    "Wimbledon"
+   ],
+   "answer": "The French Open",
+   "fact": "Rafael Nadal won it 14 times."
+  },
+  {
+   "category": "Sport",
+   "question": "Which football club plays its home games at Molineux?",
+   "options": [
+    "Wolverhampton Wanderers",
+    "West Bromwich Albion",
+    "Stoke City",
+    "Derby County"
+   ],
+   "answer": "Wolverhampton Wanderers",
+   "fact": "Wolves won the league three times in the 1950s."
+  },
+  {
+   "category": "Sport",
+   "question": "In boxing, which weight class is the lightest of these?",
+   "options": [
+    "Flyweight",
+    "Bantamweight",
+    "Featherweight",
+    "Welterweight"
+   ],
+   "answer": "Flyweight",
+   "fact": "A flyweight can weigh no more than eight stone."
+  },
+  {
+   "category": "Sport",
+   "question": "Who was the first footballer to be transferred for a million pounds between British clubs?",
+   "options": [
+    "Trevor Francis",
+    "Kevin Keegan",
+    "Bryan Robson",
+    "Kenny Dalglish"
+   ],
+   "answer": "Trevor Francis",
+   "fact": "Nottingham Forest signed him from Birmingham City in 1979."
+  },
+  {
+   "category": "Sport",
+   "question": "In which event did Eddie 'the Eagle' Edwards compete at the 1988 Winter Olympics?",
+   "options": [
+    "Ski jumping",
+    "Bobsleigh",
+    "Luge",
+    "Figure skating"
+   ],
+   "answer": "Ski jumping",
+   "fact": "He finished last, and became a national hero."
+  },
+  {
+   "category": "Sport",
+   "question": "What is the nickname of Norwich City Football Club?",
+   "options": [
+    "The Canaries",
+    "The Magpies",
+    "The Hornets",
+    "The Owls"
+   ],
+   "answer": "The Canaries",
+   "fact": "The Magpies are Newcastle, the Hornets are Watford and the Owls are Sheffield Wednesday."
+  },
+  {
+   "category": "Sport",
+   "question": "Which race finishes on The Mall and passes over Tower Bridge?",
+   "options": [
+    "The London Marathon",
+    "The Great North Run",
+    "The Boat Race",
+    "The Tour of Britain"
+   ],
+   "answer": "The London Marathon",
+   "fact": "The first one was held in 1981."
+  },
+  {
+   "category": "Sport",
+   "question": "In cricket, how many runs is a 'Nelson'?",
+   "options": [
+    "111",
+    "99",
+    "77",
+    "222"
+   ],
+   "answer": "111",
+   "fact": "The umpire David Shepherd used to stand on one leg whenever the score reached it."
+  },
+  {
+   "category": "Sport",
+   "question": "Which country hosted the 1994 football World Cup?",
+   "options": [
+    "The USA",
+    "Mexico",
+    "France",
+    "Italy"
+   ],
+   "answer": "The USA",
+   "fact": "Brazil beat Italy on penalties after a final with no goals."
+  },
+  {
+   "category": "Film & TV",
+   "question": "Which actor played the Joker in The Dark Knight?",
+   "options": [
+    "Heath Ledger",
+    "Jack Nicholson",
+    "Joaquin Phoenix",
+    "Jared Leto"
+   ],
+   "answer": "Heath Ledger",
+   "fact": "He won an Oscar for it after his death."
+  },
+  {
+   "category": "Film & TV",
+   "question": "Which film won 11 Oscars in 2004, including Best Picture?",
+   "options": [
+    "The Return of the King",
+    "Gladiator",
+    "Chicago",
+    "Master and Commander"
+   ],
+   "answer": "The Return of the King",
+   "fact": "It won every single award it was nominated for."
+  },
+  {
+   "category": "Film & TV",
+   "question": "Who played the title role in the 1982 film Gandhi?",
+   "options": [
+    "Ben Kingsley",
+    "Omar Sharif",
+    "Peter Sellers",
+    "Dev Patel"
+   ],
+   "answer": "Ben Kingsley",
+   "fact": "Its funeral scene used about 300,000 extras."
+  },
+  {
+   "category": "Film & TV",
+   "question": "Which British sitcom was set in the Yorkshire town of Holmfirth?",
+   "options": [
+    "Last of the Summer Wine",
+    "Open All Hours",
+    "Porridge",
+    "Dad's Army"
+   ],
+   "answer": "Last of the Summer Wine",
+   "fact": "It ran for 37 years."
+  },
+  {
+   "category": "Film & TV",
+   "question": "What is the name of the prison in Porridge?",
+   "options": [
+    "Slade Prison",
+    "Wentworth",
+    "Shawshank",
+    "Stone Park"
+   ],
+   "answer": "Slade Prison",
+   "fact": "Ronnie Barker played its best known inmate, Norman Stanley Fletcher."
+  },
+  {
+   "category": "Film & TV",
+   "question": "Which actress won an Oscar for playing Queen Elizabeth II in The Queen?",
+   "options": [
+    "Helen Mirren",
+    "Judi Dench",
+    "Olivia Colman",
+    "Imelda Staunton"
+   ],
+   "answer": "Helen Mirren",
+   "fact": "Olivia Colman and Imelda Staunton both played her in The Crown."
+  },
+  {
+   "category": "Film & TV",
+   "question": "In Dad's Army, what was Captain Mainwaring's day job?",
+   "options": [
+    "Bank manager",
+    "Butcher",
+    "Undertaker",
+    "Verger"
+   ],
+   "answer": "Bank manager",
+   "fact": "The bank's chief clerk was his sergeant, Wilson."
+  },
+  {
+   "category": "Film & TV",
+   "question": "Which 1969 film ends with the line 'Hang on a minute, lads. I've got a great idea'?",
+   "options": [
+    "The Italian Job",
+    "The Great Escape",
+    "Kelly's Heroes",
+    "Zulu"
+   ],
+   "answer": "The Italian Job",
+   "fact": "The coach is left balancing over the edge of a cliff."
+  },
+  {
+   "category": "Film & TV",
+   "question": "Who directed Psycho and The Birds?",
+   "options": [
+    "Alfred Hitchcock",
+    "Orson Welles",
+    "Stanley Kubrick",
+    "Billy Wilder"
+   ],
+   "answer": "Alfred Hitchcock",
+   "fact": "He appears for a moment in most of his own films."
+  },
+  {
+   "category": "Film & TV",
+   "question": "Which 1980 film set in the Overlook Hotel stars Jack Nicholson?",
+   "options": [
+    "The Shining",
+    "Misery",
+    "The Exorcist",
+    "Halloween"
+   ],
+   "answer": "The Shining",
+   "fact": "The outside of the hotel was built at Elstree, in Hertfordshire."
+  },
+  {
+   "category": "Film & TV",
+   "question": "Who played Basil Fawlty's wife, Sybil?",
+   "options": [
+    "Prunella Scales",
+    "Connie Booth",
+    "Penelope Keith",
+    "Patricia Routledge"
+   ],
+   "answer": "Prunella Scales",
+   "fact": "Connie Booth played Polly, and wrote the show with John Cleese."
+  },
+  {
+   "category": "Film & TV",
+   "question": "Which TV presenter was the first host of Countdown?",
+   "options": [
+    "Richard Whiteley",
+    "Des Lynam",
+    "Carol Vorderman",
+    "Des O'Connor"
+   ],
+   "answer": "Richard Whiteley",
+   "fact": "It was the very first programme shown on Channel 4, in 1982."
+  },
+  {
+   "category": "Film & TV",
+   "question": "What is the name of the ranch in the 1960s TV western Bonanza?",
+   "options": [
+    "The Ponderosa",
+    "Southfork",
+    "The High Chaparral",
+    "The Lazy J"
+   ],
+   "answer": "The Ponderosa",
+   "fact": "Southfork was the ranch in Dallas."
+  },
+  {
+   "category": "Film & TV",
+   "question": "In which film does Tom Hanks's character talk to a volleyball called Wilson?",
+   "options": [
+    "Cast Away",
+    "Big",
+    "The Terminal",
+    "Apollo 13"
+   ],
+   "answer": "Cast Away",
+   "fact": "One of the real Wilsons sold for over £200,000."
+  },
+  {
+   "category": "Film & TV",
+   "question": "Which James Bond film was the first?",
+   "options": [
+    "Dr. No",
+    "From Russia with Love",
+    "Goldfinger",
+    "Thunderball"
+   ],
+   "answer": "Dr. No",
+   "fact": "It came out in 1962, with Sean Connery as Bond."
+  },
+  {
+   "category": "Film & TV",
+   "question": "Who played the Tenth Doctor in Doctor Who?",
+   "options": [
+    "David Tennant",
+    "Matt Smith",
+    "Christopher Eccleston",
+    "Peter Capaldi"
+   ],
+   "answer": "David Tennant",
+   "fact": "He married the actress who played the Doctor's daughter, and she's the real daughter of the Fifth Doctor."
+  },
+  {
+   "category": "Film & TV",
+   "question": "Which film is about a group of unemployed Sheffield steelworkers who become strippers?",
+   "options": [
+    "The Full Monty",
+    "Brassed Off",
+    "Billy Elliot",
+    "Kinky Boots"
+   ],
+   "answer": "The Full Monty",
+   "fact": "The famous scene in the dole queue is set to Hot Stuff."
+  },
+  {
+   "category": "Film & TV",
+   "question": "What was the first feature-length film made entirely with computer animation?",
+   "options": [
+    "Toy Story",
+    "Shrek",
+    "Antz",
+    "A Bug's Life"
+   ],
+   "answer": "Toy Story",
+   "fact": "It came out in 1995."
+  },
+  {
+   "category": "Film & TV",
+   "question": "Which TV series follows the Shelby family in Birmingham?",
+   "options": [
+    "Peaky Blinders",
+    "Boardwalk Empire",
+    "Line of Duty",
+    "The Sopranos"
+   ],
+   "answer": "Peaky Blinders",
+   "fact": "There really was a Birmingham gang called the Peaky Blinders."
+  },
+  {
+   "category": "Film & TV",
+   "question": "In Friends, what is the name of Ross's pet monkey?",
+   "options": [
+    "Marcel",
+    "Jasper",
+    "Clyde",
+    "Bobo"
+   ],
+   "answer": "Marcel",
+   "fact": "David Schwimmer did not enjoy working with him."
+  },
+  {
+   "category": "Film & TV",
+   "question": "Which comedian wrote and starred in Phoenix Nights?",
+   "options": [
+    "Peter Kay",
+    "Johnny Vegas",
+    "Lee Mack",
+    "Steve Coogan"
+   ],
+   "answer": "Peter Kay",
+   "fact": "He played club owner Brian Potter, and one of the doormen as well."
+  },
+  {
+   "category": "Film & TV",
+   "question": "In Only Fools and Horses, what was the name of the Trotters' tower block?",
+   "options": [
+    "Nelson Mandela House",
+    "Walford Towers",
+    "Peckham Heights",
+    "Desmond Tutu House"
+   ],
+   "answer": "Nelson Mandela House",
+   "fact": "The tower block shown on screen was really in Acton, and later in Bristol."
+  },
+  {
+   "category": "Film & TV",
+   "question": "In Blackadder Goes Forth, who played Captain Darling?",
+   "options": [
+    "Tim McInnerny",
+    "Hugh Laurie",
+    "Stephen Fry",
+    "Rik Mayall"
+   ],
+   "answer": "Tim McInnerny",
+   "fact": "He'd played Lord Percy in the first two series."
+  },
+  {
+   "category": "Film & TV",
+   "question": "What was the name of the pub in the sitcom Early Doors?",
+   "options": [
+    "The Grapes",
+    "The Nag's Head",
+    "The Phoenix",
+    "The Feathers"
+   ],
+   "answer": "The Grapes",
+   "fact": "The Nag's Head is the Trotters' local in Only Fools and Horses."
+  },
+  {
+   "category": "Music",
+   "question": "Which band was Sting in before going solo?",
+   "options": [
+    "The Police",
+    "The Jam",
+    "The Clash",
+    "Dire Straits"
+   ],
+   "answer": "The Police",
+   "fact": "His real name is Gordon Sumner."
+  },
+  {
+   "category": "Music",
+   "question": "What was the first video ever played on MTV?",
+   "options": [
+    "Video Killed the Radio Star",
+    "Thriller",
+    "Take On Me",
+    "Money for Nothing"
+   ],
+   "answer": "Video Killed the Radio Star",
+   "fact": "It was by The Buggles, in August 1981."
+  },
+  {
+   "category": "Music",
+   "question": "Which singer's real name is Farrokh Bulsara?",
+   "options": [
+    "Freddie Mercury",
+    "Cat Stevens",
+    "George Michael",
+    "Engelbert Humperdinck"
+   ],
+   "answer": "Freddie Mercury",
+   "fact": "He was born in Zanzibar."
+  },
+  {
+   "category": "Music",
+   "question": "Which band's albums include Rumours and Tusk?",
+   "options": [
+    "Fleetwood Mac",
+    "The Eagles",
+    "Genesis",
+    "Supertramp"
+   ],
+   "answer": "Fleetwood Mac",
+   "fact": "The band members were all breaking up with each other while they made Rumours."
+  },
+  {
+   "category": "Music",
+   "question": "What was Take That's first UK number one?",
+   "options": [
+    "Pray",
+    "Back for Good",
+    "Relight My Fire",
+    "Everything Changes"
+   ],
+   "answer": "Pray",
+   "fact": "It reached the top in July 1993."
+  },
+  {
+   "category": "Music",
+   "question": "Who had a UK number one with 'Wuthering Heights' in 1978?",
+   "options": [
+    "Kate Bush",
+    "Debbie Harry",
+    "Bonnie Tyler",
+    "Toyah"
+   ],
+   "answer": "Kate Bush",
+   "fact": "She was 19, and shares a birthday with Emily Brontë."
+  },
+  {
+   "category": "Music",
+   "question": "Which instrument does a luthier make or mend?",
+   "options": [
+    "Stringed instruments",
+    "Pianos",
+    "Drums",
+    "Brass instruments"
+   ],
+   "answer": "Stringed instruments",
+   "fact": "Stradivari is the most famous luthier of all."
+  },
+  {
+   "category": "Music",
+   "question": "What is the lowest male singing voice called?",
+   "options": [
+    "Bass",
+    "Baritone",
+    "Tenor",
+    "Alto"
+   ],
+   "answer": "Bass",
+   "fact": "The highest is the countertenor."
+  },
+  {
+   "category": "Music",
+   "question": "Which rock star was born David Robert Jones?",
+   "options": [
+    "David Bowie",
+    "Elton John",
+    "Alice Cooper",
+    "Billy Idol"
+   ],
+   "answer": "David Bowie",
+   "fact": "He changed it so people wouldn't confuse him with Davy Jones of the Monkees."
+  },
+  {
+   "category": "Music",
+   "question": "Which group sang 'Dancing in the Moonlight' in 2000?",
+   "options": [
+    "Toploader",
+    "Travis",
+    "Texas",
+    "Stereophonics"
+   ],
+   "answer": "Toploader",
+   "fact": "It was a cover of a song first released in the 1970s."
+  },
+  {
+   "category": "Music",
+   "question": "Which Welsh singer had a hit with 'It's Not Unusual'?",
+   "options": [
+    "Tom Jones",
+    "Shirley Bassey",
+    "Shakin' Stevens",
+    "Aled Jones"
+   ],
+   "answer": "Tom Jones",
+   "fact": "His real name is Thomas Woodward."
+  },
+  {
+   "category": "Music",
+   "question": "Who composed the music known as 'Land of Hope and Glory'?",
+   "options": [
+    "Edward Elgar",
+    "Gustav Holst",
+    "Hubert Parry",
+    "Ralph Vaughan Williams"
+   ],
+   "answer": "Edward Elgar",
+   "fact": "The tune comes from his Pomp and Circumstance March No. 1."
+  },
+  {
+   "category": "Music",
+   "question": "How many semitones are there in an octave?",
+   "options": [
+    "12",
+    "8",
+    "10",
+    "7"
+   ],
+   "answer": "12",
+   "fact": "That's all the black and white keys from one C up to the next."
+  },
+  {
+   "category": "Music",
+   "question": "Which musical features the song 'I Dreamed a Dream'?",
+   "options": [
+    "Les Misérables",
+    "Evita",
+    "Miss Saigon",
+    "Chicago"
+   ],
+   "answer": "Les Misérables",
+   "fact": "Susan Boyle sang it in her famous Britain's Got Talent audition."
+  },
+  {
+   "category": "Music",
+   "question": "Which Scottish duo sang 'I'm Gonna Be (500 Miles)'?",
+   "options": [
+    "The Proclaimers",
+    "The Krankies",
+    "Hue and Cry",
+    "Eurythmics"
+   ],
+   "answer": "The Proclaimers",
+   "fact": "They're twins, called Craig and Charlie Reid."
+  },
+  {
+   "category": "Music",
+   "question": "Which planet did Gustav Holst call 'the Bringer of Jollity'?",
+   "options": [
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "Mars"
+   ],
+   "answer": "Jupiter",
+   "fact": "Its big tune became the hymn I Vow to Thee, My Country."
+  },
+  {
+   "category": "Music",
+   "question": "Who played lead guitar in Queen?",
+   "options": [
+    "Brian May",
+    "Roger Taylor",
+    "John Deacon",
+    "Jimmy Page"
+   ],
+   "answer": "Brian May",
+   "fact": "He also has a PhD in astrophysics."
+  },
+  {
+   "category": "Music",
+   "question": "Who sang the theme tune to the James Bond film Goldfinger?",
+   "options": [
+    "Shirley Bassey",
+    "Nancy Sinatra",
+    "Carly Simon",
+    "Lulu"
+   ],
+   "answer": "Shirley Bassey",
+   "fact": "She's the only person to have sung three Bond themes."
+  },
+  {
+   "category": "Music",
+   "question": "Which composer wrote the ballet Swan Lake?",
+   "options": [
+    "Tchaikovsky",
+    "Prokofiev",
+    "Stravinsky",
+    "Rachmaninoff"
+   ],
+   "answer": "Tchaikovsky",
+   "fact": "He wrote The Nutcracker and Sleeping Beauty too."
+  },
+  {
+   "category": "Music",
+   "question": "Which band recorded the album The Dark Side of the Moon?",
+   "options": [
+    "Pink Floyd",
+    "Led Zeppelin",
+    "Genesis",
+    "Yes"
+   ],
+   "answer": "Pink Floyd",
+   "fact": "It spent more than 14 years in the American album chart."
+  },
+  {
+   "category": "Music",
+   "question": "Which country won Eurovision in 2006 with a rock band dressed as monsters?",
+   "options": [
+    "Finland",
+    "Norway",
+    "Estonia",
+    "Germany"
+   ],
+   "answer": "Finland",
+   "fact": "They were called Lordi, and the song was Hard Rock Hallelujah."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "What are the three main ingredients of a Negroni?",
+   "options": [
+    "Gin, Campari and vermouth",
+    "Vodka, lime and ginger beer",
+    "Rum, lime and mint",
+    "Whisky, sugar and bitters"
+   ],
+   "answer": "Gin, Campari and vermouth",
+   "fact": "It should be equal parts of all three."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "Which pasta's name means 'little worms'?",
+   "options": [
+    "Vermicelli",
+    "Linguine",
+    "Farfalle",
+    "Penne"
+   ],
+   "answer": "Vermicelli",
+   "fact": "Linguine means little tongues, and farfalle means butterflies."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "What is the main ingredient of a dhal?",
+   "options": [
+    "Lentils",
+    "Rice",
+    "Potatoes",
+    "Spinach"
+   ],
+   "answer": "Lentils",
+   "fact": "The word covers most kinds of split pulses as well."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "Which cheese is traditionally used in a tiramisu?",
+   "options": [
+    "Mascarpone",
+    "Ricotta",
+    "Mozzarella",
+    "Gorgonzola"
+   ],
+   "answer": "Mascarpone",
+   "fact": "Tiramisu means 'pick me up'."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "What fruit is dried to make a prune?",
+   "options": [
+    "Plum",
+    "Date",
+    "Fig",
+    "Grape"
+   ],
+   "answer": "Plum",
+   "fact": "The town of Agen in France is famous for them."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "Which spirit is made from the blue agave plant?",
+   "options": [
+    "Tequila",
+    "Rum",
+    "Gin",
+    "Brandy"
+   ],
+   "answer": "Tequila",
+   "fact": "By law, it has to come from certain parts of Mexico."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "What is the name for a young pigeon on a menu?",
+   "options": [
+    "Squab",
+    "Capon",
+    "Poussin",
+    "Quail"
+   ],
+   "answer": "Squab",
+   "fact": "A poussin is a young chicken."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "What kind of food is a Cumberland?",
+   "options": [
+    "A sausage",
+    "A cheese",
+    "A pie",
+    "A cake"
+   ],
+   "answer": "A sausage",
+   "fact": "It's traditionally sold in one long coil."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "What gives a Cornish Yarg cheese its unusual green coating?",
+   "options": [
+    "Nettle leaves",
+    "Mint",
+    "Seaweed",
+    "Basil"
+   ],
+   "answer": "Nettle leaves",
+   "fact": "Yarg is the maker's surname, Gray, spelt backwards."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "Which country does the wine region of Rioja belong to?",
+   "options": [
+    "Spain",
+    "Portugal",
+    "Argentina",
+    "Chile"
+   ],
+   "answer": "Spain",
+   "fact": "The wine is made mostly from Tempranillo grapes."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "Which pulse is used to make traditional falafel?",
+   "options": [
+    "Chickpeas",
+    "Kidney beans",
+    "Lentils",
+    "Black beans"
+   ],
+   "answer": "Chickpeas",
+   "fact": "In Egypt they make it with broad beans instead."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "What is a Kir Royale made with, along with champagne?",
+   "options": [
+    "Crème de cassis",
+    "Peach purée",
+    "Orange juice",
+    "Brandy"
+   ],
+   "answer": "Crème de cassis",
+   "fact": "Crème de cassis is a blackcurrant liqueur."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "Which fish is traditionally used to make a kipper?",
+   "options": [
+    "Herring",
+    "Mackerel",
+    "Haddock",
+    "Cod"
+   ],
+   "answer": "Herring",
+   "fact": "An Arbroath smokie is made from haddock."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "What type of nut goes into a Bakewell tart's frangipane?",
+   "options": [
+    "Almond",
+    "Hazelnut",
+    "Walnut",
+    "Pecan"
+   ],
+   "answer": "Almond",
+   "fact": "Frangipane is said to be named after an Italian nobleman's scented gloves."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "What is the main vegetable in a French dish described as 'Florentine'?",
+   "options": [
+    "Spinach",
+    "Mushroom",
+    "Leek",
+    "Asparagus"
+   ],
+   "answer": "Spinach",
+   "fact": "It's often linked to Catherine de' Medici, who came from Florence."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "In which country was the Hawaiian pizza invented?",
+   "options": [
+    "Canada",
+    "The USA",
+    "Italy",
+    "Australia"
+   ],
+   "answer": "Canada",
+   "fact": "It was invented in Ontario in 1962 by a cook who was born in Greece."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "What does the 'IPA' stand for in the name of a beer?",
+   "options": [
+    "India Pale Ale",
+    "Irish Pub Ale",
+    "Imperial Porter Ale",
+    "International Premium Ale"
+   ],
+   "answer": "India Pale Ale",
+   "fact": "It was brewed with extra hops and shipped to India."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "Which sauce is made from egg yolks, butter and lemon juice?",
+   "options": [
+    "Hollandaise",
+    "Béchamel",
+    "Velouté",
+    "Mayonnaise"
+   ],
+   "answer": "Hollandaise",
+   "fact": "Add tarragon and shallots and it becomes a Béarnaise."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "What is the Japanese spirit or wine made from fermented rice?",
+   "options": [
+    "Sake",
+    "Soju",
+    "Mirin",
+    "Umeshu"
+   ],
+   "answer": "Sake",
+   "fact": "Mirin is a sweet rice wine used mostly for cooking."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "In which county was Cheddar cheese first made?",
+   "options": [
+    "Somerset",
+    "Cheshire",
+    "Devon",
+    "Gloucestershire"
+   ],
+   "answer": "Somerset",
+   "fact": "It was left to mature in the caves at Cheddar Gorge."
+  },
+  {
+   "category": "Food & Drink",
+   "question": "What gives gin its main flavour?",
+   "options": [
+    "Juniper berries",
+    "Elderflower",
+    "Coriander",
+    "Angelica"
+   ],
+   "answer": "Juniper berries",
+   "fact": "The word gin comes from the old Dutch word for juniper."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Which novel begins 'Last night I dreamt I went to Manderley again'?",
+   "options": [
+    "Rebecca",
+    "Jane Eyre",
+    "Wuthering Heights",
+    "Jamaica Inn"
+   ],
+   "answer": "Rebecca",
+   "fact": "Daphne du Maurier never tells you the narrator's first name."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Who wrote Brave New World?",
+   "options": [
+    "Aldous Huxley",
+    "George Orwell",
+    "H. G. Wells",
+    "Ray Bradbury"
+   ],
+   "answer": "Aldous Huxley",
+   "fact": "He briefly taught French to George Orwell at Eton."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Which author created the detective Inspector Morse?",
+   "options": [
+    "Colin Dexter",
+    "Ian Rankin",
+    "Ruth Rendell",
+    "P. D. James"
+   ],
+   "answer": "Colin Dexter",
+   "fact": "Morse's first name was a secret for years. It was Endeavour."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Who painted Girl with a Pearl Earring?",
+   "options": [
+    "Johannes Vermeer",
+    "Rembrandt",
+    "Jan van Eyck",
+    "Frans Hals"
+   ],
+   "answer": "Johannes Vermeer",
+   "fact": "Only about 35 of his paintings are known to exist."
+  },
+  {
+   "category": "Books & Art",
+   "question": "What was Agatha Christie's play that has run in London since 1952?",
+   "options": [
+    "The Mousetrap",
+    "Witness for the Prosecution",
+    "Black Coffee",
+    "Spider's Web"
+   ],
+   "answer": "The Mousetrap",
+   "fact": "The audience is asked never to tell anyone who did it."
+  },
+  {
+   "category": "Books & Art",
+   "question": "In which Dickens novel does Miss Havisham appear?",
+   "options": [
+    "Great Expectations",
+    "Bleak House",
+    "David Copperfield",
+    "Little Dorrit"
+   ],
+   "answer": "Great Expectations",
+   "fact": "She stopped all her clocks at the moment she was jilted."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Who wrote Dracula?",
+   "options": [
+    "Bram Stoker",
+    "Mary Shelley",
+    "Edgar Allan Poe",
+    "Robert Louis Stevenson"
+   ],
+   "answer": "Bram Stoker",
+   "fact": "Part of it is set in Whitby, where he stayed on holiday."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Which Spanish artist painted Guernica?",
+   "options": [
+    "Pablo Picasso",
+    "Salvador Dalí",
+    "Joan Miró",
+    "Francisco Goya"
+   ],
+   "answer": "Pablo Picasso",
+   "fact": "It shows the bombing of a town in the Spanish Civil War."
+  },
+  {
+   "category": "Books & Art",
+   "question": "What is the name of the donkey in Winnie-the-Pooh?",
+   "options": [
+    "Eeyore",
+    "Benjamin",
+    "Muffin",
+    "Dapple"
+   ],
+   "answer": "Eeyore",
+   "fact": "Benjamin is the donkey in Animal Farm."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Which Shakespeare play has the characters Beatrice and Benedick?",
+   "options": [
+    "Much Ado About Nothing",
+    "Twelfth Night",
+    "As You Like It",
+    "The Taming of the Shrew"
+   ],
+   "answer": "Much Ado About Nothing",
+   "fact": "They spend most of the play insulting each other, then fall in love."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Who sculpted the Angel of the North?",
+   "options": [
+    "Antony Gormley",
+    "Anish Kapoor",
+    "Henry Moore",
+    "Barbara Hepworth"
+   ],
+   "answer": "Antony Gormley",
+   "fact": "Its wings are almost as wide as a jumbo jet's."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Who wrote The Hitchhiker's Guide to the Galaxy?",
+   "options": [
+    "Douglas Adams",
+    "Terry Pratchett",
+    "Arthur C. Clarke",
+    "Isaac Asimov"
+   ],
+   "answer": "Douglas Adams",
+   "fact": "It began as a radio series on the BBC in 1978."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Which poet wrote 'If', often voted Britain's favourite poem?",
+   "options": [
+    "Rudyard Kipling",
+    "William Wordsworth",
+    "John Betjeman",
+    "Philip Larkin"
+   ],
+   "answer": "Rudyard Kipling",
+   "fact": "Two of its lines are written above the players' entrance to Centre Court."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Which English artist painted The Fighting Temeraire?",
+   "options": [
+    "J. M. W. Turner",
+    "John Constable",
+    "Thomas Gainsborough",
+    "George Stubbs"
+   ],
+   "answer": "J. M. W. Turner",
+   "fact": "It's on the back of the £20 note, behind Turner himself."
+  },
+  {
+   "category": "Books & Art",
+   "question": "In Shakespeare's play, what is Macbeth's title at the very beginning?",
+   "options": [
+    "Thane of Glamis",
+    "Thane of Cawdor",
+    "King of Scotland",
+    "Prince of Cumberland"
+   ],
+   "answer": "Thane of Glamis",
+   "fact": "He's told he is Thane of Cawdor just after the witches predict it."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Who wrote the Discworld novels?",
+   "options": [
+    "Terry Pratchett",
+    "Philip Pullman",
+    "Neil Gaiman",
+    "C. S. Lewis"
+   ],
+   "answer": "Terry Pratchett",
+   "fact": "The Discworld is flat, and rides through space on four elephants and a giant turtle."
+  },
+  {
+   "category": "Books & Art",
+   "question": "What is the name of the girl in Philip Pullman's Northern Lights?",
+   "options": [
+    "Lyra",
+    "Matilda",
+    "Coraline",
+    "Lucy"
+   ],
+   "answer": "Lyra",
+   "fact": "Her daemon is called Pantalaimon."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Which art movement was Claude Monet a founder of?",
+   "options": [
+    "Impressionism",
+    "Cubism",
+    "Surrealism",
+    "Pop Art"
+   ],
+   "answer": "Impressionism",
+   "fact": "The name comes from his painting Impression, Sunrise. A critic meant it as an insult."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Who wrote the novel Birdsong, set in the First World War?",
+   "options": [
+    "Sebastian Faulks",
+    "Ian McEwan",
+    "Louis de Bernières",
+    "Michael Morpurgo"
+   ],
+   "answer": "Sebastian Faulks",
+   "fact": "Michael Morpurgo wrote War Horse."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Which children's author wrote The Gruffalo?",
+   "options": [
+    "Julia Donaldson",
+    "Jacqueline Wilson",
+    "Judith Kerr",
+    "Beatrix Potter"
+   ],
+   "answer": "Julia Donaldson",
+   "fact": "Judith Kerr wrote The Tiger Who Came to Tea."
+  },
+  {
+   "category": "Books & Art",
+   "question": "In Animal Farm, what sort of animal is Boxer?",
+   "options": [
+    "A horse",
+    "A dog",
+    "A pig",
+    "A goat"
+   ],
+   "answer": "A horse",
+   "fact": "His answer to every problem was 'I will work harder'."
+  },
+  {
+   "category": "Books & Art",
+   "question": "Which nursery-tale collection was gathered by two German brothers called Jacob and Wilhelm?",
+   "options": [
+    "Grimms' Fairy Tales",
+    "Aesop's Fables",
+    "The Arabian Nights",
+    "Just So Stories"
+   ],
+   "answer": "Grimms' Fairy Tales",
+   "fact": "They were scholars who also began a giant German dictionary."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "What is the only number spelt with its letters in alphabetical order?",
+   "options": [
+    "Forty",
+    "Eight",
+    "Sixty",
+    "Ten"
+   ],
+   "answer": "Forty",
+   "fact": "One has its letters in reverse alphabetical order."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "What is the dot above a letter i called?",
+   "options": [
+    "A tittle",
+    "An umlaut",
+    "A serif",
+    "A cedilla"
+   ],
+   "answer": "A tittle",
+   "fact": "It may be where the phrase 'to a tee' comes from."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "How many spots are there in total on a pair of dice?",
+   "options": [
+    "42",
+    "36",
+    "40",
+    "48"
+   ],
+   "answer": "42",
+   "fact": "Opposite sides of a dice always add up to seven."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "In Cockney rhyming slang, what are your 'plates of meat'?",
+   "options": [
+    "Feet",
+    "Teeth",
+    "Hands",
+    "Knees"
+   ],
+   "answer": "Feet",
+   "fact": "Teeth are your Hampsteads, from Hampstead Heath."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "What does a sommelier look after in a restaurant?",
+   "options": [
+    "The wine",
+    "The bread",
+    "The cheese",
+    "The bookings"
+   ],
+   "answer": "The wine",
+   "fact": "It can take many years to become a Master Sommelier."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "Which birthstone belongs to the month of May?",
+   "options": [
+    "Emerald",
+    "Ruby",
+    "Sapphire",
+    "Opal"
+   ],
+   "answer": "Emerald",
+   "fact": "Ruby is July, sapphire is September and opal is October."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "Which wedding anniversary is traditionally tin?",
+   "options": [
+    "10th",
+    "5th",
+    "15th",
+    "20th"
+   ],
+   "answer": "10th",
+   "fact": "The fifth is wood, and the 20th is china."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "Whose face is on the back of the Bank of England £10 note?",
+   "options": [
+    "Jane Austen",
+    "Florence Nightingale",
+    "Charles Darwin",
+    "Elizabeth Fry"
+   ],
+   "answer": "Jane Austen",
+   "fact": "She replaced Charles Darwin in 2017."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "How many cards are there in a standard tarot pack?",
+   "options": [
+    "78",
+    "52",
+    "64",
+    "100"
+   ],
+   "answer": "78",
+   "fact": "It has 22 special cards as well as four suits."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "What does the 'D' stand for in D-Day?",
+   "options": [
+    "Day",
+    "Deliverance",
+    "Dunkirk",
+    "Disembark"
+   ],
+   "answer": "Day",
+   "fact": "It was simply the army's way of writing 'the day it happens'."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "Which sign of the zodiac is represented by a pair of scales?",
+   "options": [
+    "Libra",
+    "Virgo",
+    "Gemini",
+    "Aquarius"
+   ],
+   "answer": "Libra",
+   "fact": "It's the only sign that isn't a living thing."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "What colour is the 'Circle' line on a London Underground map?",
+   "options": [
+    "Yellow",
+    "Green",
+    "Pink",
+    "Brown"
+   ],
+   "answer": "Yellow",
+   "fact": "Green is the District line, and pink is the Hammersmith and City."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "Which letter is worth the most in British Scrabble, along with Z?",
+   "options": [
+    "Q",
+    "X",
+    "J",
+    "K"
+   ],
+   "answer": "Q",
+   "fact": "Each of them scores 10 points."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "What was the first product to have its barcode scanned in a shop, in 1974?",
+   "options": [
+    "Chewing gum",
+    "Baked beans",
+    "A can of cola",
+    "A newspaper"
+   ],
+   "answer": "Chewing gum",
+   "fact": "It was a pack of Wrigley's Juicy Fruit, in Ohio."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "How many balls are on a snooker table at the start of a frame, including the white?",
+   "options": [
+    "22",
+    "21",
+    "15",
+    "16"
+   ],
+   "answer": "22",
+   "fact": "There are 15 reds, six colours and the white."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "What is a cordwainer's trade?",
+   "options": [
+    "Making shoes",
+    "Making rope",
+    "Selling firewood",
+    "Mending clocks"
+   ],
+   "answer": "Making shoes",
+   "fact": "The name comes from the Spanish city of Córdoba, famous for its leather."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "What is the traditional name for a person who makes barrels?",
+   "options": [
+    "A cooper",
+    "A wainwright",
+    "A fletcher",
+    "A chandler"
+   ],
+   "answer": "A cooper",
+   "fact": "A fletcher made arrows, and a wainwright made carts."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "Which car company makes the Qashqai?",
+   "options": [
+    "Nissan",
+    "Toyota",
+    "Hyundai",
+    "Mazda"
+   ],
+   "answer": "Nissan",
+   "fact": "It's built in Sunderland."
+  },
+  {
+   "category": "General Knowledge",
+   "question": "Which of the Seven Dwarfs doesn't have a beard?",
+   "options": [
+    "Dopey",
+    "Doc",
+    "Bashful",
+    "Sleepy"
+   ],
+   "answer": "Dopey",
+   "fact": "He doesn't speak either. Happy says he's never tried."
+  }
+ ]
+}

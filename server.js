@@ -45,6 +45,7 @@ const DEFAULT_SETTINGS = {
   readChat: true,         // the quizmaster reads lobby messages out (one at a time, never a queue)
   design: 'classic',      // how the TV looks: 'classic' or 'village' (the snowy village)
   hallOfFame: true,       // show the podium of most wins this Christmas in the lobby
+  pals: true,             // Christmas characters pop up on the phones, and an elf runs from phone to phone
   chat: true,             // phones can send messages and stickers to the TV between questions
   weatherPlace: 'Scunthorpe', // town for the weather in the lobby ('' = don't show the weather)
   theme: 'classic',
@@ -80,15 +81,23 @@ const DEFAULT_SETTINGS = {
   logoPacks: ['food-drink', 'shops-supermarkets', 'tv-film-entertainment', 'tech-apps', 'cars-travel', 'fashion-sport', 'money-phones-services', 'famous-brands'], // the logo quiz
   logoQuestionCount: 15,
   answerDuringReading: false,
-  selectedPacks: ['pub-quiz-classics', 'christmas-crackers'],
+  selectedPacks: ['pub-quiz-tough', 'christmas-crackers'],
+  toughPack: true,        // the harder pub quiz has been offered (see below)
   lanHost: '',
 };
 
 function readJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; }
 }
-let settings = { ...DEFAULT_SETTINGS, ...readJson(SETTINGS_FILE, {}) };
+const saved = readJson(SETTINGS_FILE, {});
+let settings = { ...DEFAULT_SETTINGS, ...saved };
 const saveSettings = () => fs.writeFileSync(SETTINGS_FILE, JSON.stringify(settings, null, 2));
+// Once only: anyone playing with the classics gets the harder pub quiz instead. The classics can be ticked again in Settings.
+if (Array.isArray(saved.selectedPacks) && !saved.toughPack && saved.selectedPacks.includes('pub-quiz-classics')) {
+  settings.selectedPacks = [...new Set(saved.selectedPacks.map((id) => (id === 'pub-quiz-classics' ? 'pub-quiz-tough' : id)))];
+  settings.toughPack = true;
+  saveSettings();
+}
 let usedIds = new Set(readJson(USED_FILE, []));
 const saveUsed = () => fs.writeFileSync(USED_FILE, JSON.stringify([...usedIds]));
 
@@ -406,7 +415,7 @@ function startGame(mode = 'quiz') {
   for (const q of [...chosen].reverse()) if (q.song) songs.resolve(q.song, true);
   for (const q of chosen) if (q.picture && !q.picture.domain && !q.picture.file) pictures.resolve(q.picture, true);
   game.questions = chosen.map(shuffleOptions);
-  for (const p of players.values()) Object.assign(p, { score: 0, streak: 0, correctCount: 0, answer: null, lastGain: 0, lastCorrect: null });
+  for (const p of players.values()) Object.assign(p, { score: 0, streak: 0, correctCount: 0, catches: 0, answer: null, lastGain: 0, lastCorrect: null });
   game.qIndex = -1;
   game.paused = false;
   game.speechDone = new Set();
@@ -543,6 +552,7 @@ function revealAnswer() {
   if (settings.readFacts && q.fact && !q.song) text = L.join(text, L.plain(q.fact));
   setSpeech(`r${game.qIndex}`, text);
   if (settings.autoAdvance) schedule(afterReveal, settings.voiceEnabled ? 40000 : 9000);
+  if (Math.random() < .5) elfLoose(1500);
   broadcast();
 }
 
@@ -594,6 +604,7 @@ function showScores() {
   }
   setSpeech(`s${game.qIndex}`, text);
   if (settings.autoAdvance) schedule(nextQuestion, settings.voiceEnabled ? 30000 : 9000);
+  elfLoose(1200);
   broadcast();
 }
 
@@ -672,11 +683,33 @@ function speechFinished(key) {
   else if (key === `s${game.qIndex}` && game.phase === 'scores' && settings.autoAdvance) schedule(nextQuestion, settings.voiceEnabled ? 1800 : 3500);
 }
 
+// ---------------------------------------------------------------- the runaway elf
+// Between questions an elf hops from phone to phone until somebody taps him. The TV hears how it went.
+// Catching him never changes the scores: there's a prize for it at the end instead.
+const ELF_PHASES = ['lobby', 'reveal', 'scores'], ELF_STAYS = 3400;
+let elf = null, elfTimer = null, elfRuns = 0;
+function elfLoose(delay) {
+  if (elf) return; // (already out: he carries on)
+  clearTimeout(elfTimer);
+  if (settings.pals !== false) elfTimer = setTimeout(() => elfHop(null, 0), delay);
+}
+function elfHop(from, hops) {
+  elf = null;
+  const live = connectedPlayers();
+  if (!ELF_PHASES.includes(game.phase) || game.paused || settings.pals === false || !live.length) return;
+  if (hops > Math.min(4, live.length)) return void io.to('hosts').emit('fx', { type: 'elf', got: false });
+  const others = live.filter((p) => p.id !== from), p = (others.length ? others : live)[Math.floor(Math.random() * (others.length || live.length))];
+  elf = { id: ++elfRuns, player: p.id };
+  for (const s of socketsByToken.get(p.token) || []) s.emit('fx', { type: 'elf', id: elf.id, ms: ELF_STAYS });
+  elfTimer = setTimeout(() => elfHop(p.id, hops + 1), ELF_STAYS + 500); // (a little grace for a slow phone)
+}
+setInterval(() => { if (game.phase === 'lobby' && !elf) elfLoose(0); }, 50000).unref();
+
 // ---------------------------------------------------------------- views
 function publicPlayer(p, includeAnswer) {
   return {
     id: p.id, name: p.name, avatar: p.avatar, score: p.score, streak: p.streak, connected: p.connected,
-    answered: p.answer != null, rank: rankOf(p), correctCount: p.correctCount,
+    answered: p.answer != null, rank: rankOf(p), correctCount: p.correctCount, catches: p.catches || 0,
     ...(includeAnswer ? { answer: p.answer, correct: p.lastCorrect, gain: p.lastGain } : {}),
   };
 }
@@ -684,7 +717,7 @@ const showQuestion = () => ['reading', 'answering', 'reveal'].includes(game.phas
 const pts = (n) => (n === 1 ? '1 point' : `${n} points`);
 const lookSettings = () => ({
   title: settings.title, theme: settings.theme, headingFont: settings.headingFont, bodyFont: settings.bodyFont,
-  phoneScale: settings.phoneScale, snow: settings.snow, lights: settings.lights, design: settings.design,
+  phoneScale: settings.phoneScale, snow: settings.snow, lights: settings.lights, design: settings.design, pals: settings.pals !== false,
   // Quick game settings on the phone join screen (changeable only before a game starts).
   quick: { scoring: settings.scoring, questionCount: settings.questionCount, timeLimit: settings.timeLimit, open: game.phase === 'lobby' },
 });
@@ -856,6 +889,16 @@ io.on('connection', (socket) => {
     p.lastChat = now;
     io.to('hosts').emit('fx', { type: 'chat', name: p.name, avatar: p.avatar, text: t, sticker: s });
     ack?.({ ok: true });
+  });
+
+  socket.on('player:elf', ({ id } = {}, ack) => {
+    const p = players.get(socket.data.token);
+    if (!p || !elf || elf.id !== id || elf.player !== p.id) return ack?.({ ok: false });
+    elf = null; clearTimeout(elfTimer);
+    p.catches = (p.catches || 0) + 1;
+    io.to('hosts').emit('fx', { type: 'elf', got: true, name: p.name, avatar: p.avatar, catches: p.catches });
+    ack?.({ ok: true, catches: p.catches });
+    broadcast();
   });
 
   socket.on('player:leave', () => {
