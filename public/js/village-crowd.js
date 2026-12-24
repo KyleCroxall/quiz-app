@@ -306,6 +306,10 @@ window.Crowd = (function () {
   }; }
   function out4(p) { return out.some(function (b) { return b.who === p; }) || waiting.some(function (w) { return w[0] === p.n; }); }
 
+  function spot(b) { try { return new DOMMatrix(getComputedStyle(b.el).transform).e; } catch (e) { return b.x || 0; } }
+  function untake(n) { deck.push(n); recent = recent.filter(function (m) { return m !== n; }); }
+  /* somewhere to stop with a bit of room round it, clear of the pond */
+  function place() { for (var i = 0, x; i < 8; i++) { x = rand(300, 1280); if (!out.some(function (b) { return (b.lane === 'far' || b.lane === 'near') && Math.abs((b.stopAt || -999) - x) < 230; })) return x; } return x; }
   function passer(o) {
     o = o || {};
     var p = o.who, set = LANES[scene], names = Object.keys(set), n, ln;
@@ -314,13 +318,17 @@ window.Crowd = (function () {
     var pref = scene === 'lobby' ? ['back', 'door', 'far', 'near'] : names;
     n = o.lane || pref.slice().sort(function (a, b) { return use[a] - use[b] + (Math.random() - .5) * 1.4; })[0]; ln = set[n];
     if (p.say && chance(.7) && set.far && set.far.talk && use.far < 3) { n = o.lane || 'far'; ln = set[n]; }
-    var dir = o.dir || pick([1, -1]); passers++;
+    /* nobody sets off on somebody else's heels, or strolls on while there's a crowd by the pond */
+    var front = ln.l === 'front', dir = o.dir || pick([1, -1]), clash = function (d) { return out.some(function (b) { var x = spot(b); return b.lane && (b.lane === n || front && (b.lane === 'far' || b.lane === 'near')) && (d > 0 ? x < 230 && b.dir > 0 : scene === 'lobby' && front ? x > 1500 && b.dir < 0 : x > 1690 && b.dir < 0); }); };
+    if (!o.seek && !o.dir && clash(dir)) { dir = -dir; if (clash(dir)) { untake(p.n); return; } }
+    var start = dir > 0 ? -150 : 2070; if (o.seek) { start = 180 + (o.seek - 1) * 330 + rand(-50, 50); }
+    passers++;
     sprite(p.n, ln.k, recipe(p), function (s) {
       if (scene === 'off' || !layers) { s.busy = false; passers--; return; }
       var b = new Body(s, layers[ln.l], ln.y), y = ln.y + rand(-4, 4) | 0, from = dir > 0 ? -150 : 2070, to = 1920 - from; b.who = p; b.lane = n; b.done = function () { passers--; };
-      b.at(o.seek ? rand(150, 1700) : from, y);
+      b.at(start, y);
       if (p.pair) { /* and right behind: the other one */ sprite(p.n, ln.k, recipe(p), function (s2) { if (b.gone) { s2.busy = false; return; } var b2 = new Body(s2, layers[ln.l], ln.y); b2.at(b.x - dir * 90, y + 3); b2.lane = n; b2.to(to, b2.end); }); }
-      var chatty = ln.talk && p.say && !o.quick, stopAt = rand(330, 1330);
+      var chatty = ln.talk && p.say && !o.quick, stopAt = place();
       if (chatty && Math.abs(stopAt - b.x) > 200 && (stopAt - b.x) * dir > 0 && chance(.8)) b.to(stopAt, function () {
         if (!quiet() || blocked()) return b.to(to, b.end);
         b.clip(chance(.5) ? 'wave' : 'stand'); b.say(pick(p.say)); b.wait(900, function () { b.clip('stand'); }); b.wait(3300, function () { b.to(to, b.end); });
@@ -417,11 +425,12 @@ window.Crowd = (function () {
     for (i = 0; i < 4; i++) s += '<rect x="' + (x + 7 + i * 19) + '" y="26" width="14" height="15" rx="2.500" fill="#ffe08a"/>' + ((x + i) % 3 ? '<path d="M' + (x + 9 + i * 19) + ' 41q0-6 5-6t5 6z" fill="#5b3a5e"/><circle cx="' + (x + 14 + i * 19) + '" cy="33" r="3" fill="' + ['#f6cba6', '#9c6642', '#e5b087', '#7a4e33'][i] + '"/>' : '');
     return s + '<path d="M' + x + ' 45h86" stroke="#ffcf6b" stroke-width="2"/>' + wheel(x + 18, 6) + wheel(x + 30, 6) + wheel(x + 57, 6) + wheel(x + 69, 6);
   }
+  var BIG = 1.25; // how much larger than drawn
   var LOCO = '<path d="M314 54h8" stroke="#1c1840" stroke-width="4"/><path d="M322 18h28v38h-28z" fill="#2f6b5b"/><path d="M322 18h9v38h-9z" fill="#231a48" opacity=".2"/><path d="M318 17q18-7 36 0" stroke="#eef0fb" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="329" y="25" width="15" height="13" rx="2" fill="#ffe08a"/><circle cx="337" cy="31" r="3.600" fill="#f6cba6"/><path d="M333 29q4-6 8 0z" fill="#1c1840"/><path d="M350 28h44q9 4 9 14t-9 14h-44z" fill="#2f7a68"/><path d="M350 46h52q-2 9-8 10h-44z" fill="#231a48" opacity=".22"/><path d="M362 28v28M380 28v28" stroke="#ffcf6b" stroke-width="2.500"/><path d="M383 29l-3-15h-3v-4h18v4h-3l-3 15z" fill="#1c1840"/><path d="M364 28q0-7 5-7t5 7z" fill="#ffcf6b"/><path d="M400 56l16 5-12-19z" fill="#d8443f"/><circle cx="404" cy="40" r="7" fill="none" stroke="#3f8a4d" stroke-width="3.500"/><circle cx="404" cy="40" r="4" fill="#fff1bd"/><circle cx="404" cy="48" r="2" fill="#d8443f"/><path d="M334 56h24" stroke="#cfd0ee" stroke-width="2.500"/>' + wheel(334, 8) + wheel(357, 8) + wheel(381, 7);
   function wheel(x, r) { return '<circle cx="' + x + '" cy="' + (64 - r) + '" r="' + r + '" fill="#1c1840"/><circle cx="' + x + '" cy="' + (64 - r) + '" r="' + (r - 2.500) + '" fill="#a8323a"/><circle cx="' + x + '" cy="' + (64 - r) + '" r="1.800" fill="#ffcf6b"/>'; }
   /* The railway is part of a big circle (rail, from village.js). Each vehicle is stood on it at its own angle, 64 down being the top of the rails;
      then the whole train only has to turn about the middle of that circle to run along it, wheels on the rails all the way. */
-  function onRails(mid, art) { var R = rail.r, d = mid - 210; return '<g transform="rotate(' + (d / R / RAD) + ' 210 ' + (64 + R) + ') translate(' + -d + ' 0)">' + art + '</g>'; }
+  function onRails(mid, art) { var R = rail.r / BIG, d = mid - 210; return '<g transform="rotate(' + (d / R / RAD) + ' 210 ' + (64 + R) + ') translate(' + -d + ' 0)">' + art + '</g>'; }
   function trainArt() {
     return '<defs><linearGradient id="hb"><stop offset="0" stop-color="#fff1bd" stop-opacity=".55"/><stop offset="1" stop-color="#fff1bd" stop-opacity="0"/></linearGradient></defs><path d="M408 38L500 20V66L408 46z" fill="url(#hb)"/>' +
       onRails(45, carriage(2, '#a33a44')) + onRails(139, carriage(96, '#2f6b5b')) + onRails(233, carriage(190, '#a33a44')) +
@@ -430,17 +439,17 @@ window.Crowd = (function () {
   var trainAt = 0, balloonAt = 0;
   function train() {
     if (pics.trainOn || !rail) return; pics.trainOn = 1;
-    picture('train', 500, 72, trainArt(), function (cv) {
+    picture('train', 500 * BIG, 72 * BIG, '<g transform="scale(' + BIG + ')">' + trainArt() + '</g>', function (cv) {
       if (scene === 'off') { pics.trainOn = 0; return; }
-      var d = document.createElement('div'), i, n = tv ? 3 : 5, R = rail.r, stop = chance(.7); d.className = 'cw-go'; d.appendChild(cv); cv.style.left = '-210px'; cv.style.top = '-64px'; d.style.transformOrigin = '0 ' + R + 'px';
+      var d = document.createElement('div'), i, n = tv ? 3 : 5, R = rail.r, stop = chance(.7); d.className = 'cw-go'; d.appendChild(cv); cv.style.left = -210 * BIG + 'px'; cv.style.top = -64 * BIG + 'px'; d.style.transformOrigin = '0 ' + R + 'px';
       /* the signal drops, and shows green till it has gone by */
-      var g = document.createElement('div'); g.className = 'cw-pic'; g.style.cssText = 'left:995px;top:' + (rail.y - 43) + 'px;width:10px;height:10px;border-radius:50%;background:#7dffa8;box-shadow:0 0 9px 3px rgba(125,255,168,.6)'; layers.far.appendChild(g);
-      for (i = 0; i < n; i++) { var p = document.createElement('div'); p.className = 'cw-pic'; p.style.cssText = 'left:163px;top:-66px;width:26px;height:20px;border-radius:50%;background:#dcd9f4;opacity:0'; d.appendChild(p); p.animate([{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { opacity: .8, offset: .12 }, { transform: 'translate(-150px,-46px) scale(2.3)', opacity: 0 }], { duration: 2600, iterations: Infinity, delay: -i * 2600 / n }); }
+      var g = document.createElement('div'); g.className = 'cw-pic'; g.style.cssText = 'left:995px;top:' + (rail.y - 57) + 'px;width:10px;height:10px;border-radius:50%;background:#7dffa8;box-shadow:0 0 9px 3px rgba(125,255,168,.6)'; layers.far.appendChild(g);
+      for (i = 0; i < n; i++) { var p = document.createElement('div'); p.className = 'cw-pic'; p.style.cssText = 'left:200px;top:-84px;width:32px;height:25px;border-radius:50%;background:#dcd9f4;opacity:0'; d.appendChild(p); p.animate([{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { opacity: .8, offset: .12 }, { transform: 'translate(-150px,-46px) scale(2.3)', opacity: 0 }], { duration: 2600, iterations: Infinity, delay: -i * 2600 / n }); }
       layers.far.appendChild(d); live.push(d); d.sign = g; d.stays = 1;
       function at(x) { return { transform: 'translate(' + rail.x + 'px,' + rail.y + 'px) rotate(' + Math.asin((x - rail.x) / R) / RAD + 'deg)' }; }
       function mark(x, o, e) { var f = at(x); f.offset = o; if (e) f.easing = e; return f; }
       /* most of them call at the halt: the carriages by the platform */
-      var fr = stop ? [mark(-300, 0, 'cubic-bezier(.2,.55,.45,1)'), mark(halt + 72, .26), mark(halt + 72, .4, 'cubic-bezier(.5,0,.85,.75)'), mark(halt + 640, .6), mark(2480, 1)] : [at(-300), at(2480)];
+      var fr = stop ? [mark(-380, 0, 'cubic-bezier(.2,.55,.45,1)'), mark(halt + 89, .26), mark(halt + 89, .4, 'cubic-bezier(.5,0,.85,.75)'), mark(halt + 640, .6), mark(2560, 1)] : [at(-380), at(2560)];
       d.animate(fr, { duration: stop ? 42000 : 32000, fill: 'both' }).onfinish = function () { drop(d); };
     });
   }
@@ -501,7 +510,7 @@ window.Crowd = (function () {
       if (!LANES[name]) name = 'off'; if (name === scene) return;
       var early = scene === 'off'; leaving = name === 'off'; clear(); leaving = false; scene = name; won = false; if (name === 'off' || !level) return;
       var t = performance.now();
-      if (name === 'lobby') { land = scenery(); hillAt = t + 600; meetAt = t + rand(12000, 20000); trainAt = t + rand(9000, 16000); balloonAt = t + rand(30000, 50000); passAt = 0; for (var i = 0; i < Math.min(4, crowdSize()); i++) passer({ seek: 1 }); }
+      if (name === 'lobby') { land = scenery(); hillAt = t + 600; meetAt = t + rand(12000, 20000); trainAt = t + rand(9000, 16000); balloonAt = t + rand(30000, 50000); passAt = 0; for (var i = 0; i < Math.min(4, crowdSize()); i++) passer({ seek: i + 1 }); }
       else if (name === 'question') { passAt = t + 1800; hillAt = t + rand(3000, 9000); }
       else setTimeout(function () { if (scene === name) spectators(); }, name === 'final' ? 500 : 250);
       timer = setTimeout(tick, early ? 900 : 500);

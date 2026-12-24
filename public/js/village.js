@@ -18,7 +18,7 @@ window.Village = (() => {
  <canvas id="skyNight" class="layer" data-w="1920" data-h="1080" data-q=".5"></canvas>
  <canvas id="aurora" class="layer" data-w="2080" data-h="560" data-q=".25"></canvas>
  <div id="santa"></div><div id="fw"></div><div id="folkSky" class="folk"></div>
- <div id="far" class="layer pan"><canvas class="day" data-w="2200" data-y="370" data-h="840" data-q=".6"></canvas><canvas class="night" data-w="2200" data-y="370" data-h="840" data-q=".6"></canvas><div id="crowdFar" class="folk"></div></div>
+ <div id="far" class="layer pan"><canvas class="day" data-w="2200" data-y="330" data-h="840" data-q=".6"></canvas><canvas class="night" data-w="2200" data-y="330" data-h="840" data-q=".6"></canvas><div id="crowdFar" class="folk"></div></div>
  <div id="mid" class="layer pan"><div id="mist"></div><div id="midBack" class="folk"></div><canvas class="day" data-w="2200" data-y="470" data-h="840" data-q=".75"></canvas><canvas class="night" data-w="2200" data-y="470" data-h="840" data-q=".75"></canvas><div id="midLife" class="folk"></div></div>
  <div id="folkBack" class="folk pan"></div>
  <canvas id="ground" class="layer pan" data-w="1920" data-y="700" data-h="1200" data-q=".5"></canvas>
@@ -43,14 +43,14 @@ window.Village = (() => {
   // ---------------------------------------------------------------- painting (once)
   // Each canvas only covers the part that has something on it (y to h): on a TV stick, see-through pixels cost as much as painted ones.
   const C = (id) => {
-    const e = $(id), w = +e.dataset.w, y = +e.dataset.y || 0, h = +e.dataset.h - y, q = TV ? +e.dataset.q : 1;
+    const e = $(id) || days[id], w = +e.dataset.w, y = +e.dataset.y || 0, h = +e.dataset.h - y, q = TV ? +e.dataset.q : 1;
     e.width = w * q; e.height = h * q; e.style.width = w + 'px'; e.style.height = h + 'px'; e.style.top = y + 'px';
     const c = e.getContext('2d', { alpha: !id.startsWith('#sky') }); c.scale(q, q); c.translate(0, -y); return c;
   };
   // On the TV after dark only the night pictures are kept.
-  let baked = false;
+  let baked = false; const days = {}; // (kept, empty, in case the pictures ever have to be painted again)
   const late = () => { const h = new Date().getHours(); return h >= 18 || h < 7; };
-  function bake() { baked = true; root.classList.add('baked'); root.querySelectorAll('.day').forEach((c) => { c.width = 0; c.remove(); }); }
+  function bake() { baked = true; root.classList.add('baked'); ['#far', '#mid'].forEach((id) => { const c = $(id + ' .day'); if (c) { days[id + ' .day'] = c; c.width = 0; c.remove(); } }); }
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, R = (a, b) => a + rnd() * (b - a);
 function paintSky(id,stops,stars,peaks){const c=C(id),g=c.createLinearGradient(0,0,0,800);stops.forEach(([p,k])=>g.addColorStop(p,k));c.fillStyle=g;c.fillRect(0,0,1920,1080);
@@ -66,18 +66,18 @@ const tile=(w,h,d)=>{const k=document.createElement('canvas');k.width=w;k.height
   // ---- the lie of the land. Everything that stands on it or runs along it (village-land.js, the train in village-crowd.js) uses the same lines.
   const bump = (x, m, w) => Math.exp(-(((x - m) / w) ** 2));
   const LAND = {
-    ridge: (x) => 520 + Math.sin(x / 170 + 1) * 34 + Math.sin(x / 61) * 13 + Math.sin(x / 420) * 46 - 96 * bump(x, 1335, 150),
-    hill: (x) => 598 + Math.sin(x / 230 + 2.2) * 36 + Math.sin(x / 90) * 9 + 62 * bump(x, 1240, 150),
+    ridge: (x) => 490 + Math.sin(x / 170 + 1) * 34 + Math.sin(x / 61) * 13 + Math.sin(x / 420) * 46 - 96 * bump(x, 1335, 150),
+    hill: (x) => railY(x) + 13 + Math.sin(x / 170) * 4 + 92 * bump(x, 1240, 118), // the railway runs along the top of this one, but for a dip
     mid: (x) => 672 + Math.sin(x / 260 + .6) * 24 + Math.sin(x / 75) * 6,
     toy: (x) => Math.min(686 + Math.sin(x / 260 + .6) * 24 + Math.sin(x / 75) * 6, 706), // the present train's little line (village-folk.js drives it)
     // The railway is one long, very gentle curve: part of a circle, so a train that turns about its middle is always exactly on the rails.
-    rail: { x: 960, y: 580, r: 20000 }, halt: 300, panes: {}, trees: [], smoke: [],
-    lift: [[1010, 557], [1318, 428]], // the cable car
-    piste: [[1326, 430], [1286, 452], [1310, 476], [1248, 498], [1262, 522], [1190, 544], [1196, 566], [1120, 588]],
+    rail: { x: 960, y: 528, r: 20000 }, halt: 300, panes: {}, trees: [], smoke: [],
+    lift: [[1000, 508], [1318, 398]], // the cable car
+    piste: [[1326, 400], [1286, 420], [1312, 440], [1252, 459], [1270, 480], [1200, 500], [1212, 522], [1170, 552]],
   };
   const railY = (x) => { const { x: m, y, r } = LAND.rail; return y + r - Math.sqrt(r * r - (x - m) ** 2); };
   // Lit things are painted with the day, then again (with a glow round them) on top of the night.
-  let lit = [];
+  let lit = [], repaint = 0;
   const glow = (c, x, y, r, col, a) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(.35, `rgba(${col},${a * .42})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
   const pane = (c, x, y, w, h, r = 13, arch) => { lit.push([x, y, w, h, r, arch]); shine(c, x, y, w, h, arch); };
   const shine = (c, x, y, w, h, arch) => { c.fillStyle = '#ffd98a'; c.beginPath(); if (arch) { c.moveTo(x, y + h); c.lineTo(x, y + w / 2); c.quadraticCurveTo(x, y, x + w / 2, y - 1); c.quadraticCurveTo(x + w, y, x + w, y + w / 2); c.lineTo(x + w, y + h); } else c.rect(x, y, w, h); c.fill(); };
@@ -104,31 +104,37 @@ const tile=(w,h,d)=>{const k=document.createElement('canvas');k.width=w;k.height
     pane(c, x + 12.5, y - 54, 9, 17, 20, 1); [46, 64, 82].forEach((d) => pane(c, x + d, y - 36, 9, 20, 22, 1)); pane(c, x + 12, y - 19, 10, 21, 24, 1);
     c.fillStyle = S; c.beginPath(); c.ellipse(x + 56, y + 3, 72, 6, 0, 0, 7); c.fill();
   }
-  // The railway: snowy bank, stone viaduct over the dip, sleepers, and two bright rails.
+  // The railway: a high snowy bank, a stone viaduct over the dip, a dark bed with sleepers across it, and two bright rails (the train's wheels are on the near one).
+  function rails(c, near = '#ffffff', far = '#c9cff2') { line(c, far, 2.6, (x) => railY(x) - 6.5); line(c, near, 3.8, (x) => railY(x) + 1.9); }
   function railway(c) {
-    const deep = (x) => LAND.hill(x) - railY(x), N = 44; let a = 1240, b = 1240;
-    while (deep(a) > 20) a -= 4; while (deep(b) > 20) b += 4;
-    const n = Math.round((b - a) / N), w = (b - a) / n;
-    [[0, a], [b, 2200]].forEach(([p, q]) => { for (const [d, col] of [[13, '#a79bd6'], [5, '#e9e6fb']]) { c.fillStyle = col; c.beginPath(); c.moveTo(p, railY(p) + 1); for (let x = p; x <= q; x += 8) c.lineTo(x, railY(x) + 1); for (let x = q; x >= p; x -= 8) c.lineTo(x, Math.max(railY(x) + d, d > 5 ? LAND.hill(x) + 3 : 0) + (d > 5 ? 0 : Math.sin(x / 13) * 1.5)); c.fill(); } });
-    c.fillStyle = '#776aa8'; c.beginPath(); c.moveTo(a - 6, railY(a) + 1); c.lineTo(b + 6, railY(b) + 1); c.lineTo(b + 6, LAND.hill(b) + 6);
-    for (let i = n - 1; i >= 0; i--) { const x0 = a + i * w + 5, x1 = a + (i + 1) * w - 5, m = (x0 + x1) / 2, r = (x1 - x0) / 2, t = railY(m) + 11, f = (x) => Math.max(LAND.hill(x) + 5, t + 2); c.lineTo(x1, f(x1)); c.lineTo(x1, Math.min(f(x1), t + r)); c.arc(m, t + r, r, 0, Math.PI, true); c.lineTo(x0, f(x0)); }
-    c.lineTo(a - 6, LAND.hill(a) + 6); c.closePath(); c.fill();
-    c.strokeStyle = 'rgba(241,239,255,.55)'; c.lineWidth = 2; for (let i = 0; i < n; i++) { const m = a + (i + .5) * w, r = w / 2 - 5; c.beginPath(); c.arc(m, railY(m) + 11 + r, r + 2, Math.PI * 1.08, Math.PI * 1.92); c.stroke(); }
-    line(c, '#f4f2ff', 3.4, (x) => railY(x) + 8.6, a - 8, b + 8); // snow along the parapet
-    c.fillStyle = '#4a3f74'; for (let x = 4; x < 2200; x += 12) c.fillRect(x, railY(x) + 2, 7, 3.4);
-    line(c, '#cdd3f2', 2.8, (x) => railY(x) + 1.4); line(c, '#ffffff', 1.4, (x) => railY(x) + .7, 900, 1700); // (the moon catches this stretch)
-    // telegraph poles
-    const poles = []; for (let x = 40; x < 2200; x += 148) if (Math.abs(x - LAND.halt) > 120) poles.push(x);
-    c.strokeStyle = '#3f356b'; poles.forEach((x) => { const y = railY(x) + 2; c.lineWidth = 3; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 58); c.stroke(); c.lineWidth = 2; c.beginPath(); c.moveTo(x - 8, y - 53); c.lineTo(x + 8, y - 53); c.moveTo(x - 6, y - 46); c.lineTo(x + 6, y - 46); c.stroke(); });
-    c.lineWidth = 1.2; c.strokeStyle = 'rgba(63,53,107,.8)'; c.beginPath(); poles.forEach((x, i) => { const q = poles[i + 1]; if (q) [53, 46].forEach((h) => { c.moveTo(x, railY(x) - h); c.quadraticCurveTo((x + q) / 2, railY((x + q) / 2) - h + 15, q, railY(q) - h); }); }); c.stroke();
-    // the halt: a platform, a waiting room with the fire lit, and a lamp at each end
-    const h = LAND.halt, y = railY(h); c.fillStyle = '#6c5f9f'; c.fillRect(h - 104, y - 9, 208, 11); c.fillStyle = '#f1efff'; c.fillRect(h - 107, y - 12, 214, 5);
-    c.fillStyle = '#8d4f62'; c.fillRect(h - 40, y - 44, 80, 33); c.fillStyle = 'rgba(35,26,72,.2)'; c.fillRect(h, y - 44, 40, 33); poly(c, '#f1efff', [h - 54, y - 42], [h - 40, y - 62], [h + 40, y - 62], [h + 54, y - 42]); c.fillStyle = '#6b4430'; c.fillRect(h - 54, y - 43, 108, 3.4);
-    [-33, -19, 12, 26].forEach((d) => pane(c, h + d, y - 35, 8.5, 12, 20)); c.fillStyle = '#3a2f66'; c.fillRect(h - 6, y - 34, 12, 23);
-    [-88, 88].forEach((d) => { c.strokeStyle = '#2b2140'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(h + d, y - 10); c.lineTo(h + d, y - 40); c.stroke(); pane(c, h + d - 3.5, y - 48, 7, 8, 26); });
-    c.fillStyle = '#fff4df'; c.fillRect(h - 82, y - 30, 30, 9); c.fillStyle = '#2b2140'; c.fillRect(h - 78, y - 27, 22, 3);
+    const deep = (x) => LAND.hill(x) - railY(x), N = 46; let a = 1240, b = 1240;
+    while (deep(a) > 24) a -= 4; while (deep(b) > 24) b += 4;
+    const n = Math.round((b - a) / N), w = (b - a) / n, T = 14;
+    // the bank: bright on top, falling away in long scoops of shade
+    const g = c.createLinearGradient(0, 535, 0, 600); g.addColorStop(0, '#fbfaff'); g.addColorStop(.45, '#d9d3f0'); g.addColorStop(1, 'rgba(164,147,207,0)');
+    [[0, a + 4], [b - 4, 2200]].forEach(([p, q]) => { c.fillStyle = g; c.beginPath(); c.moveTo(p, railY(p) + 4); for (let x = p; x <= q; x += 8) c.lineTo(x, railY(x) + 4); for (let x = q; x >= p; x -= 8) c.lineTo(x, railY(x) + 58 + Math.sin(x / 31) * 7 + Math.sin(x / 11) * 2); c.fill(); });
+    c.strokeStyle = 'rgba(120,106,176,.28)'; c.lineWidth = 3; c.lineCap = 'round'; for (let x = 12; x < 2200; x += 34) if (x < a - 10 || x > b + 10) { const y = railY(x) + 19; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x - 3, y + 9, x - 11, y + 17); c.stroke(); }
+    // the viaduct
+    c.fillStyle = '#8b7db9'; c.beginPath(); c.moveTo(a - 8, railY(a) + 4); c.lineTo(b + 8, railY(b) + 4); c.lineTo(b + 8, LAND.hill(b) + 8);
+    for (let i = n - 1; i >= 0; i--) { const x0 = a + i * w + 5, x1 = a + (i + 1) * w - 5, m = (x0 + x1) / 2, r = (x1 - x0) / 2, t = railY(m) + T + 5, f = (x) => Math.max(LAND.hill(x) + 6, t + 2); c.lineTo(x1, f(x1)); c.lineTo(x1, Math.min(f(x1), t + r)); c.arc(m, t + r, r, 0, Math.PI, true); c.lineTo(x0, f(x0)); }
+    c.lineTo(a - 8, LAND.hill(a) + 8); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(241,239,255,.7)'; c.lineWidth = 2.4; for (let i = 0; i < n; i++) { const m = a + (i + .5) * w, r = w / 2 - 5; c.beginPath(); c.arc(m, railY(m) + T + 5 + r, r + 2.5, Math.PI * 1.06, Math.PI * 1.94); c.stroke(); }
+    line(c, '#fbfaff', 5, (x) => railY(x) + 13.5, a - 10, b + 10); // snow along the parapet
+    // the bed, the sleepers and the rails
+    c.lineCap = 'butt'; line(c, '#fdfcff', 9, (x) => railY(x) + 9); line(c, '#9f94cc', 17, (x) => railY(x) - 1.5);
+    c.fillStyle = '#3d2c4a'; for (let x = 4; x < 2200; x += 15) { const y = railY(x); c.beginPath(); c.moveTo(x + 1.5, y - 9.5); c.lineTo(x + 7.5, y - 9.5); c.lineTo(x + 7, y + 7); c.lineTo(x - .5, y + 7); c.fill(); }
+    rails(c);
+    // telegraph poles, on the far side
+    const poles = []; for (let x = 40; x < 2200; x += 148) if (Math.abs(x - LAND.halt) > 150) poles.push(x);
+    c.strokeStyle = '#4b3f78'; poles.forEach((x) => { const y = railY(x) - 10; c.lineWidth = 3.4; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 64); c.stroke(); c.lineWidth = 2.4; c.beginPath(); c.moveTo(x - 9, y - 58); c.lineTo(x + 9, y - 58); c.moveTo(x - 7, y - 50); c.lineTo(x + 7, y - 50); c.stroke(); });
+    c.lineWidth = 1.3; c.strokeStyle = 'rgba(75,63,120,.8)'; c.beginPath(); poles.forEach((x, i) => { const q = poles[i + 1]; if (q) [68, 60].forEach((h) => { c.moveTo(x, railY(x) - h); c.quadraticCurveTo((x + q) / 2, railY((x + q) / 2) - h + 15, q, railY(q) - h); }); }); c.stroke();
+    // the halt, behind the line: a platform, a waiting room with the fire lit, and a lamp at each end
+    const h = LAND.halt, y = railY(h) - 9, k = 1.3; c.fillStyle = '#6c5f9f'; c.fillRect(h - 134, y - 9, 268, 10); c.fillStyle = '#fbfaff'; c.fillRect(h - 138, y - 13, 276, 6);
+    c.fillStyle = '#a3566a'; c.fillRect(h - 40 * k, y - 12 - 33 * k, 80 * k, 33 * k); c.fillStyle = 'rgba(35,26,72,.2)'; c.fillRect(h, y - 12 - 33 * k, 40 * k, 33 * k); poly(c, '#fbfaff', [h - 54 * k, y - 10 - 31 * k], [h - 40 * k, y - 10 - 51 * k], [h + 40 * k, y - 10 - 51 * k], [h + 54 * k, y - 10 - 31 * k]); c.fillStyle = '#6b4430'; c.fillRect(h - 54 * k, y - 10 - 32 * k, 108 * k, 4);
+    [-33, -19, 12, 26].forEach((d) => pane(c, h + d * k, y - 13 - 23 * k, 8.5 * k, 12 * k, 22)); c.fillStyle = '#3a2f66'; c.fillRect(h - 6 * k, y - 13 - 22 * k, 12 * k, 22 * k);
+    [-118, 118].forEach((d) => { c.strokeStyle = '#2b2140'; c.lineWidth = 3; c.beginPath(); c.moveTo(h + d, y - 11); c.lineTo(h + d, y - 48); c.stroke(); pane(c, h + d - 4.5, y - 58, 9, 10, 30); });
     // signals, one each way
-    [[1000, 1], [520, -1]].forEach(([x, d]) => { const t = railY(x); c.strokeStyle = '#efeaff'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, t); c.lineTo(x, t - 50); c.stroke(); c.save(); c.translate(x, t - 48); c.rotate(-.35 * d); c.fillStyle = '#d8443f'; c.fillRect(d > 0 ? 0 : -19, -3.4, 19, 6.8); c.fillStyle = '#fff'; c.fillRect(d > 0 ? 12 : -15, -3.4, 3, 6.8); c.restore(); c.fillStyle = '#ff6a5e'; c.beginPath(); c.arc(x, t - 38, 3, 0, 7); c.fill(); });
+    [[1000, 1], [520, -1]].forEach(([x, d]) => { const t = railY(x) - 9; c.strokeStyle = '#f4f2ff'; c.lineWidth = 3.6; c.beginPath(); c.moveTo(x, t); c.lineTo(x, t - 58); c.stroke(); c.save(); c.translate(x, t - 56); c.rotate(-.35 * d); c.fillStyle = '#d8443f'; c.fillRect(d > 0 ? 0 : -23, -4, 23, 8); c.fillStyle = '#fff'; c.fillRect(d > 0 ? 14 : -18, -4, 4, 8); c.restore(); c.fillStyle = '#ff6a5e'; c.beginPath(); c.arc(x, t - 43, 3.6, 0, 7); c.fill(); });
   }
   function paintFar(c) {
     hill(LAND.ridge)(c, '#b3a0d3', '#6f5fa3', 420);
@@ -142,21 +148,20 @@ const tile=(w,h,d)=>{const k=document.createElement('canvas');k.width=w;k.height
     for (const t of [.34, .68]) { const x = ax + (bx - ax) * t, y = ay + (by - ay) * t; c.lineWidth = 3; c.beginPath(); c.moveTo(x, y - 14); c.lineTo(x, LAND.ridge(x) + 10); c.moveTo(x - 6, y - 14); c.lineTo(x + 6, y - 14); c.stroke(); }
     c.lineWidth = 1.5; c.beginPath(); c.moveTo(ax, ay - 16); c.lineTo(bx, by - 16); c.stroke();
     c.fillStyle = '#5a4d8c'; c.fillRect(bx - 6, by - 22, 28, 24); poly(c, '#f1efff', [bx - 12, by - 21], [bx + 8, by - 34], [bx + 28, by - 21]); pane(c, bx + 6, by - 15, 10, 8, 24);
-    [[190, .75], [226, .62], [700, .7], [742, .6], [1015, .7], [1700, .75], [1744, .62], [1888, .75], [2060, .7]].forEach(([x, s]) => cottage(c, x, LAND.ridge(x) + 16, s, '#75639f', 1));
+    [[190, .75], [226, .62], [700, .7], [742, .6], [1015, .7], [1700, .75], [1744, .62], [1888, .75], [2060, .7]].forEach(([x, s]) => { if (LAND.ridge(x) < railY(x) - 34) cottage(c, x, LAND.ridge(x) + 16, s, '#75639f', 1); });
     hill(LAND.hill)(c, '#a493cf', '#5f55a0', 545);
     line(c, 'rgba(255,248,235,.5)', 3, (x) => LAND.hill(x) + 1.5);
     for (let i = 0; i < 80; i++) { const x = R(0, 2200), y = LAND.hill(x); if (Math.abs(x - 1240) > 190 && Math.abs(x - 700) > 90 && Math.abs(x - LAND.halt) > 70) pine(c, x, y + 10, R(30, 62), '#4b4286', 'rgba(226,222,250,.5)'); }
-    church(c, 650, 578);
-    [[466, 0, 1], [500, 4, .9], [786, 6, 1], [822, 9, .9], [866, 4, 1.05], [1610, 8, 1], [1660, 4, .9], [1930, 6, 1], [1970, 4, 1]].forEach(([x, d, s], i) => { const y = LAND.hill(x) + 8 + d; cottage(c, x, y > railY(x) - 4 ? railY(x) - 3 : y, s, ['#7d5b8f', '#6b5a96', '#5f6aa6'][i % 3]); });
-    railway(c);
-    [[1150, .9], [1250, 1], [1345, .9]].forEach(([x, s], i) => cottage(c, x, LAND.hill(x) + 30, s, ['#7d5b8f', '#5f6aa6'][i % 2]));
+    railway(c); church(c, 650, 592);
+    [[466, 0, 1], [502, 8, .9], [826, 10, .9], [866, 2, 1.05], [1610, 8, 1], [1660, 2, .9], [1930, 6, 1], [1970, 0, 1]].forEach(([x, d, s], i) => cottage(c, x, railY(x) + 58 + d, s, ['#7d5b8f', '#6b5a96', '#5f6aa6'][i % 3]));
+    [[1190, .9], [1262, 1]].forEach(([x, s], i) => cottage(c, x, LAND.hill(x) + 26, s, ['#7d5b8f', '#5f6aa6'][i % 2]));
   }
   function paintMid(c) {
     hill(LAND.mid)(c, '#c3b8e2', '#8a86c6', 640); line(c, 'rgba(255,252,245,.7)', 3.4, (x) => LAND.mid(x) + 1.7);
     // Woods with clearings in them, so there's something to see through the gaps
     const thick = (x) => .5 + .5 * Math.sin(x / 118 + 2.4) + .3 * Math.sin(x / 47); const xs = [];
     while (xs.length < 62) { const x = R(0, 2200); if (rnd() < thick(x)) xs.push(x); } xs.sort((a, b) => a - b);
-    xs.forEach((x) => { const h = R(58, 92) + 62 * Math.max(0, thick(x) - .5); LAND.trees.push([x, h]); pine(c, x, LAND.mid(x) + 12, h, rnd() < .5 ? '#2f3b6e' : '#38457c', '#c9c7ee'); });
+    xs.forEach((x) => { const h = R(54, 84) + 26 * Math.max(0, thick(x) - .5); LAND.trees.push([x, h]); pine(c, x, LAND.mid(x) + 12, h, rnd() < .5 ? '#2f3b6e' : '#38457c', '#c9c7ee'); });
     [[262, 1.35], [612, 1.3], [1072, 1.45], [1470, 1.35], [1756, 1.4]].forEach(([x, s], i) => { cottage(c, x, LAND.mid(x) + 11, s, ['#8d4f62', '#4f6a96', '#7d5b8f'][i % 3], 3); LAND.smoke.push([x + 7 * s, LAND.mid(x) + 11 - 29 * s]); });
     // the present train's own little line
     c.fillStyle = '#5a4a6e'; for (let x = 3; x < 2200; x += 11) c.fillRect(x, LAND.toy(x) + 1.5, 6, 3); line(c, '#f6f4ff', 2.6, (x) => LAND.toy(x) + 1.2, 0, 2200, 6);
@@ -169,6 +174,7 @@ const tile=(w,h,d)=>{const k=document.createElement('canvas');k.width=w;k.height
     for (const [x, w, col, a] of sheen) { const g = c.createRadialGradient(x, 480, 0, x, 480, w); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - w, 300, w * 2, 600); } // the northern lights on the snow
     for (const [x, y, w, h, r] of lit) glow(c, x + w / 2, y + h / 2, r * 1.5, '255,190,92', .62);
     c.globalCompositeOperation = 'source-over'; for (const [x, y, w, h, , arch] of lit) shine(c, x, y, w, h, arch);
+    if (id === 'far') rails(c, '#f3f1ff', '#a3a6dc'); // moonlight on the rails
     LAND.panes[id] = lit.filter((q) => !q[5]);
   }
   // Faraway mountains, part of the sky itself.
@@ -194,7 +200,7 @@ paintPair('mid', paintMid, [[300, 480, '90,240,180', .13], [1250, 520, '130,130,
 {const k=document.createElement('canvas');k.width=640;k.height=44;const c=k.getContext('2d');for(let i=0;i<26;i++){const x=R(40,600),y=R(14,30),w=R(40,110),g=c.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,'rgba(214,220,255,.2)');g.addColorStop(1,'rgba(214,220,255,0)');c.save();c.translate(x,y);c.scale(1,.13);c.fillStyle=g;c.fillRect(-w,-w,w*2,w*2);c.restore()}$('#mist').append(k)}
 if (!TV) $('#s1').style.background=tile(550,1080,c=>{c.fillStyle='#fff';for(let i=0;i<44;i++){c.globalAlpha=R(.35,.75);c.beginPath();c.arc(R(6,544),R(6,1074),R(1.6,3.2),0,7);c.fill()}});
 $('#s2').style.background=tile(733,1080,c=>{c.fillStyle='#fff';for(let i=0;i<24;i++){c.globalAlpha=R(.6,.95);c.beginPath();c.arc(R(8,725),R(8,1072),R(3.4,6),0,7);c.fill()}});
-{const c=C('#aurora');c.globalCompositeOperation='lighter';[[250,'60,240,170',1],[190,'110,130,255',2.1],[320,'190,90,220',3.4]].forEach(([y0,col,ph])=>{for(let x=0;x<2080;x+=3){const y=y0+Math.sin(x/260+ph)*62+Math.sin(x/97+ph*2)*20,h=170+Math.sin(x/41+ph)*38+Math.sin(x/13)*16,k=(.5+.5*Math.sin(x/190+ph*3))*Math.min(1,x/300,(2080-x)/300);const g=c.createLinearGradient(0,y-h,0,y+26);g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(.8,`rgba(${col},${.34*k})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(x,y-h,4,h+26)}})}
+{const c=C('#aurora');c.globalCompositeOperation='lighter';[[250,'60,240,170',1],[190,'110,130,255',2.1],[320,'190,90,220',3.4]].forEach(([y0,col,ph])=>{for(let x=0;x<2080;x+=4){const y=y0+Math.sin(x/260+ph)*62+Math.sin(x/97+ph*2)*20,h=170+Math.sin(x/41+ph)*38+Math.sin(x/23)*9,k=(.5+.5*Math.sin(x/190+ph*3))*Math.min(1,x/300,(2080-x)/300);const g=c.createLinearGradient(0,y-h,0,y+26);g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(.8,`rgba(${col},${.34*k})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(x,y-h,4,h+26)}})}
   }
 const deer=(x,c,nose)=>`<g transform="translate(${x} 14)" stroke="${c}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 42Q38 48 54 40" stroke-width="20"/><path d="M56 38L68 20" stroke-width="12"/><path d="M68 18l15 5" stroke-width="10"/><path d="M66 12Q58 4 61-6M61 2l-9-3M71 11Q72 1 80-3M75 3l9 2" stroke-width="3.6"/><path d="M18 48L6 58 1 72M25 51l-5 13 7 10M54 48l12 9 13-3M58 44l15 4 9-9" stroke-width="5.4"/><path d="M12 36l-7-5" stroke-width="6"/>${nose?`<circle cx="90" cy="25" r="5" fill="#ff5148" stroke="none"/><circle cx="90" cy="25" r="11" fill="#ff5148" opacity=".3" stroke="none"/>`:''}</g>`;
 const sled=(col,run,c,nose)=>`<svg viewBox="0 0 330 104"><path d="M112 52Q150 60 178 50T268 48" stroke="${run}" stroke-width="3" fill="none"/><path d="M8 34q0 44 34 44h50q20 0 22-34-10 10-26 8-34-2-46-10Q28 22 8 20z" fill="${col}"/><path d="M8 24q18 2 32 20" stroke="${run}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M12 96h86q24 0 24-18M38 78v18M82 78v18" stroke="${run}" stroke-width="6" fill="none" stroke-linecap="round"/>${deer(150,c)}${deer(236,c,nose)}</svg>`;
@@ -793,6 +799,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     document.body.insertBefore(root, document.getElementById('app'));
     tv = $('#tv');
     paint(); drawTree(); if (TV && late()) bake(); layout();
+    root.querySelectorAll('canvas').forEach((e) => e.addEventListener('contextrestored', () => { clearTimeout(repaint); repaint = setTimeout(() => { LAND.trees = []; LAND.smoke = []; paint(); if (TV && late()) bake(); }, 300); })); // short of memory, the browser may drop the pictures
     if (!calm) setTimeout(() => { if (!$('#fw').children.length) paintFireworks(); }, 9000); // ready long before the finale, not during it
     $('#santa').innerHTML = sled('#17143a', '#17143a', '#17143a', 1).replace('<svg', '<svg width="420" height="132"').replace('</svg>', '<circle cx="52" cy="26" r="17" fill="#17143a"/><path d="M36 20Q46-10 74 6l-8 16z" fill="#17143a"/><circle cx="16" cy="26" r="18" fill="#17143a"/></svg>');
     $('#cards').innerHTML = CARDS.map((c, i) => `<button class="card" ${i ? '' : 'data-start'} data-card="${c.key}" tabindex="-1" style="left:${74 + i * 256}px" data-i="${i}">${art(c.art)}<span>${c.n}</span></button>`).join('');
