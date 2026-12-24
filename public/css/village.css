@@ -7,22 +7,25 @@
 #village .layer { position: absolute; left: 0; top: 0; will-change: transform; }
 #village canvas.layer { display: block; }
 #village .folk { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
-#skyNight, #dim { opacity: 0; transition: opacity 1.2s; }
-#dim { width: 1920px; height: 1080px; background: #0b1038; }
-.night #skyNight { opacity: 1; } .night #dim { opacity: .38; }
+#skyNight, #far .night, #mid .night { opacity: 0; transition: opacity 1.2s; }
+.night #skyNight, .night #far .night, .night #mid .night { opacity: 1; }
+/* each hill is one thing that moves: its day picture, its night picture, and whatever lives on it (so a train can't leave its rails) */
+#far, #mid { width: 2200px; height: 1080px; } #far canvas, #mid canvas { position: absolute; left: 0; display: block; }
+#mist { position: absolute; left: -180px; top: 540px; width: 2560px; height: 176px; opacity: .75; animation: v-mist 70s ease-in-out infinite alternate; } #mist canvas { width: 2560px; height: 176px; }
+@keyframes v-mist { from { transform: translateX(-160px); } to { transform: translateX(160px); } }
 #village .pan { transition: transform 1.5s cubic-bezier(.65, 0, .2, 1); }
 
 /* camera moves */
 #street, #dest, #place { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 #street { transform-origin: 0 0; } #mid { transform-origin: 50% 700px; }
 #dest { transform: translateX(2050px); visibility: hidden; } #place { transform: translateX(2050px); }
-.s-intro #far, .visit #far { transform: translateX(-90px); } .s-intro #crowdFar, .visit #crowdFar { transform: translateX(-160px); } .s-intro #mid, .visit #mid, .s-intro #folkBack, .visit #folkBack { transform: translateX(-260px); }
+.s-intro #far, .visit #far { transform: translateX(-90px); } .s-intro #mid, .visit #mid, .s-intro #folkBack, .visit #folkBack { transform: translateX(-260px); }
 .s-intro #street, .visit #street { transform: translateX(-2050px); }
 .s-intro #dest { transform: none; visibility: visible; } .visit #place { transform: none; }
 .s-lobby:not(.visit) #ground, .s-final #ground { transform: translateY(-45px); } .s-lobby:not(.visit) #mid { transform: translateY(-45px); } .s-lobby:not(.visit) #far { transform: translateY(-30px); }
 .s-q #folkFront { transform: translateY(-158px); } /* they walk behind the little houses, clear of the names */
-.s-q #crowdFar { transform: translateY(190px); } .s-q #far { transform: translateY(120px); } .s-q #mid, .s-q #folkBack { transform: translateY(190px); } .s-q #ground { transform: translateY(170px); } .s-q #street { transform: translateY(1000px); }
-.s-scores #crowdFar { transform: translateY(400px); } .s-scores #far { transform: translateY(330px); } .s-scores #mid, .s-scores #folkBack { transform: translateY(400px); } .s-scores #ground { transform: translateY(430px); } .s-scores #street { transform: translateY(1000px); }
+.s-q #far { transform: translateY(324px); } .s-q #mid, .s-q #folkBack { transform: translateY(222px); } .s-q #ground { transform: translateY(170px); } .s-q #street { transform: translateY(1000px); }
+.s-scores #far { transform: translateY(418px); } .s-scores #mid, .s-scores #folkBack { transform: translateY(430px); } .s-scores #ground { transform: translateY(430px); } .s-scores #street { transform: translateY(1000px); }
 .s-q #street, .s-scores #street { visibility: hidden; transition: transform 1.5s cubic-bezier(.65, 0, .2, 1), visibility 0s 1.5s; }
 .won #mid { transform: scale(1.07); } .won #street { will-change: auto; }
 #board { transition: transform 1.2s cubic-bezier(.65, 0, .2, 1); } #tv:not(.s-lobby) #board { transform: translateY(-900px); }
@@ -47,6 +50,36 @@
 #qr span { position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; margin: -35px; background: #fff; border-radius: 15px; font-size: 50px; line-height: 70px; }
 #board .url { font-size: 31px; font-weight: 900; margin-top: 10px; white-space: nowrap; letter-spacing: -.01em; }
 #board .wifi { font-size: 29px; font-weight: 800; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+#pop { position: relative; width: 262px; margin: 0 auto; padding-top: 16px; } #pop i { position: absolute; top: -2px; width: 5px; height: 22px; background: var(--wood-d); } #pop i:first-child { left: 40px; } #pop i + i { right: 40px; }
+#pop span { display: block; border-radius: 9px; background: var(--wood); box-shadow: inset 0 0 0 4px var(--wood-d); padding: 5px 0 8px; text-align: center; font-size: 31px; line-height: 1.1; font-weight: 900; transform-origin: 50% -20px; } #village #pop b { display: inline; font: inherit; color: var(--gold); margin: 0; }
+
+/* lamp posts, the light they throw, and the market */
+#lamps { position: absolute; left: 0; top: 0; z-index: 3; } #pools, #warm, #stalls { position: absolute; left: 0; top: 0; }
+#village .lamp, #village .pool { position: absolute; left: 0; top: 0; width: 0; height: 0; transition: transform .8s cubic-bezier(.3, 1.2, .5, 1), opacity .5s; }
+#village .lamp svg { position: absolute; left: -54px; top: -198px; width: 108px; height: 216px; overflow: visible; }
+#village .lamp.away { opacity: 0; }
+#village .pool::before { content: ""; position: absolute; left: -210px; top: -44px; width: 420px; height: 96px; background: radial-gradient(closest-side, rgba(255, 190, 84, .8), rgba(255, 186, 92, .36) 45%, rgba(255, 190, 100, 0)); }
+#warm { transition: opacity .5s; } #tv:not(.s-lobby) #warm, .visit #warm { opacity: 0; }
+#village #warm .pool::before { left: -150px; top: -150px; width: 300px; height: 240px; background: radial-gradient(closest-side, rgba(255, 186, 92, .24), rgba(255, 180, 90, 0)); }
+#village .lamp.flick .on, #village .pool.flick { animation: v-flick 1.15s calc(var(--w, 0) * (.5s + var(--i) * .32s)) linear both; }
+@keyframes v-flick { 0%, 9% { opacity: 0; } 10%, 16% { opacity: .8; } 17%, 30% { opacity: .1; } 31%, 36% { opacity: .9; } 37%, 52% { opacity: .2; } 53%, 60% { opacity: 1; } 61%, 68% { opacity: .55; } 69%, 100% { opacity: 1; } }
+#village .stall { position: absolute; left: var(--x); top: 505px; width: 188px; height: 207px; transform-origin: 50% 96%; transition: transform .5s cubic-bezier(.5, -.4, .7, .6), opacity .4s, visibility 0s .5s; } #village .stall svg { width: 100%; height: 100%; overflow: visible; }
+#village .stall.shut { transform: scale(.5, 0); opacity: 0; visibility: hidden; }
+
+/* the big moments: the switch-on, and the crown */
+#hush { display: none; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 2; background: rgba(7, 10, 38, .84); }
+#hush, #spark, #glory { pointer-events: none; } #spark { position: absolute; left: 0; top: 0; z-index: 4; }
+#crowd, #town, #swag, #foot { transition: opacity .7s; } .hushed #foot, .hushed #tree .a, .hushed #tree .b, .hushed #swag, .hushed #crowd, .hushed #town, .hushed .puff { opacity: 0 !important; animation: none !important; }
+#village .comet, #village .flare, #village .ring, #village .spray { position: absolute; left: 0; top: 0; width: 0; height: 0; } #village .comet { opacity: 0; }
+#village .comet i { position: absolute; left: -38px; top: -38px; width: 76px; height: 76px; background: radial-gradient(closest-side, #fffdf0 16%, rgba(255, 214, 120, .85) 28%, rgba(255, 190, 90, 0)); }
+#village .flare img { position: absolute; left: -430px; top: -430px; width: 860px; height: 860px; } #village .ring::before { content: ""; position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; border-radius: 50%; box-sizing: border-box; border: 12px solid #ffe6a8; }
+#village .spray svg { position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; }
+#glory { position: absolute; left: 0; top: 0; } #village .sun { position: absolute; left: 160px; top: -260px; width: 1600px; height: 1600px; } #village .sun img { width: 100%; height: 100%; opacity: .72; }
+#village .beam { position: absolute; top: 800px; width: 0; height: 0; } #village .beam i { position: absolute; left: -130px; top: -1100px; width: 260px; height: 1100px; transform-origin: 50% 100%; background: linear-gradient(to top, rgba(255, 240, 200, .6), rgba(255, 240, 200, 0) 92%); -webkit-clip-path: polygon(0 0, 100% 0, 54% 100%, 46% 100%); clip-path: polygon(0 0, 100% 0, 54% 100%, 46% 100%); }
+#village .crowned { position: absolute; left: 40px; top: calc(var(--roof) - 68px); width: 120px; height: 92px; } #village .crowned svg { width: 100%; height: 100%; overflow: visible; } .won .star .champ { opacity: 0; }
+/* if the pictures ever come out empty: plain night, plain snow */
+.unpainted #ground { background: linear-gradient(transparent 50px, #cfcdec 50px); } .baked #skyDusk { display: none; }
 
 /* houses */
 #village .house { position: absolute; left: 0; top: 0; width: 200px; height: 360px; transform-origin: 0 0; transition: transform .8s cubic-bezier(.3, 1.2, .5, 1), opacity .4s; will-change: transform; }
@@ -93,7 +126,7 @@ body.tv #tree .a, body.tv #tree .b, body.tv #swag .a, body.tv #swag .b { animati
 body.tv .lite .fall { visibility: hidden !important; } body.tv .lite #aurora { animation: none; }
 body.tv .s-q .fall { visibility: hidden !important; } /* nothing to steal power from the question */
 #aurora { opacity: 0; transition: opacity 1.6s; animation: v-drift 16s ease-in-out infinite alternate; }
-.night #aurora { opacity: .85; } .s-q #aurora { animation-play-state: paused; opacity: .45; }
+.night #aurora { opacity: .6; } .s-q #aurora { animation-play-state: paused; opacity: .3; }
 @keyframes v-drift { from { transform: translateX(-160px) scaleY(.9); } to { transform: translateX(0) scaleY(1.12); } }
 #santa { position: absolute; left: 0; top: 0; width: 420px; height: 110px; animation: v-fly 34s linear 5s infinite both; will-change: transform; }
 @keyframes v-fly { 0% { transform: translate(120px, 660px) rotate(-24deg) scale(.5); } 30%, 100% { transform: translate(2050px, -260px) rotate(-24deg) scale(.62); } }

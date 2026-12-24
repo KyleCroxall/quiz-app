@@ -3,8 +3,8 @@
 // After that each one is a single picture sliding past a little window, so a Fire TV can have a dozen of them about at once.
 // The regulars have names, habits and opinions. Scenes: Crowd.scene('lobby' | 'question' | 'scores' | 'final' | 'off').
 window.Crowd = (function () {
-  var T, F, layers = null, tv = false, dead = true, ctx = function () { return {}; }, scene = 'off', level = 2, scale = 1;
-  var RAD = Math.PI / 180, LIN = 'linear';
+  var T = window.Town && Town.kit, F, rail = null, halt = 0, layers = null, tv = false, dead = true, ctx = function () { return {}; }, scene = 'off', level = 2, scale = 1;
+  var RAD = Math.PI / 180, LIN = 'linear', CREAM = '#fff4df';
   function rand(a, b) { return a + Math.random() * (b - a); }
   function pick(a) { return a[Math.random() * a.length | 0]; }
   function chance(p) { return Math.random() < p; }
@@ -67,32 +67,60 @@ window.Crowd = (function () {
   function person(w, o) {
     o = o || {};
     function fig(st, po) {
-      var front = o.carry ? T.carry(w, o.carry) : 0, p = { ride: 1, eyes: 0, side: 0, front: front, an: front ? 0 : undefined, bent: o.bent, fly: o.fly, T: o.T || (w.kid ? 640 : w.old ? 1050 : 940), th: o.th, lean: o.lean, bend: o.bend };
+      var front = o.front ? o.front(w) : o.carry ? T.carry(w, o.carry) : 0, p = { ride: 1, eyes: 0, side: 0, front: front, back: o.back, an: front ? 0 : undefined, bent: o.bent, fly: o.fly, T: o.T || (w.kid ? 640 : w.old ? 1050 : 940), th: o.th, lean: o.lean, bend: o.bend };
       for (var i in po) p[i] = po[i];
-      var a = T.person(st, 0, w, p); if (o.extra) o.extra(a, st); return a;
+      /* somebody arm in arm with them goes behind */
+      var z = o.duo && T.person(st, o.duo.dx, o.duo.w, { ride: 1, eyes: 0, side: 0, T: p.T }), a = T.person(st, 0, w, p); a.mate = z; if (z) z.root.set({ y: -3 });
+      if (o.legs === 0) a.legs.forEach(function (g) { g[0].set({ o: 0 }); }); return a;
     }
     function dog(st, a) { var d = T.dog(st, 62, { ride: 1, k: o.dog - 1 }); d.T = a.T / 2; var h = T.handAt(a, -30); a.arms[0].busy = 1; a.an.set({ r: -30 }); new T.Tie(st, '#7a2f3a', 2.2, 12).set(h, { x: 62 + d.neck.x, y: d.neck.y }); return d; }
     var clips = {
       walk: function (st) {
         var a = fig(st), d = o.dog && dog(st, a);
-        a.walk(0, 6, a.half(), a.T); if (d) { d.walk(0, 12, d.half(), d.T); d.tail.wag(0, a.T / 8, 32, { r: 26 }, { r: -16 }); }
+        a.walk(0, 6, a.half(), a.T); if (a.mate) a.mate.walk(0, 6, a.half(), a.T); if (d) { d.walk(0, 12, d.half(), d.T); d.tail.wag(0, a.T / 8, 32, { r: 26 }, { r: -16 }); }
         return { n: WALK(), t0: a.T, dur: a.T, v: a.speed() };
       },
       stand: function (st) { var a = fig(st); if (o.dog) dog(st, a); a.head.set({ r: -3 }); return { n: 1, t0: 0, dur: 1000 }; },
       wave: function (st) {
         var a = fig(st); if (o.dog) dog(st, a).tail.wag(0, 95, 8, { r: 26 }, { r: -16 });
-        a.head.set({ r: -7 }); if (a.af) { a.af.set({ r: -116, sy: 1.15 }); a.af.wag(0, 190, 4, { r: -150 }, { r: -116 }); } a.bob.wag(0, 190, 4, { y: -1.5 }, { y: 0 });
+        a.head.set({ r: -7 }); if (a.af) { a.af.set({ r: -116, sy: 1.15 }); a.af.wag(0, 190, 4, { r: -150 }, { r: -116 }); } a.bob.wag(0, 190, 4, { y: -1.5 }, { y: 0 }); if (a.mate) a.mate.head.set({ r: 7 });
         return { n: 6, t0: 0, dur: 380 };
       },
       cheer: function (st) {
         var a = fig(st); if (o.dog) dog(st, a); var h = w.kid ? 26 : 17;
         a.bob.go(0, 120, { sy: .92 }).go(120, 190, { y: -h, sy: 1.03 }, 'cubic-bezier(.25,.46,.45,.94)').go(310, 190, { y: 0, sy: 1 }, 'cubic-bezier(.55,.08,.68,.53)');
-        a.head.set({ r: -9 }); if (a.af) a.af.set({ r: -140, sy: 1.1 }).wag(0, 125, 4, { r: -154 }, { r: -128 }); if (a.an) a.an.set({ r: 140, sy: 1.1 }).wag(0, 125, 4, { r: 128 }, { r: 154 });
+        a.head.set({ r: -9 }); if (a.af) a.af.set({ r: -140, sy: 1.1 }).wag(0, 125, 4, { r: -154 }, { r: -128 }); if (a.an) a.an.set({ r: 140, sy: 1.1 }).wag(0, 125, 4, { r: 128 }, { r: 154 }); if (a.mate) { a.mate.af.set({ r: -132 }).wag(0, 125, 4, { r: -146 }, { r: -124 }); a.mate.bob.go(0, 250, { y: -7 }).go(250, 250, { y: 0 }); }
         return { n: 7, t0: 0, dur: 500 };
       }
     };
-    var top = -146 * w.s - (w.kid ? 34 : 24), wide = o.carry === 'tree' ? 72 : 50;
-    return { box: [-wide * w.s - 4, top, (o.dog ? 122 : Math.max(48, wide)) * w.s + 4, 9], clips: clips, w: w };
+    var top = -146 * w.s - (w.kid ? 34 : 24) - (o.up || 0), wide = o.wide || (o.carry === 'tree' ? 72 : 50);
+    return { box: [Math.min(-wide * w.s, o.duo ? o.duo.dx - 46 : 0) - 4, top, (o.dog ? 122 : o.right || Math.max(48, wide)) * w.s + 4, 9], clips: clips, w: w };
+  }
+  /* a dog or a cat out on its own; whatever it drags along is part of the picture */
+  function pet(p) {
+    var o = p.o || {};
+    function fig(st) { var d = T.dog(st, 0, { ride: 1, c: p.pet }); d.T = o.T || 480; if (o.drag) o.drag(st, d); return d; }
+    return { box: [p.left || -72, -74, 66, 9], clips: {
+      walk: function (st) { var d = fig(st); d.walk(0, 6, d.half(), d.T); d.tail.wag(0, d.T / 4, 16, { r: 22 }, { r: -14 }); return { n: WALK(), t0: d.T, dur: d.T, v: d.speed() }; },
+      stand: function (st) { fig(st).head.set({ r: -8 }); return { n: 1, t0: 0, dur: 1000 }; },
+      wave: function (st) { var d = fig(st); d.head.set({ r: -14 }); d.tail.wag(0, 95, 8, { r: 26 }, { r: -16 }); d.bob.wag(0, 190, 4, { r: -3 }, { r: 0 }); return { n: 6, t0: 0, dur: 380 }; },
+      cheer: function (st) { var d = fig(st); d.bob.go(0, 230, { y: -16, r: -8 }).go(230, 230, { y: 0, r: 0 }); d.tail.wag(0, 115, 4, { r: 30 }, { r: -20 }); return { n: 6, t0: 0, dur: 460 }; }
+    } };
+  }
+  /* three hens in berets, keeping together */
+  function hens() {
+    function all(st, D, hop) {
+      [-50, 0, 48].forEach(function (x, i) {
+        var c = ['#c98b52', CREAM, '#8a5238'][i], b = T.P(st, x, 0, T.E(x, 0, 17, 4, '#5a5296', .32)), g = T.P(b, x, 0), k = i * D / 3;
+        [-3, 5].forEach(function (h, j) { var l = T.P(g, x + h, -14, T.L('M' + (x + h) + '-14V-1h5', '#e0912f', 2.800)); if (!hop) l.go(0, 1, { r: j ? 24 : -24 }).wag(1, D / 2, 8, { r: j ? -24 : 24 }, { r: j ? 24 : -24 }); });
+        T.P(g, x, 0, T.D('M' + (x - 19) + '-36q-8-10-4-16 8 8 14 8 8-1 10-10 3-10 11-9 10 1 9 12 2 24-10 30-10 6-20 2-10-5-10-17z', c) + T.D('M' + (x - 10) + '-30q8-5 14 1-5 9-14-1z', T.dk(c === CREAM ? '#e8d3b0' : c)) + T.D('M' + (x + 21) + '-46l9 3-9 3z', '#f2a03d') + T.D('M' + (x + 17) + '-40q5 1 4 7-5-1-4-7z', '#d8443f') + T.C(x + 16, -46, 2, '#2b2140') + T.D('M' + (x + 1) + '-52q-2-9 10-10 13 0 12 7-10-2-22 3z', ['#d8443f', '#38406f', '#2b2140'][i]) + T.L('M' + (x + 12) + '-62v-3', ['#d8443f', '#38406f', '#2b2140'][i], 2));
+        if (hop) g.go(k, D / 4, { y: -12 }).go(k + D / 4, D / 4, { y: 0 }); else g.go(0, 1, { r: 0 }).wag(1, D / 4, 16, { r: 3, y: -2 }, { r: -3, y: 0 });
+      });
+    }
+    return { box: [-84, -74, 84, 8], clips: {
+      walk: function (st) { all(st, 420); return { n: WALK(), t0: 421, dur: 420, v: 92 }; }, stand: function (st) { all(st, 400, 1); return { n: 1, t0: 0, dur: 1000 }; },
+      wave: function (st) { all(st, 480, 1); return { n: 8, t0: 0, dur: 620 }; }, cheer: function (st) { all(st, 420, 1); return { n: 8, t0: 0, dur: 520 }; }
+    } };
   }
   /* a hill climber: somebody small on a sledge behind them */
   function puller(w, z) {
@@ -159,51 +187,18 @@ window.Crowd = (function () {
   /* ---------- the regulars ---------- */
   function me() { var c = ctx(), l = c.names || []; return l.length ? pick(l) : ''; }
   function toYou(a, b) { return function () { var n = me(); return n ? a.replace('$', n) : b; }; }
-  var WHO = [
-    { n: 'Norman', kind: 'oldman', fix: { hat: 'cap', hatc: '#5b4a52', coat: '#6a5348', style: 'long', scarf: '#8a5a7c', beard: 'tache', glasses: true, wide: 1 }, o: { T: 1150, lean: 6 },
-      say: ['Humbug.', 'It was snowier in my day.', 'Who left that sledge there?', "I'm not even cold.", 'Bah. Lovely lights, though.', toYou('Turn it down, $!', 'Turn it down!')] },
-    { n: 'Brenda', kind: 'woman', fix: { coat: '#a33a44', style: 'parka', hat: 'bobble', hatc: '#ffcf6b', skirt: '' }, o: { carry: 'stack', T: 700 },
-      say: ["I'm nearly done!", 'Has anyone seen my list?', 'Do not ask what these cost.', 'Never again. Same time next year.', toYou("$'s was a nightmare to wrap.", 'This one was a nightmare to wrap.')] },
-    { n: 'Kev', kind: 'man', fix: { coat: '#3c5f8f', style: 'jumper', hat: 'beanie', hatc: '#3f8a6d', beard: 'full', wide: 1.1, scarf: '' }, o: { carry: 'lights' },
-      say: ['One of these is broken.', 'They worked last year.', "It's always the last bulb.", 'Who tied this knot? Oh. Me.'] },
-    { n: 'Nana Pat', kind: 'oldwoman', fix: { coat: '#7d79b8', style: 'long', hat: '', do: 'bun', glasses: true, scarf: '#e8605c' }, o: { carry: 'cup', T: 1100 },
-      say: ["It's only a small sherry.", 'Have you eaten, love?', 'Wrap up warm!', toYou('$, where is your coat?', 'Where is your coat?'), "I'll just rest my eyes."] },
-    { n: 'Alfie', kind: 'boy', fix: { coat: '#6f9a5e', style: 'puffer', hat: 'trapper', hatc: '#4f8a8b' }, o: { fly: 7, T: 520 },
-      say: ['Is it Christmas yet?', 'How about now?', "I've been good. Mostly.", 'I can hear bells!', toYou('$ is on the nice list!', "I'm on the nice list!")] },
-    { n: 'PC Holly', kind: 'woman', fix: { coat: '#2b3a6b', style: 'parka', hat: 'post', hatc: '#2b3a6b', scarf: '', glove: '#2b2140', legc: '#2b3a6b', boot: '#2b2140', skirt: '', do: 'pony' }, o: {},
-      say: ['Evening, all.', 'Move along, snowman.', "There's been a gingerbreak-in.", 'Any sign of that elf?', toYou('Keep the noise down, $.', 'Keep the noise down.')] },
-    { n: 'Gaz', kind: 'man', fix: { coat: '#d8443f', style: 'jumper', motif: 'deer', hat: 'santa', scarf: '', skirt: '', legc: '#403463', boot: '#f2a03d', wide: 1, glasses: false }, o: { bent: 1, fly: 8, T: 620, th: 27, lean: 7 },
-      say: ['Making room for pudding!', 'Two more laps!', "Can't stop! Literally!"] },
-    { n: 'Priya', kind: 'woman', fix: { coat: '#e0a354', style: 'puffer', hat: 'muffs', do: 'long' }, o: { carry: 'phone' },
-      say: ['Hang on, just one more photo.', 'No signal. In a village. Typical.', 'Say cheese, everyone!', toYou('$, you blinked.', 'You blinked.')] },
-    { n: 'Bill and Biscuit', kind: 'man', fix: { coat: '#2f6b5b', style: 'long', hat: 'cap', hatc: '#4a2d22', beard: 'full' }, o: { dog: 1 },
-      say: ["He's friendly! Mostly!", "That's not a stick, Biscuit.", 'Drop the turkey, Biscuit.'] },
-    { n: 'Margot and Sausage', kind: 'oldwoman', fix: { coat: '#c4574f', style: 'long', hat: 'beret', hatc: '#2b2140', do: 'bob' }, o: { dog: 3, T: 1000 },
-      say: ['Sausage has his own stocking.', 'Slow down, Sausage!', 'He understands every word.'] },
-    { n: 'Des', kind: 'man', fix: { coat: '#8a5a7c', style: 'duffle', hat: 'bobble', wide: 1.2, beard: 'full' }, o: { carry: 'tree' },
-      say: ['It looked smaller in the shop.', 'Mind your heads!', 'Will this fit in a Fiesta?'] },
-    { n: 'Zainab', kind: 'woman', fix: { coat: '#4f8a8b', style: 'long', hat: 'hijab', hatc: '#e8d3b0' }, o: { carry: 'bread' },
-      say: ['Still warm!', 'Save me a seat for the quiz!', 'I know this one!'] },
-    { n: 'Reverend Joy', kind: 'woman', fix: { coat: '#2b2140', style: 'long', hat: 'beret', hatc: '#8a5a7c', scarf: '#fff4df' }, o: { carry: 'lantern' },
-      say: ['Midnight service! Bring a cushion.', 'Peace on earth. And quiet, please.', 'Even the quizmaster is forgiven.'] },
-    { n: 'The twins', kind: 'girl', fix: { coat: '#d8443f', style: 'jumper', hat: 'bobble', hatc: '#3f8a6d', do: 'pigtails', scarf: '#fff4df' }, o: { fly: 7, T: 540 }, pair: 1,
-      say: ["You're it!", 'No, you are!', 'Race you to the tree!'] }
-  ];
+  /* everybody's looks and lines are in village-cast.js */
+  var CAST = window.Cast && window.Town ? Cast(Town.kit, toYou) : { who: [], others: [], talk: [] }, WHO = CAST.who, TALK = CAST.talk;
   var FOLK = [
-    { n: 'Pip the elf', make: function () { return folk(function (g, x) { return F.elf(g, x, { k: 0 }); }, { step: 'elf' }); }, say: ["I'm on my break.", "Shh. You haven't seen me.", 'Forty thousand to wrap. By hand.', toYou('$? Checking the list. Oh dear.', 'Checking the list. Oh dear.')] },
-    { n: 'Juniper the elf', make: function () { return folk(function (g, x) { return F.elf(g, x, { k: 2 }); }, { step: 'elf' }); }, say: ['Who ordered the drum kit?', 'The big man says hurry up!', "It's not the size, it's the bells."] },
-    { n: 'Flake', make: function () { return hopper(F.snowman, [-76, -222, 78, 12]); }, say: ['Is it me, or is it warm?', "I've got a carrot nose for this.", 'Nobody mention summer.'] },
-    { n: 'Waddles', make: function () { return folk(F.penguin, { step: 'penguin', box: [-50, -136, 56, 11] }); }, say: ['Wrong pole.', 'Got any fish?', 'I dressed up specially.'] },
-    { n: 'Snap', make: function () { return folk(F.ginger, { step: 'ginger', box: [-66, -160, 70, 11] }); }, say: ["You can't catch me!", 'Do not dunk me.', 'Has anyone seen my button?'] },
-    { n: 'Rudolph', make: function () { return folk(F.reindeer, { box: [-82, -196, 124, 11] }); }, say: ['Warming up for tonight.', 'Yes, it really glows.', 'Any carrots going?'] }
+    { n: 'Pip the elf', make: function () { return folk(function (g, x) { return F.elf(g, x, { k: 0 }); }, { step: 'elf' }); }, say: ["I'm on my break.", "Shh. You haven't seen me.", 'Forty thousand to wrap. By hand.', 'The big man has no idea about the glitter.', "It's elf and safety gone mad.", toYou('$? Checking the list. Oh dear.', 'Checking the list. Oh dear.')] },
+    { n: 'Juniper the elf', make: function () { return folk(function (g, x) { return F.elf(g, x, { k: 2 }); }, { step: 'elf' }); }, say: ['Who ordered the drum kit?', 'The big man says hurry up!', "It's not the size, it's the bells.", 'Pip said he would do the ribbons. Pip lied.', 'Eleven months of nothing. Then THIS.', toYou('$ asked for WHAT?', 'Somebody asked for WHAT?')] },
+    { n: 'Flake', make: function () { return hopper(F.snowman, [-76, -222, 78, 12]); }, say: ['Is it me, or is it warm?', "I've got a carrot nose for this.", 'Nobody mention summer.', 'I used to be a puddle. We all did.', 'Whose scarf is this? Mine now.', toYou('Do you like my eyes, $? They are coal.', 'Do you like my eyes? They are coal.')] },
+    { n: 'Waddles', make: function () { return folk(F.penguin, { step: 'penguin', box: [-50, -136, 56, 11] }); }, say: ['Wrong pole.', 'Got any fish?', 'I dressed up specially.', 'It is a bit warm for me here.', 'I took a wrong turn at Norway.', toYou('Are you a penguin, $? Shame.', 'Any other penguins? Shame.')] },
+    { n: 'Snap', make: function () { return folk(F.ginger, { step: 'ginger', box: [-66, -160, 70, 11] }); }, say: ["You can't catch me!", 'Do not dunk me.', 'Has anyone seen my button?', 'Winston made me. I made a run for it.', 'It is not a limp. Somebody nibbled me.', toYou('I can see you licking your lips, $.', 'I can see you licking your lips.')] },
+    { n: 'Rudolph', make: function () { return folk(F.reindeer, { box: [-82, -196, 124, 11] }); }, say: ['Warming up for tonight.', 'Yes, it really glows.', 'Any carrots going?', 'The others are very supportive now.', 'I do the fog. Dasher does the parking.', toYou('I know where you live, $. Obviously.', 'I know where everyone lives. Obviously.')] }
   ];
-  /* two people stop for a word */
-  var TALK = [
-    ['Merry Christmas!', 'Same to you!'], ['Cold, isn\'t it?', "It's December, Brian."], ['Sprouts?', 'Absolutely not.'], ['Have you wrapped yet?', 'Wrapped what?'],
-    ['Is that my jumper?', 'It was in the hall!'], ['Who put the turkey in?', 'I thought you did!'], ['Quiz night again?', "I've been revising."], ['Nice hat.', 'It was a present.'],
-    ['Knock knock.', "Not again, Dave."], ['Did you feed the reindeer?', 'What reindeer?'], ['One more sleep?', 'Zero, at this rate.'], ['Mince pie?', "Go on, then."],
-    [toYou('Is $ any good at quizzes?', 'Any good at quizzes?'), "I couldn't possibly say."], [toYou('Who invited $?', 'Who invited us?'), 'Nobody. They just moved in.']
-  ];
+  var ALL = WHO.concat(FOLK, CAST.others);
+  function called(n) { return ALL.filter(function (p) { return p.n === n; })[0]; }
 
   /* ---------- the bank of painted strips: painted once, used again and again ---------- */
   var bank = [], painting = false, waiting = [];
@@ -213,7 +208,7 @@ window.Crowd = (function () {
     waiting[first ? 'unshift' : 'push']([key, k, make, then, scene]); paintNext();
   }
   /* On a Fire TV even painting them once is hard work, so their strips come ready painted (public/crowd, made by firetv/tools/crowd-sheets.js). */
-  var sheets = null, SHEET = '/crowd/', STRANGERS = 10;
+  var sheets = null, SHEET = '/crowd/';
   function ready(key, k, then) {
     var m = sheets[key], r = k / m.k, img = new Image(), at = scene, loops = {}, n;
     for (n in m.loops) loops[n] = { i: m.loops[n].i, n: m.loops[n].n, dur: m.loops[n].dur, v: m.loops[n].v * r };
@@ -222,13 +217,13 @@ window.Crowd = (function () {
     img.style.width = m.w + 'px'; img.style.height = m.ch + 'px'; img.src = SHEET + m.f;
   }
   var stamp = 0;
-  function room() { return tv ? 15 : 34; }
+  function room() { return tv ? 15 : 26; }
   function paintNext() {
     if (painting || !waiting.length) return;
     var w = waiting.shift(); if (w[4] !== scene) return paintNext();
     /* too many kept: let the one unused for longest go */
     var idle = bank.filter(function (b) { return !b.busy; }).sort(function (a, b) { return a.at - b.at; });
-    while (bank.length >= room() && idle.length) { var o = idle.shift(); bank.splice(bank.indexOf(o), 1); o.cv.width = 0; }
+    while ((bank.length >= room() || idle.length > 7) && idle.length) /* (with a cast this big, most won't be back for a good while) */ { var o = idle.shift(); bank.splice(bank.indexOf(o), 1); o.cv.width = 0; }
     painting = true;
     setTimeout(function () {
       var rec; try { rec = w[2](); } catch (e) { painting = false; if (window.console) console.warn('crowd', e); return; }
@@ -282,37 +277,58 @@ window.Crowd = (function () {
 
   /* ---------- who walks where. Lanes: behind the houses, past the doors, along the road ---------- */
   var LANES = {
-    lobby: { back: { l: 'back', y: 676, k: .48 }, door: { l: 'door', y: 703, k: .6 }, far: { l: 'front', y: 822, k: .84, talk: 1 }, near: { l: 'front', y: 872, k: .92 } },
+    lobby: { back: { l: 'back', y: 676, k: .48 }, door: { l: 'door', y: 703, k: .6 }, far: { l: 'front', y: 832, k: .82, talk: 1 }, near: { l: 'front', y: 874, k: .9 } },
     question: { far: { l: 'front', y: 906, k: .74 } },
     scores: {}, final: { far: { l: 'front', y: 884, k: .9 } }
   };
   function crowdSize() { return level === 0 ? 0 : { lobby: tv ? [0, 5, 9][level] : [0, 7, 14][level], question: tv ? [0, 2, 4][level] : [0, 4, 8][level], final: tv ? [0, 5, 8][level] : [0, 8, 14][level], scores: tv ? [0, 3, 5][level] : [0, 5, 8][level] }[scene] || 0; }
-  var deck = [], passers = 0;
-  function deal() { if (!deck.length) deck = shuffle(WHO.concat(FOLK, [0, 0, 0, 0, 0, 0])); return deck.pop(); }
-  /* somebody nobody knows: made up on the spot, but kept (so the strips can be used again) */
-  var faces = [];
-  function stranger() {
-    if (faces.length < (tv ? STRANGERS : 22)) faces.push({ n: 'stranger' + faces.length, w: T.who(chance(.3) ? pick(['boy', 'girl']) : null), carry: pick(['', '', '', 'gift', 'bag', 'wreath', 'cup', 'lantern', 'bread']), say: ['Merry Christmas!', 'Evening!', 'Ooh, look at the lights.', "Isn't it pretty?", toYou("That's a lovely house, $.", 'What a lovely street.'), 'Brr!', toYou('Good luck tonight, $!', 'Good luck tonight!')] });
-    return pick(faces);
+  /* Everyone gets a turn before anyone comes round again: a shuffled pack of names, dealt one by one, kept from screen to screen (and from day to day). */
+  var deck = null, passers = 0, KEEP = 'village.deck';
+  function pack() {
+    if (!deck) { deck = []; try { deck = JSON.parse(localStorage.getItem(KEEP)) || []; } catch (e) {} deck = deck.filter(called); }
+    if (!deck.length) { deck = shuffle(ALL).map(function (p) { return p.n; }); /* whoever was out last goes to the bottom */ deck = recent.concat(deck.filter(function (n) { return recent.indexOf(n) < 0; })); }
+    return deck;
   }
-  function recipe(p) { return function () { return p.make ? p.make() : person(p.w || (p.w = T.who(p.kind, p.fix)), p.o || { carry: p.carry }); }; }
+  var recent = [];
+  function take(n) { var i = pack().indexOf(n); if (i < 0) return; deck.splice(i, 1); recent.push(n); if (recent.length > 24) recent.shift(); try { localStorage.setItem(KEEP, JSON.stringify(deck)); } catch (e) {} }
+  function deal() { var l = pack(), i, p; for (i = l.length - 1; i >= 0; i--) if (!out4(p = called(l[i]))) { take(p.n); return p; } return null; }
+  /* the parts of somebody's looks that aren't written down come from their name, so they are the same person every time */
+  function looks(name, kind, fix) {
+    var h = 7, i, was = Math.random, w; for (i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 2147483646; h++;
+    Math.random = function () { h = h * 16807 % 2147483647; return h / 2147483647; };
+    try { w = T.who(kind, fix); } finally { Math.random = was; }
+    if (fix && fix.tone != null) { w.sk = T.SKIN[fix.tone][0]; w.nose = T.SKIN[fix.tone][1]; } return w;
+  }
+  function recipe(p) { return function () {
+    if (p.make) return p.make(); if (p.pet) return pet(p); if (p.hens) return hens();
+    if (!p.w) { p.w = looks(p.n, p.kind, p.fix); if (p.o.duo) p.o.duo.w = looks(p.n + ' two', p.o.duo.kind, p.o.duo.fix); }
+    return person(p.w, p.o);
+  }; }
   function out4(p) { return out.some(function (b) { return b.who === p; }) || waiting.some(function (w) { return w[0] === p.n; }); }
 
+  function spot(b) { try { return new DOMMatrix(getComputedStyle(b.el).transform).e; } catch (e) { return b.x || 0; } }
+  function untake(n) { deck.push(n); recent = recent.filter(function (m) { return m !== n; }); }
+  /* somewhere to stop with a bit of room round it, clear of the pond */
+  function place() { for (var i = 0, x; i < 8; i++) { x = rand(300, 1280); if (!out.some(function (b) { return (b.lane === 'far' || b.lane === 'near') && Math.abs((b.stopAt || -999) - x) < 230; })) return x; } return x; }
   function passer(o) {
     o = o || {};
-    var p = o.who, tries = 0, set = LANES[scene], names = Object.keys(set), n, ln;
-    while (!p || out4(p)) { p = deal() || stranger(); if (++tries > 12) return; }
+    var p = o.who, set = LANES[scene], names = Object.keys(set), n, ln;
+    if (!p) p = deal(); else take(p.n); if (!p || out4(p) && !o.who) return;
     var use = {}; names.forEach(function (k) { use[k] = 0; }); out.forEach(function (b) { if (b.lane) use[b.lane]++; });
     var pref = scene === 'lobby' ? ['back', 'door', 'far', 'near'] : names;
     n = o.lane || pref.slice().sort(function (a, b) { return use[a] - use[b] + (Math.random() - .5) * 1.4; })[0]; ln = set[n];
     if (p.say && chance(.7) && set.far && set.far.talk && use.far < 3) { n = o.lane || 'far'; ln = set[n]; }
-    var dir = o.dir || pick([1, -1]); passers++;
+    /* nobody sets off on somebody else's heels, or strolls on while there's a crowd by the pond */
+    var front = ln.l === 'front', dir = o.dir || pick([1, -1]), clash = function (d) { return out.some(function (b) { var x = spot(b); return b.lane && (b.lane === n || front && (b.lane === 'far' || b.lane === 'near')) && (d > 0 ? x < 230 && b.dir > 0 : scene === 'lobby' && front ? x > 1500 && b.dir < 0 : x > 1690 && b.dir < 0); }); };
+    if (!o.seek && !o.dir && clash(dir)) { dir = -dir; if (clash(dir)) { untake(p.n); return; } }
+    var start = dir > 0 ? -150 : 2070; if (o.seek) { start = 180 + (o.seek - 1) * 330 + rand(-50, 50); }
+    passers++;
     sprite(p.n, ln.k, recipe(p), function (s) {
       if (scene === 'off' || !layers) { s.busy = false; passers--; return; }
       var b = new Body(s, layers[ln.l], ln.y), y = ln.y + rand(-4, 4) | 0, from = dir > 0 ? -150 : 2070, to = 1920 - from; b.who = p; b.lane = n; b.done = function () { passers--; };
-      b.at(o.seek ? rand(150, 1700) : from, y);
+      b.at(start, y);
       if (p.pair) { /* and right behind: the other one */ sprite(p.n, ln.k, recipe(p), function (s2) { if (b.gone) { s2.busy = false; return; } var b2 = new Body(s2, layers[ln.l], ln.y); b2.at(b.x - dir * 90, y + 3); b2.lane = n; b2.to(to, b2.end); }); }
-      var chatty = ln.talk && p.say && !o.quick, stopAt = rand(330, 1330);
+      var chatty = ln.talk && p.say && !o.quick, stopAt = place();
       if (chatty && Math.abs(stopAt - b.x) > 200 && (stopAt - b.x) * dir > 0 && chance(.8)) b.to(stopAt, function () {
         if (!quiet() || blocked()) return b.to(to, b.end);
         b.clip(chance(.5) ? 'wave' : 'stand'); b.say(pick(p.say)); b.wait(900, function () { b.clip('stand'); }); b.wait(3300, function () { b.to(to, b.end); });
@@ -321,8 +337,9 @@ window.Crowd = (function () {
   }
   /* two neighbours meet, have a word, and carry on */
   function meeting() {
-    var ln = LANES.lobby.far, X = rand(420, 1250), t = pick(TALK), got = [], a = stranger(), b, i = 0; do b = stranger(); while (b === a && ++i < 9);
-    if (a === b || out4(a) || out4(b)) return;
+    /* two who have something to say to each other, and haven't been out yet */
+    var left = pack(), t = pick(TALK.filter(function (t) { return left.indexOf(t[0]) >= 0 && left.indexOf(t[1]) >= 0 && !out4(called(t[0])) && !out4(called(t[1])); })); if (!t) return false;
+    var ln = LANES.lobby.far, X = rand(420, 1250), a = called(t[0]), b = called(t[1]), got = [], says = t.slice(2), wide = 46 + (a.o && a.o.duo ? 24 : 0) + (b.o && (b.o.duo || b.o.right) ? 20 : 0); take(a.n); take(b.n);
     passers += 2;
     [a, b].forEach(function (p, j) { sprite(p.n, ln.k, recipe(p), function (s) { var d = j ? -1 : 1, m = new Body(s, layers.front, ln.y); m.who = p; m.lane = 'far'; m.done = function () { passers--; if (got[1 - j]) got[1 - j].left = 1; }; m.at(j ? 2070 : -150, ln.y); got[j] = m; if (got[0] && got[1]) go(); }); });
     function go() {
@@ -330,11 +347,10 @@ window.Crowd = (function () {
       function arrive() {
         this.clip('stand'); if (++here < 2) return;
         if (A.gone || B.gone) return;
-        A.clip('wave'); A.say(t[0], 2600); A.wait(1000, function () { A.clip('stand'); });
-        B.wait(2700, function () { B.clip('wave'); B.say(t[1], 2600); B.wait(900, function () { B.clip('stand'); }); });
-        A.wait(5600, function () { A.y -= 7; A.to(2070, A.end); }); B.wait(5700, function () { B.to(-150, B.end); });
+        says.forEach(function (line, i) { var w = i % 2 ? B : A; w.wait(i * 2500, function () { w.clip('wave'); w.say(line, 2400); w.wait(900, function () { w.clip('stand'); }); }); });
+        var over = says.length * 2500 + 500; A.wait(over, function () { A.y -= 7; A.to(2070, A.end); }); B.wait(over + 100, function () { B.to(-150, B.end); });
       }
-      A.to(X - 46, arrive); B.to(X + 46, arrive);
+      A.to(X - wide, arrive); B.to(X + wide, arrive);
     }
   }
 
@@ -345,7 +361,7 @@ window.Crowd = (function () {
     d.innerHTML = '<svg class="cw-pic" style="left:1240px;top:440px" width="780" height="400" viewBox="1240 440 780 400"><defs><linearGradient id="cwh" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b6e2"/><stop offset=".6" stop-color="#dcdbf4"/><stop offset="1" stop-color="#e2e1f7"/></linearGradient></defs>' +
       '<path d="M2020 452L' + HILL.map(function (p) { return p.join(' '); }).join('L') + 'L1250 726Q1500 742 2020 742z" fill="url(#cwh)"/><path d="M1975 492Q1700 660 1420 719M1985 506Q1720 672 1470 722" stroke="#a9a5d8" stroke-width="3" fill="none" opacity=".7"/>' +
       '<g fill="#fff" opacity=".5"><path d="M1800 640q50-14 90-34l-20 26q-40 14-70 8z"/><path d="M1650 700q40-6 70-16l-14 16z"/></g>' +
-      '<ellipse cx="1650" cy="772" rx="238" ry="37" fill="#fbfbff"/><ellipse cx="1650" cy="770" rx="222" ry="31" fill="#8fb4dc"/><ellipse cx="1642" cy="768" rx="206" ry="26" fill="#b4d6f0"/><path d="M1500 762q60-12 110-6M1600 782q70 6 130-3M1720 758q50 2 84 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
+      '<ellipse cx="1650" cy="772" rx="238" ry="37" fill="#fbfbff"/><ellipse cx="1650" cy="770" rx="222" ry="31" fill="#8fb4dc"/><ellipse cx="1642" cy="768" rx="206" ry="26" fill="#b4d6f0"/><ellipse cx="1590" cy="765" rx="120" ry="15" fill="#5fe0b0" opacity=".3"/><ellipse cx="1720" cy="770" rx="96" ry="13" fill="#a987f0" opacity=".32"/><ellipse cx="1500" cy="768" rx="42" ry="9" fill="#ffd27a" opacity=".5"/><path d="M1500 762q60-12 110-6M1600 782q70 6 130-3M1720 758q50 2 84 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
     layers.back.appendChild(d); return d;
   }
   var land = null;
@@ -404,17 +420,37 @@ window.Crowd = (function () {
     var q = Math.min(tv ? 1 : 1.6, scale), img = new Image(); img.onload = function () { var c = document.createElement('canvas'); c.width = w * q; c.height = h * q; c.style.width = w + 'px'; c.style.height = h + 'px'; c.className = 'cw-pic'; c.getContext('2d').drawImage(img, 0, 0, w * q, h * q); then(pics[name] = c); };
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w * q + '" height="' + h * q + '" viewBox="0 0 ' + w + ' ' + h + '">' + svg + '</svg>');
   }
-  function carriage(x, c) { var s = '<path d="M' + x + ' 24q0-6 6-6h74q6 0 6 6v32h-86z" fill="' + c + '"/><path d="M' + (x - 2) + ' 20q4-7 12-7h66q8 0 12 7z" fill="#eef0fb"/>', i; for (i = 0; i < 4; i++) s += '<rect x="' + (x + 8 + i * 19) + '" y="27" width="13" height="14" rx="2" fill="#ffe08a"/>'; return s + '<path d="M' + x + ' 47h86" stroke="#ffcf6b" stroke-width="2"/><circle cx="' + (x + 18) + '" cy="58" r="6" fill="#1c1840"/><circle cx="' + (x + 68) + '" cy="58" r="6" fill="#1c1840"/><path d="M' + (x + 86) + ' 54h8" stroke="#1c1840" stroke-width="4"/>'; }
-  var TRAIN = carriage(2, '#a33a44') + carriage(96, '#2f6b5b') + carriage(190, '#a33a44') + '<path d="M284 34h30v22h-30z" fill="#6b4430"/><path d="M286 34q6-9 13-2 7-8 13 2z" fill="#d8443f"/><path d="M314 54h8" stroke="#1c1840" stroke-width="4"/>' +
-    '<path d="M322 18h28v38h-28z" fill="#2f6b5b"/><path d="M318 18h36" stroke="#eef0fb" stroke-width="6" stroke-linecap="round"/><rect x="328" y="25" width="15" height="13" rx="2" fill="#ffe08a"/><path d="M350 30h44q8 4 8 13t-8 13h-44z" fill="#255d4c"/><path d="M362 30v26M380 30v26" stroke="#ffcf6b" stroke-width="2.5"/><path d="M382 30l-3-16h14l-3 16z" fill="#1c1840"/><path d="M400 56l14 0-12-14z" fill="#d8443f"/><circle cx="402" cy="38" r="5" fill="#fff1bd"/><circle cx="334" cy="56" r="8" fill="#1c1840"/><circle cx="356" cy="56" r="8" fill="#1c1840"/><circle cx="380" cy="57" r="7" fill="#1c1840"/><path d="M334 56h24" stroke="#cfd0ee" stroke-width="2.5"/>';
+  function carriage(x, c) {
+    var s = '<path d="M' + (x + 86) + ' 54h8" stroke="#1c1840" stroke-width="4"/><path d="M' + x + ' 24q0-6 6-6h74q6 0 6 6v32h-86z" fill="' + c + '"/><path d="M' + x + ' 42h86v14h-86z" fill="#231a48" opacity=".2"/><path d="M' + (x - 2) + ' 21q4-9 14-9h62q10 0 14 9-6 4-12 0-7 4-14 0-8 4-16 0-8 4-16 0-7 4-14 0-6 3-18 0z" fill="#f4f5ff"/>', i;
+    for (i = 0; i < 4; i++) s += '<rect x="' + (x + 7 + i * 19) + '" y="26" width="14" height="15" rx="2.500" fill="#ffe08a"/>' + ((x + i) % 3 ? '<path d="M' + (x + 9 + i * 19) + ' 41q0-6 5-6t5 6z" fill="#5b3a5e"/><circle cx="' + (x + 14 + i * 19) + '" cy="33" r="3" fill="' + ['#f6cba6', '#9c6642', '#e5b087', '#7a4e33'][i] + '"/>' : '');
+    return s + '<path d="M' + x + ' 45h86" stroke="#ffcf6b" stroke-width="2"/>' + wheel(x + 18, 6) + wheel(x + 30, 6) + wheel(x + 57, 6) + wheel(x + 69, 6);
+  }
+  var BIG = 1.25; // how much larger than drawn
+  var LOCO = '<path d="M314 54h8" stroke="#1c1840" stroke-width="4"/><path d="M322 18h28v38h-28z" fill="#2f6b5b"/><path d="M322 18h9v38h-9z" fill="#231a48" opacity=".2"/><path d="M318 17q18-7 36 0" stroke="#eef0fb" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="329" y="25" width="15" height="13" rx="2" fill="#ffe08a"/><circle cx="337" cy="31" r="3.600" fill="#f6cba6"/><path d="M333 29q4-6 8 0z" fill="#1c1840"/><path d="M350 28h44q9 4 9 14t-9 14h-44z" fill="#2f7a68"/><path d="M350 46h52q-2 9-8 10h-44z" fill="#231a48" opacity=".22"/><path d="M362 28v28M380 28v28" stroke="#ffcf6b" stroke-width="2.500"/><path d="M383 29l-3-15h-3v-4h18v4h-3l-3 15z" fill="#1c1840"/><path d="M364 28q0-7 5-7t5 7z" fill="#ffcf6b"/><path d="M400 56l16 5-12-19z" fill="#d8443f"/><circle cx="404" cy="40" r="7" fill="none" stroke="#3f8a4d" stroke-width="3.500"/><circle cx="404" cy="40" r="4" fill="#fff1bd"/><circle cx="404" cy="48" r="2" fill="#d8443f"/><path d="M334 56h24" stroke="#cfd0ee" stroke-width="2.500"/>' + wheel(334, 8) + wheel(357, 8) + wheel(381, 7);
+  function wheel(x, r) { return '<circle cx="' + x + '" cy="' + (64 - r) + '" r="' + r + '" fill="#1c1840"/><circle cx="' + x + '" cy="' + (64 - r) + '" r="' + (r - 2.500) + '" fill="#a8323a"/><circle cx="' + x + '" cy="' + (64 - r) + '" r="1.800" fill="#ffcf6b"/>'; }
+  /* The railway is part of a big circle (rail, from village.js). Each vehicle is stood on it at its own angle, 64 down being the top of the rails;
+     then the whole train only has to turn about the middle of that circle to run along it, wheels on the rails all the way. */
+  function onRails(mid, art) { var R = rail.r / BIG, d = mid - 210; return '<g transform="rotate(' + (d / R / RAD) + ' 210 ' + (64 + R) + ') translate(' + -d + ' 0)">' + art + '</g>'; }
+  function trainArt() {
+    return '<defs><linearGradient id="hb"><stop offset="0" stop-color="#fff1bd" stop-opacity=".55"/><stop offset="1" stop-color="#fff1bd" stop-opacity="0"/></linearGradient></defs><path d="M408 38L500 20V66L408 46z" fill="url(#hb)"/>' +
+      onRails(45, carriage(2, '#a33a44')) + onRails(139, carriage(96, '#2f6b5b')) + onRails(233, carriage(190, '#a33a44')) +
+      onRails(299, '<path d="M280 54h8" stroke="#1c1840" stroke-width="4"/><path d="M284 36h30v20h-30z" fill="#6b4430"/><path d="M286 26h11v11h-11z" fill="#3f8a6d"/><path d="M291 26v11" stroke="#ffcf6b" stroke-width="2.500"/><path d="M299 22h12v15h-12z" fill="#d8443f"/><path d="M305 22v15M299 29h12" stroke="#fff4df" stroke-width="2"/><path d="M283 36h32" stroke="#eef0fb" stroke-width="3" stroke-linecap="round"/>' + wheel(291, 6) + wheel(307, 6)) + onRails(364, LOCO);
+  }
   var trainAt = 0, balloonAt = 0;
   function train() {
-    if (pics.trainOn) return; pics.trainOn = 1;
-    picture('train', 420, 68, TRAIN, function (cv) {
-      var d = document.createElement('div'), i, D = 30000; d.className = 'cw-go'; d.appendChild(cv); cv.style.left = '-420px'; cv.style.top = '-66px';
-      for (i = 0; i < (tv ? 3 : 5); i++) { var p = document.createElement('div'); p.className = 'cw-pic'; p.style.cssText = 'left:-42px;top:-66px;width:26px;height:20px;border-radius:50%;background:#d9d6f2;opacity:0'; d.appendChild(p); p.animate([{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { opacity: .8, offset: .12 }, { transform: 'translate(-150px,-46px) scale(2.3)', opacity: 0 }], { duration: 2600, iterations: Infinity, delay: -i * 2600 / (tv ? 3 : 5) }); }
-      layers.far.appendChild(d); live.push(d);
-      d.animate([{ transform: 'translate(-20px,592px)' }, { transform: 'translate(620px,583px)', offset: .3 }, { transform: 'translate(1380px,590px)', offset: .7 }, { transform: 'translate(2400px,586px)' }], { duration: D, fill: 'both' }).onfinish = function () { drop(d); };
+    if (pics.trainOn || !rail) return; pics.trainOn = 1;
+    picture('train', 500 * BIG, 72 * BIG, '<g transform="scale(' + BIG + ')">' + trainArt() + '</g>', function (cv) {
+      if (scene === 'off') { pics.trainOn = 0; return; }
+      var d = document.createElement('div'), i, n = tv ? 3 : 5, R = rail.r, stop = chance(.7); d.className = 'cw-go'; d.appendChild(cv); cv.style.left = -210 * BIG + 'px'; cv.style.top = -64 * BIG + 'px'; d.style.transformOrigin = '0 ' + R + 'px';
+      /* the signal drops, and shows green till it has gone by */
+      var g = document.createElement('div'); g.className = 'cw-pic'; g.style.cssText = 'left:995px;top:' + (rail.y - 60) + 'px;width:10px;height:10px;border-radius:50%;background:#7dffa8;box-shadow:0 0 9px 3px rgba(125,255,168,.6)'; layers.far.appendChild(g);
+      for (i = 0; i < n; i++) { var p = document.createElement('div'); p.className = 'cw-pic'; p.style.cssText = 'left:200px;top:-84px;width:32px;height:25px;border-radius:50%;background:#dcd9f4;opacity:0'; d.appendChild(p); p.animate([{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { opacity: .8, offset: .12 }, { transform: 'translate(-150px,-46px) scale(2.3)', opacity: 0 }], { duration: 2600, iterations: Infinity, delay: -i * 2600 / n }); }
+      layers.far.appendChild(d); live.push(d); d.sign = g; d.stays = 1;
+      function at(x) { return { transform: 'translate(' + rail.x + 'px,' + rail.y + 'px) rotate(' + Math.asin((x - rail.x) / R) / RAD + 'deg)' }; }
+      function mark(x, o, e) { var f = at(x); f.offset = o; if (e) f.easing = e; return f; }
+      /* most of them call at the halt: the carriages by the platform */
+      var fr = stop ? [mark(-380, 0, 'cubic-bezier(.2,.55,.45,1)'), mark(halt + 89, .26), mark(halt + 89, .4, 'cubic-bezier(.5,0,.85,.75)'), mark(halt + 640, .6), mark(2560, 1)] : [at(-380), at(2560)];
+      d.animate(fr, { duration: stop ? 42000 : 32000, fill: 'both' }).onfinish = function () { drop(d); };
     });
   }
   var BALLOON = '<path d="M70 4c40 0 62 30 62 62 0 38-32 58-44 84H52C40 124 8 104 8 66 8 34 30 4 70 4z" fill="#d8443f"/><path d="M70 4c18 0 28 30 28 62 0 38-12 58-18 84H60c-6-26-18-46-18-84C42 34 52 4 70 4z" fill="#fff4df"/><path d="M70 4c5 0 9 30 9 62 0 38-4 58-5 84h-8c-1-26-5-46-5-84 0-32 4-62 9-62z" fill="#3f8a6d"/><path d="M8 66q62 26 124 0l-1 12q-61 26-122 0z" fill="#ffcf6b"/><path d="M8 66C8 34 30 4 70 4 40 20 30 60 44 110 24 96 8 88 8 66z" fill="#231a48" opacity=".16"/><path d="M54 152l4 26M86 152l-4 26" stroke="#fff4df" stroke-width="2.5"/><path d="M52 176h36l-4 24H56z" fill="#a8714e"/><path d="M52 176h36v6H52z" fill="#6b4430"/><circle cx="70" cy="166" r="8" fill="#f6cba6"/><path d="M60 164q2-14 12-16l10-6-1 20q-10-4-21 2z" fill="#3f8a6d"/><circle cx="83" cy="142" r="3" fill="#ffcf6b"/><path d="M78 172l12-10" stroke="#3f8a6d" stroke-width="5" stroke-linecap="round"/><circle cx="91" cy="161" r="3.500" fill="#f6cba6"/>';
@@ -426,14 +462,14 @@ window.Crowd = (function () {
       d.animate([{ transform: 'translate(' + x + 'px,640px) scale(.7)' }, { transform: 'translate(' + (x + 70) + 'px,330px) scale(.76)', offset: .45, easing: 'ease-in-out' }, { transform: 'translate(' + (x + 190) + 'px,-230px) scale(.86)' }], { duration: 46000, fill: 'both' }).onfinish = function () { drop(d); };
     });
   }
-  var live = [], news = null;
-  function drop(d) { var i = live.indexOf(d); if (i >= 0) live.splice(i, 1); (d.getAnimations ? d.getAnimations({ subtree: true }) : []).forEach(function (a) { a.onfinish = null; a.cancel(); }); d.remove(); pics.trainOn = pics.balloonOn = 0; live.forEach(function (e) { if (e.contains(pics.train)) pics.trainOn = 1; if (e.contains(pics.balloon)) pics.balloonOn = 1; }); }
+  var live = [], news = null, leaving = false; /* (a train carries on when the screen changes: it's on the same hills) */
+  function drop(d) { if (d.sign) d.sign.remove(); var i = live.indexOf(d); if (i >= 0) live.splice(i, 1); (d.getAnimations ? d.getAnimations({ subtree: true }) : []).forEach(function (a) { a.onfinish = null; a.cancel(); }); d.remove(); pics.trainOn = pics.balloonOn = 0; live.forEach(function (e) { if (e.contains(pics.train)) pics.trainOn = 1; if (e.contains(pics.balloon)) pics.balloonOn = 1; }); }
 
   /* ---------- spectators: on the scores they line the bottom, at the end they come running ---------- */
   function spectators() {
-    var n = crowdSize(), i, folkToo = shuffle(FOLK.slice(0, 5));
+    var n = crowdSize(), i;
     for (i = 0; i < n; i++) (function (i) {
-      var p = i % 3 === 1 ? folkToo[i / 3 | 0] : stranger(), t = 0; while (!p || out4(p) || t && t < 9 && !p.make && !p.w) { p = stranger(); if (++t > 9) break; } if (!p || out4(p)) return;
+      var p = deal(); if (!p) return;
       sprite(p.n, .92, recipe(p), function (s) {
         var b = new Body(s, layers.front, 20 + i), x, y; b.who = p;
         if (scene === 'scores') { x = 1880 - i * (640 / n); y = 1088 + (i % 2) * 14; b.at(x, y + 150).face(-1).clip('cheer', Math.random()); b.move([{ transform: 'translate(' + x + 'px,' + (y + 150) + 'px)' }, { transform: 'translate(' + x + 'px,' + y + 'px)' }], 600, { easing: 'cubic-bezier(.2,1.4,.4,1)', delay: i * 140 }); }
@@ -452,29 +488,29 @@ window.Crowd = (function () {
     var t = performance.now();
     if (scene === 'lobby') {
       if (t > hillAt) { hillAt = t + (tv ? rand(6000, 10000) : rand(3500, 7000)); if (out.filter(function (b) { return b.hill; }).length < [0, 2, tv ? 3 : 6][level]) sledger(); }
-      if (t > meetAt && quiet() && !blocked() && passers < crowdSize() + 1) { meetAt = t + rand(26000, 45000); meeting(); return; }
+      if (t > meetAt && quiet() && !blocked() && passers < crowdSize() + 1) { meetAt = t + rand(24000, 42000); if (meeting() !== false) return; }
       if (t > trainAt) { trainAt = t + rand(70000, 110000); train(); }
       if (t > balloonAt && level > 1) { balloonAt = t + rand(120000, 180000); balloon(); }
       skaters();
     } else if (scene === 'question' && t > hillAt) { hillAt = t + rand(9000, 16000); if (!out.some(function (b) { return b.hill; })) dash();
-    } else if (scene === 'question' && t > trainAt && level > 1) { trainAt = t + rand(80000, 130000); train(); }
+    } else if (scene !== 'final' && t > trainAt) { trainAt = t + rand(70000, 120000); train(); }
     if ((scene === 'lobby' || scene === 'question') && passers < crowdSize() && t > passAt) { passAt = t + (scene === 'lobby' ? rand(700, 2400) : rand(1200, 3600)); passer(); }
   }
-  function clear() { clearTimeout(timer); timer = 0; waiting = []; skating = false; out.slice().forEach(function (b) { b.end(); }); live.slice().forEach(drop); pond = []; passers = 0; if (land) { land.remove(); land = null; } }
+  function clear() { clearTimeout(timer); timer = 0; waiting = []; skating = false; out.slice().forEach(function (b) { b.end(); }); live.slice().forEach(function (d) { if (!d.stays || !level || leaving) drop(d); }); pond = []; passers = 0; if (land) { land.remove(); land = null; } }
 
   return {
     init: function (l, o) {
-      layers = l; tv = !!o.tv; ctx = o.ctx || ctx; T = window.Town && Town.kit; F = window.Folk && Folk.kit;
+      layers = l; tv = !!o.tv; ctx = o.ctx || ctx; rail = o.rail; halt = o.halt; F = window.Folk && Folk.kit;
       dead = true; var got = tv ? fetch(SHEET + 'sheets.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { sheets = j; }).catch(function () {}) : Promise.resolve();
-      return got.then(function () { dead = !T || !F || !Element.prototype.animate || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); });
+      return got.then(function () { dead = !T || !F || !ALL.length || !Element.prototype.animate || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); });
     },
     size: function (s) { scale = Math.max(.5, s * (window.devicePixelRatio || 1)); },
     scene: function (name) {
       if (dead || !layers) return;
       if (!LANES[name]) name = 'off'; if (name === scene) return;
-      var early = scene === 'off'; clear(); scene = name; won = false; if (name === 'off' || !level) return;
+      var early = scene === 'off'; leaving = name === 'off'; clear(); leaving = false; scene = name; won = false; if (name === 'off' || !level) return;
       var t = performance.now();
-      if (name === 'lobby') { land = scenery(); hillAt = t + 600; meetAt = t + rand(12000, 20000); trainAt = t + rand(9000, 16000); balloonAt = t + rand(30000, 50000); passAt = 0; for (var i = 0; i < Math.min(4, crowdSize()); i++) passer({ seek: 1 }); }
+      if (name === 'lobby') { land = scenery(); hillAt = t + 600; meetAt = t + rand(12000, 20000); trainAt = t + rand(9000, 16000); balloonAt = t + rand(30000, 50000); passAt = 0; for (var i = 0; i < Math.min(4, crowdSize()); i++) passer({ seek: i + 1 }); }
       else if (name === 'question') { passAt = t + 1800; hillAt = t + rand(3000, 9000); }
       else setTimeout(function () { if (scene === name) spectators(); }, name === 'final' ? 500 : 250);
       timer = setTimeout(tick, early ? 900 : 500);
@@ -526,10 +562,9 @@ window.Crowd = (function () {
     },
     /* every strip a Fire TV needs, as pictures: used once by firetv/tools/crowd-sheets.js */
     paintSheets: function (each) {
-      tv = true; scale = 1; sheets = null; var list = [], i, kinds = ['man', 'woman', 'boy', 'oldman', 'woman', 'girl', 'man', 'oldwoman', 'woman', 'man'], carry = ['gift', '', '', 'cup', 'bag', '', 'lantern', 'wreath', 'gift', ''];
-      WHO.concat(FOLK).forEach(function (p) { list.push([p.n, .92, recipe(p)]); });
+      tv = true; scale = 1; sheets = null; var list = [], i;
+      ALL.forEach(function (p) { list.push([p.n, .92, recipe(p)]); });
       list.push(['Tinsel the elf', .92, function () { return folk(function (g, x) { return F.elf(g, x, { k: 1 }); }, { step: 'elf' }); }]);
-      for (i = 0; i < STRANGERS; i++) list.push(['stranger' + i, .92, recipe({ kind: kinds[i], carry: carry[i] })]);
       for (i = 0; i < 2; i++) (function (i, c) {
         list.push(['hill' + i + 'kid', .74, function () { return rider([c[0]]); }], ['hill' + i + 'two', .74, function () { return rider(c); }], ['hill' + i + 'upkid', .56, function () { return puller(c[0], null); }], ['hill' + i + 'uptwo', .56, function () { return puller(c[1], c[0]); }]);
       })(i, [T.who(i ? 'girl' : 'boy', { skirt: '' }), T.who(i ? 'man' : 'woman', { skirt: '' })]);
@@ -538,18 +573,28 @@ window.Crowd = (function () {
       return list.reduce(function (job, l) { return job.then(function () { return new Promise(function (ok) { var rec = l[2](); bake(rec, l[1] * (rec.big ? BIG : 1), function (s) { each(l[0], { k: l[1], w: parseInt(s.cv.style.width), cw: s.cw, ch: s.ch, x: s.x, y: s.y, loops: s.loops }, s.cv); ok(); }); }); }); }, Promise.resolve());
     },
     /* for the phones (pals.js): any of the cast, on any page */
-    cast: WHO.concat(FOLK),
+    cast: ALL,
     actor: function (n, k, layer, then) {
-      var p = WHO.concat(FOLK).filter(function (q) { return q.n === n; })[0]; if (dead || !p) return;
+      var p = called(n); if (dead || !p) return;
       if (scene === 'off') scene = 'phone'; sprite(p.n, k, recipe(p), function (s) { then(new Body(s, layer), p); });
     },
     /* a still picture of one of them, for the album */
     portrait: function (n) {
-      var p = WHO.concat(FOLK).filter(function (q) { return q.n === n; })[0]; if (dead || !p) return ''; T.knees(false);
+      var p = called(n); if (dead || !p) return ''; T.knees(false);
       var r = recipe(p)(), st = stage(), c = r.clips.stand(st), b = r.box;
       return '<svg viewBox="' + b[0] + ' ' + b[1] + ' ' + (b[2] - b[0]) + ' ' + (b[3] - b[1]) + '">' + draw(st.el, c.t0, 0, 0) + '</svg>';
     },
     count: function () { return { out: out.length, bank: bank.length, waiting: waiting.length, level: level, passers: passers, mb: r2(bank.reduce(function (n, b) { return n + b.cv.width * b.cv.height * 4 / 1e6; }, 0)) }; },
-    now: { dash: dash, sledger: sledger, meeting: meeting, train: train, balloon: balloon, passer: passer }
+    now: { chase: function (layer, line) { /* Scout across the hills, and Tariq after him */
+      var pair = ['Scout', 'Tariq'].map(called); if (dead || !level || pair.some(function (p) { return !p || out4(p); })) return false; pair.forEach(function (p) { take(p.n); });
+      var dir = pick([1, -1]), here = scene, K = .46;
+      pair.forEach(function (p, i) { sprite(p.n, K, recipe(p), function (s) {
+        if (scene !== here) { s.busy = false; return; }
+        var b = new Body(s, layer, 1), f = [], N = 26, j, x, a = dir > 0 ? -70 : 1990, z = 1920 - a; b.who = p; b.hill = 1; b.face(dir).clip('walk'); if (b.flick) b.flick.playbackRate = i ? 1.7 : 1.9;
+        for (j = 0; j <= N; j++) { x = a + (z - a) * j / N; f.push({ transform: 'translate(' + r2(x) + 'px,' + r2(line(x) + 5) + 'px)' }); }
+        b.move(f, 13000, { delay: i * 1300 }).onfinish = function () { b.end(); };
+      }); });
+      return true; },
+      dash: dash, sledger: sledger, meeting: meeting, train: train, balloon: balloon, passer: passer }
   };
 })();

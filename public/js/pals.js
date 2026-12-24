@@ -2,7 +2,7 @@
 // Everyone tapped goes in this phone's album. An elf also runs from phone to phone (the server decides whose): catch him quickly!
 // They keep out of the way while someone is choosing an answer.
 window.Pals = (() => {
-  const FILES = ['village-folk', 'village-town', 'village-crowd'];
+  const FILES = ['village-folk', 'village-town', 'village-cast', 'village-crowd'];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let api = null, box = null, ready = false, loading = false, S = null, timer = null, now = null, elf = null, key = '', lastWho = '', saidHint = false, busyPainting = 0;
   const pick = (a) => a[Math.floor(Math.random() * a.length)], rand = (a, b) => a + Math.random() * (b - a);
@@ -183,10 +183,15 @@ window.Pals = (() => {
     if (into) album.el = into;
     const el = album.el; if (!el || !el.isConnected || !ready || !api.on() || !S || S.look.pals === false) return;
     const have = met(), all = names(); let n = have.filter((x) => all.includes(x)).length;
-    el.innerHTML = `<h3>📖 Friends you've met: ${n} of ${all.length}</h3><p class="muted">${n === all.length ? 'You know the whole village!' : 'Tap anyone who pops up to add them.'}</p><div class="faces">${all.map((x) => `<div class="${have.includes(x) ? '' : 'no'}">${pic(x)}<small>${have.includes(x) ? x : '?'}</small></div>`).join('')}</div>`;
+    el.innerHTML = `<h3>📖 Friends you've met: ${n} of ${all.length}</h3><p class="muted">${n === all.length ? 'You know the whole village!' : 'Tap anyone who pops up to add them.'}</p><div class="faces">${all.map((x) => `<div class="${have.includes(x) ? '' : 'no'}"><img alt="" data-n="${x}"><small>${have.includes(x) ? x : '?'}</small></div>`).join('')}</div>`;
     el.classList.remove('hidden');
+    // Seventy portraits at once is a lot for an old phone, so each is drawn as it's about to be scrolled into view.
+    if (eyes) eyes.disconnect();
+    const imgs = [...el.querySelectorAll('img')], fill = (i) => { i.src = pic(i.dataset.n); };
+    if (!window.IntersectionObserver) return imgs.forEach((i, k) => setTimeout(fill, k * 40, i));
+    eyes = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { eyes.unobserve(e.target); fill(e.target); } }), { rootMargin: '200px' }); imgs.forEach((i) => eyes.observe(i));
   }
-  const pics = {}; const pic = (n) => pics[n] || (pics[n] = Crowd.portrait(n));
+  let eyes = null; const pics = {}; const pic = (n) => pics[n] || (pics[n] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(Crowd.portrait(n).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')));
 
   return { init: (a) => { api = a; }, state, album, fx: (f) => { if (f.type === 'elf') chase(f); }, stop: () => { clearTimeout(timer); away(now); S = null; key = ''; }, now: (n, o) => show(n, o) };
 })();

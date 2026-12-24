@@ -1,0 +1,2805 @@
+{
+  "id": "pub-quiz-brainteasers",
+  "name": "Pub Quiz: Proper Hard",
+  "emoji": "🎓",
+  "description": "Tough but fair questions that will split the room, with the odd trick thrown in.",
+  "author": "Built in",
+  "questions": [
+    {
+      "category": "Geography",
+      "question": "What links Lesotho, San Marino and Vatican City?",
+      "options": [
+        "Each has two capital cities",
+        "Each is inside one other country",
+        "Each is ruled by a king",
+        "Each has no railway station"
+      ],
+      "answer": "Each is inside one other country",
+      "fact": "San Marino and Vatican City are both surrounded by Italy, and Lesotho by South Africa."
+    },
+    {
+      "category": "Geography",
+      "question": "Which of these cities is the furthest west?",
+      "options": [
+        "Edinburgh",
+        "Liverpool",
+        "Bristol",
+        "Manchester"
+      ],
+      "answer": "Edinburgh",
+      "fact": "Edinburgh is on Scotland's east coast, yet it lies further west than Bristol."
+    },
+    {
+      "category": "Geography",
+      "question": "Which of these cities is the furthest north?",
+      "options": [
+        "New York",
+        "Istanbul",
+        "Rome",
+        "Madrid"
+      ],
+      "answer": "Rome",
+      "fact": "Rome is further north than New York, though you'd never guess it from the winters."
+    },
+    {
+      "category": "Geography",
+      "question": "If you head due south from the centre of Detroit, which country do you enter first?",
+      "options": [
+        "Cuba",
+        "Mexico",
+        "Colombia",
+        "Canada"
+      ],
+      "answer": "Canada",
+      "fact": "The Canadian city of Windsor sits just across the river, south of Detroit."
+    },
+    {
+      "category": "Geography",
+      "question": "Which US state is the closest to Africa?",
+      "options": [
+        "Maine",
+        "Massachusetts",
+        "Florida",
+        "North Carolina"
+      ],
+      "answer": "Maine",
+      "fact": "Quoddy Head in Maine is nearer to Morocco than any point in Florida is to Africa."
+    },
+    {
+      "category": "Geography",
+      "question": "Liechtenstein and Uzbekistan are the only two countries in the world that are what?",
+      "options": [
+        "Without an army",
+        "Doubly landlocked",
+        "Without an airport",
+        "Named after a person"
+      ],
+      "answer": "Doubly landlocked",
+      "fact": "You must cross at least two borders to reach the sea from either of them."
+    },
+    {
+      "category": "Geography",
+      "question": "Which capital city was called Christiania, then Kristiania, until 1925?",
+      "options": [
+        "Oslo",
+        "Copenhagen",
+        "Stockholm",
+        "Helsinki"
+      ],
+      "answer": "Oslo",
+      "fact": "The old name honoured King Christian IV, who rebuilt the city after a fire in 1624."
+    },
+    {
+      "category": "Geography",
+      "question": "Which capital city did Dutch colonists call Batavia?",
+      "options": [
+        "Manila",
+        "Jakarta",
+        "Hanoi",
+        "Kuala Lumpur"
+      ],
+      "answer": "Jakarta",
+      "fact": "The Dutch named it after the Batavi, a tribe they claimed as their ancestors."
+    },
+    {
+      "category": "Geography",
+      "question": "The Canary Islands are thought to be named after which animals?",
+      "options": [
+        "Dogs",
+        "Canaries",
+        "Seals",
+        "Goats"
+      ],
+      "answer": "Dogs",
+      "fact": "The name comes from the Latin for dogs, and the birds were named after the islands."
+    },
+    {
+      "category": "Geography",
+      "question": "Which African country takes its name from the Portuguese word for prawns?",
+      "options": [
+        "Angola",
+        "Gabon",
+        "Cameroon",
+        "Ghana"
+      ],
+      "answer": "Cameroon",
+      "fact": "Explorers named the Wouri the 'River of Prawns', and the name spread to the country."
+    },
+    {
+      "category": "Geography",
+      "question": "Two national flags show a map of the country itself: Kosovo's and which other?",
+      "options": [
+        "Malta",
+        "Madagascar",
+        "Iceland",
+        "Cyprus"
+      ],
+      "answer": "Cyprus",
+      "fact": "The orange-gold colour of the island on the Cypriot flag stands for copper."
+    },
+    {
+      "category": "Geography",
+      "question": "Which sea has no coastline?",
+      "options": [
+        "The Sargasso Sea",
+        "The Coral Sea",
+        "The Weddell Sea",
+        "The Sulu Sea"
+      ],
+      "answer": "The Sargasso Sea",
+      "fact": "It lies in the Atlantic and is bounded by ocean currents rather than land."
+    },
+    {
+      "category": "Geography",
+      "question": "What is the county town of Rutland?",
+      "options": [
+        "Stamford",
+        "Uppingham",
+        "Oakham",
+        "Melton Mowbray"
+      ],
+      "answer": "Oakham",
+      "fact": "Every peer who visits Oakham is traditionally expected to give the castle a horseshoe."
+    },
+    {
+      "category": "Geography",
+      "question": "The A1 runs from London to Edinburgh. Where does the A2 run to from London?",
+      "options": [
+        "Portsmouth",
+        "Bath",
+        "Holyhead",
+        "Dover"
+      ],
+      "answer": "Dover",
+      "fact": "The A2 follows much of the old Roman road known as Watling Street."
+    },
+    {
+      "category": "Geography",
+      "question": "What is the highest mountain in Northern Ireland?",
+      "options": [
+        "Slieve League",
+        "Carrauntoohil",
+        "Slieve Gullion",
+        "Slieve Donard"
+      ],
+      "answer": "Slieve Donard",
+      "fact": "It is in the Mournes, the range that helped inspire C. S. Lewis's Narnia."
+    },
+    {
+      "category": "Geography",
+      "question": "With which country does France share its longest land border?",
+      "options": [
+        "Spain",
+        "Brazil",
+        "Germany",
+        "Belgium"
+      ],
+      "answer": "Brazil",
+      "fact": "French Guiana, in South America, is legally part of France."
+    },
+    {
+      "category": "Geography",
+      "question": "Vienna, Budapest and Belgrade stand on the Danube. Which other capital does?",
+      "options": [
+        "Bratislava",
+        "Bucharest",
+        "Sofia",
+        "Prague"
+      ],
+      "answer": "Bratislava",
+      "fact": "Bratislava also borders two other countries, Austria and Hungary."
+    },
+    {
+      "category": "Geography",
+      "question": "Which African capital city is named after an American president?",
+      "options": [
+        "Libreville",
+        "Freetown",
+        "Monrovia",
+        "Lilongwe"
+      ],
+      "answer": "Monrovia",
+      "fact": "The capital of Liberia is named after President James Monroe."
+    },
+    {
+      "category": "Geography",
+      "question": "Which island is divided between three different countries?",
+      "options": [
+        "Tierra del Fuego",
+        "Borneo",
+        "New Guinea",
+        "Timor"
+      ],
+      "answer": "Borneo",
+      "fact": "Borneo is shared by Indonesia, Malaysia and Brunei."
+    },
+    {
+      "category": "Geography",
+      "question": "Which country has coastlines on both the Caspian Sea and the Persian Gulf?",
+      "options": [
+        "Turkmenistan",
+        "Saudi Arabia",
+        "Iraq",
+        "Iran"
+      ],
+      "answer": "Iran",
+      "fact": "People in Tehran drive over the mountains to the Caspian for a day at the beach."
+    },
+    {
+      "category": "Geography",
+      "question": "Which of the Great Lakes lies entirely within the United States?",
+      "options": [
+        "Erie",
+        "Huron",
+        "Ontario",
+        "Michigan"
+      ],
+      "answer": "Michigan",
+      "fact": "The other four are all shared with Canada."
+    },
+    {
+      "category": "Geography",
+      "question": "Ouagadougou is the capital of which country?",
+      "options": [
+        "Benin",
+        "Togo",
+        "Burkina Faso",
+        "Niger"
+      ],
+      "answer": "Burkina Faso",
+      "fact": "The country was called Upper Volta until 1984."
+    },
+    {
+      "category": "Geography",
+      "question": "Which Welsh city is called Abertawe in Welsh?",
+      "options": [
+        "Swansea",
+        "Newport",
+        "Cardiff",
+        "St Davids"
+      ],
+      "answer": "Swansea",
+      "fact": "The Welsh name simply means 'mouth of the Tawe', the river it stands on."
+    },
+    {
+      "category": "Geography",
+      "question": "Thanks to Earth's bulge, which mountain's summit is the furthest point from the planet's centre?",
+      "options": [
+        "Aconcagua",
+        "Chimborazo",
+        "Kilimanjaro",
+        "Everest"
+      ],
+      "answer": "Chimborazo",
+      "fact": "This Ecuadorian volcano is more than 2,000 metres shorter than Everest above sea level."
+    },
+    {
+      "category": "Geography",
+      "question": "In which modern country was the ancient city of Carthage?",
+      "options": [
+        "Libya",
+        "Lebanon",
+        "Tunisia",
+        "Algeria"
+      ],
+      "answer": "Tunisia",
+      "fact": "Its ruins are now in the suburbs of Tunis."
+    },
+    {
+      "category": "History",
+      "question": "Which of these was patented first?",
+      "options": [
+        "The fax machine",
+        "The telephone",
+        "The ballpoint pen",
+        "Dynamite"
+      ],
+      "answer": "The fax machine",
+      "fact": "Scottish clockmaker Alexander Bain patented his in 1843, 33 years before Bell's telephone."
+    },
+    {
+      "category": "History",
+      "question": "Which of these London landmarks was finished first?",
+      "options": [
+        "Nelson's Column",
+        "Big Ben's clock tower",
+        "Tower Bridge",
+        "The Royal Albert Hall"
+      ],
+      "answer": "Nelson's Column",
+      "fact": "Tower Bridge looks medieval, but it only opened in 1894."
+    },
+    {
+      "category": "History",
+      "question": "What was the last pitched battle fought on British soil, in 1746?",
+      "options": [
+        "Killiecrankie",
+        "Sedgemoor",
+        "Culloden",
+        "Prestonpans"
+      ],
+      "answer": "Culloden",
+      "fact": "It ended the Jacobite rising of Bonnie Prince Charlie in about an hour."
+    },
+    {
+      "category": "History",
+      "question": "Roughly how long did the shortest war on record, between Britain and Zanzibar, last?",
+      "options": [
+        "Three days",
+        "40 minutes",
+        "Two weeks",
+        "10 hours"
+      ],
+      "answer": "40 minutes",
+      "fact": "It began just after 9am on 27 August 1896 and was over well before lunch."
+    },
+    {
+      "category": "History",
+      "question": "Which of these was founded first?",
+      "options": [
+        "The Aztec capital",
+        "Machu Picchu",
+        "The Ottoman Empire",
+        "Oxford University"
+      ],
+      "answer": "Oxford University",
+      "fact": "There was teaching at Oxford by 1096, more than 200 years before the Aztec capital."
+    },
+    {
+      "category": "History",
+      "question": "Cleopatra lived closer in time to the Moon landing than to the building of what?",
+      "options": [
+        "The Colosseum",
+        "The Lighthouse of Alexandria",
+        "The Great Pyramid of Giza",
+        "The Parthenon"
+      ],
+      "answer": "The Great Pyramid of Giza",
+      "fact": "The pyramid was already about 2,500 years old when she was born."
+    },
+    {
+      "category": "History",
+      "question": "How many days did Britain skip in September 1752, when it changed calendars?",
+      "options": [
+        "11",
+        "3",
+        "21",
+        "30"
+      ],
+      "answer": "11",
+      "fact": "People went to bed on the 2nd of September and woke up on the 14th."
+    },
+    {
+      "category": "History",
+      "question": "Which of these English kings was never crowned?",
+      "options": [
+        "Richard III",
+        "Henry VI",
+        "Edward II",
+        "Edward V"
+      ],
+      "answer": "Edward V",
+      "fact": "He was one of the Princes in the Tower and reigned for less than three months."
+    },
+    {
+      "category": "History",
+      "question": "Who is the only British Prime Minister to have been assassinated?",
+      "options": [
+        "Robert Peel",
+        "Spencer Perceval",
+        "Lord Liverpool",
+        "George Canning"
+      ],
+      "answer": "Spencer Perceval",
+      "fact": "He was shot in the lobby of the House of Commons in 1812."
+    },
+    {
+      "category": "History",
+      "question": "In 1893, which country became the first to give women the vote in national elections?",
+      "options": [
+        "New Zealand",
+        "Finland",
+        "Norway",
+        "Australia"
+      ],
+      "answer": "New Zealand",
+      "fact": "Women in Britain waited until 1928 to vote on equal terms with men."
+    },
+    {
+      "category": "History",
+      "question": "The royal family became the House of Windsor in 1917. What was it called before?",
+      "options": [
+        "Mecklenburg-Strelitz",
+        "Hanover",
+        "Battenberg",
+        "Saxe-Coburg and Gotha"
+      ],
+      "answer": "Saxe-Coburg and Gotha",
+      "fact": "The name came from Prince Albert, and was dropped because it sounded too German."
+    },
+    {
+      "category": "History",
+      "question": "Who was the 'Cat and Mouse Act' of 1913 aimed at?",
+      "options": [
+        "Deserters",
+        "Smugglers",
+        "Striking miners",
+        "Suffragettes"
+      ],
+      "answer": "Suffragettes",
+      "fact": "Hunger strikers were released to recover, then arrested again."
+    },
+    {
+      "category": "History",
+      "question": "Which country did Britain fight in the War of Jenkins' Ear?",
+      "options": [
+        "France",
+        "Portugal",
+        "The Netherlands",
+        "Spain"
+      ],
+      "answer": "Spain",
+      "fact": "Captain Jenkins claimed Spanish coastguards had cut off his ear at sea."
+    },
+    {
+      "category": "History",
+      "question": "Which war did the Peace of Westphalia bring to an end in 1648?",
+      "options": [
+        "The Seven Years' War",
+        "The Thirty Years' War",
+        "The Hundred Years' War",
+        "The Nine Years' War"
+      ],
+      "answer": "The Thirty Years' War",
+      "fact": "The conflict began after officials were thrown out of a window in Prague."
+    },
+    {
+      "category": "History",
+      "question": "How many years did the Hundred Years' War last from start to finish?",
+      "options": [
+        "131",
+        "99",
+        "116",
+        "100"
+      ],
+      "answer": "116",
+      "fact": "It ran, with several long breaks, from 1337 to 1453."
+    },
+    {
+      "category": "History",
+      "question": "By the calendar we use today, in which month was Russia's October Revolution of 1917?",
+      "options": [
+        "September",
+        "November",
+        "December",
+        "October"
+      ],
+      "answer": "November",
+      "fact": "Russia was still using the Julian calendar, which was 13 days behind."
+    },
+    {
+      "category": "History",
+      "question": "Which Roman emperor is said to have planned to make his horse a consul?",
+      "options": [
+        "Nero",
+        "Caligula",
+        "Tiberius",
+        "Commodus"
+      ],
+      "answer": "Caligula",
+      "fact": "The horse, Incitatus, was said to have a marble stable and an ivory manger."
+    },
+    {
+      "category": "History",
+      "question": "What links the years 1066, 1483 and 1936?",
+      "options": [
+        "A failed French invasion",
+        "A visit from Halley's Comet",
+        "Three kings in one year",
+        "A plague in London"
+      ],
+      "answer": "Three kings in one year",
+      "fact": "In 1936 the three were George V, Edward VIII and George VI."
+    },
+    {
+      "category": "History",
+      "question": "Which ship picked up the survivors of the Titanic?",
+      "options": [
+        "Californian",
+        "Carpathia",
+        "Olympic",
+        "Mauretania"
+      ],
+      "answer": "Carpathia",
+      "fact": "Its captain steamed through the ice at full speed to reach the lifeboats."
+    },
+    {
+      "category": "History",
+      "question": "Who became US President without ever being elected President or Vice President?",
+      "options": [
+        "Calvin Coolidge",
+        "Lyndon B. Johnson",
+        "Gerald Ford",
+        "Harry S. Truman"
+      ],
+      "answer": "Gerald Ford",
+      "fact": "He was appointed Vice President in 1973 and took over when Nixon resigned in 1974."
+    },
+    {
+      "category": "History",
+      "question": "In which city was George Washington sworn in as the first US President?",
+      "options": [
+        "Boston",
+        "Philadelphia",
+        "New York",
+        "Washington, D.C."
+      ],
+      "answer": "New York",
+      "fact": "New York was the capital at the time, and he took the oath on a Wall Street balcony."
+    },
+    {
+      "category": "History",
+      "question": "Which script does NOT appear on the Rosetta Stone?",
+      "options": [
+        "Greek",
+        "Demotic",
+        "Hieroglyphic",
+        "Latin"
+      ],
+      "answer": "Latin",
+      "fact": "The stone carries the same decree three times, which helped crack hieroglyphs."
+    },
+    {
+      "category": "History",
+      "question": "Cleopatra's royal family, the Ptolemies, originally came from where?",
+      "options": [
+        "Carthage",
+        "Persia",
+        "Nubia",
+        "Macedonia"
+      ],
+      "answer": "Macedonia",
+      "fact": "The first Ptolemy was a general who served under Alexander the Great."
+    },
+    {
+      "category": "History",
+      "question": "Which English king is said to have died after eating too many lampreys?",
+      "options": [
+        "King John",
+        "William II",
+        "Henry I",
+        "Stephen"
+      ],
+      "answer": "Henry I",
+      "fact": "Lampreys are eel-like fish, and his doctor had advised him not to eat them."
+    },
+    {
+      "category": "History",
+      "question": "Which king is said to have lost the crown jewels in the Wash?",
+      "options": [
+        "Edward II",
+        "King John",
+        "Richard I",
+        "Henry III"
+      ],
+      "answer": "King John",
+      "fact": "His baggage train was caught by the incoming tide in 1216."
+    },
+    {
+      "category": "History",
+      "question": "Which of his six wives is Henry VIII buried beside?",
+      "options": [
+        "Jane Seymour",
+        "Catherine of Aragon",
+        "Anne of Cleves",
+        "Catherine Parr"
+      ],
+      "answer": "Jane Seymour",
+      "fact": "They lie together in St George's Chapel, Windsor, with Charles I alongside."
+    },
+    {
+      "category": "History",
+      "question": "Who was Prime Minister when the Profumo affair broke in 1963?",
+      "options": [
+        "Harold Macmillan",
+        "Harold Wilson",
+        "Anthony Eden",
+        "Alec Douglas-Home"
+      ],
+      "answer": "Harold Macmillan",
+      "fact": "He resigned later the same year, blaming ill health."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which of these is NOT a type of cloud?",
+      "options": [
+        "Cumulus",
+        "Stratus",
+        "Tarsus",
+        "Cirrus"
+      ],
+      "answer": "Tarsus",
+      "fact": "The tarsus is a group of seven bones at the back of your foot."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which of these letters appears nowhere in the periodic table?",
+      "options": [
+        "J",
+        "Z",
+        "X",
+        "W"
+      ],
+      "answer": "J",
+      "fact": "W is the symbol for tungsten, X is in xenon and Z starts zinc."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which planet takes longer to spin once on its axis than to go round the Sun?",
+      "options": [
+        "Neptune",
+        "Venus",
+        "Mercury",
+        "Mars"
+      ],
+      "answer": "Venus",
+      "fact": "Venus also spins backwards compared with most of the other planets."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Mercury is one of two elements that are liquid at room temperature. What is the other?",
+      "options": [
+        "Gallium",
+        "Chlorine",
+        "Iodine",
+        "Bromine"
+      ],
+      "answer": "Bromine",
+      "fact": "Gallium comes close: it melts at about 30 degrees, so it will melt in your hand."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which element has the symbol W?",
+      "options": [
+        "Zirconium",
+        "Rhodium",
+        "Vanadium",
+        "Tungsten"
+      ],
+      "answer": "Tungsten",
+      "fact": "The W is for wolfram, the metal's name in German and several other languages."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What colour is a polar bear's skin?",
+      "options": [
+        "Pale blue",
+        "Black",
+        "Pink",
+        "White"
+      ],
+      "answer": "Black",
+      "fact": "The fur isn't really white either: each hair is see-through."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Botanically speaking, which of these is a berry?",
+      "options": [
+        "A banana",
+        "A raspberry",
+        "A blackberry",
+        "A strawberry"
+      ],
+      "answer": "A banana",
+      "fact": "So are tomatoes, grapes and aubergines, but strawberries and raspberries are not."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which of these does a shark NOT have?",
+      "options": [
+        "A liver",
+        "Bones",
+        "A spine",
+        "Eyelids"
+      ],
+      "answer": "Bones",
+      "fact": "A shark's skeleton is made of cartilage, the same stuff as your nose and ears."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "At what temperature are Celsius and Fahrenheit thermometers the same?",
+      "options": [
+        "-18",
+        "-40",
+        "0",
+        "-273"
+      ],
+      "answer": "-40",
+      "fact": "It is the only point where the two scales meet."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Adenine, cytosine and guanine are three of the four bases in DNA. What is the fourth?",
+      "options": [
+        "Uracil",
+        "Thymine",
+        "Tyrosine",
+        "Thiamine"
+      ],
+      "answer": "Thymine",
+      "fact": "Uracil takes thymine's place in RNA."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which gas is named after the Greek word for 'stranger'?",
+      "options": [
+        "Krypton",
+        "Neon",
+        "Xenon",
+        "Argon"
+      ],
+      "answer": "Xenon",
+      "fact": "Neon means 'new', argon means 'lazy' and krypton means 'hidden'."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which element was detected in the Sun before it was found on Earth?",
+      "options": [
+        "Titanium",
+        "Radium",
+        "Helium",
+        "Neon"
+      ],
+      "answer": "Helium",
+      "fact": "It is named after Helios, the Greek god of the Sun."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What links the elements yttrium, terbium, erbium and ytterbium?",
+      "options": [
+        "Named after the same village",
+        "Found only in meteorites",
+        "Discovered by Marie Curie",
+        "Named after Norse gods"
+      ],
+      "answer": "Named after the same village",
+      "fact": "All four take their names from Ytterby, near Stockholm."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which animal's fingerprints are so like ours that they could be confused at a crime scene?",
+      "options": [
+        "The sloth",
+        "The otter",
+        "The koala",
+        "The raccoon"
+      ],
+      "answer": "The koala",
+      "fact": "The match is so close it can be hard to tell them apart under a microscope."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What shape is a wombat's poo?",
+      "options": [
+        "Cubes",
+        "Pyramids",
+        "Spirals",
+        "Flat discs"
+      ],
+      "answer": "Cubes",
+      "fact": "Wombats leave the cubes on rocks and logs, where they don't roll away."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Platypuses lay eggs. Which other mammal does?",
+      "options": [
+        "The armadillo",
+        "The pangolin",
+        "The bandicoot",
+        "The echidna"
+      ],
+      "answer": "The echidna",
+      "fact": "Baby echidnas are called puggles."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which part of the body has no blood supply and takes oxygen straight from the air?",
+      "options": [
+        "The tongue",
+        "The cornea",
+        "The eardrum",
+        "The earlobe"
+      ],
+      "answer": "The cornea",
+      "fact": "That is one reason contact lenses are made to let oxygen through."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "In which part of the body is the hyoid bone?",
+      "options": [
+        "The ear",
+        "The foot",
+        "The throat",
+        "The wrist"
+      ],
+      "answer": "The throat",
+      "fact": "It supports the tongue and doesn't touch any other bone."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which scientific word was borrowed from James Joyce's novel Finnegans Wake?",
+      "options": [
+        "Quark",
+        "Boson",
+        "Isotope",
+        "Quasar"
+      ],
+      "answer": "Quark",
+      "fact": "Murray Gell-Mann took it from the line 'Three quarks for Muster Mark!'"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which planet was located using mathematics before astronomers identified it by telescope?",
+      "options": [
+        "Mercury",
+        "Uranus",
+        "Saturn",
+        "Neptune"
+      ],
+      "answer": "Neptune",
+      "fact": "In 1846 it was found within one degree of where Urbain Le Verrier said it would be."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which British bird has the scientific name Troglodytes troglodytes?",
+      "options": [
+        "The robin",
+        "The kingfisher",
+        "The barn owl",
+        "The wren"
+      ],
+      "answer": "The wren",
+      "fact": "The name means 'cave-dweller', after its habit of creeping into dark crevices."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Aspirin was developed from a substance found in the bark of which tree?",
+      "options": [
+        "Elder",
+        "Willow",
+        "Yew",
+        "Birch"
+      ],
+      "answer": "Willow",
+      "fact": "Salicylic acid takes its name from Salix, the Latin for willow."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What sort of creature is a slow worm?",
+      "options": [
+        "A lizard",
+        "A snake",
+        "A salamander",
+        "A worm"
+      ],
+      "answer": "A lizard",
+      "fact": "Unlike snakes, slow worms have eyelids and can shed their tails."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which unit of distance is exactly 1,852 metres long?",
+      "options": [
+        "A league",
+        "A Roman mile",
+        "A nautical mile",
+        "A furlong"
+      ],
+      "answer": "A nautical mile",
+      "fact": "It is based on one minute of latitude, a sixtieth of a degree."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which mineral scores just 1 on the Mohs scale of hardness?",
+      "options": [
+        "Talc",
+        "Calcite",
+        "Quartz",
+        "Gypsum"
+      ],
+      "answer": "Talc",
+      "fact": "Diamond is at the other end of the scale, with a score of 10."
+    },
+    {
+      "category": "Science & Nature",
+      "question": "On which planet would you find Olympus Mons, a volcano far taller than Everest?",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Jupiter",
+        "Mars"
+      ],
+      "answer": "Mars",
+      "fact": "It is about 22 kilometres high and covers an area roughly the size of Poland."
+    },
+    {
+      "category": "Sport",
+      "question": "Which old unit of length is the same as the distance between the wickets in cricket?",
+      "options": [
+        "A furlong",
+        "A rod",
+        "A chain",
+        "A fathom"
+      ],
+      "answer": "A chain",
+      "fact": "It is 22 yards. Ten chains make a furlong, and eight furlongs make a mile."
+    },
+    {
+      "category": "Sport",
+      "question": "Which is the only country to have played in every men's football World Cup?",
+      "options": [
+        "Germany",
+        "Brazil",
+        "Argentina",
+        "Italy"
+      ],
+      "answer": "Brazil",
+      "fact": "Germany weren't at the first tournament in 1930, or in 1950."
+    },
+    {
+      "category": "Sport",
+      "question": "What did a dog called Pickles find under a hedge in London in 1966?",
+      "options": [
+        "The FA Cup",
+        "The World Cup trophy",
+        "The Wimbledon trophy",
+        "The Ashes urn"
+      ],
+      "answer": "The World Cup trophy",
+      "fact": "The trophy had been stolen from an exhibition a few months before the finals."
+    },
+    {
+      "category": "Sport",
+      "question": "Which country won the last Olympic gold medal in 15-a-side rugby, in 1924?",
+      "options": [
+        "Great Britain",
+        "New Zealand",
+        "France",
+        "USA"
+      ],
+      "answer": "USA",
+      "fact": "They beat France in Paris, and the crowd did not take it well."
+    },
+    {
+      "category": "Sport",
+      "question": "Which event is in the women's heptathlon but not the men's decathlon?",
+      "options": [
+        "Javelin",
+        "Long jump",
+        "High jump",
+        "800 metres"
+      ],
+      "answer": "800 metres",
+      "fact": "The decathlon ends with the 1500 metres instead."
+    },
+    {
+      "category": "Sport",
+      "question": "Which of these football clubs shares no letters with the word 'mackerel'?",
+      "options": [
+        "Swindon Town",
+        "Ipswich Town",
+        "Hull City",
+        "Stoke City"
+      ],
+      "answer": "Swindon Town",
+      "fact": "Feel free to spend the next round checking."
+    },
+    {
+      "category": "Sport",
+      "question": "Which town's football club is nicknamed the Cobblers?",
+      "options": [
+        "Stockport",
+        "Walsall",
+        "Northampton",
+        "Luton"
+      ],
+      "answer": "Northampton",
+      "fact": "The town was famous for shoes. Walsall are the Saddlers and Luton the Hatters."
+    },
+    {
+      "category": "Sport",
+      "question": "In which event did the City of London Police win Olympic gold in 1908?",
+      "options": [
+        "Greco-Roman wrestling",
+        "Team cycling",
+        "Tug of war",
+        "Coxed eights"
+      ],
+      "answer": "Tug of war",
+      "fact": "Liverpool Police came second and the Metropolitan Police third."
+    },
+    {
+      "category": "Sport",
+      "question": "In cricket, what is a 'king pair'?",
+      "options": [
+        "Two centuries in the same match",
+        "Two sixes off successive balls",
+        "Two wickets in successive balls",
+        "Out first ball in both innings"
+      ],
+      "answer": "Out first ball in both innings",
+      "fact": "A plain 'pair' is being out for nought in both innings."
+    },
+    {
+      "category": "Sport",
+      "question": "How many runs did Don Bradman need in his last Test innings to average 100?",
+      "options": [
+        "17",
+        "1",
+        "42",
+        "4"
+      ],
+      "answer": "4",
+      "fact": "He was bowled for a duck, and finished on 99.94."
+    },
+    {
+      "category": "Sport",
+      "question": "In which sport did matches traditionally start with a 'bully-off'?",
+      "options": [
+        "Polo",
+        "Lacrosse",
+        "Croquet",
+        "Hockey"
+      ],
+      "answer": "Hockey",
+      "fact": "Two players tapped sticks three times before going for the ball."
+    },
+    {
+      "category": "Sport",
+      "question": "Which Grand National fence is named after a jockey who fell and sheltered in the water?",
+      "options": [
+        "Foinavon",
+        "The Chair",
+        "Becher's Brook",
+        "Valentine's Brook"
+      ],
+      "answer": "Becher's Brook",
+      "fact": "Captain Becher is said to have remarked how dreadful water tasted without brandy."
+    },
+    {
+      "category": "Sport",
+      "question": "Which of these is NOT one of English flat racing's five Classics?",
+      "options": [
+        "The 1000 Guineas",
+        "The Ascot Gold Cup",
+        "The Oaks",
+        "The St Leger"
+      ],
+      "answer": "The Ascot Gold Cup",
+      "fact": "The other two are the 2000 Guineas and the Derby."
+    },
+    {
+      "category": "Sport",
+      "question": "The story goes that the Derby was named by the toss of a coin. What else might it have been?",
+      "options": [
+        "The Rosebery",
+        "The Bunbury",
+        "The Epsom",
+        "The Grosvenor"
+      ],
+      "answer": "The Bunbury",
+      "fact": "Sir Charles Bunbury lost the toss, but his horse Diomed won the first race in 1780."
+    },
+    {
+      "category": "Sport",
+      "question": "Before winning Wimbledon, Fred Perry was a world champion in which other sport?",
+      "options": [
+        "Table tennis",
+        "Squash",
+        "Badminton",
+        "Real tennis"
+      ],
+      "answer": "Table tennis",
+      "fact": "He won the world title in Budapest in 1929."
+    },
+    {
+      "category": "Sport",
+      "question": "In which county is Badminton House, which gave the sport its name?",
+      "options": [
+        "Wiltshire",
+        "Oxfordshire",
+        "Shropshire",
+        "Gloucestershire"
+      ],
+      "answer": "Gloucestershire",
+      "fact": "The house is also home to the famous Badminton Horse Trials."
+    },
+    {
+      "category": "Sport",
+      "question": "What kind of medal did winners receive at the first modern Olympics, in 1896?",
+      "options": [
+        "Silver",
+        "Gold",
+        "Platinum",
+        "Bronze"
+      ],
+      "answer": "Silver",
+      "fact": "Gold for first place only began at St Louis in 1904."
+    },
+    {
+      "category": "Sport",
+      "question": "Which was the first city to host both the Summer and Winter Olympics?",
+      "options": [
+        "Paris",
+        "Munich",
+        "Tokyo",
+        "Beijing"
+      ],
+      "answer": "Beijing",
+      "fact": "It hosted the Summer Games in 2008 and the Winter Games in 2022."
+    },
+    {
+      "category": "Sport",
+      "question": "On a snooker table, how many points are the six colours worth in total?",
+      "options": [
+        "27",
+        "30",
+        "25",
+        "21"
+      ],
+      "answer": "27",
+      "fact": "They run from 2 for the yellow to 7 for the black."
+    },
+    {
+      "category": "Sport",
+      "question": "Which number is directly opposite the 20 on a dartboard?",
+      "options": [
+        "6",
+        "19",
+        "3",
+        "1"
+      ],
+      "answer": "3",
+      "fact": "It sits between 19 and 17, so aiming at the bottom of the board is a gamble."
+    },
+    {
+      "category": "Sport",
+      "question": "In which city did Roger Bannister run the first mile in under four minutes?",
+      "options": [
+        "London",
+        "Oxford",
+        "Birmingham",
+        "Cambridge"
+      ],
+      "answer": "Oxford",
+      "fact": "The announcer got as far as 'three minutes...' before the crowd drowned him out."
+    },
+    {
+      "category": "Sport",
+      "question": "In which country did Muhammad Ali fight George Foreman in the 'Rumble in the Jungle'?",
+      "options": [
+        "The Philippines",
+        "Zaire",
+        "Malaysia",
+        "Nigeria"
+      ],
+      "answer": "Zaire",
+      "fact": "The country is now called the Democratic Republic of the Congo."
+    },
+    {
+      "category": "Sport",
+      "question": "Which sport's matches are divided into 'chukkas'?",
+      "options": [
+        "Pelota",
+        "Lacrosse",
+        "Polo",
+        "Croquet"
+      ],
+      "answer": "Polo",
+      "fact": "The word comes from the Hindi for a wheel or circle."
+    },
+    {
+      "category": "Sport",
+      "question": "Torvill and Dean won Olympic gold in 1984 dancing to which piece of music?",
+      "options": [
+        "Nessun Dorma",
+        "Carmina Burana",
+        "Boléro",
+        "Swan Lake"
+      ],
+      "answer": "Boléro",
+      "fact": "Every judge gave them a perfect 6.0 for artistic impression in Sarajevo."
+    },
+    {
+      "category": "Sport",
+      "question": "Who won the Wimbledon men's title in 1985, unseeded and aged just 17?",
+      "options": [
+        "Boris Becker",
+        "Stefan Edberg",
+        "Mats Wilander",
+        "Andre Agassi"
+      ],
+      "answer": "Boris Becker",
+      "fact": "He was the first unseeded man to win the Wimbledon singles title."
+    },
+    {
+      "category": "Sport",
+      "question": "What do the initials 'TT' stand for in the Isle of Man motorcycle races?",
+      "options": [
+        "Tourist Trophy",
+        "Time Trial",
+        "Two Tyres",
+        "Triumph Trophy"
+      ],
+      "answer": "Tourist Trophy",
+      "fact": "The races were first held in 1907, on roads closed to the public."
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which line is never actually said in the film Casablanca?",
+      "options": [
+        "We'll always have Paris",
+        "Round up the usual suspects",
+        "Play it again, Sam",
+        "Here's looking at you, kid"
+      ],
+      "answer": "Play it again, Sam",
+      "fact": "The nearest anyone gets is Ingrid Bergman's 'Play it, Sam'."
+    },
+    {
+      "category": "Film & TV",
+      "question": "In The Empire Strikes Back, which word comes just before 'I am your father'?",
+      "options": [
+        "Because",
+        "Luke",
+        "Son",
+        "No"
+      ],
+      "answer": "No",
+      "fact": "Nearly everyone misquotes it as 'Luke, I am your father'."
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which playwright won both the Nobel Prize in Literature and an Oscar?",
+      "options": [
+        "Tom Stoppard",
+        "Harold Pinter",
+        "Samuel Beckett",
+        "George Bernard Shaw"
+      ],
+      "answer": "George Bernard Shaw",
+      "fact": "His Oscar was for the 1938 screenplay of his own play Pygmalion."
+    },
+    {
+      "category": "Film & TV",
+      "question": "In which film would you hear about the mysterious criminal Keyser Söze?",
+      "options": [
+        "Heat",
+        "The Usual Suspects",
+        "L.A. Confidential",
+        "Reservoir Dogs"
+      ],
+      "answer": "The Usual Suspects",
+      "fact": "Kevin Spacey won an Oscar for playing Verbal Kint."
+    },
+    {
+      "category": "Film & TV",
+      "question": "What is 'Rosebud' in the film Citizen Kane?",
+      "options": [
+        "A sledge",
+        "A newspaper",
+        "A horse",
+        "A yacht"
+      ],
+      "answer": "A sledge",
+      "fact": "The film never won Best Picture: that year it lost to How Green Was My Valley."
+    },
+    {
+      "category": "Film & TV",
+      "question": "What links The Magnificent Seven and A Fistful of Dollars?",
+      "options": [
+        "Based on Japanese films",
+        "Filmed in Australia",
+        "Starring Clint Eastwood",
+        "Directed by Sergio Leone"
+      ],
+      "answer": "Based on Japanese films",
+      "fact": "Both were reworkings of films by the great director Akira Kurosawa."
+    },
+    {
+      "category": "Film & TV",
+      "question": "What does the letter 'R' stand for in TARDIS?",
+      "options": [
+        "Relative",
+        "Remote",
+        "Rotating",
+        "Reality"
+      ],
+      "answer": "Relative",
+      "fact": "The full name is Time And Relative Dimension In Space."
+    },
+    {
+      "category": "Film & TV",
+      "question": "How many episodes of Fawlty Towers were made?",
+      "options": [
+        "6",
+        "24",
+        "36",
+        "12"
+      ],
+      "answer": "12",
+      "fact": "There were two series of six, made four years apart."
+    },
+    {
+      "category": "Film & TV",
+      "question": "What is Captain Mainwaring's first name in Dad's Army?",
+      "options": [
+        "Ernest",
+        "Arthur",
+        "Wilfred",
+        "George"
+      ],
+      "answer": "George",
+      "fact": "Arthur is Sergeant Wilson, who is posher than his captain and never lets it show."
+    },
+    {
+      "category": "Film & TV",
+      "question": "What was Inspector Morse's first name finally revealed to be?",
+      "options": [
+        "Endeavour",
+        "Erasmus",
+        "Evelyn",
+        "Everard"
+      ],
+      "answer": "Endeavour",
+      "fact": "He was named after Captain Cook's ship."
+    },
+    {
+      "category": "Film & TV",
+      "question": "The TV show Blue Peter is named after a ship's flag. What does the flag mean?",
+      "options": [
+        "Ship about to sail",
+        "Pilot needed",
+        "Fever on board",
+        "Man overboard"
+      ],
+      "answer": "Ship about to sail",
+      "fact": "The show's own logo is a sailing ship, designed by the artist Tony Hart."
+    },
+    {
+      "category": "Film & TV",
+      "question": "What was the first programme shown on Channel 4, in November 1982?",
+      "options": [
+        "Brookside",
+        "Countdown",
+        "Treasure Hunt",
+        "The Tube"
+      ],
+      "answer": "Countdown",
+      "fact": "Richard Whiteley opened with: 'As the countdown to a brand new channel ends...'"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Who narrated the original TV series of The Wombles?",
+      "options": [
+        "Arthur Lowe",
+        "Bernard Cribbins",
+        "Richard Briers",
+        "Kenneth Williams"
+      ],
+      "answer": "Bernard Cribbins",
+      "fact": "He also played the hotel guest Basil Fawlty mistakes for an inspector."
+    },
+    {
+      "category": "Film & TV",
+      "question": "Who played Queenie in Blackadder II?",
+      "options": [
+        "Emma Thompson",
+        "Miranda Richardson",
+        "Miriam Margolyes",
+        "Patsy Byrne"
+      ],
+      "answer": "Miranda Richardson",
+      "fact": "She came back as Nurse Mary in Blackadder Goes Forth."
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which star of The Avengers also played Pussy Galore in Goldfinger?",
+      "options": [
+        "Joanna Lumley",
+        "Honor Blackman",
+        "Linda Thorson",
+        "Diana Rigg"
+      ],
+      "answer": "Honor Blackman",
+      "fact": "Diana Rigg became a Bond girl too, in On Her Majesty's Secret Service."
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which Hitchcock film was made to look as if it had been shot in one long take?",
+      "options": [
+        "Rope",
+        "Rear Window",
+        "Vertigo",
+        "Notorious"
+      ],
+      "answer": "Rope",
+      "fact": "Cameras held only about ten minutes of film, so he hid the joins."
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which film was wrongly announced as Best Picture winner at the 2017 Oscars?",
+      "options": [
+        "Hidden Figures",
+        "Arrival",
+        "La La Land",
+        "Moonlight"
+      ],
+      "answer": "La La Land",
+      "fact": "The presenters had been handed the envelope for Best Actress by mistake."
+    },
+    {
+      "category": "Film & TV",
+      "question": "Move each letter of HAL, the computer in 2001, on by one. Which company do you get?",
+      "options": [
+        "SAP",
+        "JVC",
+        "AMD",
+        "IBM"
+      ],
+      "answer": "IBM",
+      "fact": "Arthur C. Clarke always insisted that this was a coincidence."
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which Trumpton fireman comes after Pugh, Pugh, Barney McGrew, Cuthbert and Dibble?",
+      "options": [
+        "Grubb",
+        "Webb",
+        "Stubbs",
+        "Tubb"
+      ],
+      "answer": "Grubb",
+      "fact": "Captain Flack's roll call was heard in nearly every episode."
+    },
+    {
+      "category": "Film & TV",
+      "question": "What does Holly Golightly call her pet in Breakfast at Tiffany's?",
+      "options": [
+        "Tiffany",
+        "Marmalade",
+        "Cat",
+        "Fred"
+      ],
+      "answer": "Cat",
+      "fact": "She feels she has no right to name him until she finds a place where she belongs."
+    },
+    {
+      "category": "Film & TV",
+      "question": "In which suburb did Tom and Barbara go self-sufficient in The Good Life?",
+      "options": [
+        "Esher",
+        "Surbiton",
+        "Wimbledon",
+        "Purley"
+      ],
+      "answer": "Surbiton",
+      "fact": "The outdoor scenes were actually filmed across London, in Northwood."
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which film is set in Punxsutawney, Pennsylvania?",
+      "options": [
+        "Field of Dreams",
+        "Witness",
+        "Groundhog Day",
+        "The Deer Hunter"
+      ],
+      "answer": "Groundhog Day",
+      "fact": "It was mostly filmed in Woodstock, a small town in Illinois."
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which 1960s TV series was largely filmed in the Welsh village of Portmeirion?",
+      "options": [
+        "The Saint",
+        "Danger Man",
+        "The Champions",
+        "The Prisoner"
+      ],
+      "answer": "The Prisoner",
+      "fact": "Its hero, Number Six, declares 'I am not a number, I am a free man!'"
+    },
+    {
+      "category": "Film & TV",
+      "question": "In which Ealing comedy does Alec Guinness play eight members of the same family?",
+      "options": [
+        "The Ladykillers",
+        "Whisky Galore!",
+        "Kind Hearts and Coronets",
+        "Passport to Pimlico"
+      ],
+      "answer": "Kind Hearts and Coronets",
+      "fact": "All eight are D'Ascoynes standing between the hero and a dukedom."
+    },
+    {
+      "category": "Film & TV",
+      "question": "In Some Like It Hot, what is the famous last line?",
+      "options": [
+        "That's all, folks",
+        "Tomorrow is another day",
+        "Well, nobody's perfect",
+        "I'll be right here"
+      ],
+      "answer": "Well, nobody's perfect",
+      "fact": "It is the reply when Jack Lemmon's character admits he is really a man."
+    },
+    {
+      "category": "Music",
+      "question": "Who wrote the piano piece Clair de lune, part of his Suite bergamasque?",
+      "options": [
+        "Ravel",
+        "Satie",
+        "Debussy",
+        "Saint-Saëns"
+      ],
+      "answer": "Debussy",
+      "fact": "The title is French for 'moonlight', and comes from a poem by Paul Verlaine."
+    },
+    {
+      "category": "Music",
+      "question": "What does the musical term 'a cappella' literally mean?",
+      "options": [
+        "From the head",
+        "With one voice",
+        "Without instruments",
+        "In the chapel style"
+      ],
+      "answer": "In the chapel style",
+      "fact": "Early church music was often sung without any instruments."
+    },
+    {
+      "category": "Music",
+      "question": "Who wrote the 'Unfinished Symphony' of 1822?",
+      "options": [
+        "Mendelssohn",
+        "Mahler",
+        "Schumann",
+        "Schubert"
+      ],
+      "answer": "Schubert",
+      "fact": "He lived for another six years, and nobody knows for sure why he left it."
+    },
+    {
+      "category": "Music",
+      "question": "On which of these songs does no Beatle play an instrument?",
+      "options": [
+        "Yesterday",
+        "Eleanor Rigby",
+        "Norwegian Wood",
+        "Blackbird"
+      ],
+      "answer": "Eleanor Rigby",
+      "fact": "The only instruments on it are strings: four violins, two violas and two cellos."
+    },
+    {
+      "category": "Music",
+      "question": "Before he had the lyrics, what did Paul McCartney call the song 'Yesterday'?",
+      "options": [
+        "Apple Crumble",
+        "Bacon Sandwich",
+        "Buttered Toast",
+        "Scrambled Eggs"
+      ],
+      "answer": "Scrambled Eggs",
+      "fact": "The tune came to him in a dream, and he sang nonsense words until the real ones came."
+    },
+    {
+      "category": "Music",
+      "question": "Whose Bond theme was the first to reach number one in the UK singles chart?",
+      "options": [
+        "Duran Duran",
+        "Sam Smith",
+        "Adele",
+        "Shirley Bassey"
+      ],
+      "answer": "Sam Smith",
+      "fact": "'Writing's on the Wall', from Spectre, got there in 2015."
+    },
+    {
+      "category": "Music",
+      "question": "Duran Duran took their name from a character in which film?",
+      "options": [
+        "Flash Gordon",
+        "Barbarella",
+        "Logan's Run",
+        "Blade Runner"
+      ],
+      "answer": "Barbarella",
+      "fact": "In the 1968 film, Dr Durand Durand is the villain Jane Fonda is sent to find."
+    },
+    {
+      "category": "Music",
+      "question": "What did UB40 name themselves after?",
+      "options": [
+        "A Birmingham bus route",
+        "A wartime submarine",
+        "A form for claiming the dole",
+        "A type of light bulb"
+      ],
+      "answer": "A form for claiming the dole",
+      "fact": "UB stood for Unemployment Benefit."
+    },
+    {
+      "category": "Music",
+      "question": "Which singer was born Mary O'Brien?",
+      "options": [
+        "Petula Clark",
+        "Dusty Springfield",
+        "Cilla Black",
+        "Sandie Shaw"
+      ],
+      "answer": "Dusty Springfield",
+      "fact": "She first found fame in a folk trio called the Springfields."
+    },
+    {
+      "category": "Music",
+      "question": "Which British star was born Harry Webb?",
+      "options": [
+        "Billy Fury",
+        "Cliff Richard",
+        "Adam Faith",
+        "Marty Wilde"
+      ],
+      "answer": "Cliff Richard",
+      "fact": "He was born in Lucknow, India, and moved to England as a boy."
+    },
+    {
+      "category": "Music",
+      "question": "Which musical is based on Shakespeare's The Taming of the Shrew?",
+      "options": [
+        "My Fair Lady",
+        "Anything Goes",
+        "Kiss Me, Kate",
+        "Guys and Dolls"
+      ],
+      "answer": "Kiss Me, Kate",
+      "fact": "Its songs, by Cole Porter, include 'Brush Up Your Shakespeare'."
+    },
+    {
+      "category": "Music",
+      "question": "In or near which city are both Carmen and The Marriage of Figaro set?",
+      "options": [
+        "Lisbon",
+        "Naples",
+        "Seville",
+        "Vienna"
+      ],
+      "answer": "Seville",
+      "fact": "The Barber of Seville takes place there too, as you may have guessed."
+    },
+    {
+      "category": "Music",
+      "question": "Which of these instruments has a double reed?",
+      "options": [
+        "The clarinet",
+        "The oboe",
+        "The flute",
+        "The saxophone"
+      ],
+      "answer": "The oboe",
+      "fact": "The oboe plays the note the rest of the orchestra tunes to."
+    },
+    {
+      "category": "Music",
+      "question": "How many semiquavers are there in a minim?",
+      "options": [
+        "8",
+        "4",
+        "16",
+        "6"
+      ],
+      "answer": "8",
+      "fact": "A minim is two crotchets, and there are four semiquavers in each crotchet."
+    },
+    {
+      "category": "Music",
+      "question": "What is unusual about John Cage's piece 4'33\"?",
+      "options": [
+        "It uses only one note",
+        "It is played backwards",
+        "It is for typewriters",
+        "The musicians don't play"
+      ],
+      "answer": "The musicians don't play",
+      "fact": "The piece is really about the sounds the audience hears in the meantime."
+    },
+    {
+      "category": "Music",
+      "question": "What do the musicians do at the end of Haydn's 'Farewell' Symphony?",
+      "options": [
+        "Leave one by one",
+        "Wave to the audience",
+        "Sing a lullaby",
+        "Turn their backs"
+      ],
+      "answer": "Leave one by one",
+      "fact": "It was a hint to Prince Esterházy that his orchestra wanted to go home."
+    },
+    {
+      "category": "Music",
+      "question": "Who wrote 'Respect' and recorded it before Aretha Franklin did?",
+      "options": [
+        "Otis Redding",
+        "Wilson Pickett",
+        "Sam Cooke",
+        "Marvin Gaye"
+      ],
+      "answer": "Otis Redding",
+      "fact": "Franklin added the famous spelling-out of R-E-S-P-E-C-T herself."
+    },
+    {
+      "category": "Music",
+      "question": "Who wrote 'I'm a Believer', the Monkees' biggest hit?",
+      "options": [
+        "Burt Bacharach",
+        "Carole King",
+        "Paul Simon",
+        "Neil Diamond"
+      ],
+      "answer": "Neil Diamond",
+      "fact": "It got a second life when Smash Mouth covered it for Shrek."
+    },
+    {
+      "category": "Music",
+      "question": "In which British town did ABBA win Eurovision with 'Waterloo'?",
+      "options": [
+        "Brighton",
+        "Blackpool",
+        "Harrogate",
+        "Bournemouth"
+      ],
+      "answer": "Brighton",
+      "fact": "The UK jury gave them no points at all."
+    },
+    {
+      "category": "Music",
+      "question": "In the Kinks' 'Waterloo Sunset', Terry meets which girl every Friday night?",
+      "options": [
+        "Sandra",
+        "Lola",
+        "Julie",
+        "Judy"
+      ],
+      "answer": "Julie",
+      "fact": "They meet at Waterloo station and cross over the river."
+    },
+    {
+      "category": "Music",
+      "question": "'Nimrod' is one part of which work by Elgar?",
+      "options": [
+        "The Dream of Gerontius",
+        "Sea Pictures",
+        "The Enigma Variations",
+        "Pomp and Circumstance"
+      ],
+      "answer": "The Enigma Variations",
+      "fact": "Nimrod was a hunter, and the friend it portrays was called Jaeger, German for hunter."
+    },
+    {
+      "category": "Music",
+      "question": "Which composer's Water Music was first played on the Thames for George I?",
+      "options": [
+        "Purcell",
+        "Haydn",
+        "Arne",
+        "Handel"
+      ],
+      "answer": "Handel",
+      "fact": "The king liked it so much that he had the whole thing played again, twice."
+    },
+    {
+      "category": "Music",
+      "question": "'The Liberty Bell', the theme from Monty Python's Flying Circus, was written by whom?",
+      "options": [
+        "John Philip Sousa",
+        "Edward Elgar",
+        "Eric Coates",
+        "Ron Goodwin"
+      ],
+      "answer": "John Philip Sousa",
+      "fact": "The team chose it partly because it was out of copyright, so it was free."
+    },
+    {
+      "category": "Music",
+      "question": "Which building did Pink Floyd float a giant pig over for the cover of Animals?",
+      "options": [
+        "Battersea Power Station",
+        "Alexandra Palace",
+        "Wembley Stadium",
+        "Crystal Palace"
+      ],
+      "answer": "Battersea Power Station",
+      "fact": "The pig broke free and drifted into the flight path of planes at Heathrow."
+    },
+    {
+      "category": "Music",
+      "question": "Which David Bowie character was a 'leper messiah' who 'played guitar'?",
+      "options": [
+        "Major Tom",
+        "Ziggy Stardust",
+        "Aladdin Sane",
+        "The Thin White Duke"
+      ],
+      "answer": "Ziggy Stardust",
+      "fact": "Ziggy's band had an equally odd name: the Spiders from Mars."
+    },
+    {
+      "category": "Music",
+      "question": "Which band is named after the inventor of the horse-drawn seed drill?",
+      "options": [
+        "Uriah Heep",
+        "Lynyrd Skynyrd",
+        "Jethro Tull",
+        "Steely Dan"
+      ],
+      "answer": "Jethro Tull",
+      "fact": "The original Jethro Tull was a farming pioneer from Berkshire, baptised in 1674."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What is Bombay duck?",
+      "options": [
+        "Curried duck",
+        "Spiced lentils",
+        "Dried fish",
+        "Smoked paneer"
+      ],
+      "answer": "Dried fish",
+      "fact": "It is made from the bummalo, a fish found in the sea off Mumbai."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What would you find on the toast in a dish of Scotch woodcock?",
+      "options": [
+        "Smoked haddock",
+        "Eggs and anchovies",
+        "Potted game bird",
+        "Cheese and mustard"
+      ],
+      "answer": "Eggs and anchovies",
+      "fact": "Like Welsh rabbit, it contains none of the animal in its name."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What is the main filling of a Glamorgan sausage?",
+      "options": [
+        "Cheese and leek",
+        "Potato and laverbread",
+        "Lamb and mint",
+        "Cockles and bacon"
+      ],
+      "answer": "Cheese and leek",
+      "fact": "The cheese used is traditionally Caerphilly."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What is laverbread made from?",
+      "options": [
+        "Seaweed",
+        "Leeks",
+        "Oats",
+        "Barley"
+      ],
+      "answer": "Seaweed",
+      "fact": "It is a Welsh speciality, often eaten at breakfast with bacon and cockles."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which cheese is 'made' backwards?",
+      "options": [
+        "Feta",
+        "Edam",
+        "Brie",
+        "Gouda"
+      ],
+      "answer": "Edam",
+      "fact": "A cracker joke in disguise: write the word 'made' in reverse."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "The Jerusalem artichoke is a type of what?",
+      "options": [
+        "Thistle",
+        "Sunflower",
+        "Potato",
+        "Lily"
+      ],
+      "answer": "Sunflower",
+      "fact": "'Jerusalem' probably comes from girasole, the Italian word for sunflower."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which of these is the closest relative of the peanut?",
+      "options": [
+        "The pea",
+        "The pistachio",
+        "The almond",
+        "The hazelnut"
+      ],
+      "answer": "The pea",
+      "fact": "Peanuts are legumes, and the pods ripen under the ground."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which ingredient does white chocolate NOT contain?",
+      "options": [
+        "Cocoa powder",
+        "Cocoa butter",
+        "Milk",
+        "Sugar"
+      ],
+      "answer": "Cocoa powder",
+      "fact": "Cocoa butter is the only part of the bean it uses, which is why it isn't brown."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Mocha coffee is named after a port in which country?",
+      "options": [
+        "Brazil",
+        "Ethiopia",
+        "Yemen",
+        "Turkey"
+      ],
+      "answer": "Yemen",
+      "fact": "The Red Sea port was once the centre of the world's coffee trade."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which grape is used to make Chablis?",
+      "options": [
+        "Sauvignon Blanc",
+        "Riesling",
+        "Chenin Blanc",
+        "Chardonnay"
+      ],
+      "answer": "Chardonnay",
+      "fact": "Anyone who says they hate Chardonnay but love Chablis has been caught out."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "How many ordinary bottles of champagne would fill a jeroboam?",
+      "options": [
+        "8",
+        "12",
+        "2",
+        "4"
+      ],
+      "answer": "4",
+      "fact": "The bigger sizes, such as Methuselah and Balthazar, also have biblical names."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What do whisky makers call the spirit that evaporates from the barrel?",
+      "options": [
+        "The ghost's measure",
+        "The cooper's due",
+        "The angels' share",
+        "The widow's dram"
+      ],
+      "answer": "The angels' share",
+      "fact": "In Scotland around two per cent of each cask disappears every year."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which fish is a key ingredient of Worcestershire sauce?",
+      "options": [
+        "Herring",
+        "Anchovies",
+        "Sardines",
+        "Mackerel"
+      ],
+      "answer": "Anchovies",
+      "fact": "The original Lea & Perrins recipe is left to mature for 18 months."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "The croissant is descended from the kipferl, a pastry from which country?",
+      "options": [
+        "Denmark",
+        "Belgium",
+        "Switzerland",
+        "Austria"
+      ],
+      "answer": "Austria",
+      "fact": "That is why the French call croissants and similar bakes 'viennoiserie'."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What did Nellie Melba, who gave her name to Peach Melba, do for a living?",
+      "options": [
+        "Danced ballet",
+        "Swam the Channel",
+        "Sang opera",
+        "Wrote novels"
+      ],
+      "answer": "Sang opera",
+      "fact": "The chef Escoffier made the dessert for her at the Savoy. Melba toast is hers too."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which herb gives Béarnaise sauce its flavour?",
+      "options": [
+        "Basil",
+        "Tarragon",
+        "Rosemary",
+        "Dill"
+      ],
+      "answer": "Tarragon",
+      "fact": "It is a cousin of hollandaise, made with vinegar and shallots."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Add cheese to a béchamel and which sauce do you have?",
+      "options": [
+        "Soubise",
+        "Mornay",
+        "Espagnole",
+        "Velouté"
+      ],
+      "answer": "Mornay",
+      "fact": "It is the classic sauce for cauliflower cheese."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What are 'lady's fingers' on an Indian menu?",
+      "options": [
+        "Green chillies",
+        "Baby aubergines",
+        "Runner beans",
+        "Okra"
+      ],
+      "answer": "Okra",
+      "fact": "Gumbo, the Louisiana stew, takes its name from an African word for okra."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Mace comes from the same fruit as which other spice?",
+      "options": [
+        "Cloves",
+        "Cardamom",
+        "Cinnamon",
+        "Nutmeg"
+      ],
+      "answer": "Nutmeg",
+      "fact": "Nutmeg is the seed, and mace is the lacy red covering around it."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which spirit is in a White Lady cocktail?",
+      "options": [
+        "Vodka",
+        "Tequila",
+        "White rum",
+        "Gin"
+      ],
+      "answer": "Gin",
+      "fact": "It is mixed with orange liqueur and lemon juice."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which three things make up the Canadian dish poutine?",
+      "options": [
+        "Noodles, cream and lobster",
+        "Pancakes, bacon and syrup",
+        "Chips, cheese curds and gravy",
+        "Rice, beans and pork"
+      ],
+      "answer": "Chips, cheese curds and gravy",
+      "fact": "It was invented in rural Quebec in the 1950s."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Colcannon is an Irish dish of mashed potato mixed with what?",
+      "options": [
+        "Carrot or swede",
+        "Turnip or parsnip",
+        "Cabbage or kale",
+        "Peas or beans"
+      ],
+      "answer": "Cabbage or kale",
+      "fact": "At Halloween, charms such as rings and coins were hidden inside it."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What kind of fish is an Arbroath smokie?",
+      "options": [
+        "Trout",
+        "Salmon",
+        "Mackerel",
+        "Haddock"
+      ],
+      "answer": "Haddock",
+      "fact": "To use the name, it must be smoked within five miles of Arbroath."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which gas is added to draught Guinness to give it a creamy head?",
+      "options": [
+        "Nitrogen",
+        "Helium",
+        "Argon",
+        "Oxygen"
+      ],
+      "answer": "Nitrogen",
+      "fact": "Nitrogen makes much smaller bubbles than carbon dioxide does."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What are Buffalo wings named after?",
+      "options": [
+        "An animal",
+        "A city",
+        "A chef",
+        "A cowboy"
+      ],
+      "answer": "A city",
+      "fact": "They were first served at the Anchor Bar in Buffalo, New York, in 1964."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "In which country did Maria Ann 'Granny' Smith grow the first Granny Smith apple?",
+      "options": [
+        "Australia",
+        "England",
+        "New Zealand",
+        "South Africa"
+      ],
+      "answer": "Australia",
+      "fact": "The tree sprang up by chance on her farm near Sydney in the 1860s."
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which food's name means 'twice cooked'?",
+      "options": [
+        "Biscuit",
+        "Pancake",
+        "Omelette",
+        "Dumpling"
+      ],
+      "answer": "Biscuit",
+      "fact": "Rusks and Italian biscotti are baked twice to this day."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which author's real name was Mary Ann Evans?",
+      "options": [
+        "George Eliot",
+        "Beatrix Potter",
+        "Frances Burney",
+        "Elizabeth Gaskell"
+      ],
+      "answer": "George Eliot",
+      "fact": "She wrote Middlemarch, Silas Marner and The Mill on the Floss."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which novelist first published under the name Currer Bell?",
+      "options": [
+        "Anne Brontë",
+        "Charlotte Brontë",
+        "Mary Shelley",
+        "Jane Austen"
+      ],
+      "answer": "Charlotte Brontë",
+      "fact": "Her sisters Emily and Anne were Ellis and Acton, keeping their own initials."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which is Shakespeare's shortest play?",
+      "options": [
+        "King Lear",
+        "The Comedy of Errors",
+        "The Tempest",
+        "Macbeth"
+      ],
+      "answer": "The Comedy of Errors",
+      "fact": "It is less than half the length of Hamlet, his longest."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which Shakespeare play has the stage direction 'Exit, pursued by a bear'?",
+      "options": [
+        "The Tempest",
+        "As You Like It",
+        "The Winter's Tale",
+        "Cymbeline"
+      ],
+      "answer": "The Winter's Tale",
+      "fact": "It is bad news for Antigonus, who isn't seen again."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which Shakespeare character says 'Neither a borrower nor a lender be'?",
+      "options": [
+        "Falstaff",
+        "Shylock",
+        "Polonius",
+        "Iago"
+      ],
+      "answer": "Polonius",
+      "fact": "He is full of good advice, and ends up hiding behind the wrong curtain in Hamlet."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which novel did Charles Dickens leave unfinished when he died?",
+      "options": [
+        "Barnaby Rudge",
+        "Little Dorrit",
+        "Our Mutual Friend",
+        "The Mystery of Edwin Drood"
+      ],
+      "answer": "The Mystery of Edwin Drood",
+      "fact": "It was a whodunnit, and he never told us who did it."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which novel begins with the claim that all happy families are alike?",
+      "options": [
+        "Madame Bovary",
+        "Anna Karenina",
+        "Little Women",
+        "War and Peace"
+      ],
+      "answer": "Anna Karenina",
+      "fact": "Tolstoy goes on to say each unhappy family is unhappy in its own way."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which novel tells us that the past is a foreign country?",
+      "options": [
+        "A Passage to India",
+        "Brideshead Revisited",
+        "Atonement",
+        "The Go-Between"
+      ],
+      "answer": "The Go-Between",
+      "fact": "L. P. Hartley's opening line adds that 'they do things differently there'."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which phrase never appears in Conan Doyle's Sherlock Holmes stories?",
+      "options": [
+        "Elementary, my dear Watson",
+        "You know my methods",
+        "The game is afoot",
+        "It is quite a three pipe problem"
+      ],
+      "answer": "Elementary, my dear Watson",
+      "fact": "Holmes does say 'Elementary', and he does say 'my dear Watson', but not together."
+    },
+    {
+      "category": "Books & Art",
+      "question": "What is the name of the monster in Mary Shelley's Frankenstein?",
+      "options": [
+        "Adam",
+        "Victor",
+        "He doesn't have one",
+        "Igor"
+      ],
+      "answer": "He doesn't have one",
+      "fact": "Frankenstein is the scientist, as someone at every party will tell you."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which of these is NOT one of the original Three Musketeers?",
+      "options": [
+        "Porthos",
+        "D'Artagnan",
+        "Aramis",
+        "Athos"
+      ],
+      "answer": "D'Artagnan",
+      "fact": "He is the hero of the book, but he spends most of it trying to join."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which of these novels was NOT written by one of the Brontë sisters?",
+      "options": [
+        "Shirley",
+        "Agnes Grey",
+        "Cranford",
+        "Villette"
+      ],
+      "answer": "Cranford",
+      "fact": "Cranford is by Elizabeth Gaskell, who also wrote Charlotte Brontë's biography."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Who wrote that 'no man is an island'?",
+      "options": [
+        "William Shakespeare",
+        "John Donne",
+        "John Milton",
+        "Andrew Marvell"
+      ],
+      "answer": "John Donne",
+      "fact": "The same passage gave Hemingway his title For Whom the Bell Tolls."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Who wrote the play that contains the line 'Hell is other people'?",
+      "options": [
+        "Oscar Wilde",
+        "Albert Camus",
+        "Jean-Paul Sartre",
+        "Samuel Beckett"
+      ],
+      "answer": "Jean-Paul Sartre",
+      "fact": "It comes from No Exit, in which three people are stuck in a room for ever."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Who wrote 'To err is human; to forgive, divine'?",
+      "options": [
+        "John Dryden",
+        "Alexander Pope",
+        "Samuel Johnson",
+        "William Shakespeare"
+      ],
+      "answer": "Alexander Pope",
+      "fact": "The same poem says that 'a little learning is a dangerous thing'."
+    },
+    {
+      "category": "Books & Art",
+      "question": "What did restorers find out about Rembrandt's The Night Watch when they cleaned it?",
+      "options": [
+        "It is set in the daytime",
+        "It had been hung upside down",
+        "It was a copy",
+        "It was painted by a pupil"
+      ],
+      "answer": "It is set in the daytime",
+      "fact": "Dark varnish had made the scene look like night for well over a century."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Who made The Snail, a famous picture of coloured paper shapes?",
+      "options": [
+        "Paul Klee",
+        "Piet Mondrian",
+        "Joan Miró",
+        "Henri Matisse"
+      ],
+      "answer": "Henri Matisse",
+      "fact": "He turned to cutting out paper when he became too ill to paint."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which river flows through Constable's painting The Hay Wain?",
+      "options": [
+        "The Stour",
+        "The Thames",
+        "The Avon",
+        "The Cam"
+      ],
+      "answer": "The Stour",
+      "fact": "The river is the border between Suffolk and Essex, and the cottage is still there."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Who posed as the farmer in Grant Wood's painting American Gothic?",
+      "options": [
+        "The artist's brother",
+        "A bank manager",
+        "The local preacher",
+        "The artist's dentist"
+      ],
+      "answer": "The artist's dentist",
+      "fact": "The woman was the artist's sister, meant to be the farmer's daughter."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Who made the sculpture Little Dancer Aged Fourteen?",
+      "options": [
+        "Auguste Rodin",
+        "Pierre-Auguste Renoir",
+        "Edgar Degas",
+        "Camille Claudel"
+      ],
+      "answer": "Edgar Degas",
+      "fact": "The original was made of wax, and wore a real tutu and a real hair ribbon."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which spy writer also wrote Chitty-Chitty-Bang-Bang?",
+      "options": [
+        "Len Deighton",
+        "Graham Greene",
+        "John le Carré",
+        "Ian Fleming"
+      ],
+      "answer": "Ian Fleming",
+      "fact": "He wrote it for his son, Caspar, and it was published after his death in 1964."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which British Prime Minister won the Nobel Prize in Literature?",
+      "options": [
+        "Winston Churchill",
+        "Arthur Balfour",
+        "Benjamin Disraeli",
+        "Harold Macmillan"
+      ],
+      "answer": "Winston Churchill",
+      "fact": "He won it in 1953, partly for his speeches."
+    },
+    {
+      "category": "Books & Art",
+      "question": "In which village does Miss Marple live?",
+      "options": [
+        "Cranford",
+        "Candleford",
+        "St Mary Mead",
+        "Little Whinging"
+      ],
+      "answer": "St Mary Mead",
+      "fact": "It has an alarmingly high crime rate for such a quiet place."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which writer's real name was Eric Blair?",
+      "options": [
+        "George Orwell",
+        "Evelyn Waugh",
+        "John le Carré",
+        "Lewis Carroll"
+      ],
+      "answer": "George Orwell",
+      "fact": "He is thought to have taken his pen name from the River Orwell in Suffolk."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which poem has the line 'Water, water, every where, nor any drop to drink'?",
+      "options": [
+        "Sea Fever",
+        "Kubla Khan",
+        "The Charge of the Light Brigade",
+        "The Rime of the Ancient Mariner"
+      ],
+      "answer": "The Rime of the Ancient Mariner",
+      "fact": "It is Coleridge's tale of a sailor who shot an albatross."
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which novel's title is a rule that means you can never win?",
+      "options": [
+        "Ulysses",
+        "Fahrenheit 451",
+        "The Trial",
+        "Catch-22"
+      ],
+      "answer": "Catch-22",
+      "fact": "It was going to be Catch-18, until Leon Uris brought out a book called Mila 18."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which of these words is spelt wrongly?",
+      "options": [
+        "Millennium",
+        "Accommodate",
+        "Liason",
+        "Embarrassment"
+      ],
+      "answer": "Liason",
+      "fact": "It should be 'liaison', with an I on both sides of the A."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What comes next in this sequence: O, T, T, F, F, S, S...?",
+      "options": [
+        "E",
+        "S",
+        "T",
+        "N"
+      ],
+      "answer": "E",
+      "fact": "They are the first letters of one, two, three, four, five, six, seven and eight."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which word becomes shorter when you add two letters to it?",
+      "options": [
+        "Short",
+        "Long",
+        "Brief",
+        "Small"
+      ],
+      "answer": "Short",
+      "fact": "Add 'er' to 'short' and you get 'shorter'."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is special about the words 'abstemious' and 'facetious'?",
+      "options": [
+        "All five vowels, in order",
+        "Both are palindromes",
+        "They have no opposites",
+        "Invented by Shakespeare"
+      ],
+      "answer": "All five vowels, in order",
+      "fact": "Add '-ly' to facetious and you can squeeze in the Y as well."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which number has the same number of letters as its own value?",
+      "options": [
+        "Ten",
+        "Three",
+        "Six",
+        "Four"
+      ],
+      "answer": "Four",
+      "fact": "It is the only number in English that does."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What do you get if you add up all the numbers from 1 to 100?",
+      "options": [
+        "4,950",
+        "5,050",
+        "5,000",
+        "10,100"
+      ],
+      "answer": "5,050",
+      "fact": "The trick is to make 50 pairs, each adding up to 101."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the fewest people needed for a better than even chance of a shared birthday?",
+      "options": [
+        "100",
+        "183",
+        "23",
+        "57"
+      ],
+      "answer": "23",
+      "fact": "With 57 people the chance is already above 99 per cent."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which year is written in Roman numerals as MDCLXVI?",
+      "options": [
+        "1666",
+        "1646",
+        "1866",
+        "1566"
+      ],
+      "answer": "1666",
+      "fact": "It uses every Roman numeral once, from the largest down to the smallest."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is a 'quisling'?",
+      "options": [
+        "A traitor",
+        "A gossip",
+        "A miser",
+        "A coward"
+      ],
+      "answer": "A traitor",
+      "fact": "Vidkun Quisling helped the Nazis to rule Norway during the Second World War."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which day of the week is named after Tyr, the Norse god of war?",
+      "options": [
+        "Friday",
+        "Thursday",
+        "Wednesday",
+        "Tuesday"
+      ],
+      "answer": "Tuesday",
+      "fact": "In Old English he was called Tiw, and Tiw's day became Tuesday."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What did the Morse code signal SOS originally stand for?",
+      "options": [
+        "Save Our Souls",
+        "Send Out Sailors",
+        "Nothing at all",
+        "Save Our Ship"
+      ],
+      "answer": "Nothing at all",
+      "fact": "It was picked because three dots, three dashes and three dots is easy to recognise."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What colour light does a ship show on its port side?",
+      "options": [
+        "White",
+        "Blue",
+        "Green",
+        "Red"
+      ],
+      "answer": "Red",
+      "fact": "Port wine is red too, which is one way to remember it."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which of these words can be typed using only the top row of letters on a keyboard?",
+      "options": [
+        "Secretary",
+        "Keyboard",
+        "Stationery",
+        "Typewriter"
+      ],
+      "answer": "Typewriter",
+      "fact": "It is one of the longest common words you can type on that row."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "On a British Monopoly board, which is the only street south of the Thames?",
+      "options": [
+        "Vine Street",
+        "Old Kent Road",
+        "Northumberland Avenue",
+        "Whitechapel Road"
+      ],
+      "answer": "Old Kent Road",
+      "fact": "It is also the joint cheapest property to buy, at £60."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "If you have coulrophobia, what are you afraid of?",
+      "options": [
+        "Owls",
+        "Clowns",
+        "The cold",
+        "Crowds"
+      ],
+      "answer": "Clowns",
+      "fact": "One popular but shaky theory traces the word to the ancient Greek for a stilt-walker."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which is the lowest rank in the British peerage?",
+      "options": [
+        "Viscount",
+        "Baron",
+        "Marquess",
+        "Earl"
+      ],
+      "answer": "Baron",
+      "fact": "A baronet ranks lower still, but baronets are not peers."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does a gongoozler enjoy watching?",
+      "options": [
+        "Church clocks",
+        "Canal boats",
+        "Wading birds",
+        "Steam trains"
+      ],
+      "answer": "Canal boats",
+      "fact": "It began as slang used by canal workers for people who idly stood and stared."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is 'petrichor'?",
+      "options": [
+        "The sound of dry leaves",
+        "The smell of rain on dry earth",
+        "The glow after sunset",
+        "The fear of stones"
+      ],
+      "answer": "The smell of rain on dry earth",
+      "fact": "The word was coined by two Australian scientists in 1964."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "The '&' sign began as a joined-up way of writing which word?",
+      "options": [
+        "And",
+        "Ad",
+        "Plus",
+        "Et"
+      ],
+      "answer": "Et",
+      "fact": "You can still see the E and the T in some typefaces."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which company was first known as BackRub?",
+      "options": [
+        "eBay",
+        "Yahoo!",
+        "Google",
+        "Amazon"
+      ],
+      "answer": "Google",
+      "fact": "The early search engine ranked pages by checking the 'back links' that led to them."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does the name LEGO come from in Danish?",
+      "options": [
+        "Play well",
+        "Build high",
+        "Little brick",
+        "Clever child"
+      ],
+      "answer": "Play well",
+      "fact": "It is short for 'leg godt'. The firm began by making wooden toys."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which car maker's name is Latin for 'I roll'?",
+      "options": [
+        "Fiat",
+        "Audi",
+        "Volvo",
+        "Lexus"
+      ],
+      "answer": "Volvo",
+      "fact": "Audi is Latin too: it means 'listen', a pun on the founder's name, Horch."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "If Christmas Day is a Friday, on which day is the New Year's Day that follows it?",
+      "options": [
+        "Sunday",
+        "Thursday",
+        "Saturday",
+        "Friday"
+      ],
+      "answer": "Friday",
+      "fact": "They are always exactly seven days apart, so they always match."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "A farmer has 17 sheep. All but nine wander off. How many has he got left?",
+      "options": [
+        "8",
+        "26",
+        "9",
+        "17"
+      ],
+      "answer": "9",
+      "fact": "Nearly everybody reaches for the subtraction: read the question again."
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How long is a fortnight in hours?",
+      "options": [
+        "336",
+        "240",
+        "168",
+        "350"
+      ],
+      "answer": "336",
+      "fact": "The word is a squashed-up version of 'fourteen nights'."
+    }
+  ]
+}

@@ -97,8 +97,9 @@ public final class Game {
             "pictureQuestionCount", 15,
             "logoPacks", new JSONArray(Arrays.asList("food-drink", "shops-supermarkets", "tv-film-entertainment", "tech-apps", "cars-travel", "fashion-sport", "money-phones-services", "famous-brands")), // the logo quiz
             "logoQuestionCount", 15,
-            "answerDuringReading", false,
-            "selectedPacks", Js.arr(java.util.Arrays.asList("pub-quiz-tough", "christmas-crackers")),
+            "answerDuringReading", true,
+            "selectedPacks", Js.arr(java.util.Arrays.asList("pub-quiz-tough", "christmas-crackers", "pub-quiz-brainteasers", "pub-quiz-warmup", "christmas-hard")),
+            "christmasPacks", true, // the three packs new in 1.9.0 have been offered (see the constructor)
             "toughPack", true,      // the harder pub quiz has been offered (see the constructor)
             "lanHost", "");
     }
@@ -196,6 +197,15 @@ public final class Game {
                 Set<String> ids = new LinkedHashSet<>();
                 for (String id : Js.strings(saved.optJSONArray("selectedPacks"))) ids.add("pub-quiz-classics".equals(id) ? "pub-quiz-tough" : id);
                 Js.put(settings, "selectedPacks", Js.arr(new ArrayList<>(ids)));
+                saveSettings();
+            }
+            // Once only: 1.9.0's new packs are ticked, and phones can answer as soon as the question appears. Both can be changed in Settings.
+            if (!saved.optBoolean("christmasPacks") && saved.optJSONArray("selectedPacks") != null) {
+                Set<String> ids = new LinkedHashSet<>(Js.strings(settings.optJSONArray("selectedPacks")));
+                ids.addAll(java.util.Arrays.asList("pub-quiz-brainteasers", "pub-quiz-warmup", "christmas-hard"));
+                Js.put(settings, "selectedPacks", Js.arr(new ArrayList<>(ids)));
+                Js.put(settings, "answerDuringReading", true);
+                Js.put(settings, "christmasPacks", true);
                 saveSettings();
             }
         } catch (Exception ignored) {}

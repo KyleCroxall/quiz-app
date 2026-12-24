@@ -10,7 +10,7 @@
 .album p { margin: 0 0 .6em; font-size: .85em; }
 .album .faces { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .album .faces div { min-width: 0; padding: 6px 2px 5px; border-radius: 12px; background: rgba(255, 244, 223, .1); }
-.album .faces svg { display: block; width: 100%; height: 62px; }
+.album .faces img { display: block; width: 100%; height: 62px; object-fit: contain; }
 .album .faces small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.1; font-weight: 800; }
-.album .faces .no svg { filter: brightness(0); opacity: .35; }
+.album .faces .no img { filter: brightness(0); opacity: .35; }
 .album .faces .no small { opacity: .5; }
