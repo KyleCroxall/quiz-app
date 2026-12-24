@@ -413,7 +413,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     root.querySelectorAll('.card').forEach((c, j) => c.classList.toggle('on', j === sel));
     if (S) $('#info').textContent = CARDS[sel].info(S.settings);
   }
-  const press = () => { if (visiting) goHome(); CARDS[sel].go(); };
+  const press = () => { if (visiting && !held) goHome(); CARDS[sel].go(); };
   const blocked = () => document.querySelector('.settings-modal, #start');
   const holdFocus = () => { if (TV && active && screenName === 'lobby' && !blocked()) { const c = root.querySelectorAll('.card')[sel]; if (document.activeElement !== c) c.focus({ preventScroll: true }); } };
 
@@ -443,7 +443,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     $('#board .url').textContent = S.joinUrl.replace(/^http:\/\//, '');
     $('#board .wifi').textContent = S.wifi ? `Wi-Fi: ${S.wifi}` : 'On the home Wi-Fi';
     $('#info').textContent = CARDS[sel].info(st);
-    if (syncHouses()) { quietSince = Date.now(); if (visiting) goHome(); if (window.Town) Town.react('join'); if (here.length) flicker(here[here.length - 1].x); if (window.Crowd && here.length) Crowd.greet(here[here.length - 1].p.name); }
+    if (syncHouses()) { quietSince = Date.now(); if (visiting && !held) goHome(); if (window.Town) Town.react('join'); if (here.length) flicker(here[here.length - 1].x); if (window.Crowd && here.length) Crowd.greet(here[here.length - 1].p.name); }
     holdFocus();
   }
   function sky() {
@@ -459,18 +459,33 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
   }
 
   // Every few minutes, when nobody's busy, the camera wanders off to see what's going on elsewhere.
-  let visiting = false, quietSince = Date.now(), nextVisit = Date.now() + 75000, placeNo = Math.floor(Math.random() * 3), placeEl = null;
+  let visiting = false, quietSince = Date.now(), nextVisit = Date.now() + 75000, placeNo = Math.floor(Math.random() * 3), placeEl = null, placeName = '', held = ''; // held: the view somebody chose with Up and Down, which then stays
   function visit(name) {
     if (!window.Places || visiting || screenName !== 'lobby') return false;
     const n = name || Places.names[placeNo++ % Places.names.length];
-    visiting = true;
+    visiting = true; placeName = n;
     placeEl = Places.build(n, { tv: TV });
     $('#place').replaceChildren(placeEl);
     root.offsetWidth;
     folk('off');
     $('#wx').textContent = Places.title(n); $('#champ').textContent = '';
     requestAnimationFrame(() => requestAnimationFrame(() => visiting && tv.classList.add('visit')));
-    later(goHome, 27000);
+    later(() => { if (!held) goHome(); }, 27000);
+    return true;
+  }
+  // Up and Down on the lobby's buttons: the village, then each of the other places, round and round.
+  function flick(d) {
+    if (!active || !window.Places || screenName !== 'lobby' || blocked()) return false;
+    const all = ['home', ...Places.names], n = all[(all.indexOf(visiting ? placeName : 'home') + d + all.length) % all.length];
+    held = n;
+    if (n === 'home') goHome();
+    else if (!visiting) visit(n);
+    else {
+      const old = placeEl; placeName = n; placeEl = Places.build(n, { tv: TV }); Places.stop(old);
+      $('#place').replaceChildren(placeEl); placeEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350 });
+      $('#wx').textContent = Places.title(n);
+    }
+    if (n !== 'home') $('#champ').textContent = 'Press Up or Down to change the view';
     return true;
   }
   function goHome() {
@@ -484,6 +499,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
   setInterval(() => {
     if (!active || calm || screenName !== 'lobby' || document.hidden) return;
     if (blocked()) { quietSince = Date.now(); return; }
+    if (held) { if (held !== 'home' && !visiting && Date.now() - quietSince > 1500) visit(held); return; }
     if (!visiting && Date.now() > nextVisit && Date.now() - quietSince > 25000) visit();
   }, 3000);
   // On a slow TV, thin the crowd out rather than let it stutter: time the frames now and then and ease off (or back up) a step.
@@ -534,7 +550,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
   async function sticker(fx) {
     if (screenName !== 'lobby' || calm) return false;
     const h = here.find((x) => x.p.name === fx.name);
-    if (!h) return false;
+    if (!h || (visiting && held)) return false;
     if (visiting) goHome();
     if ($('#things').children.length > (TV ? 5 : 10)) return true; // busy enough already
     const y = roofY(h);
@@ -571,7 +587,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     if (fx.sticker) { if (screenName !== 'lobby' || calm || !here.some((x) => x.p.name === fx.name)) return false; sticker(fx); if (!fx.text) return true; }
     if (screenName !== 'lobby' || !fx.text) return false;
     const h = here.find((x) => x.p.name === fx.name);
-    if (!h) return false;
+    if (!h || (visiting && held)) return false;
     if (visiting) goHome();
     const old = h.el.querySelector('.say'); if (old) old.remove();
     const d = document.createElement('div');
@@ -883,10 +899,12 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     addEventListener('keydown', (e) => {
       quietSince = Date.now();
       if (!active || screenName !== 'lobby' || blocked() || e.target.matches('input, select, textarea')) return;
+      const up = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+      if (up) { e.preventDefault(); e.stopImmediatePropagation(); flick(up); return; }
       const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (!d && e.key !== 'Enter') return;
       e.preventDefault(); e.stopImmediatePropagation();
-      if (visiting) goHome();
+      if (visiting && !held) goHome();
       if (d) pick(sel + d); else press();
     }, true);
     addEventListener('resize', fit); fit(); pick(0);
@@ -908,5 +926,5 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     if (!yes) folk('off');
   }
 
-  return { init, on, screen, chat, elf, intro, dress, strip, race, finale, press, visit, home: goHome };
+  return { init, on, screen, chat, elf, intro, dress, strip, race, finale, press, visit, flick, home: goHome };
 })();

@@ -161,6 +161,7 @@
     if (dir) {
       e.preventDefault();
       e.stopImmediatePropagation();
+      if ((dir === 'up' || dir === 'down') && (!el || el.matches('#village .card')) && window.Village && Village.flick && Village.flick(dir === 'up' ? 1 : -1)) return;
       if (el && el.type === 'range' && (dir === 'left' || dir === 'right')) stepRange(el, dir === 'right' ? 1 : -1);
       else move(dir);
       return;
@@ -169,7 +170,8 @@
       if (!el) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        focusEl(defaultTarget(candidates()));
+        var t = defaultTarget(candidates()); focusEl(t);
+        if (t && !e.repeat && t.matches('.start-overlay button, #village .card, [data-start]')) t.click(); // the first press counts
         return;
       }
       e.stopImmediatePropagation(); // OK selects the highlighted thing, it doesn't also mean "next"
