@@ -16,7 +16,7 @@ const get = (u) => new Promise((r, j) => http.get(u, (x) => { let b = ''; x.on('
     ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { awaitPromise: true, returnByValue: true, expression: `(async () => {
       for (const f of ['village-folk', 'village-town', 'village-cast', 'village-crowd']) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = '${site}/js/' + f + '.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
       await Crowd.init({}, { tv: false }); const all = {};
-      await Crowd.paintSheets((name, meta, cv) => { all[name] = { ...meta, data: cv.toDataURL('image/webp', .9) }; });
+      await Crowd.paintSheets((name, meta, cv) => { all[name] = { ...meta, data: cv.toDataURL('image/webp', .84) }; });
       return all;
     })()` } }));
   });

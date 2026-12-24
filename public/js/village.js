@@ -14,15 +14,16 @@ window.Village = (() => {
   const CAP = 'M4 30C2 12 28 6 60 10 100 0 140 8 180 6s90-6 130 4c30-2 46 8 44 22-4 12-18 8-24 4-8 10-24 8-30 0-10 6-22 6-30 0-12 12-30 10-36-2-20 6-40 4-54 0-10 10-26 8-32 0-14 6-30 4-40 0-8 12-28 10-34 0-12 6-24 6-30 0-8 8-20 6-24-4z';
   const cap = (cls = 'cap') => `<svg class="${cls}" viewBox="0 0 358 44" preserveAspectRatio="none"><path fill="#eef0fb" d="${CAP}"/></svg>`;
   const HTML = `<div id="fit"><div id="tv">
- <canvas id="skyDusk" class="layer" data-w="1920" data-h="1080" data-q=".5"></canvas>
- <canvas id="skyNight" class="layer" data-w="1920" data-h="1080" data-q=".5"></canvas>
- <canvas id="aurora" class="layer" data-w="2080" data-h="560" data-q=".25"></canvas>
+ <canvas id="skyDusk" class="layer" data-w="1920" data-h="1080" data-q=".5" data-lq=".75"></canvas>
+ <canvas id="skyNight" class="layer" data-w="1920" data-h="1080" data-q=".5" data-lq=".75"></canvas>
+ <canvas id="aurora" class="layer" data-w="2080" data-h="560" data-q=".25" data-lq=".25"></canvas>
  <div id="santa"></div><div id="fw"></div><div id="folkSky" class="folk"></div>
  <div id="far" class="layer pan"><canvas class="day" data-w="2200" data-y="310" data-h="840" data-q=".6"></canvas><canvas class="night" data-w="2200" data-y="310" data-h="840" data-q=".6"></canvas><div id="crowdFar" class="folk"></div></div>
  <div id="mid" class="layer pan"><div id="mist"></div><div id="midBack" class="folk"></div><canvas class="day" data-w="2200" data-y="470" data-h="840" data-q=".75"></canvas><canvas class="night" data-w="2200" data-y="470" data-h="840" data-q=".75"></canvas><div id="midLife" class="folk"></div></div>
  <div id="folkBack" class="folk pan"></div>
+ <div id="glory"></div>
  <canvas id="ground" class="layer pan" data-w="1920" data-y="700" data-h="1200" data-q=".5"></canvas>
- <div id="street" class="layer pan"><div id="crowdBack" class="folk"></div><div id="swag"></div><div id="pools"></div><div id="tree"></div><div id="stalls"></div><div id="houses"></div><div id="crowdDoor" class="folk"></div><div id="gifts"></div><div id="lamps"></div><div id="things"></div></div>
+ <div id="street" class="layer pan"><div id="crowdBack" class="folk"></div><div id="swag"></div><div id="pools"></div><div id="tree"></div><div id="stalls"></div><div id="houses"></div><div id="crowdDoor" class="folk"></div><div id="gifts"></div><div id="hush"></div><div id="lamps"></div><div id="things"></div><div id="spark"></div></div>
  <div id="place" class="pan"></div>
  <div id="dest" class="pan"><h2></h2><div id="bill"><div class="leg" style="left:150px"></div><div class="leg" style="right:150px"></div><div class="pic"></div>${cap()}</div><p></p></div>
  <div id="count"><small>Starting in</small><b></b></div>
@@ -43,14 +44,14 @@ window.Village = (() => {
   // ---------------------------------------------------------------- painting (once)
   // Each canvas only covers the part that has something on it (y to h): on a TV stick, see-through pixels cost as much as painted ones.
   const C = (id) => {
-    const e = $(id) || days[id], w = +e.dataset.w, y = +e.dataset.y || 0, h = +e.dataset.h - y, q = TV ? +e.dataset.q : 1;
+    const e = $(id) || days[id], w = +e.dataset.w, y = +e.dataset.y || 0, h = +e.dataset.h - y, q = TV ? +e.dataset.q : +e.dataset.lq || 1;
     e.width = w * q; e.height = h * q; e.style.width = w + 'px'; e.style.height = h + 'px'; e.style.top = y + 'px';
     const c = e.getContext('2d', { alpha: !id.startsWith('#sky') }); c.scale(q, q); c.translate(0, -y); return c;
   };
-  // On the TV after dark only the night pictures are kept.
+  // After dark only the night pictures are kept: half the memory.
   let baked = false; const days = {}; // (kept, empty, in case the pictures ever have to be painted again)
   const late = () => { const h = new Date().getHours(); return h >= 18 || h < 7; };
-  function bake() { baked = true; root.classList.add('baked'); ['#far', '#mid'].forEach((id) => { const c = $(id + ' .day'); if (c) { days[id + ' .day'] = c; c.width = 0; c.remove(); } }); }
+  function bake() { baked = true; $('#skyDusk').width = 0; root.classList.add('baked'); ['#far', '#mid'].forEach((id) => { const c = $(id + ' .day'); if (c) { days[id + ' .day'] = c; c.width = 0; c.remove(); } }); }
   let seed = 7;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, R = (a, b) => a + rnd() * (b - a);
 function paintSky(id,stops,stars,peaks){const c=C(id),g=c.createLinearGradient(0,0,0,800);stops.forEach(([p,k])=>g.addColorStop(p,k));c.fillStyle=g;c.fillRect(0,0,1920,1080);
@@ -77,7 +78,21 @@ const tile=(w,h,d)=>{const k=document.createElement('canvas');k.width=w;k.height
   };
   const railY = (x) => { const { x: m, y, r } = LAND.rail; return y + r - Math.sqrt(r * r - (x - m) ** 2); };
   // Lit things are painted with the day, then again (with a glow round them) on top of the night.
-  let lit = [], repaint = 0;
+  // Short of memory, a browser quietly hands back empty pictures. So look at one spot on each, and if it's bare, paint them all again in a little while (a plain sky and plain snow stand in till then).
+  let looking = 0, tries = 0;
+  function bare(e) {
+    if (!e || !e.width) return false; const k = document.createElement('canvas'); k.width = k.height = 1; const c = k.getContext('2d', { willReadFrequently: true }); if (!c) return true;
+    try { c.drawImage(e, e.width / 2, e.height - 6, 2, 2, 0, 0, 1, 1); const p = c.getImageData(0, 0, 1, 1).data; return p[3] < 200 || p[0] + p[1] + p[2] < 3; } catch (x) { return true; }
+  }
+  function inspect(ms) {
+    clearTimeout(looking); looking = setTimeout(() => {
+      const bad = ['#skyNight', '#far .night', '#mid .night', '#ground'].concat(baked ? [] : ['#skyDusk', '#far .day', '#mid .day']).some((q) => bare($(q)));
+      root.classList.toggle('unpainted', bad); if (!bad) { tries = 0; return; }
+      if (++tries > 8) return; const was = baked; LAND.trees = []; LAND.smoke = [];
+      try { paint(); } catch (x) { console.warn('village', x); } if (was) bake(); inspect(tries * 2500);
+    }, ms);
+  }
+  let lit = [];
   const glow = (c, x, y, r, col, a) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(.35, `rgba(${col},${a * .42})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
   const pane = (c, x, y, w, h, r = 13, arch) => { lit.push([x, y, w, h, r, arch]); shine(c, x, y, w, h, arch); };
   const shine = (c, x, y, w, h, arch) => { c.fillStyle = '#ffd98a'; c.beginPath(); if (arch) { c.moveTo(x, y + h); c.lineTo(x, y + w / 2); c.quadraticCurveTo(x, y, x + w / 2, y - 1); c.quadraticCurveTo(x + w, y, x + w, y + w / 2); c.lineTo(x + w, y + h); } else c.rect(x, y, w, h); c.fill(); };
@@ -233,7 +248,7 @@ const T=[ // [body, roof, windows, door x/y, face x/y, chimney x/y, top of roof]
  {b:'M14 186H186V300H14z M66 190V140L100 106l34 34V190z',r:'M0 198L38 128H162L200 198z',s:'M38 122H162q10 0 15 10l22 54q4 12-8 12-8 0-12-8-10 10-20 0-10 8-22 2l-37-44-37 44q-12 6-22-2-10 10-20 0-4 8-12 8-12 0-8-12l22-54q5-10 15-10z',dorm:'M72 196V154L100 124l28 30V196z',w:[[30,220,38,40],[132,220,38,40]],d:[82,244],f:[70,148],c:[146,96],t:110}];
 function house(i,p){const t=T[i%3],[wall,roof,dc]=PAL[i%6];let sill='',lit='',bars='';t.w.forEach(w=>{const q=win(...w);sill+=q[0];lit+=q[1];bars+=q[2]});const[fx,fy]=t.f;
  const ch=t.c?`<path d="M${t.c[0]} ${t.c[1]}h28v70h-28z" fill="#8a4a48"/><path d="M${t.c[0]-5} ${t.c[1]+2}q2-14 19-14t19 14q-3 7-19 6-16 1-19-6z" fill="#eef0fb"/>`:'';
- const star=p.wins?`<g transform="translate(100 ${t.t-14})"><circle r="38" fill="#ffcf6b" opacity=".22"/><path fill="#ffcf6b" d="M0-26l8 17 18 2-13 13 3 18-16-9-16 9 3-18-13-13 18-2z"/></g>`:'';
+ const star=p.wins?`<g class="champ" transform="translate(100 ${t.t-14})"><circle r="38" fill="#ffcf6b" opacity=".22"/><path fill="#ffcf6b" d="M0-26l8 17 18 2-13 13 3 18-16-9-16 9 3-18-13-13 18-2z"/></g>`:'';
  return`<div class="rise" style="--roof:${t.t}px"><svg viewBox="0 0 200 360"><g class="lit"><ellipse cx="100" cy="312" rx="112" ry="24" fill="#ffcf8a" opacity=".5"/></g>${ch}<path d="${t.b}" fill="${wall}"/><path d="M100 300V${t.t+44}l${i%3==1?'22 0V72H144V96H166V300z':i%3==2?'0 90H186V300z':'78 90V300z'}" fill="#231a48" opacity=".17"/><path d="${t.r}" fill="${roof}"/>${t.dorm?`<path d="${t.dorm}" fill="${wall}"/>`:''}<path d="${t.s}" fill="#eef0fb"/>${sill}<circle cx="${fx+30}" cy="${fy+30}" r="33" fill="#fff4df"/><circle cx="${fx+30}" cy="${fy+30}" r="28" fill="#2d2a55"/><g class="lit">${lit}<circle cx="${fx+30}" cy="${fy+30}" r="28" fill="#ffc766"/></g>${t.w.map(([x,y,w,h],j)=>SILL[(i+j*(j>1?1:2)+(j>1?1:0))%4](x+w*(j%2?.7:.3),y+h)).join('')}${bars}${door(t.d[0],t.d[1],dc)}${p.decor||''}<path d="M4 302q18-12 38-5 14-7 30 0h56q16-7 30 0 20-7 38 5 0 7-96 7T4 302z" fill="#f4f4fd"/>${star}</svg><div class="face1" style="left:${fx}px;top:${fy}px">${p.a}</div>${t.c?`<div class="puff" style="left:${t.c[0]+2}px;top:${t.c[1]-32}px"></div><div class="puff" style="left:${t.c[0]+2}px;top:${t.c[1]-32}px"></div>`:''}<div class="plate"><em>${p.n}</em>${p.wins?`<i>★${p.wins}</i>`:''}</div></div>`}
 
   // Every right answer adds a light to your house, and the garden fills up as you go. It stays up until the next game.
@@ -734,17 +749,69 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
       $('#fin p').textContent = tied ? `${winners.map((p) => p.name).join(' and ')}, on ${pts(P[0])}` : pts(P[0]);
       tv.style.setProperty('--tz', tied || !w ? 1 : zoom);
       tv.classList.add('won');
-      if (w && !tied) w.el.classList.add('star');
+      if (w && !tied) { w.el.classList.add('star'); coronation(w); }
       $('#street').style.transform = `translate(${960 - x * z}px,${800 - BASE * z}px) scale(${z})`;
       api.sfx('fanfare'); if (window.Crowd) Crowd.cheer(true);
       Look.Confetti.burst({ x: .5, y: .35, count: TV ? 140 : 260, spread: 1.2 });
-      if (w && !tied) later(() => delivery(w), 2600);
+      if (w && !tied) later(() => delivery(w), 4200);
       later(() => Look.Confetti.burst({ x: .2, y: .3, count: TV ? 80 : 150 }), 1500);
       later(() => Look.Confetti.burst({ x: .8, y: .3, count: TV ? 80 : 150 }), 2100);
     };
     // Each place appears as the quizmaster names it (or on a timer, if the voice is off or slow).
     [[3, 2500], [2, 5500], [1, 9000]].forEach(([n, ms]) => later(() => show(n), spoken ? ms + 16000 : ms));
     return (cue) => show(Number(cue[1]));
+  }
+  // Rays of golden light, painted once and used by both big moments below.
+  let raysUrl = '';
+  function rays() {
+    if (raysUrl) return raysUrl; const k = document.createElement('canvas'), c = k.getContext('2d'), N = 18; k.width = k.height = 512; c.translate(256, 256);
+    const g = c.createRadialGradient(0, 0, 10, 0, 0, 256); g.addColorStop(0, 'rgba(255,240,196,1)'); g.addColorStop(.3, 'rgba(255,207,107,.62)'); g.addColorStop(1, 'rgba(255,190,90,0)'); c.fillStyle = g;
+    for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2, w = i % 2 ? .1 : .055; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 256, a - w, a + w); c.fill(); }
+    raysUrl = k.toDataURL(); k.width = 0; return raysUrl;
+  }
+  const TWINKLE = (fill) => `<svg viewBox="-26 -28 52 54"><path fill="${fill}" d="M0-26l8 17 18 2-13 13 3 18-16-9-16 9 3-18-13-13 18-2z"/></svg>`;
+  // A spray of stars from (x, y), falling as they fade.
+  function spray(into, x, y, n, far) {
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('div'), a = -Math.PI / 2 + (i / (n - 1) - .5) * 4.6, d = far * (.62 + (i * 7 % 5) * .1), X = x + Math.cos(a) * d, Y = y + Math.sin(a) * d, t = 260 * (i % 2 ? 1 : -1);
+      s.className = 'spray'; s.innerHTML = TWINKLE(['#ffcf6b', '#fff4df', '#ff9d8a', '#8fe0b0', '#8fd6ff'][i % 5]); into.append(s);
+      wait(s.animate([{ transform: `translate(${x}px,${y}px) scale(.2)`, opacity: 1, easing: 'cubic-bezier(.1,.7,.4,1)' }, { transform: `translate(${X}px,${Y}px) rotate(${t}deg) scale(${.7 + (i % 3) * .25})`, opacity: 1, offset: .45, easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: `translate(${X + Math.cos(a) * 40}px,${Y + 210}px) rotate(${t * 2}deg) scale(.5)`, opacity: 0 }], { duration: 1900 + (i % 4) * 160, fill: 'both' })).then(() => s.remove());
+    }
+  }
+  // When the lobby opens: the village in the dark, the lamps come on one by one, a spark climbs round and round the tree, and at the star everything lights up.
+  function switchOn() {
+    if (calm || root.classList.contains('lite')) return flicker();
+    const hush = $('#hush'), sp = $('#spark'), top = [MX, 401], el = (cls, html = '') => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; sp.append(e); return e; };
+    tv.classList.add('hushed'); hush.style.display = 'block'; flicker();
+    const N = 44, path = [], turns = 3.25; for (let i = 0; i <= N; i++) { const t = i / N, a = t * turns * 2 * Math.PI; path.push({ transform: `translate(${(MX + Math.sin(a) * (128 * (1 - t) + 2)).toFixed(1)}px,${(700 - (700 - top[1]) * t + Math.cos(a) * 14 * (1 - t)).toFixed(1)}px)`, opacity: 1 }); }
+    const T0 = 1900, D = 1900, tail = TV ? 5 : 14;
+    for (let i = 0; i < tail; i++) el('comet', `<i style="transform:scale(${1 - i / tail * .75});opacity:${1 - i / tail * .8}"></i>`).animate(path, { duration: D, delay: T0 + i * (TV ? 45 : 24), easing: 'cubic-bezier(.45,.05,.7,.9)', fill: 'forwards' });
+    later(() => {
+      sp.textContent = ''; tv.classList.remove('hushed');
+      wait(hush.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 750, easing: 'ease-out', fill: 'both' })).then(() => { hush.style.display = 'none'; });
+      const at = `translate(${top[0]}px,${top[1]}px)`, flare = el('flare', `<img alt="" src="${rays()}">`), ring = el('ring');
+      wait(flare.animate([{ transform: at + ' scale(.1) rotate(0deg)', opacity: 1, easing: 'cubic-bezier(.1,.8,.3,1)' }, { transform: at + ' scale(1.5) rotate(26deg)', opacity: 1, offset: .3 }, { transform: at + ' scale(1.75) rotate(70deg)', opacity: 0 }], { duration: 3600, fill: 'both' })).then(() => flare.remove());
+      wait(ring.animate([{ transform: at + ' scale(.05)', opacity: 1 }, { transform: at + ' scale(5)', opacity: 0 }], { duration: 1300, easing: 'cubic-bezier(.15,.7,.4,1)', fill: 'both' })).then(() => ring.remove());
+      spray(sp, top[0], top[1], TV ? 9 : 18, 330); if (window.Crowd) Crowd.cheer();
+    }, T0 + D);
+  }
+  function showOver() { tv.classList.remove('hushed'); $('#spark').textContent = ''; $('#glory').textContent = ''; const h = $('#hush'); h.style.display = 'none'; if (h.getAnimations) h.getAnimations().forEach((a) => a.cancel()); }
+  // The winner's house: a crown drops out of the sky onto the roof, light bursts up behind it, and searchlights sweep the clouds.
+  function coronation(w) {
+    if (calm) return;
+    const g = $('#glory'), spin = (e, f, ms) => e.animate(f, { duration: ms, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+    g.innerHTML = `<div class="sun"><img alt="" src="${rays()}"></div><div class="beam" style="left:300px"><i></i></div><div class="beam" style="left:1620px"><i></i></div>`;
+    const [sun, a, b] = g.children; sun.firstChild.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 90000, iterations: Infinity });
+    sun.animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 1400, delay: 1500, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'both' });
+    [a, b].forEach((e, i) => { e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 500, fill: 'both' }); spin(e.firstChild, [{ transform: `rotate(${i ? -42 : 6}deg)` }, { transform: `rotate(${i ? -4 : 44}deg)` }], 5200 + i * 700); });
+    const c = document.createElement('div'); c.className = 'crowned';
+    c.innerHTML = '<svg viewBox="0 0 120 92"><path d="M10 78L2 24l27 24L44 8l16 30L76 8l15 40 27-24-8 54z" fill="#ffcf6b"/><path d="M60 38L76 8l15 40 27-24-8 54H60z" fill="#e0a03a" opacity=".5"/><path d="M9 70h102l-2 16q-49 9-98 0z" fill="#fff4df"/><circle cx="2" cy="22" r="6" fill="#ff7d6e"/><circle cx="44" cy="7" r="6.500" fill="#8fe0b0"/><circle cx="76" cy="7" r="6.500" fill="#8fd6ff"/><circle cx="118" cy="22" r="6" fill="#ff7d6e"/><circle cx="60" cy="62" r="7" fill="#d8443f"/><circle cx="32" cy="63" r="5" fill="#5f9bc4"/><circle cx="88" cy="63" r="5" fill="#3f8a6d"/><path d="M20 58l-4-20" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>'; w.el.querySelector('.rise').append(c);
+    c.animate([{ transform: 'translateY(-620px) rotate(-26deg)', easing: 'cubic-bezier(.5,0,.9,.55)' }, { transform: 'translateY(0) rotate(5deg)', offset: .5, easing: 'cubic-bezier(.2,.7,.4,1)' }, { transform: 'translateY(-46px) rotate(-7deg)', offset: .68, easing: 'cubic-bezier(.6,0,.9,.5)' }, { transform: 'translateY(0) rotate(3deg)', offset: .84, easing: 'ease-out' }, { transform: 'translateY(-9px)', offset: .92 }, { transform: 'none' }], { duration: 1500, delay: 900, fill: 'both' });
+    later(() => { // the house ducks, and stars fly off the roof
+      if (!c.isConnected) return;
+      c.parentNode.animate([{ transform: 'none' }, { transform: 'scale(1.07,.9)', offset: .25 }, { transform: 'scale(.97,1.04)', offset: .6 }, { transform: 'none' }], { duration: 460, easing: 'ease-out' });
+      spray($('#fin'), 960, 470, TV ? 8 : 16, 300); api.sfx('reveal');
+    }, 1650);
   }
   // Santa flies over and drops the winner's presents off in person.
   function delivery(w) {
@@ -779,7 +846,8 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
       $('#street').style.transform = '';
       here.forEach((h) => h.el.classList.remove('star'));
       tv.className = 's-' + name;
-      folk(sceneOf()); if (name === 'lobby') flicker();
+      showOver(); root.querySelectorAll('.crowned').forEach((e) => e.remove());
+      folk(sceneOf()); if (name === 'lobby') { switchOn(); inspect(5000); }
     }
     sky();
     if (name === 'lobby') lobby(); else if (fresh) syncHouses();
@@ -798,8 +866,10 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     root = document.createElement('div'); root.id = 'village'; root.innerHTML = HTML; root.style.display = 'none';
     document.body.insertBefore(root, document.getElementById('app'));
     tv = $('#tv');
-    paint(); drawTree(); if (TV && late()) bake(); layout();
-    root.querySelectorAll('canvas').forEach((e) => e.addEventListener('contextrestored', () => { clearTimeout(repaint); repaint = setTimeout(() => { LAND.trees = []; LAND.smoke = []; paint(); if (TV && late()) bake(); }, 300); })); // short of memory, the browser may drop the pictures
+    paint(); drawTree(); if (late()) bake(); layout();
+    inspect(1500); document.addEventListener('visibilitychange', () => { if (!document.hidden) inspect(400); });
+    root.querySelectorAll('canvas').forEach((e) => e.addEventListener('contextrestored', () => inspect(300)));
+    root.addEventListener('error', (e) => { const i = e.target; if (i.tagName !== 'IMG') return; i.style.visibility = 'hidden'; if (i.dataset.again) return; i.dataset.again = 1; setTimeout(() => { i.onload = () => { i.style.visibility = ''; }; i.src = i.src; }, 4000); }, true); // never a broken picture
     if (!calm) setTimeout(() => { if (!$('#fw').children.length) paintFireworks(); }, 9000); // ready long before the finale, not during it
     $('#santa').innerHTML = sled('#17143a', '#17143a', '#17143a', 1).replace('<svg', '<svg width="420" height="132"').replace('</svg>', '<circle cx="52" cy="26" r="17" fill="#17143a"/><path d="M36 20Q46-10 74 6l-8 16z" fill="#17143a"/><circle cx="16" cy="26" r="18" fill="#17143a"/></svg>');
     $('#cards').innerHTML = CARDS.map((c, i) => `<button class="card" ${i ? '' : 'data-start'} data-card="${c.key}" tabindex="-1" style="left:${74 + i * 256}px" data-i="${i}">${art(c.art)}<span>${c.n}</span></button>`).join('');

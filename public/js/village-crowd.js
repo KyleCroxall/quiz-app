@@ -217,13 +217,13 @@ window.Crowd = (function () {
     img.style.width = m.w + 'px'; img.style.height = m.ch + 'px'; img.src = SHEET + m.f;
   }
   var stamp = 0;
-  function room() { return tv ? 15 : 34; }
+  function room() { return tv ? 15 : 26; }
   function paintNext() {
     if (painting || !waiting.length) return;
     var w = waiting.shift(); if (w[4] !== scene) return paintNext();
     /* too many kept: let the one unused for longest go */
     var idle = bank.filter(function (b) { return !b.busy; }).sort(function (a, b) { return a.at - b.at; });
-    while (bank.length >= room() && idle.length) { var o = idle.shift(); bank.splice(bank.indexOf(o), 1); o.cv.width = 0; }
+    while ((bank.length >= room() || idle.length > 7) && idle.length) /* (with a cast this big, most won't be back for a good while) */ { var o = idle.shift(); bank.splice(bank.indexOf(o), 1); o.cv.width = 0; }
     painting = true;
     setTimeout(function () {
       var rec; try { rec = w[2](); } catch (e) { painting = false; if (window.console) console.warn('crowd', e); return; }

@@ -67,6 +67,20 @@
 #village .stall { position: absolute; left: var(--x); top: 505px; width: 188px; height: 207px; transform-origin: 50% 96%; transition: transform .5s cubic-bezier(.5, -.4, .7, .6), opacity .4s, visibility 0s .5s; } #village .stall svg { width: 100%; height: 100%; overflow: visible; }
 #village .stall.shut { transform: scale(.5, 0); opacity: 0; visibility: hidden; }
 
+/* the big moments: the switch-on, and the crown */
+#hush { display: none; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 2; background: rgba(7, 10, 38, .84); }
+#hush, #spark, #glory { pointer-events: none; } #spark { position: absolute; left: 0; top: 0; z-index: 4; }
+#crowd, #town, #swag, #foot { transition: opacity .7s; } .hushed #foot, .hushed #tree .a, .hushed #tree .b, .hushed #swag, .hushed #crowd, .hushed #town, .hushed .puff { opacity: 0 !important; animation: none !important; }
+#village .comet, #village .flare, #village .ring, #village .spray { position: absolute; left: 0; top: 0; width: 0; height: 0; } #village .comet { opacity: 0; }
+#village .comet i { position: absolute; left: -38px; top: -38px; width: 76px; height: 76px; background: radial-gradient(closest-side, #fffdf0 16%, rgba(255, 214, 120, .85) 28%, rgba(255, 190, 90, 0)); }
+#village .flare img { position: absolute; left: -430px; top: -430px; width: 860px; height: 860px; } #village .ring::before { content: ""; position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; border-radius: 50%; box-sizing: border-box; border: 12px solid #ffe6a8; }
+#village .spray svg { position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; }
+#glory { position: absolute; left: 0; top: 0; } #village .sun { position: absolute; left: 160px; top: -260px; width: 1600px; height: 1600px; } #village .sun img { width: 100%; height: 100%; opacity: .72; }
+#village .beam { position: absolute; top: 800px; width: 0; height: 0; } #village .beam i { position: absolute; left: -130px; top: -1100px; width: 260px; height: 1100px; transform-origin: 50% 100%; background: linear-gradient(to top, rgba(255, 240, 200, .6), rgba(255, 240, 200, 0) 92%); -webkit-clip-path: polygon(0 0, 100% 0, 54% 100%, 46% 100%); clip-path: polygon(0 0, 100% 0, 54% 100%, 46% 100%); }
+#village .crowned { position: absolute; left: 40px; top: calc(var(--roof) - 68px); width: 120px; height: 92px; } #village .crowned svg { width: 100%; height: 100%; overflow: visible; } .won .star .champ { opacity: 0; }
+/* if the pictures ever come out empty: plain night, plain snow */
+.unpainted #ground { background: linear-gradient(transparent 50px, #cfcdec 50px); } .baked #skyDusk { display: none; }
+
 /* houses */
 #village .house { position: absolute; left: 0; top: 0; width: 200px; height: 360px; transform-origin: 0 0; transition: transform .8s cubic-bezier(.3, 1.2, .5, 1), opacity .4s; will-change: transform; }
 .won .house { will-change: auto !important; }
