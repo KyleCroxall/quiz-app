@@ -80,8 +80,9 @@ const DEFAULT_SETTINGS = {
   pictureQuestionCount: 15,
   logoPacks: ['food-drink', 'shops-supermarkets', 'tv-film-entertainment', 'tech-apps', 'cars-travel', 'fashion-sport', 'money-phones-services', 'famous-brands'], // the logo quiz
   logoQuestionCount: 15,
-  answerDuringReading: false,
-  selectedPacks: ['pub-quiz-tough', 'christmas-crackers'],
+  answerDuringReading: true,
+  selectedPacks: ['pub-quiz-tough', 'christmas-crackers', 'pub-quiz-brainteasers', 'pub-quiz-warmup', 'christmas-hard'],
+  christmasPacks: true,   // the three packs new in 1.9.0 have been offered (see below)
   toughPack: true,        // the harder pub quiz has been offered (see below)
   lanHost: '',
 };
@@ -96,6 +97,12 @@ const saveSettings = () => fs.writeFileSync(SETTINGS_FILE, JSON.stringify(settin
 if (Array.isArray(saved.selectedPacks) && !saved.toughPack && saved.selectedPacks.includes('pub-quiz-classics')) {
   settings.selectedPacks = [...new Set(saved.selectedPacks.map((id) => (id === 'pub-quiz-classics' ? 'pub-quiz-tough' : id)))];
   settings.toughPack = true;
+  saveSettings();
+}
+// Once only: 1.9.0's new packs are ticked, and phones can answer as soon as the question appears. Both can be changed in Settings.
+if (Array.isArray(saved.selectedPacks) && !saved.christmasPacks) {
+  settings.selectedPacks = [...new Set([...settings.selectedPacks, 'pub-quiz-brainteasers', 'pub-quiz-warmup', 'christmas-hard'])];
+  settings.answerDuringReading = settings.christmasPacks = true;
   saveSettings();
 }
 let usedIds = new Set(readJson(USED_FILE, []));
