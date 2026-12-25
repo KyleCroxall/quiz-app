@@ -8,472 +8,566 @@
   {
    "title": "Uptown Funk",
    "artist": "Mark Ronson",
-   "year": 2014
+   "year": 2014,
+   "kind": "dance"
   },
   {
    "title": "Happy",
    "artist": "Pharrell Williams",
-   "year": 2013
+   "year": 2013,
+   "kind": "guy"
   },
   {
    "title": "Rolling in the Deep",
    "artist": "Adele",
-   "year": 2010
+   "year": 2010,
+   "kind": "girl"
   },
   {
    "title": "Someone Like You",
    "artist": "Adele",
-   "year": 2011
+   "year": 2011,
+   "kind": "girl"
   },
   {
    "title": "Hello",
    "artist": "Adele",
-   "year": 2015
+   "year": 2015,
+   "kind": "girl"
   },
   {
    "title": "Shape of You",
    "artist": "Ed Sheeran",
-   "year": 2017
+   "year": 2017,
+   "kind": "guy"
   },
   {
    "title": "Thinking Out Loud",
    "artist": "Ed Sheeran",
-   "year": 2014
+   "year": 2014,
+   "kind": "guy"
   },
   {
    "title": "Perfect",
    "artist": "Ed Sheeran",
-   "year": 2017
+   "year": 2017,
+   "kind": "guy"
   },
   {
    "title": "Shake It Off",
    "artist": "Taylor Swift",
-   "year": 2014
+   "year": 2014,
+   "kind": "girl"
   },
   {
    "title": "Blank Space",
    "artist": "Taylor Swift",
-   "year": 2014
+   "year": 2014,
+   "kind": "girl"
   },
   {
    "title": "Just the Way You Are",
    "artist": "Bruno Mars",
-   "year": 2010
+   "year": 2010,
+   "kind": "guy"
   },
   {
    "title": "Locked Out of Heaven",
    "artist": "Bruno Mars",
-   "year": 2012
+   "year": 2012,
+   "kind": "guy"
   },
   {
    "title": "Despacito",
    "artist": "Luis Fonsi",
-   "year": 2017
+   "year": 2017,
+   "kind": "guy"
   },
   {
    "title": "Gangnam Style",
    "artist": "PSY",
-   "year": 2012
+   "year": 2012,
+   "kind": "dance"
   },
   {
    "title": "Call Me Maybe",
    "artist": "Carly Rae Jepsen",
-   "year": 2012
+   "year": 2012,
+   "kind": "girl"
   },
   {
    "title": "Somebody That I Used to Know",
    "artist": "Gotye",
-   "year": 2011
+   "year": 2011,
+   "kind": "guy"
   },
   {
    "title": "Party Rock Anthem",
    "artist": "LMFAO",
-   "year": 2011
+   "year": 2011,
+   "kind": "dance"
   },
   {
    "title": "Get Lucky",
    "artist": "Daft Punk",
-   "year": 2013
+   "year": 2013,
+   "kind": "dance"
   },
   {
    "title": "Wake Me Up",
    "artist": "Avicii",
-   "year": 2013
+   "year": 2013,
+   "kind": "dance"
   },
   {
    "title": "Levels",
    "artist": "Avicii",
-   "year": 2011
+   "year": 2011,
+   "kind": "dance"
   },
   {
    "title": "Summer",
    "artist": "Calvin Harris",
-   "year": 2014
+   "year": 2014,
+   "kind": "dance"
   },
   {
    "title": "One Kiss",
    "artist": "Calvin Harris",
-   "year": 2018
+   "year": 2018,
+   "kind": "dance"
   },
   {
    "title": "We Found Love",
    "artist": "Rihanna",
-   "year": 2011
+   "year": 2011,
+   "kind": "girl"
   },
   {
    "title": "Diamonds",
    "artist": "Rihanna",
-   "year": 2012
+   "year": 2012,
+   "kind": "girl"
   },
   {
    "title": "Roar",
    "artist": "Katy Perry",
-   "year": 2013
+   "year": 2013,
+   "kind": "girl"
   },
   {
    "title": "Firework",
    "artist": "Katy Perry",
-   "year": 2010
+   "year": 2010,
+   "kind": "girl"
   },
   {
    "title": "Shallow",
    "artist": "Lady Gaga",
-   "year": 2018
+   "year": 2018,
+   "kind": "girl"
   },
   {
    "title": "Sorry",
    "artist": "Justin Bieber",
-   "year": 2015
+   "year": 2015,
+   "kind": "guy"
   },
   {
    "title": "Love Yourself",
    "artist": "Justin Bieber",
-   "year": 2015
+   "year": 2015,
+   "kind": "guy"
   },
   {
    "title": "Blinding Lights",
    "artist": "The Weeknd",
-   "year": 2019
+   "year": 2019,
+   "kind": "guy"
   },
   {
    "title": "Can't Feel My Face",
    "artist": "The Weeknd",
-   "year": 2015
+   "year": 2015,
+   "kind": "guy"
   },
   {
    "title": "New Rules",
    "artist": "Dua Lipa",
-   "year": 2017
+   "year": 2017,
+   "kind": "girl"
   },
   {
    "title": "Don't Start Now",
    "artist": "Dua Lipa",
-   "year": 2019
+   "year": 2019,
+   "kind": "girl"
   },
   {
    "title": "Bad Guy",
    "artist": "Billie Eilish",
-   "year": 2019
+   "year": 2019,
+   "kind": "girl"
   },
   {
    "title": "Truth Hurts",
    "artist": "Lizzo",
-   "year": 2017
+   "year": 2017,
+   "kind": "girl"
   },
   {
    "title": "Old Town Road",
    "artist": "Lil Nas X",
-   "year": 2019
+   "year": 2019,
+   "kind": "rap"
   },
   {
    "title": "Radioactive",
    "artist": "Imagine Dragons",
-   "year": 2012
+   "year": 2012,
+   "kind": "band"
   },
   {
    "title": "Believer",
    "artist": "Imagine Dragons",
-   "year": 2017
+   "year": 2017,
+   "kind": "band"
   },
   {
    "title": "Paradise",
    "artist": "Coldplay",
-   "year": 2011
+   "year": 2011,
+   "kind": "band"
   },
   {
    "title": "A Sky Full of Stars",
    "artist": "Coldplay",
-   "year": 2014
+   "year": 2014,
+   "kind": "band"
   },
   {
    "title": "Counting Stars",
    "artist": "OneRepublic",
-   "year": 2013
+   "year": 2013,
+   "kind": "band"
   },
   {
    "title": "Moves like Jagger",
    "artist": "Maroon 5",
-   "year": 2011
+   "year": 2011,
+   "kind": "band"
   },
   {
    "title": "Sugar",
    "artist": "Maroon 5",
-   "year": 2015
+   "year": 2015,
+   "kind": "band"
   },
   {
    "title": "Chandelier",
    "artist": "Sia",
-   "year": 2014
+   "year": 2014,
+   "kind": "girl"
   },
   {
    "title": "Cheap Thrills",
    "artist": "Sia",
-   "year": 2016
+   "year": 2016,
+   "kind": "girl"
   },
   {
    "title": "Rather Be",
    "artist": "Clean Bandit",
-   "year": 2014
+   "year": 2014,
+   "kind": "dance"
   },
   {
    "title": "Latch",
    "artist": "Disclosure",
-   "year": 2012
+   "year": 2012,
+   "kind": "dance"
   },
   {
    "title": "Feel the Love",
    "artist": "Rudimental",
-   "year": 2012
+   "year": 2012,
+   "kind": "dance"
   },
   {
    "title": "Stay with Me",
    "artist": "Sam Smith",
-   "year": 2014
+   "year": 2014,
+   "kind": "guy"
   },
   {
    "title": "Take Me to Church",
    "artist": "Hozier",
-   "year": 2013
+   "year": 2013,
+   "kind": "guy"
   },
   {
    "title": "Royals",
    "artist": "Lorde",
-   "year": 2013
+   "year": 2013,
+   "kind": "girl"
   },
   {
    "title": "Someone You Loved",
    "artist": "Lewis Capaldi",
-   "year": 2018
+   "year": 2018,
+   "kind": "guy"
   },
   {
    "title": "Shotgun",
    "artist": "George Ezra",
-   "year": 2018
+   "year": 2018,
+   "kind": "guy"
   },
   {
    "title": "Budapest",
    "artist": "George Ezra",
-   "year": 2014
+   "year": 2014,
+   "kind": "guy"
   },
   {
    "title": "Love Me like You Do",
    "artist": "Ellie Goulding",
-   "year": 2015
+   "year": 2015,
+   "kind": "girl"
   },
   {
    "title": "Hold My Hand",
    "artist": "Jess Glynne",
-   "year": 2015
+   "year": 2015,
+   "kind": "girl"
   },
   {
    "title": "Shout Out to My Ex",
    "artist": "Little Mix",
-   "year": 2016
+   "year": 2016,
+   "kind": "girl"
   },
   {
    "title": "Black Magic",
    "artist": "Little Mix",
-   "year": 2015
+   "year": 2015,
+   "kind": "girl"
   },
   {
    "title": "What Makes You Beautiful",
    "artist": "One Direction",
-   "year": 2011
+   "year": 2011,
+   "kind": "guy"
   },
   {
    "title": "Story of My Life",
    "artist": "One Direction",
-   "year": 2013
+   "year": 2013,
+   "kind": "guy"
   },
   {
    "title": "Troublemaker",
    "artist": "Olly Murs",
-   "year": 2012
+   "year": 2012,
+   "kind": "guy"
   },
   {
    "title": "Price Tag",
    "artist": "Jessie J",
-   "year": 2011
+   "year": 2011,
+   "kind": "girl"
   },
   {
    "title": "Pass Out",
    "artist": "Tinie Tempah",
-   "year": 2010
+   "year": 2010,
+   "kind": "rap"
   },
   {
    "title": "Lean On",
    "artist": "Major Lazer",
-   "year": 2015
+   "year": 2015,
+   "kind": "dance"
   },
   {
    "title": "Closer",
    "artist": "The Chainsmokers",
-   "year": 2016
+   "year": 2016,
+   "kind": "dance"
   },
   {
    "title": "Can't Stop the Feeling!",
    "artist": "Justin Timberlake",
-   "year": 2016
+   "year": 2016,
+   "kind": "guy"
   },
   {
    "title": "Treat You Better",
    "artist": "Shawn Mendes",
-   "year": 2016
+   "year": 2016,
+   "kind": "guy"
   },
   {
    "title": "Havana",
    "artist": "Camila Cabello",
-   "year": 2017
+   "year": 2017,
+   "kind": "girl"
   },
   {
    "title": "Thank U, Next",
    "artist": "Ariana Grande",
-   "year": 2018
+   "year": 2018,
+   "kind": "girl"
   },
   {
    "title": "7 Rings",
    "artist": "Ariana Grande",
-   "year": 2019
+   "year": 2019,
+   "kind": "girl"
   },
   {
    "title": "All About That Bass",
    "artist": "Meghan Trainor",
-   "year": 2014
+   "year": 2014,
+   "kind": "girl"
   },
   {
    "title": "Shut Up and Dance",
    "artist": "Walk the Moon",
-   "year": 2014
+   "year": 2014,
+   "kind": "band"
   },
   {
    "title": "Let Her Go",
    "artist": "Passenger",
-   "year": 2012
+   "year": 2012,
+   "kind": "guy"
   },
   {
    "title": "I Will Wait",
    "artist": "Mumford & Sons",
-   "year": 2012
+   "year": 2012,
+   "kind": "band"
   },
   {
    "title": "Little Talks",
    "artist": "Of Monsters and Men",
-   "year": 2011
+   "year": 2011,
+   "kind": "band"
   },
   {
    "title": "Pumped Up Kicks",
    "artist": "Foster the People",
-   "year": 2010
+   "year": 2010,
+   "kind": "band"
   },
   {
    "title": "Hotline Bling",
    "artist": "Drake",
-   "year": 2015
+   "year": 2015,
+   "kind": "rap"
   },
   {
    "title": "One Dance",
    "artist": "Drake",
-   "year": 2016
+   "year": 2016,
+   "kind": "rap"
   },
   {
    "title": "Circles",
    "artist": "Post Malone",
-   "year": 2019
+   "year": 2019,
+   "kind": "rap"
   },
   {
    "title": "Sunflower",
    "artist": "Post Malone",
-   "year": 2018
+   "year": 2018,
+   "kind": "rap"
   },
   {
    "title": "Thrift Shop",
    "artist": "Macklemore",
-   "year": 2012
+   "year": 2012,
+   "kind": "rap"
   },
   {
    "title": "Timber",
    "artist": "Pitbull",
-   "year": 2013
+   "year": 2013,
+   "kind": "rap"
   },
   {
    "title": "Dynamite",
    "artist": "Taio Cruz",
-   "year": 2010
+   "year": 2010,
+   "kind": "rap"
   },
   {
    "title": "Whistle",
    "artist": "Flo Rida",
-   "year": 2012
+   "year": 2012,
+   "kind": "rap"
   },
   {
    "title": "Rude",
    "artist": "Magic!",
-   "year": 2013
+   "year": 2013,
+   "kind": "guy"
   },
   {
    "title": "Shake It Out",
    "artist": "Florence + the Machine",
-   "year": 2011
+   "year": 2011,
+   "kind": "band"
   },
   {
    "title": "Do I Wanna Know?",
    "artist": "Arctic Monkeys",
-   "year": 2013
+   "year": 2013,
+   "kind": "band"
   },
   {
    "title": "Sweet but Psycho",
    "artist": "Ava Max",
-   "year": 2018
+   "year": 2018,
+   "kind": "girl"
   },
   {
    "title": "Dance Monkey",
    "artist": "Tones and I",
-   "year": 2019
+   "year": 2019,
+   "kind": "girl"
   },
   {
    "title": "Lush Life",
    "artist": "Zara Larsson",
-   "year": 2015
+   "year": 2015,
+   "kind": "girl"
   },
   {
    "title": "King",
    "artist": "Years & Years",
-   "year": 2015
+   "year": 2015,
+   "kind": "dance"
   },
   {
    "title": "Only Love Can Hurt Like This",
    "artist": "Paloma Faith",
-   "year": 2014
+   "year": 2014,
+   "kind": "girl"
   },
   {
    "title": "Read All About It",
    "artist": "Emeli Sandé",
-   "year": 2012
+   "year": 2012,
+   "kind": "girl"
   },
   {
    "title": "It's Beginning to Look a Lot Like Christmas",
    "artist": "Michael Bublé",
-   "year": 2011
+   "year": 2011,
+   "kind": "guy"
   }
  ]
 }

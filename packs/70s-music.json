@@ -8,532 +8,638 @@
   {
    "title": "Dancing Queen",
    "artist": "ABBA",
-   "year": 1976
+   "year": 1976,
+   "kind": "disco"
   },
   {
    "title": "Waterloo",
    "artist": "ABBA",
-   "year": 1974
+   "year": 1974,
+   "kind": "disco"
   },
   {
    "title": "Mamma Mia",
    "artist": "ABBA",
-   "year": 1975
+   "year": 1975,
+   "kind": "disco"
   },
   {
    "title": "Fernando",
    "artist": "ABBA",
-   "year": 1976
+   "year": 1976,
+   "kind": "disco"
   },
   {
    "title": "Bohemian Rhapsody",
    "artist": "Queen",
-   "year": 1975
+   "year": 1975,
+   "kind": "rock"
   },
   {
    "title": "Don't Stop Me Now",
    "artist": "Queen",
-   "year": 1978
+   "year": 1978,
+   "kind": "rock"
   },
   {
    "title": "We Will Rock You",
    "artist": "Queen",
-   "year": 1977
+   "year": 1977,
+   "kind": "rock"
   },
   {
    "title": "Killer Queen",
    "artist": "Queen",
-   "year": 1974
+   "year": 1974,
+   "kind": "rock"
   },
   {
    "title": "Stayin' Alive",
    "artist": "Bee Gees",
-   "year": 1977
+   "year": 1977,
+   "kind": "disco"
   },
   {
    "title": "Night Fever",
    "artist": "Bee Gees",
-   "year": 1977
+   "year": 1977,
+   "kind": "disco"
   },
   {
    "title": "How Deep Is Your Love",
    "artist": "Bee Gees",
-   "year": 1977
+   "year": 1977,
+   "kind": "disco"
   },
   {
    "title": "I Will Survive",
    "artist": "Gloria Gaynor",
-   "year": 1978
+   "year": 1978,
+   "kind": "disco"
   },
   {
    "title": "Y.M.C.A.",
    "artist": "Village People",
-   "year": 1978
+   "year": 1978,
+   "kind": "disco"
   },
   {
    "title": "Le Freak",
    "artist": "Chic",
-   "year": 1978
+   "year": 1978,
+   "kind": "disco"
   },
   {
    "title": "I Feel Love",
    "artist": "Donna Summer",
-   "year": 1977
+   "year": 1977,
+   "kind": "disco"
   },
   {
    "title": "September",
    "artist": "Earth, Wind & Fire",
-   "year": 1978
+   "year": 1978,
+   "kind": "disco"
   },
   {
    "title": "Boogie Wonderland",
    "artist": "Earth, Wind & Fire",
-   "year": 1979
+   "year": 1979,
+   "kind": "disco"
   },
   {
    "title": "We Are Family",
    "artist": "Sister Sledge",
-   "year": 1979
+   "year": 1979,
+   "kind": "disco"
   },
   {
    "title": "ABC",
    "artist": "The Jackson 5",
-   "year": 1970
+   "year": 1970,
+   "kind": "soul"
   },
   {
    "title": "Don't Stop 'Til You Get Enough",
    "artist": "Michael Jackson",
-   "year": 1979
+   "year": 1979,
+   "kind": "disco"
   },
   {
    "title": "Superstition",
    "artist": "Stevie Wonder",
-   "year": 1972
+   "year": 1972,
+   "kind": "soul"
   },
   {
    "title": "Sir Duke",
    "artist": "Stevie Wonder",
-   "year": 1976
+   "year": 1976,
+   "kind": "soul"
   },
   {
    "title": "What's Going On",
    "artist": "Marvin Gaye",
-   "year": 1971
+   "year": 1971,
+   "kind": "soul"
   },
   {
    "title": "Rocket Man",
    "artist": "Elton John",
-   "year": 1972
+   "year": 1972,
+   "kind": "solo"
   },
   {
    "title": "Your Song",
    "artist": "Elton John",
-   "year": 1970
+   "year": 1970,
+   "kind": "solo"
   },
   {
    "title": "Crocodile Rock",
    "artist": "Elton John",
-   "year": 1972
+   "year": 1972,
+   "kind": "solo"
   },
   {
    "title": "Don't Go Breaking My Heart",
    "artist": "Elton John",
-   "year": 1976
+   "year": 1976,
+   "kind": "solo"
   },
   {
    "title": "Starman",
    "artist": "David Bowie",
-   "year": 1972
+   "year": 1972,
+   "kind": "glam"
   },
   {
    "title": "Life on Mars?",
    "artist": "David Bowie",
-   "year": 1971
+   "year": 1971,
+   "kind": "glam"
   },
   {
    "title": "Rebel Rebel",
    "artist": "David Bowie",
-   "year": 1974
+   "year": 1974,
+   "kind": "glam"
   },
   {
    "title": "Get It On",
    "artist": "T. Rex",
-   "year": 1971
+   "year": 1971,
+   "kind": "glam"
   },
   {
    "title": "20th Century Boy",
    "artist": "T. Rex",
-   "year": 1973
+   "year": 1973,
+   "kind": "glam"
   },
   {
    "title": "Merry Xmas Everybody",
    "artist": "Slade",
-   "year": 1973
+   "year": 1973,
+   "kind": "glam"
   },
   {
    "title": "I Wish It Could Be Christmas Everyday",
    "artist": "Wizzard",
-   "year": 1973
+   "year": 1973,
+   "kind": "glam"
   },
   {
    "title": "Tiger Feet",
    "artist": "Mud",
-   "year": 1974
+   "year": 1974,
+   "kind": "glam"
   },
   {
    "title": "The Ballroom Blitz",
    "artist": "Sweet",
-   "year": 1973
+   "year": 1973,
+   "kind": "glam"
   },
   {
    "title": "Can the Can",
    "artist": "Suzi Quatro",
-   "year": 1973
+   "year": 1973,
+   "kind": "glam"
   },
   {
    "title": "Virginia Plain",
    "artist": "Roxy Music",
-   "year": 1972
+   "year": 1972,
+   "kind": "glam"
   },
   {
    "title": "Stairway to Heaven",
    "artist": "Led Zeppelin",
-   "year": 1971
+   "year": 1971,
+   "kind": "rock"
   },
   {
    "title": "Smoke on the Water",
    "artist": "Deep Purple",
-   "year": 1972
+   "year": 1972,
+   "kind": "rock"
   },
   {
    "title": "Paranoid",
    "artist": "Black Sabbath",
-   "year": 1970
+   "year": 1970,
+   "kind": "rock"
   },
   {
    "title": "Highway to Hell",
    "artist": "AC/DC",
-   "year": 1979
+   "year": 1979,
+   "kind": "rock"
   },
   {
    "title": "Hotel California",
    "artist": "Eagles",
-   "year": 1976
+   "year": 1976,
+   "kind": "rock"
   },
   {
    "title": "Go Your Own Way",
    "artist": "Fleetwood Mac",
-   "year": 1977
+   "year": 1977,
+   "kind": "rock"
   },
   {
    "title": "Dreams",
    "artist": "Fleetwood Mac",
-   "year": 1977
+   "year": 1977,
+   "kind": "rock"
   },
   {
    "title": "Sweet Home Alabama",
    "artist": "Lynyrd Skynyrd",
-   "year": 1974
+   "year": 1974,
+   "kind": "rock"
   },
   {
    "title": "The Boys Are Back in Town",
    "artist": "Thin Lizzy",
-   "year": 1976
+   "year": 1976,
+   "kind": "rock"
   },
   {
    "title": "Bat Out of Hell",
    "artist": "Meat Loaf",
-   "year": 1977
+   "year": 1977,
+   "kind": "rock"
   },
   {
    "title": "Heart of Glass",
    "artist": "Blondie",
-   "year": 1979
+   "year": 1979,
+   "kind": "wave"
   },
   {
    "title": "Sunday Girl",
    "artist": "Blondie",
-   "year": 1979
+   "year": 1979,
+   "kind": "wave"
   },
   {
    "title": "London Calling",
    "artist": "The Clash",
-   "year": 1979
+   "year": 1979,
+   "kind": "wave"
   },
   {
    "title": "God Save the Queen",
    "artist": "Sex Pistols",
-   "year": 1977
+   "year": 1977,
+   "kind": "wave"
   },
   {
    "title": "The Eton Rifles",
    "artist": "The Jam",
-   "year": 1979
+   "year": 1979,
+   "kind": "wave"
   },
   {
    "title": "Roxanne",
    "artist": "The Police",
-   "year": 1978
+   "year": 1978,
+   "kind": "wave"
   },
   {
    "title": "Message in a Bottle",
    "artist": "The Police",
-   "year": 1979
+   "year": 1979,
+   "kind": "wave"
   },
   {
    "title": "Rivers of Babylon",
    "artist": "Boney M.",
-   "year": 1978
+   "year": 1978,
+   "kind": "disco"
   },
   {
    "title": "Rasputin",
    "artist": "Boney M.",
-   "year": 1978
+   "year": 1978,
+   "kind": "disco"
   },
   {
    "title": "You Sexy Thing",
    "artist": "Hot Chocolate",
-   "year": 1975
+   "year": 1975,
+   "kind": "disco"
   },
   {
    "title": "Blame It on the Boogie",
    "artist": "The Jacksons",
-   "year": 1978
+   "year": 1978,
+   "kind": "disco"
   },
   {
    "title": "That's the Way (I Like It)",
    "artist": "KC and the Sunshine Band",
-   "year": 1975
+   "year": 1975,
+   "kind": "disco"
   },
   {
    "title": "Kung Fu Fighting",
    "artist": "Carl Douglas",
-   "year": 1974
+   "year": 1974,
+   "kind": "disco"
   },
   {
    "title": "Yes Sir, I Can Boogie",
    "artist": "Baccara",
-   "year": 1977
+   "year": 1977,
+   "kind": "disco"
   },
   {
    "title": "You're the One That I Want",
    "artist": "John Travolta",
-   "year": 1978
+   "year": 1978,
+   "kind": "solo"
   },
   {
    "title": "Hopelessly Devoted to You",
    "artist": "Olivia Newton-John",
-   "year": 1978
+   "year": 1978,
+   "kind": "solo"
   },
   {
    "title": "Maggie May",
    "artist": "Rod Stewart",
-   "year": 1971
+   "year": 1971,
+   "kind": "solo"
   },
   {
    "title": "Da Ya Think I'm Sexy?",
    "artist": "Rod Stewart",
-   "year": 1978
+   "year": 1978,
+   "kind": "solo"
   },
   {
    "title": "Sailing",
    "artist": "Rod Stewart",
-   "year": 1975
+   "year": 1975,
+   "kind": "solo"
   },
   {
    "title": "Bridge over Troubled Water",
    "artist": "Simon & Garfunkel",
-   "year": 1970
+   "year": 1970,
+   "kind": "solo"
   },
   {
    "title": "(They Long to Be) Close to You",
    "artist": "Carpenters",
-   "year": 1970
+   "year": 1970,
+   "kind": "solo"
   },
   {
    "title": "Top of the World",
    "artist": "Carpenters",
-   "year": 1972
+   "year": 1972,
+   "kind": "solo"
   },
   {
    "title": "American Pie",
    "artist": "Don McLean",
-   "year": 1971
+   "year": 1971,
+   "kind": "solo"
   },
   {
    "title": "Imagine",
    "artist": "John Lennon",
-   "year": 1971
+   "year": 1971,
+   "kind": "solo"
   },
   {
    "title": "Live and Let Die",
    "artist": "Paul McCartney",
-   "year": 1973
+   "year": 1973,
+   "kind": "solo"
   },
   {
    "title": "Mull of Kintyre",
    "artist": "Paul McCartney",
-   "year": 1977
+   "year": 1977,
+   "kind": "solo"
   },
   {
    "title": "My Sweet Lord",
    "artist": "George Harrison",
-   "year": 1970
+   "year": 1970,
+   "kind": "solo"
   },
   {
    "title": "Wuthering Heights",
    "artist": "Kate Bush",
-   "year": 1978
+   "year": 1978,
+   "kind": "solo"
   },
   {
    "title": "Mr. Blue Sky",
    "artist": "Electric Light Orchestra",
-   "year": 1977
+   "year": 1977,
+   "kind": "rock"
   },
   {
    "title": "I'm Not in Love",
    "artist": "10cc",
-   "year": 1975
+   "year": 1975,
+   "kind": "rock"
   },
   {
    "title": "The Logical Song",
    "artist": "Supertramp",
-   "year": 1979
+   "year": 1979,
+   "kind": "rock"
   },
   {
    "title": "Another Brick in the Wall",
    "artist": "Pink Floyd",
-   "year": 1979
+   "year": 1979,
+   "kind": "rock"
   },
   {
    "title": "Baker Street",
    "artist": "Gerry Rafferty",
-   "year": 1978
+   "year": 1978,
+   "kind": "solo"
   },
   {
    "title": "Just the Way You Are",
    "artist": "Billy Joel",
-   "year": 1977
+   "year": 1977,
+   "kind": "solo"
   },
   {
    "title": "You're the First, the Last, My Everything",
    "artist": "Barry White",
-   "year": 1974
+   "year": 1974,
+   "kind": "soul"
   },
   {
    "title": "Love Train",
    "artist": "The O'Jays",
-   "year": 1972
+   "year": 1972,
+   "kind": "soul"
   },
   {
    "title": "Lean on Me",
    "artist": "Bill Withers",
-   "year": 1972
+   "year": 1972,
+   "kind": "soul"
   },
   {
    "title": "Ain't No Sunshine",
    "artist": "Bill Withers",
-   "year": 1971
+   "year": 1971,
+   "kind": "soul"
   },
   {
    "title": "Let's Stay Together",
    "artist": "Al Green",
-   "year": 1971
+   "year": 1971,
+   "kind": "soul"
   },
   {
    "title": "Jolene",
    "artist": "Dolly Parton",
-   "year": 1973
+   "year": 1973,
+   "kind": "solo"
   },
   {
    "title": "The Gambler",
    "artist": "Kenny Rogers",
-   "year": 1978
+   "year": 1978,
+   "kind": "solo"
   },
   {
    "title": "It's a Heartache",
    "artist": "Bonnie Tyler",
-   "year": 1977
+   "year": 1977,
+   "kind": "solo"
   },
   {
    "title": "Under the Moon of Love",
    "artist": "Showaddywaddy",
-   "year": 1976
+   "year": 1976,
+   "kind": "glam"
   },
   {
    "title": "Bye Bye Baby",
    "artist": "Bay City Rollers",
-   "year": 1975
+   "year": 1975,
+   "kind": "glam"
   },
   {
    "title": "Crazy Horses",
    "artist": "The Osmonds",
-   "year": 1972
+   "year": 1972,
+   "kind": "glam"
   },
   {
    "title": "Hold Me Close",
    "artist": "David Essex",
-   "year": 1975
+   "year": 1975,
+   "kind": "glam"
   },
   {
    "title": "Living Next Door to Alice",
    "artist": "Smokie",
-   "year": 1976
+   "year": 1976,
+   "kind": "glam"
   },
   {
    "title": "Save Your Kisses for Me",
    "artist": "Brotherhood of Man",
-   "year": 1976
+   "year": 1976,
+   "kind": "solo"
   },
   {
    "title": "My Sharona",
    "artist": "The Knack",
-   "year": 1979
+   "year": 1979,
+   "kind": "rock"
   },
   {
    "title": "Funkytown",
    "artist": "Lipps Inc.",
-   "year": 1979
+   "year": 1979,
+   "kind": "disco"
   },
   {
    "title": "Ladies' Night",
    "artist": "Kool & the Gang",
-   "year": 1979
+   "year": 1979,
+   "kind": "disco"
   },
   {
    "title": "Ring My Bell",
    "artist": "Anita Ward",
-   "year": 1979
+   "year": 1979,
+   "kind": "disco"
   },
   {
    "title": "Don't Leave Me This Way",
    "artist": "Thelma Houston",
-   "year": 1976
+   "year": 1976,
+   "kind": "disco"
   },
   {
    "title": "Up the Junction",
    "artist": "Squeeze",
-   "year": 1979
+   "year": 1979,
+   "kind": "wave"
   },
   {
    "artist": "Elvis Costello",
    "title": "Oliver's Army",
-   "year": 1979
+   "year": 1979,
+   "kind": "wave"
   },
   {
    "title": "Are 'Friends' Electric?",
    "artist": "Tubeway Army",
-   "year": 1979
+   "year": 1979,
+   "kind": "wave"
   },
   {
    "title": "Video Killed the Radio Star",
    "artist": "The Buggles",
-   "year": 1979
+   "year": 1979,
+   "kind": "wave"
   },
   {
    "title": "I Don't Like Mondays",
    "artist": "The Boomtown Rats",
-   "year": 1979
+   "year": 1979,
+   "kind": "wave"
   }
  ]
 }

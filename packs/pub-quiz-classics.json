@@ -399,18 +399,6 @@
     },
     {
       "category": "History",
-      "question": "In which year did the UK switch to decimal currency?",
-      "options": [
-        "1971",
-        "1966",
-        "1969",
-        "1973"
-      ],
-      "answer": "1971",
-      "fact": "Decimal Day was the 15th of February 1971."
-    },
-    {
-      "category": "History",
       "question": "In which year was the Gunpowder Plot?",
       "options": [
         "1605",
@@ -623,17 +611,6 @@
     },
     {
       "category": "Science & Nature",
-      "question": "Which planet is closest to the Sun?",
-      "options": [
-        "Mercury",
-        "Venus",
-        "Mars",
-        "Earth"
-      ],
-      "answer": "Mercury"
-    },
-    {
-      "category": "Science & Nature",
       "question": "What is the largest organ of the human body?",
       "options": [
         "The skin",
@@ -664,17 +641,6 @@
         "O positive"
       ],
       "answer": "O negative"
-    },
-    {
-      "category": "Science & Nature",
-      "question": "Who discovered penicillin in 1928?",
-      "options": [
-        "Alexander Fleming",
-        "Louis Pasteur",
-        "Joseph Lister",
-        "Edward Jenner"
-      ],
-      "answer": "Alexander Fleming"
     },
     {
       "category": "Science & Nature",
@@ -868,17 +834,6 @@
     },
     {
       "category": "Sport",
-      "question": "At which racecourse is the Grand National run?",
-      "options": [
-        "Aintree",
-        "Cheltenham",
-        "Ascot",
-        "Epsom"
-      ],
-      "answer": "Aintree"
-    },
-    {
-      "category": "Sport",
       "question": "Roughly how long is a marathon?",
       "options": [
         "26.2 miles",
@@ -1042,17 +997,6 @@
         "Sparky"
       ],
       "answer": "Toto"
-    },
-    {
-      "category": "Film & TV",
-      "question": "Which British soap is set in Walford?",
-      "options": [
-        "EastEnders",
-        "Coronation Street",
-        "Emmerdale",
-        "Hollyoaks"
-      ],
-      "answer": "EastEnders"
     },
     {
       "category": "Film & TV",
@@ -1341,17 +1285,6 @@
         "Mel B"
       ],
       "answer": "Victoria Beckham"
-    },
-    {
-      "category": "Music",
-      "question": "Which singer was born Reginald Kenneth Dwight?",
-      "options": [
-        "Elton John",
-        "Cliff Richard",
-        "Rod Stewart",
-        "George Michael"
-      ],
-      "answer": "Elton John"
     },
     {
       "category": "Music",
@@ -2246,17 +2179,6 @@
     },
     {
       "category": "History",
-      "question": "Which Tudor queen was nicknamed 'Bloody Mary'?",
-      "options": [
-        "Mary I",
-        "Elizabeth I",
-        "Mary, Queen of Scots",
-        "Lady Jane Grey"
-      ],
-      "answer": "Mary I"
-    },
-    {
-      "category": "History",
       "question": "In which year did Christopher Columbus first reach the Americas?",
       "options": [
         "1492",
@@ -2324,17 +2246,6 @@
     },
     {
       "category": "History",
-      "question": "Who invented the World Wide Web?",
-      "options": [
-        "Tim Berners-Lee",
-        "Bill Gates",
-        "Steve Jobs",
-        "Alan Turing"
-      ],
-      "answer": "Tim Berners-Lee"
-    },
-    {
-      "category": "History",
       "question": "In which year did the First World War Christmas truce famously take place?",
       "options": [
         "1914",
@@ -2366,17 +2277,6 @@
         "36"
       ],
       "answer": "32"
-    },
-    {
-      "category": "Science & Nature",
-      "question": "At what temperature in Fahrenheit does water freeze?",
-      "options": [
-        "32 degrees",
-        "0 degrees",
-        "100 degrees",
-        "212 degrees"
-      ],
-      "answer": "32 degrees"
     },
     {
       "category": "Science & Nature",
@@ -2749,17 +2649,6 @@
     },
     {
       "category": "Film & TV",
-      "question": "What was Daniel Craig's first James Bond film?",
-      "options": [
-        "Casino Royale",
-        "Quantum of Solace",
-        "Skyfall",
-        "Spectre"
-      ],
-      "answer": "Casino Royale"
-    },
-    {
-      "category": "Film & TV",
       "question": "Which 1993 film brought dinosaurs back to life on an island theme park?",
       "options": [
         "Jurassic Park",
@@ -2868,17 +2757,6 @@
         "Dustin Hoffman"
       ],
       "answer": "Robin Williams"
-    },
-    {
-      "category": "Film & TV",
-      "question": "Gavin & Stacey is set in Essex and which Welsh town?",
-      "options": [
-        "Barry",
-        "Cardiff",
-        "Swansea",
-        "Newport"
-      ],
-      "answer": "Barry"
     },
     {
       "category": "Music",
@@ -3125,17 +3003,6 @@
     },
     {
       "category": "Food & Drink",
-      "question": "Which fruit goes into a traditional Eton Mess?",
-      "options": [
-        "Strawberries",
-        "Raspberries",
-        "Cherries",
-        "Blackberries"
-      ],
-      "answer": "Strawberries"
-    },
-    {
-      "category": "Food & Drink",
       "question": "Which island is often credited as the home of the Piña Colada?",
       "options": [
         "Puerto Rico",
@@ -3144,17 +3011,6 @@
         "Barbados"
       ],
       "answer": "Puerto Rico"
-    },
-    {
-      "category": "Books & Art",
-      "question": "Who wrote Wuthering Heights?",
-      "options": [
-        "Emily Brontë",
-        "Charlotte Brontë",
-        "Anne Brontë",
-        "Jane Austen"
-      ],
-      "answer": "Emily Brontë"
     },
     {
       "category": "Books & Art",
@@ -3375,17 +3231,6 @@
         "Nursing and Health Service"
       ],
       "answer": "National Health Service"
-    },
-    {
-      "category": "General Knowledge",
-      "question": "Which is the most expensive property on a UK Monopoly board?",
-      "options": [
-        "Mayfair",
-        "Park Lane",
-        "Bond Street",
-        "Oxford Street"
-      ],
-      "answer": "Mayfair"
     },
     {
       "category": "General Knowledge",

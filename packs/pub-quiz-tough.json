@@ -31,30 +31,6 @@
   },
   {
    "category": "Geography",
-   "question": "Which country has the most time zones, counting its overseas territories?",
-   "options": [
-    "France",
-    "Russia",
-    "The United States",
-    "China"
-   ],
-   "answer": "France",
-   "fact": "France has 12, thanks to islands scattered all over the world."
-  },
-  {
-   "category": "Geography",
-   "question": "What is the capital of Kazakhstan?",
-   "options": [
-    "Astana",
-    "Almaty",
-    "Tashkent",
-    "Bishkek"
-   ],
-   "answer": "Astana",
-   "fact": "It was called Nur-Sultan from 2019 to 2022, then changed back to Astana."
-  },
-  {
-   "category": "Geography",
    "question": "Which African country was once called Abyssinia?",
    "options": [
     "Ethiopia",
@@ -63,7 +39,8 @@
     "Somalia"
    ],
    "answer": "Ethiopia",
-   "fact": "Ethiopia also has its own calendar, with 13 months in a year."
+   "fact": "Ethiopia also has its own calendar, with 13 months in a year.",
+   "gem": true
   },
   {
    "category": "Geography",
@@ -91,18 +68,6 @@
   },
   {
    "category": "Geography",
-   "question": "Which South American country is named after a line of latitude?",
-   "options": [
-    "Ecuador",
-    "Colombia",
-    "Peru",
-    "Suriname"
-   ],
-   "answer": "Ecuador",
-   "fact": "Ecuador is simply the Spanish word for equator."
-  },
-  {
-   "category": "Geography",
    "question": "What is the most southerly capital city in the world?",
    "options": [
     "Wellington",
@@ -112,18 +77,6 @@
    ],
    "answer": "Wellington",
    "fact": "It's about 400 miles further south than Canberra or Buenos Aires."
-  },
-  {
-   "category": "Geography",
-   "question": "Which is the only US state with a one-syllable name?",
-   "options": [
-    "Maine",
-    "Maryland",
-    "Texas",
-    "Vermont"
-   ],
-   "answer": "Maine",
-   "fact": "Maine is also the only state that borders just one other state."
   },
   {
    "category": "Geography",
@@ -139,30 +92,6 @@
   },
   {
    "category": "Geography",
-   "question": "Which two countries share the island of Hispaniola?",
-   "options": [
-    "Haiti and the Dominican Republic",
-    "Cuba and Jamaica",
-    "Trinidad and Tobago",
-    "Puerto Rico and Cuba"
-   ],
-   "answer": "Haiti and the Dominican Republic",
-   "fact": "Columbus landed there on his first voyage in 1492."
-  },
-  {
-   "category": "Geography",
-   "question": "What is the largest city in Switzerland?",
-   "options": [
-    "Zurich",
-    "Geneva",
-    "Bern",
-    "Basel"
-   ],
-   "answer": "Zurich",
-   "fact": "Zurich is the largest, but Bern is where the government sits."
-  },
-  {
-   "category": "Geography",
    "question": "Which strait separates Alaska from Russia?",
    "options": [
     "The Bering Strait",
@@ -171,7 +100,8 @@
     "The Hudson Strait"
    ],
    "answer": "The Bering Strait",
-   "fact": "In the middle, a Russian island and an American island are only about two and a half miles apart."
+   "fact": "In the middle, a Russian island and an American island are only about two and a half miles apart.",
+   "gem": true
   },
   {
    "category": "Geography",
@@ -219,7 +149,8 @@
     "Sri Lanka"
    ],
    "answer": "Nepal",
-   "fact": "Nepal's flag is two triangles, one on top of the other."
+   "fact": "Nepal's flag is two triangles, one on top of the other.",
+   "gem": true
   },
   {
    "category": "Geography",
@@ -244,18 +175,6 @@
    ],
    "answer": "The Thames",
    "fact": "The Severn is longer, but it begins in Wales."
-  },
-  {
-   "category": "Geography",
-   "question": "Which country is home to the most active volcanoes on land in Europe?",
-   "options": [
-    "Iceland",
-    "Italy",
-    "Greece",
-    "Portugal"
-   ],
-   "answer": "Iceland",
-   "fact": "Iceland sits where two of the Earth's plates are pulling apart."
   },
   {
    "category": "Geography",
@@ -367,18 +286,6 @@
   },
   {
    "category": "History",
-   "question": "What was the first name of the 'Unsinkable' Mrs Brown who survived the Titanic?",
-   "options": [
-    "Margaret",
-    "Dorothy",
-    "Eleanor",
-    "Beatrice"
-   ],
-   "answer": "Margaret",
-   "fact": "She's known as Molly today, but nobody called her that while she was alive."
-  },
-  {
-   "category": "History",
    "question": "Which English king abdicated in 1936?",
    "options": [
     "Edward VIII",
@@ -423,7 +330,8 @@
     "Ivan the Terrible"
    ],
    "answer": "Nicholas II",
-   "fact": "He and George V were cousins, and looked almost identical."
+   "fact": "He and George V were cousins, and looked almost identical.",
+   "gem": true
   },
   {
    "category": "History",
@@ -547,18 +455,6 @@
   },
   {
    "category": "History",
-   "question": "In which country did the Boxer Rebellion take place?",
-   "options": [
-    "China",
-    "South Africa",
-    "India",
-    "Ireland"
-   ],
-   "answer": "China",
-   "fact": "The rebels practised martial arts, so foreigners called them Boxers."
-  },
-  {
-   "category": "History",
    "question": "Which country did Germany invade on 1 September 1939?",
    "options": [
     "Poland",
@@ -579,7 +475,8 @@
     "California"
    ],
    "answer": "Alaska",
-   "fact": "It cost about two cents an acre."
+   "fact": "It cost about two cents an acre.",
+   "gem": true
   },
   {
    "category": "Science & Nature",
@@ -603,7 +500,8 @@
     "Venus"
    ],
    "answer": "Uranus",
-   "fact": "Each pole gets about 42 years of sunlight, then 42 years of darkness."
+   "fact": "Each pole gets about 42 years of sunlight, then 42 years of darkness.",
+   "gem": true
   },
   {
    "category": "Science & Nature",
@@ -615,7 +513,8 @@
     "The heart"
    ],
    "answer": "The liver",
-   "fact": "It can grow back even after most of it has been removed."
+   "fact": "It can grow back even after most of it has been removed.",
+   "gem": true
   },
   {
    "category": "Science & Nature",
@@ -651,7 +550,8 @@
     "The kingfisher"
    ],
    "answer": "The hummingbird",
-   "fact": "Its wings beat in a figure of eight."
+   "fact": "Its wings beat in a figure of eight.",
+   "gem": true
   },
   {
    "category": "Science & Nature",
@@ -699,7 +599,8 @@
     "12"
    ],
    "answer": "10",
-   "fact": "Lobsters also taste with their feet."
+   "fact": "Lobsters also taste with their feet.",
+   "gem": true
   },
   {
    "category": "Science & Nature",
@@ -711,7 +612,8 @@
     "The retina"
    ],
    "answer": "The iris",
-   "fact": "Iris was the Greek goddess of the rainbow."
+   "fact": "Iris was the Greek goddess of the rainbow.",
+   "gem": true
   },
   {
    "category": "Science & Nature",
@@ -751,18 +653,6 @@
   },
   {
    "category": "Science & Nature",
-   "question": "In which part of the body is the scaphoid bone?",
-   "options": [
-    "The wrist",
-    "The foot",
-    "The ear",
-    "The knee"
-   ],
-   "answer": "The wrist",
-   "fact": "It's the wrist bone people break most often, usually when putting out a hand to stop a fall."
-  },
-  {
-   "category": "Science & Nature",
    "question": "What is dry ice made of?",
    "options": [
     "Carbon dioxide",
@@ -783,19 +673,8 @@
     "A mouse"
    ],
    "answer": "A bat",
-   "fact": "It's Britain's most common bat, and weighs about as much as a 20p piece."
-  },
-  {
-   "category": "Science & Nature",
-   "question": "Which scientist gave his name to the unit of electrical resistance?",
-   "options": [
-    "Georg Ohm",
-    "James Watt",
-    "Alessandro Volta",
-    "Michael Faraday"
-   ],
-   "answer": "Georg Ohm",
-   "fact": "The symbol for it is the Greek letter omega."
+   "fact": "It's Britain's most common bat, and weighs about as much as a 20p piece.",
+   "gem": true
   },
   {
    "category": "Science & Nature",
@@ -807,7 +686,8 @@
     "Belka"
    ],
    "answer": "Laika",
-   "fact": "She was a stray dog from the streets of Moscow."
+   "fact": "She was a stray dog from the streets of Moscow.",
+   "gem": true
   },
   {
    "category": "Science & Nature",
@@ -819,7 +699,8 @@
     "Earth"
    ],
    "answer": "Jupiter",
-   "fact": "The biggest planet spins all the way round in under 10 hours."
+   "fact": "The biggest planet spins all the way round in under 10 hours.",
+   "gem": true
   },
   {
    "category": "Science & Nature",
@@ -891,7 +772,8 @@
     "Peter Shilton"
    ],
    "answer": "Gary Lineker",
-   "fact": "He was never shown a yellow or red card in his whole career."
+   "fact": "He was never shown a yellow or red card in his whole career.",
+   "gem": true
   },
   {
    "category": "Sport",
@@ -903,19 +785,8 @@
     "Rowing"
    ],
    "answer": "Rugby union",
-   "fact": "It's named after the schoolboy who's said to have picked up the ball and run with it."
-  },
-  {
-   "category": "Sport",
-   "question": "In which city are the headquarters of the International Olympic Committee?",
-   "options": [
-    "Lausanne",
-    "Geneva",
-    "Paris",
-    "Athens"
-   ],
-   "answer": "Lausanne",
-   "fact": "The Olympic Museum is there too, beside Lake Geneva."
+   "fact": "It's named after the schoolboy who's said to have picked up the ball and run with it.",
+   "gem": true
   },
   {
    "category": "Sport",
@@ -951,7 +822,8 @@
     "Seven"
    ],
    "answer": "Five",
-   "fact": "It was worth nothing at first. It just earned you a try at a kick."
+   "fact": "It was worth nothing at first. It just earned you a try at a kick.",
+   "gem": true
   },
   {
    "category": "Sport",
@@ -987,7 +859,8 @@
     "1988"
    ],
    "answer": "1996",
-   "fact": "Gareth Southgate missed the penalty, then managed England 20 years later."
+   "fact": "Gareth Southgate missed the penalty, then managed England 20 years later.",
+   "gem": true
   },
   {
    "category": "Sport",
@@ -1035,7 +908,8 @@
     "Rowing"
    ],
    "answer": "Track cycling",
-   "fact": "In the keirin, the riders follow a motorbike to begin with."
+   "fact": "In the keirin, the riders follow a motorbike to begin with.",
+   "gem": true
   },
   {
    "category": "Sport",
@@ -1063,18 +937,6 @@
   },
   {
    "category": "Sport",
-   "question": "In boxing, which weight class is the lightest of these?",
-   "options": [
-    "Flyweight",
-    "Bantamweight",
-    "Featherweight",
-    "Welterweight"
-   ],
-   "answer": "Flyweight",
-   "fact": "A flyweight can weigh no more than eight stone."
-  },
-  {
-   "category": "Sport",
    "question": "Who was the first footballer to be transferred for a million pounds between British clubs?",
    "options": [
     "Trevor Francis",
@@ -1095,7 +957,8 @@
     "Figure skating"
    ],
    "answer": "Ski jumping",
-   "fact": "He finished last, and became a national hero."
+   "fact": "He finished last, and became a national hero.",
+   "gem": true
   },
   {
    "category": "Sport",
@@ -1131,7 +994,8 @@
     "222"
    ],
    "answer": "111",
-   "fact": "The umpire David Shepherd used to stand on one leg whenever the score reached it."
+   "fact": "The umpire David Shepherd used to stand on one leg whenever the score reached it.",
+   "gem": true
   },
   {
    "category": "Sport",
@@ -1155,7 +1019,8 @@
     "Jared Leto"
    ],
    "answer": "Heath Ledger",
-   "fact": "He won an Oscar for it after his death."
+   "fact": "He won an Oscar for it after his death.",
+   "gem": true
   },
   {
    "category": "Film & TV",
@@ -1179,7 +1044,8 @@
     "Dev Patel"
    ],
    "answer": "Ben Kingsley",
-   "fact": "Its funeral scene used about 300,000 extras."
+   "fact": "Its funeral scene used about 300,000 extras.",
+   "gem": true
   },
   {
    "category": "Film & TV",
@@ -1287,19 +1153,8 @@
     "Des O'Connor"
    ],
    "answer": "Richard Whiteley",
-   "fact": "It was the very first programme shown on Channel 4, in 1982."
-  },
-  {
-   "category": "Film & TV",
-   "question": "What is the name of the ranch in the 1960s TV western Bonanza?",
-   "options": [
-    "The Ponderosa",
-    "Southfork",
-    "The High Chaparral",
-    "The Lazy J"
-   ],
-   "answer": "The Ponderosa",
-   "fact": "Southfork was the ranch in Dallas."
+   "fact": "It was the very first programme shown on Channel 4, in 1982.",
+   "gem": true
   },
   {
    "category": "Film & TV",
@@ -1311,7 +1166,8 @@
     "Apollo 13"
    ],
    "answer": "Cast Away",
-   "fact": "One of the real Wilsons sold for over £200,000."
+   "fact": "One of the real Wilsons sold for over £200,000.",
+   "gem": true
   },
   {
    "category": "Film & TV",
@@ -1335,7 +1191,8 @@
     "Peter Capaldi"
    ],
    "answer": "David Tennant",
-   "fact": "He married the actress who played the Doctor's daughter, and she's the real daughter of the Fifth Doctor."
+   "fact": "He married the actress who played the Doctor's daughter, and she's the real daughter of the Fifth Doctor.",
+   "gem": true
   },
   {
    "category": "Film & TV",
@@ -1383,7 +1240,8 @@
     "Bobo"
    ],
    "answer": "Marcel",
-   "fact": "David Schwimmer did not enjoy working with him."
+   "fact": "David Schwimmer did not enjoy working with him.",
+   "gem": true
   },
   {
    "category": "Film & TV",
@@ -1422,18 +1280,6 @@
    "fact": "He'd played Lord Percy in the first two series."
   },
   {
-   "category": "Film & TV",
-   "question": "What was the name of the pub in the sitcom Early Doors?",
-   "options": [
-    "The Grapes",
-    "The Nag's Head",
-    "The Phoenix",
-    "The Feathers"
-   ],
-   "answer": "The Grapes",
-   "fact": "The Nag's Head is the Trotters' local in Only Fools and Horses."
-  },
-  {
    "category": "Music",
    "question": "Which band was Sting in before going solo?",
    "options": [
@@ -1455,7 +1301,8 @@
     "Money for Nothing"
    ],
    "answer": "Video Killed the Radio Star",
-   "fact": "It was by The Buggles, in August 1981."
+   "fact": "It was by The Buggles, in August 1981.",
+   "gem": true
   },
   {
    "category": "Music",
@@ -1479,7 +1326,8 @@
     "Supertramp"
    ],
    "answer": "Fleetwood Mac",
-   "fact": "The band members were all breaking up with each other while they made Rumours."
+   "fact": "The band members were all breaking up with each other while they made Rumours.",
+   "gem": true
   },
   {
    "category": "Music",
@@ -1504,18 +1352,6 @@
    ],
    "answer": "Kate Bush",
    "fact": "She was 19, and shares a birthday with Emily Brontë."
-  },
-  {
-   "category": "Music",
-   "question": "Which instrument does a luthier make or mend?",
-   "options": [
-    "Stringed instruments",
-    "Pianos",
-    "Drums",
-    "Brass instruments"
-   ],
-   "answer": "Stringed instruments",
-   "fact": "Stradivari is the most famous luthier of all."
   },
   {
    "category": "Music",
@@ -1579,18 +1415,6 @@
   },
   {
    "category": "Music",
-   "question": "How many semitones are there in an octave?",
-   "options": [
-    "12",
-    "8",
-    "10",
-    "7"
-   ],
-   "answer": "12",
-   "fact": "That's all the black and white keys from one C up to the next."
-  },
-  {
-   "category": "Music",
    "question": "Which musical features the song 'I Dreamed a Dream'?",
    "options": [
     "Les Misérables",
@@ -1615,18 +1439,6 @@
   },
   {
    "category": "Music",
-   "question": "Which planet did Gustav Holst call 'the Bringer of Jollity'?",
-   "options": [
-    "Jupiter",
-    "Venus",
-    "Saturn",
-    "Mars"
-   ],
-   "answer": "Jupiter",
-   "fact": "Its big tune became the hymn I Vow to Thee, My Country."
-  },
-  {
-   "category": "Music",
    "question": "Who played lead guitar in Queen?",
    "options": [
     "Brian May",
@@ -1635,7 +1447,8 @@
     "Jimmy Page"
    ],
    "answer": "Brian May",
-   "fact": "He also has a PhD in astrophysics."
+   "fact": "He also has a PhD in astrophysics.",
+   "gem": true
   },
   {
    "category": "Music",
@@ -1759,18 +1572,6 @@
   },
   {
    "category": "Food & Drink",
-   "question": "What is the name for a young pigeon on a menu?",
-   "options": [
-    "Squab",
-    "Capon",
-    "Poussin",
-    "Quail"
-   ],
-   "answer": "Squab",
-   "fact": "A poussin is a young chicken."
-  },
-  {
-   "category": "Food & Drink",
    "question": "What kind of food is a Cumberland?",
    "options": [
     "A sausage",
@@ -1791,7 +1592,8 @@
     "Basil"
    ],
    "answer": "Nettle leaves",
-   "fact": "Yarg is the maker's surname, Gray, spelt backwards."
+   "fact": "Yarg is the maker's surname, Gray, spelt backwards.",
+   "gem": true
   },
   {
    "category": "Food & Drink",
@@ -1816,18 +1618,6 @@
    ],
    "answer": "Chickpeas",
    "fact": "In Egypt they make it with broad beans instead."
-  },
-  {
-   "category": "Food & Drink",
-   "question": "What is a Kir Royale made with, along with champagne?",
-   "options": [
-    "Crème de cassis",
-    "Peach purée",
-    "Orange juice",
-    "Brandy"
-   ],
-   "answer": "Crème de cassis",
-   "fact": "Crème de cassis is a blackcurrant liqueur."
   },
   {
    "category": "Food & Drink",
@@ -1875,7 +1665,8 @@
     "Australia"
    ],
    "answer": "Canada",
-   "fact": "It was invented in Ontario in 1962 by a cook who was born in Greece."
+   "fact": "It was invented in Ontario in 1962 by a cook who was born in Greece.",
+   "gem": true
   },
   {
    "category": "Food & Drink",
@@ -1947,7 +1738,8 @@
     "Jamaica Inn"
    ],
    "answer": "Rebecca",
-   "fact": "Daphne du Maurier never tells you the narrator's first name."
+   "fact": "Daphne du Maurier never tells you the narrator's first name.",
+   "gem": true
   },
   {
    "category": "Books & Art",
@@ -1959,7 +1751,8 @@
     "Ray Bradbury"
    ],
    "answer": "Aldous Huxley",
-   "fact": "He briefly taught French to George Orwell at Eton."
+   "fact": "He briefly taught French to George Orwell at Eton.",
+   "gem": true
   },
   {
    "category": "Books & Art",
@@ -1971,7 +1764,8 @@
     "P. D. James"
    ],
    "answer": "Colin Dexter",
-   "fact": "Morse's first name was a secret for years. It was Endeavour."
+   "fact": "Morse's first name was a secret for years. It was Endeavour.",
+   "gem": true
   },
   {
    "category": "Books & Art",
@@ -2067,7 +1861,8 @@
     "Barbara Hepworth"
    ],
    "answer": "Antony Gormley",
-   "fact": "Its wings are almost as wide as a jumbo jet's."
+   "fact": "Its wings are almost as wide as a jumbo jet's.",
+   "gem": true
   },
   {
    "category": "Books & Art",
@@ -2091,7 +1886,8 @@
     "Philip Larkin"
    ],
    "answer": "Rudyard Kipling",
-   "fact": "Two of its lines are written above the players' entrance to Centre Court."
+   "fact": "Two of its lines are written above the players' entrance to Centre Court.",
+   "gem": true
   },
   {
    "category": "Books & Art",
@@ -2127,7 +1923,8 @@
     "C. S. Lewis"
    ],
    "answer": "Terry Pratchett",
-   "fact": "The Discworld is flat, and rides through space on four elephants and a giant turtle."
+   "fact": "The Discworld is flat, and rides through space on four elephants and a giant turtle.",
+   "gem": true
   },
   {
    "category": "Books & Art",
@@ -2187,7 +1984,8 @@
     "A goat"
    ],
    "answer": "A horse",
-   "fact": "His answer to every problem was 'I will work harder'."
+   "fact": "His answer to every problem was 'I will work harder'.",
+   "gem": true
   },
   {
    "category": "Books & Art",
@@ -2211,7 +2009,8 @@
     "Ten"
    ],
    "answer": "Forty",
-   "fact": "One has its letters in reverse alphabetical order."
+   "fact": "One has its letters in reverse alphabetical order.",
+   "gem": true
   },
   {
    "category": "General Knowledge",
@@ -2235,7 +2034,8 @@
     "48"
    ],
    "answer": "42",
-   "fact": "Opposite sides of a dice always add up to seven."
+   "fact": "Opposite sides of a dice always add up to seven.",
+   "gem": true
   },
   {
    "category": "General Knowledge",
@@ -2299,18 +2099,6 @@
   },
   {
    "category": "General Knowledge",
-   "question": "How many cards are there in a standard tarot pack?",
-   "options": [
-    "78",
-    "52",
-    "64",
-    "100"
-   ],
-   "answer": "78",
-   "fact": "It has 22 special cards as well as four suits."
-  },
-  {
-   "category": "General Knowledge",
    "question": "What does the 'D' stand for in D-Day?",
    "options": [
     "Day",
@@ -2319,7 +2107,8 @@
     "Disembark"
    ],
    "answer": "Day",
-   "fact": "It was simply the army's way of writing 'the day it happens'."
+   "fact": "It was simply the army's way of writing 'the day it happens'.",
+   "gem": true
   },
   {
    "category": "General Knowledge",
@@ -2331,7 +2120,8 @@
     "Aquarius"
    ],
    "answer": "Libra",
-   "fact": "It's the only sign that isn't a living thing."
+   "fact": "It's the only sign that isn't a living thing.",
+   "gem": true
   },
   {
    "category": "General Knowledge",
@@ -2359,18 +2149,6 @@
   },
   {
    "category": "General Knowledge",
-   "question": "What was the first product to have its barcode scanned in a shop, in 1974?",
-   "options": [
-    "Chewing gum",
-    "Baked beans",
-    "A can of cola",
-    "A newspaper"
-   ],
-   "answer": "Chewing gum",
-   "fact": "It was a pack of Wrigley's Juicy Fruit, in Ohio."
-  },
-  {
-   "category": "General Knowledge",
    "question": "How many balls are on a snooker table at the start of a frame, including the white?",
    "options": [
     "22",
@@ -2380,18 +2158,6 @@
    ],
    "answer": "22",
    "fact": "There are 15 reds, six colours and the white."
-  },
-  {
-   "category": "General Knowledge",
-   "question": "What is a cordwainer's trade?",
-   "options": [
-    "Making shoes",
-    "Making rope",
-    "Selling firewood",
-    "Mending clocks"
-   ],
-   "answer": "Making shoes",
-   "fact": "The name comes from the Spanish city of Córdoba, famous for its leather."
   },
   {
    "category": "General Knowledge",

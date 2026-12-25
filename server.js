@@ -81,7 +81,8 @@ const DEFAULT_SETTINGS = {
   logoPacks: ['food-drink', 'shops-supermarkets', 'tv-film-entertainment', 'tech-apps', 'cars-travel', 'fashion-sport', 'money-phones-services', 'famous-brands'], // the logo quiz
   logoQuestionCount: 15,
   answerDuringReading: true,
-  selectedPacks: ['pub-quiz-tough', 'christmas-crackers', 'pub-quiz-brainteasers', 'pub-quiz-warmup', 'christmas-hard'],
+  selectedPacks: ['pub-quiz-local', 'pub-quiz-warmup', 'pub-quiz-tough', 'christmas-crackers'],
+  ukMix: true,            // the easier, more British mix of 1.9.4 has been offered (see below)
   christmasPacks: true,   // the three packs new in 1.9.0 have been offered (see below)
   toughPack: true,        // the harder pub quiz has been offered (see below)
   lanHost: '',
@@ -103,6 +104,14 @@ if (Array.isArray(saved.selectedPacks) && !saved.toughPack && saved.selectedPack
 if (Array.isArray(saved.selectedPacks) && !saved.christmasPacks) {
   settings.selectedPacks = [...new Set([...settings.selectedPacks, 'pub-quiz-brainteasers', 'pub-quiz-warmup', 'christmas-hard'])];
   settings.answerDuringReading = settings.christmasPacks = true;
+  saveSettings();
+}
+// Once only: the hardest two packs are unticked and the British pub quiz pack ticked. They can be ticked again in Settings.
+if (Array.isArray(saved.selectedPacks) && !saved.ukMix) {
+  const had = settings.selectedPacks;
+  settings.selectedPacks = [...new Set([...(had.some((id) => id.startsWith('pub-quiz-')) ? ['pub-quiz-local'] : []),
+    ...had.map((id) => (id === 'christmas-hard' ? 'christmas-crackers' : id)).filter((id) => id !== 'pub-quiz-brainteasers')])];
+  settings.ukMix = true;
   saveSettings();
 }
 let usedIds = new Set(readJson(USED_FILE, []));
@@ -322,7 +331,7 @@ const answerSpeech = (q, i) => (q.song ? L.say('song', turn(i), q.song) : L.say(
 function prefetchQuestion(i) {
   const q = game.questions[i];
   if (!q || !settings.voiceEnabled) return;
-  prefetchSpeech(L.join(questionSpeech(q, i, game.questions.length), answerSpeech(q, i), settings.readFacts && !q.song ? L.plain(q.fact) : ''));
+  prefetchSpeech(L.join(questionSpeech(q, i, game.questions.length), answerSpeech(q, i), settings.readFacts && q.tell ? L.plain(q.fact) : ''));
 }
 
 // Keep True/False order and "All/None of the above" last; otherwise shuffle options.
@@ -422,6 +431,9 @@ function startGame(mode = 'quiz') {
   for (const q of [...chosen].reverse()) if (q.song) songs.resolve(q.song, true);
   for (const q of chosen) if (q.picture && !q.picture.domain && !q.picture.file) pictures.resolve(q.picture, true);
   game.questions = chosen.map(shuffleOptions);
+  // Now and then the quizmaster reads out a good fact: one or two in a game of twenty, never close together.
+  let next = 1 + Math.floor(Math.random() * 3);
+  game.questions.forEach((q, i) => { q.tell = i >= next && q.gem && !q.song; if (q.tell) next = i + 5 + Math.floor(Math.random() * 3); });
   for (const p of players.values()) Object.assign(p, { score: 0, streak: 0, correctCount: 0, catches: 0, answer: null, lastGain: 0, lastCorrect: null });
   game.qIndex = -1;
   game.paused = false;
@@ -556,7 +568,7 @@ function revealAnswer() {
 
   let text = answerSpeech(q, game.qIndex);
   if (settings.banter) text = L.join(text, ...remarks(q, right, wrong, counts, leader, runs).map((x) => '~' + x));
-  if (settings.readFacts && q.fact && !q.song) text = L.join(text, L.plain(q.fact));
+  if (settings.readFacts && q.tell) text = L.join(text, L.plain(q.fact));
   setSpeech(`r${game.qIndex}`, text);
   if (settings.autoAdvance) schedule(afterReveal, settings.voiceEnabled ? 40000 : 9000);
   if (Math.random() < .5) elfLoose(1500);

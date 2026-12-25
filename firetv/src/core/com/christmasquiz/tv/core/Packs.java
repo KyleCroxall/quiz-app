@@ -17,6 +17,7 @@ import java.util.Set;
 public final class Packs {
     public static final class Question {
         public String category, question, fact, difficulty;
+        public boolean gem; // the fact is interesting enough for the quizmaster to read out
         public List<String> options;
         public int answer;
         public Song song; // set for "Name that tune" questions
@@ -37,7 +38,7 @@ public final class Packs {
 
     /** A song in a music pack. */
     public static final class Song {
-        public String title, artist;
+        public String title, artist, kind = ""; // kind: the style of music, so the wrong answers can match it
         public int year; // 0 when unknown
     }
 
@@ -126,6 +127,7 @@ public final class Packs {
         q.options = clean;
         q.answer = idx;
         q.fact = Js.truthy(raw.opt("fact")) ? Js.str(raw.opt("fact")).trim() : "";
+        q.gem = !q.fact.isEmpty() && Js.truthy(raw.opt("gem"));
         q.difficulty = Js.truthy(raw.opt("difficulty")) ? Js.str(raw.opt("difficulty")).toLowerCase(Locale.ROOT) : "";
         return q;
     }
@@ -137,6 +139,7 @@ public final class Packs {
         Song s = new Song();
         s.title = title;
         s.artist = artist;
+        s.kind = Js.truthy(raw.opt("kind")) ? Js.str(raw.opt("kind")) : "";
         try { s.year = (int) Double.parseDouble(Js.str(raw.opt("year")).trim()); } catch (Exception e) { s.year = 0; }
         return s;
     }
@@ -222,6 +225,9 @@ public final class Packs {
         JSONArray qs = raw.optJSONArray("questions");
         List<Question> questions = new ArrayList<>();
         for (int i = 0; i < qs.length(); i++) questions.add(normaliseQuestion(qs.opt(i), i));
+        boolean picked = false;
+        for (Question q : questions) picked |= q.gem;
+        if (!picked) for (Question q : questions) q.gem = !q.fact.isEmpty(); // nobody has picked out the best facts, so any will do
         if (questions.isEmpty()) throw new IllegalArgumentException("Pack has no questions");
         Pack p = new Pack();
         p.id = slug(Js.truthy(raw.opt("id")) ? Js.str(raw.opt("id")) : name);
@@ -402,17 +408,18 @@ public final class Packs {
 
     private static String label(Song s, boolean showArtist) { return showArtist ? s.title + " – " + s.artist : s.title; }
 
-    // "Name that tune": the right song plus 3 others from the same pack, preferring different artists
-    // and songs from around the same year so the wrong answers are believable.
+    // "Name that tune": the right song plus 3 believable others from the same pack: the same style of music (a song's "kind")
+    // from around the same year and, about half the time, another song by the very same artist.
     private static Question musicQuestion(Pack p, Song song, boolean showArtist) {
         final java.util.Random rnd = new java.util.Random();
-        List<Song> others = new ArrayList<>();
-        for (Song s : p.songs) if (s != song && !s.artist.equals(song.artist) && !label(s, showArtist).equals(label(song, showArtist))) others.add(s);
+        List<Song> others = new ArrayList<>(), twins = new ArrayList<>();
+        for (Song s : p.songs) if (s != song && !label(s, showArtist).equals(label(song, showArtist))) (s.artist.equals(song.artist) ? twins : others).add(s);
         final Map<Song, Double> near = new java.util.HashMap<>();
-        for (Song s : others) near.put(s, (song.year > 0 && s.year > 0 ? Math.abs(s.year - song.year) : 5) + rnd.nextDouble() * 4);
+        for (Song s : others) near.put(s, (song.year > 0 && s.year > 0 ? Math.abs(s.year - song.year) : 5) * .6 + rnd.nextDouble() * 3 + (!song.kind.isEmpty() && s.kind.equals(song.kind) ? 0 : 6));
         java.util.Collections.sort(others, (a, b) -> Double.compare(near.get(a), near.get(b)));
         List<String> opts = new ArrayList<>();
         opts.add(label(song, showArtist));
+        if (!twins.isEmpty() && rnd.nextDouble() < .55) opts.add(label(twins.get(rnd.nextInt(twins.size())), showArtist));
         for (Song s : others) { if (opts.size() == 4) break; String l = label(s, showArtist); if (!opts.contains(l)) opts.add(l); }
         Question q = new Question();
         q.category = p.name;

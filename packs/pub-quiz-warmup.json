@@ -27,7 +27,8 @@
         "Edinburgh"
       ],
       "answer": "Edinburgh",
-      "fact": "Edinburgh is a whisker further north than Moscow."
+      "fact": "Edinburgh is a whisker further north than Moscow.",
+      "gem": true
     },
     {
       "category": "Geography",
@@ -99,7 +100,8 @@
         "Bern"
       ],
       "answer": "Bern",
-      "fact": "A bear is the city's symbol, and it has kept real ones for centuries."
+      "fact": "A bear is the city's symbol, and it has kept real ones for centuries.",
+      "gem": true
     },
     {
       "category": "Geography",
@@ -171,7 +173,8 @@
         "Estonia"
       ],
       "answer": "Finland",
-      "fact": "It has around three million saunas for five and a half million people."
+      "fact": "It has around three million saunas for five and a half million people.",
+      "gem": true
     },
     {
       "category": "Geography",
@@ -183,7 +186,8 @@
         "The Caspian Sea"
       ],
       "answer": "The Dead Sea",
-      "fact": "The water is so salty that you float without even trying."
+      "fact": "The water is so salty that you float without even trying.",
+      "gem": true
     },
     {
       "category": "Geography",
@@ -531,7 +535,8 @@
         "The cuckoo"
       ],
       "answer": "The cuckoo",
-      "fact": "A tiny reed warbler can end up feeding a chick far bigger than itself."
+      "fact": "A tiny reed warbler can end up feeding a chick far bigger than itself.",
+      "gem": true
     },
     {
       "category": "Science & Nature",
@@ -555,7 +560,8 @@
         "A ladybird"
       ],
       "answer": "A woodlouse",
-      "fact": "Woodlice are more closely related to crabs and shrimps."
+      "fact": "Woodlice are more closely related to crabs and shrimps.",
+      "gem": true
     },
     {
       "category": "Science & Nature",
@@ -603,7 +609,8 @@
         "Calcium carbonate"
       ],
       "answer": "Sodium chloride",
-      "fact": "The word 'salary' comes from the Latin word for salt."
+      "fact": "The word 'salary' comes from the Latin word for salt.",
+      "gem": true
     },
     {
       "category": "Science & Nature",
@@ -627,7 +634,8 @@
         "Chow Chow"
       ],
       "answer": "Chow Chow",
-      "fact": "The puppies are born with pink tongues that darken in a few weeks."
+      "fact": "The puppies are born with pink tongues that darken in a few weeks.",
+      "gem": true
     },
     {
       "category": "Science & Nature",
@@ -699,7 +707,8 @@
         "Clover"
       ],
       "answer": "Bamboo",
-      "fact": "Some kinds can grow nearly a metre in a single day."
+      "fact": "Some kinds can grow nearly a metre in a single day.",
+      "gem": true
     },
     {
       "category": "Science & Nature",
@@ -723,7 +732,8 @@
         "England and India"
       ],
       "answer": "England and Australia",
-      "fact": "The famous little urn is only about 11 centimetres tall."
+      "fact": "The famous little urn is only about 11 centimetres tall.",
+      "gem": true
     },
     {
       "category": "Sport",
@@ -759,7 +769,8 @@
         "High jump"
       ],
       "answer": "High jump",
-      "fact": "Dick Fosbury won Olympic gold with his backwards leap in 1968."
+      "fact": "Dick Fosbury won Olympic gold with his backwards leap in 1968.",
+      "gem": true
     },
     {
       "category": "Sport",
@@ -831,7 +842,8 @@
         "George Foreman"
       ],
       "answer": "Mike Tyson",
-      "fact": "The two later made friends and even sold ear-shaped sweets together."
+      "fact": "The two later made friends and even sold ear-shaped sweets together.",
+      "gem": true
     },
     {
       "category": "Sport",
@@ -843,7 +855,8 @@
         "Ascot"
       ],
       "answer": "Epsom",
-      "fact": "It is named after the 12th Earl of Derby, who is said to have won a coin toss."
+      "fact": "It is named after the 12th Earl of Derby, who is said to have won a coin toss.",
+      "gem": true
     },
     {
       "category": "Sport",
@@ -891,7 +904,8 @@
         "60"
       ],
       "answer": "26",
-      "fact": "It was once the price of a night's stay: two shillings and sixpence."
+      "fact": "It was once the price of a night's stay: two shillings and sixpence.",
+      "gem": true
     },
     {
       "category": "Sport",
@@ -999,7 +1013,8 @@
         "Cheshire"
       ],
       "answer": "Wensleydale",
-      "fact": "The films gave a big boost to a creamery that had been in trouble."
+      "fact": "The films gave a big boost to a creamery that had been in trouble.",
+      "gem": true
     },
     {
       "category": "Film & TV",
@@ -1035,7 +1050,8 @@
         "Goldfinger"
       ],
       "answer": "Blofeld",
-      "fact": "At first, the films only showed his hands and the cat."
+      "fact": "At first, the films only showed his hands and the cat.",
+      "gem": true
     },
     {
       "category": "Film & TV",
@@ -1047,7 +1063,8 @@
         "Herd sheep"
       ],
       "answer": "Herd sheep",
-      "fact": "More than 40 piglets shared the part, because they grew so fast."
+      "fact": "More than 40 piglets shared the part, because they grew so fast.",
+      "gem": true
     },
     {
       "category": "Film & TV",
@@ -1095,7 +1112,8 @@
         "121 mph"
       ],
       "answer": "88 mph",
-      "fact": "In early versions of the script, the time machine was a fridge."
+      "fact": "In early versions of the script, the time machine was a fridge.",
+      "gem": true
     },
     {
       "category": "Film & TV",
@@ -1107,7 +1125,8 @@
         "The Weakest Link"
       ],
       "answer": "University Challenge",
-      "fact": "The teams don't really sit one above the other. It's a camera trick."
+      "fact": "The teams don't really sit one above the other. It's a camera trick.",
+      "gem": true
     },
     {
       "category": "Film & TV",
@@ -1119,7 +1138,8 @@
         "Crackerjack"
       ],
       "answer": "Blockbusters",
-      "fact": "Bob Holness was also the second actor ever to play James Bond, on radio."
+      "fact": "Bob Holness was also the second actor ever to play James Bond, on radio.",
+      "gem": true
     },
     {
       "category": "Film & TV",
@@ -1155,7 +1175,8 @@
         "Bagpuss"
       ],
       "answer": "Jess",
-      "fact": "Pat's surname is Clifton, though hardly anybody knows it."
+      "fact": "Pat's surname is Clifton, though hardly anybody knows it.",
+      "gem": true
     },
     {
       "category": "Film & TV",
@@ -1167,7 +1188,8 @@
         "A cat"
       ],
       "answer": "A dog",
-      "fact": "His squeaky voice comes from something like the reed in a saxophone."
+      "fact": "His squeaky voice comes from something like the reed in a saxophone.",
+      "gem": true
     },
     {
       "category": "Film & TV",
@@ -1239,7 +1261,8 @@
         "Blondie"
       ],
       "answer": "Blondie",
-      "fact": "They took their name from what lorry drivers shouted at her in the street."
+      "fact": "They took their name from what lorry drivers shouted at her in the street.",
+      "gem": true
     },
     {
       "category": "Music",
@@ -1263,7 +1286,8 @@
         "Sheffield"
       ],
       "answer": "Birmingham",
-      "fact": "They named themselves after a villain in the film Barbarella."
+      "fact": "They named themselves after a villain in the film Barbarella.",
+      "gem": true
     },
     {
       "category": "Music",
@@ -1323,7 +1347,8 @@
         "Jason Donovan"
       ],
       "answer": "Rick Astley",
-      "fact": "He was once the tea boy at the studio that made him famous."
+      "fact": "He was once the tea boy at the studio that made him famous.",
+      "gem": true
     },
     {
       "category": "Music",
@@ -1443,7 +1468,8 @@
         "The Specials"
       ],
       "answer": "Madness",
-      "fact": "They once played on the roof of Buckingham Palace."
+      "fact": "They once played on the roof of Buckingham Palace.",
+      "gem": true
     },
     {
       "category": "Music",
@@ -1491,7 +1517,8 @@
         "Bourbon"
       ],
       "answer": "Garibaldi",
-      "fact": "Thanks to the currants, children often call them squashed-fly biscuits."
+      "fact": "Thanks to the currants, children often call them squashed-fly biscuits.",
+      "gem": true
     },
     {
       "category": "Food & Drink",
@@ -1587,7 +1614,8 @@
         "Snickers"
       ],
       "answer": "Snickers",
-      "fact": "It was named after a horse that belonged to the family behind Mars."
+      "fact": "It was named after a horse that belonged to the family behind Mars.",
+      "gem": true
     },
     {
       "category": "Food & Drink",
@@ -1599,7 +1627,8 @@
         "Tutti Frutti"
       ],
       "answer": "Opal Fruits",
-      "fact": "The old name came from a competition, and the winner was paid £5."
+      "fact": "The old name came from a competition, and the winner was paid £5.",
+      "gem": true
     },
     {
       "category": "Food & Drink",
@@ -1695,7 +1724,8 @@
         "Kenneth Grahame"
       ],
       "answer": "Arthur Ransome",
-      "fact": "Before that he was a journalist in Russia, and married Trotsky's secretary."
+      "fact": "Before that he was a journalist in Russia, and married Trotsky's secretary.",
+      "gem": true
     },
     {
       "category": "Books & Art",
@@ -1755,7 +1785,8 @@
         "Capulet"
       ],
       "answer": "Montague",
-      "fact": "The whole love story takes less than a week."
+      "fact": "The whole love story takes less than a week.",
+      "gem": true
     },
     {
       "category": "Books & Art",
@@ -1767,7 +1798,8 @@
         "Othello"
       ],
       "answer": "Macbeth",
-      "fact": "Say its real name in a theatre and you may be sent outside to spin round."
+      "fact": "Say its real name in a theatre and you may be sent outside to spin round.",
+      "gem": true
     },
     {
       "category": "Books & Art",
@@ -1827,7 +1859,8 @@
         "Tracey Emin"
       ],
       "answer": "Banksy",
-      "fact": "The shredder jammed halfway, and the picture was later sold for far more."
+      "fact": "The shredder jammed halfway, and the picture was later sold for far more.",
+      "gem": true
     },
     {
       "category": "Books & Art",
@@ -1875,7 +1908,8 @@
         "1993"
       ],
       "answer": "1997",
-      "fact": "Only 500 copies were printed in the first hardback run."
+      "fact": "Only 500 copies were printed in the first hardback run.",
+      "gem": true
     },
     {
       "category": "Books & Art",
@@ -1923,7 +1957,8 @@
         "Roger McGough"
       ],
       "answer": "Roger Hargreaves",
-      "fact": "Mr. Tickle came first, after his young son asked what a tickle looked like."
+      "fact": "Mr. Tickle came first, after his young son asked what a tickle looked like.",
+      "gem": true
     },
     {
       "category": "General Knowledge",
@@ -1971,7 +2006,8 @@
         "Beagle"
       ],
       "answer": "Labrador",
-      "fact": "The first idea was a little girl running about with the roll."
+      "fact": "The first idea was a little girl running about with the roll.",
+      "gem": true
     },
     {
       "category": "General Knowledge",
@@ -1983,7 +2019,8 @@
         "Teapots"
       ],
       "answer": "Stamps",
-      "fact": "Britain's stamps are the only ones that don't name their country."
+      "fact": "Britain's stamps are the only ones that don't name their country.",
+      "gem": true
     },
     {
       "category": "General Knowledge",
@@ -1995,7 +2032,8 @@
         "Italian"
       ],
       "answer": "French",
-      "fact": "It means 'please reply', so 'please RSVP' says please twice."
+      "fact": "It means 'please reply', so 'please RSVP' says please twice.",
+      "gem": true
     },
     {
       "category": "General Knowledge",
@@ -2031,7 +2069,8 @@
         "Pink"
       ],
       "answer": "Brown",
-      "fact": "Old Kent Road is the only street on the board south of the Thames."
+      "fact": "Old Kent Road is the only street on the board south of the Thames.",
+      "gem": true
     },
     {
       "category": "General Knowledge",

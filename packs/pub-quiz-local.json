@@ -1,0 +1,1552 @@
+{
+  "id": "pub-quiz-local",
+  "name": "Pub Quiz: Down the Local",
+  "emoji": "🍺",
+  "description": "British telly, football, food, music and history: the sort of questions you get on a Tuesday night at the pub.",
+  "author": "Built in",
+  "questions": [
+    {
+      "category": "Geography",
+      "question": "What is the second largest city in Wales?",
+      "options": [
+        "Swansea",
+        "Newport",
+        "Wrexham",
+        "Bangor"
+      ],
+      "answer": "Swansea"
+    },
+    {
+      "category": "Geography",
+      "question": "Which seaside town has the longest pleasure pier in the world?",
+      "options": [
+        "Southend-on-Sea",
+        "Brighton",
+        "Blackpool",
+        "Cromer"
+      ],
+      "answer": "Southend-on-Sea",
+      "fact": "It stretches well over a mile, and has its own little railway.",
+      "gem": true
+    },
+    {
+      "category": "Geography",
+      "question": "Which river does Liverpool stand on?",
+      "options": [
+        "The Mersey",
+        "The Humber",
+        "The Severn",
+        "The Trent"
+      ],
+      "answer": "The Mersey"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the highest mountain in England?",
+      "options": [
+        "Scafell Pike",
+        "Helvellyn",
+        "Skiddaw",
+        "Pen-y-ghent"
+      ],
+      "answer": "Scafell Pike"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the longest river in Britain?",
+      "options": [
+        "The Severn",
+        "The Thames",
+        "The Trent",
+        "The Tay"
+      ],
+      "answer": "The Severn",
+      "fact": "It beats the Thames by only a few miles.",
+      "gem": true
+    },
+    {
+      "category": "Geography",
+      "question": "The Needles are rocks off the coast of which island?",
+      "options": [
+        "Isle of Wight",
+        "Anglesey",
+        "Guernsey",
+        "Isle of Man"
+      ],
+      "answer": "Isle of Wight"
+    },
+    {
+      "category": "Geography",
+      "question": "Which motorway crosses the Pennines between Manchester and Leeds?",
+      "options": [
+        "M62",
+        "M6",
+        "M1",
+        "M42"
+      ],
+      "answer": "M62"
+    },
+    {
+      "category": "Geography",
+      "question": "In which city would you find the Royal Crescent?",
+      "options": [
+        "Bath",
+        "Bristol",
+        "Oxford",
+        "Cheltenham"
+      ],
+      "answer": "Bath"
+    },
+    {
+      "category": "Geography",
+      "question": "People from which city are known as Mackems?",
+      "options": [
+        "Sunderland",
+        "Newcastle",
+        "Durham",
+        "Hull"
+      ],
+      "answer": "Sunderland"
+    },
+    {
+      "category": "Geography",
+      "question": "In which county is the seaside town of Skegness?",
+      "options": [
+        "Lincolnshire",
+        "Norfolk",
+        "Suffolk",
+        "Essex"
+      ],
+      "answer": "Lincolnshire"
+    },
+    {
+      "category": "Geography",
+      "question": "In which city is the Bullring shopping centre?",
+      "options": [
+        "Birmingham",
+        "Leicester",
+        "Nottingham",
+        "Coventry"
+      ],
+      "answer": "Birmingham"
+    },
+    {
+      "category": "Geography",
+      "question": "Which city is closest to Loch Ness?",
+      "options": [
+        "Inverness",
+        "Aberdeen",
+        "Perth",
+        "Stirling"
+      ],
+      "answer": "Inverness"
+    },
+    {
+      "category": "Geography",
+      "question": "In which county of Northern Ireland is the Giant's Causeway?",
+      "options": [
+        "Antrim",
+        "Down",
+        "Armagh",
+        "Fermanagh"
+      ],
+      "answer": "Antrim"
+    },
+    {
+      "category": "Geography",
+      "question": "What is England's smallest historic county?",
+      "options": [
+        "Rutland",
+        "Bedfordshire",
+        "Surrey",
+        "Huntingdonshire"
+      ],
+      "answer": "Rutland"
+    },
+    {
+      "category": "Geography",
+      "question": "Which was Britain's first national park, opened in 1951?",
+      "options": [
+        "The Peak District",
+        "The Lake District",
+        "Dartmoor",
+        "Snowdonia"
+      ],
+      "answer": "The Peak District"
+    },
+    {
+      "category": "Geography",
+      "question": "On which Spanish island is the resort of Magaluf?",
+      "options": [
+        "Majorca",
+        "Ibiza",
+        "Menorca",
+        "Tenerife"
+      ],
+      "answer": "Majorca"
+    },
+    {
+      "category": "Geography",
+      "question": "The Algarve is a holiday favourite in which country?",
+      "options": [
+        "Portugal",
+        "Spain",
+        "Greece",
+        "Italy"
+      ],
+      "answer": "Portugal"
+    },
+    {
+      "category": "Geography",
+      "question": "The Humber Bridge joins Yorkshire to which other county?",
+      "options": [
+        "Lincolnshire",
+        "Nottinghamshire",
+        "Derbyshire",
+        "Norfolk"
+      ],
+      "answer": "Lincolnshire"
+    },
+    {
+      "category": "Geography",
+      "question": "Which city's airport is named after John Lennon?",
+      "options": [
+        "Liverpool",
+        "Manchester",
+        "Leeds",
+        "Newcastle"
+      ],
+      "answer": "Liverpool"
+    },
+    {
+      "category": "History",
+      "question": "In which year did Margaret Thatcher become Prime Minister?",
+      "options": [
+        "1979",
+        "1974",
+        "1983",
+        "1976"
+      ],
+      "answer": "1979"
+    },
+    {
+      "category": "History",
+      "question": "What began at a bakery in Pudding Lane in 1666?",
+      "options": [
+        "The Great Fire of London",
+        "The Great Plague",
+        "The Gunpowder Plot",
+        "The Civil War"
+      ],
+      "answer": "The Great Fire of London"
+    },
+    {
+      "category": "History",
+      "question": "Guy Fawkes got the blame, but who led the Gunpowder Plot?",
+      "options": [
+        "Robert Catesby",
+        "Walter Raleigh",
+        "Oliver Cromwell",
+        "Thomas Cromwell"
+      ],
+      "answer": "Robert Catesby"
+    },
+    {
+      "category": "History",
+      "question": "Who was Henry VIII's first wife?",
+      "options": [
+        "Catherine of Aragon",
+        "Anne Boleyn",
+        "Jane Seymour",
+        "Anne of Cleves"
+      ],
+      "answer": "Catherine of Aragon"
+    },
+    {
+      "category": "History",
+      "question": "Which queen was known as 'Bloody Mary'?",
+      "options": [
+        "Mary I",
+        "Mary II",
+        "Mary, Queen of Scots",
+        "Mary of Teck"
+      ],
+      "answer": "Mary I"
+    },
+    {
+      "category": "History",
+      "question": "In which year did the Great Train Robbery take place?",
+      "options": [
+        "1963",
+        "1953",
+        "1973",
+        "1983"
+      ],
+      "answer": "1963"
+    },
+    {
+      "category": "History",
+      "question": "In which year did Britain switch to decimal money?",
+      "options": [
+        "1971",
+        "1961",
+        "1966",
+        "1976"
+      ],
+      "answer": "1971"
+    },
+    {
+      "category": "History",
+      "question": "In old money, how many shillings were in a pound?",
+      "options": [
+        "20",
+        "12",
+        "10",
+        "24"
+      ],
+      "answer": "20"
+    },
+    {
+      "category": "History",
+      "question": "Which Roman emperor ordered the invasion of Britain in AD 43?",
+      "options": [
+        "Claudius",
+        "Hadrian",
+        "Nero",
+        "Augustus"
+      ],
+      "answer": "Claudius",
+      "fact": "Julius Caesar had a go almost 100 years earlier, but didn't stay.",
+      "gem": true
+    },
+    {
+      "category": "History",
+      "question": "In which year was the Battle of Britain fought?",
+      "options": [
+        "1940",
+        "1939",
+        "1942",
+        "1944"
+      ],
+      "answer": "1940"
+    },
+    {
+      "category": "History",
+      "question": "During which war did Florence Nightingale become famous?",
+      "options": [
+        "The Crimean War",
+        "The Boer War",
+        "The First World War",
+        "The Napoleonic Wars"
+      ],
+      "answer": "The Crimean War"
+    },
+    {
+      "category": "History",
+      "question": "Who was Prime Minister just before Tony Blair?",
+      "options": [
+        "John Major",
+        "Margaret Thatcher",
+        "James Callaghan",
+        "Edward Heath"
+      ],
+      "answer": "John Major"
+    },
+    {
+      "category": "History",
+      "question": "Which suffragette was fatally injured by the King's horse at the 1913 Derby?",
+      "options": [
+        "Emily Davison",
+        "Emmeline Pankhurst",
+        "Millicent Fawcett",
+        "Sylvia Pankhurst"
+      ],
+      "answer": "Emily Davison"
+    },
+    {
+      "category": "History",
+      "question": "In the Second World War, what were the Anderson and the Morrison?",
+      "options": [
+        "Air-raid shelters",
+        "Fighter planes",
+        "Ration books",
+        "Gas masks"
+      ],
+      "answer": "Air-raid shelters"
+    },
+    {
+      "category": "History",
+      "question": "Where did British codebreakers crack the Enigma code?",
+      "options": [
+        "Bletchley Park",
+        "Chequers",
+        "Chartwell",
+        "Blenheim Palace"
+      ],
+      "answer": "Bletchley Park"
+    },
+    {
+      "category": "History",
+      "question": "Which king was found under a car park in Leicester in 2012?",
+      "options": [
+        "Richard III",
+        "King John",
+        "Henry V",
+        "Harold II"
+      ],
+      "answer": "Richard III"
+    },
+    {
+      "category": "History",
+      "question": "In which year did Prince Charles marry Lady Diana Spencer?",
+      "options": [
+        "1981",
+        "1977",
+        "1984",
+        "1986"
+      ],
+      "answer": "1981"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What is the largest wild land animal in Britain?",
+      "options": [
+        "The red deer",
+        "The badger",
+        "The wild boar",
+        "The fallow deer"
+      ],
+      "answer": "The red deer"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which animal lives in a drey?",
+      "options": [
+        "A squirrel",
+        "An otter",
+        "A hare",
+        "A mole"
+      ],
+      "answer": "A squirrel"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which garden bird is known for smashing snails on a stone?",
+      "options": [
+        "The song thrush",
+        "The robin",
+        "The wren",
+        "The blue tit"
+      ],
+      "answer": "The song thrush"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Who discovered penicillin?",
+      "options": [
+        "Alexander Fleming",
+        "Edward Jenner",
+        "Louis Pasteur",
+        "Joseph Lister"
+      ],
+      "answer": "Alexander Fleming"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Who invented the World Wide Web?",
+      "options": [
+        "Tim Berners-Lee",
+        "Alan Turing",
+        "Clive Sinclair",
+        "Bill Gates"
+      ],
+      "answer": "Tim Berners-Lee"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "In which country was Dolly the sheep cloned?",
+      "options": [
+        "Scotland",
+        "Wales",
+        "New Zealand",
+        "Ireland"
+      ],
+      "answer": "Scotland",
+      "fact": "She was named after Dolly Parton.",
+      "gem": true
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What is a young swan called?",
+      "options": [
+        "A cygnet",
+        "A gosling",
+        "A squab",
+        "An eyas"
+      ],
+      "answer": "A cygnet"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "How many teeth are in a full adult set, wisdom teeth included?",
+      "options": [
+        "32",
+        "28",
+        "30",
+        "36"
+      ],
+      "answer": "32"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What sort of creature is a slow worm?",
+      "options": [
+        "A lizard with no legs",
+        "A snake",
+        "A worm",
+        "An eel"
+      ],
+      "answer": "A lizard with no legs"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "At what temperature does water freeze in Fahrenheit?",
+      "options": [
+        "32 degrees",
+        "0 degrees",
+        "20 degrees",
+        "100 degrees"
+      ],
+      "answer": "32 degrees"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which British astronaut ran the London Marathon in space?",
+      "options": [
+        "Tim Peake",
+        "Helen Sharman",
+        "Michael Foale",
+        "Piers Sellers"
+      ],
+      "answer": "Tim Peake",
+      "fact": "He did it in 2016, strapped to a treadmill.",
+      "gem": true
+    },
+    {
+      "category": "Science & Nature",
+      "question": "What is bladderwrack?",
+      "options": [
+        "A seaweed",
+        "A toadstool",
+        "A nettle",
+        "A beetle"
+      ],
+      "answer": "A seaweed"
+    },
+    {
+      "category": "Science & Nature",
+      "question": "Which planet is the closest to the Sun?",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Earth"
+      ],
+      "answer": "Mercury"
+    },
+    {
+      "category": "Sport",
+      "question": "At which ground did Everton's men play their last home game in 2025?",
+      "options": [
+        "Goodison Park",
+        "Maine Road",
+        "Roker Park",
+        "Highbury"
+      ],
+      "answer": "Goodison Park"
+    },
+    {
+      "category": "Sport",
+      "question": "What is Newcastle United's nickname?",
+      "options": [
+        "The Magpies",
+        "The Black Cats",
+        "The Foxes",
+        "The Hornets"
+      ],
+      "answer": "The Magpies"
+    },
+    {
+      "category": "Sport",
+      "question": "Which team won the Premier League in 2016 at odds of 5,000 to 1?",
+      "options": [
+        "Leicester City",
+        "Crystal Palace",
+        "Southampton",
+        "West Ham United"
+      ],
+      "answer": "Leicester City"
+    },
+    {
+      "category": "Sport",
+      "question": "Which sport's World Championship is held at the Crucible in Sheffield?",
+      "options": [
+        "Snooker",
+        "Darts",
+        "Bowls",
+        "Table tennis"
+      ],
+      "answer": "Snooker"
+    },
+    {
+      "category": "Sport",
+      "question": "In darts, how many points is the outer ring of the bullseye worth?",
+      "options": [
+        "25",
+        "50",
+        "20",
+        "30"
+      ],
+      "answer": "25"
+    },
+    {
+      "category": "Sport",
+      "question": "Which ground is known as the Home of Cricket?",
+      "options": [
+        "Lord's",
+        "The Oval",
+        "Headingley",
+        "Edgbaston"
+      ],
+      "answer": "Lord's"
+    },
+    {
+      "category": "Sport",
+      "question": "At which racecourse is the Grand National run?",
+      "options": [
+        "Aintree",
+        "Cheltenham",
+        "Ascot",
+        "Epsom"
+      ],
+      "answer": "Aintree"
+    },
+    {
+      "category": "Sport",
+      "question": "In which year did Andy Murray first win Wimbledon?",
+      "options": [
+        "2013",
+        "2010",
+        "2011",
+        "2016"
+      ],
+      "answer": "2013"
+    },
+    {
+      "category": "Sport",
+      "question": "Torvill and Dean won Olympic gold in 1984 dancing to which music?",
+      "options": [
+        "Boléro",
+        "Swan Lake",
+        "The Blue Danube",
+        "Carmen"
+      ],
+      "answer": "Boléro",
+      "fact": "They came back with nine perfect sixes for artistic impression.",
+      "gem": true
+    },
+    {
+      "category": "Sport",
+      "question": "Which Sheffield athlete won heptathlon gold at London 2012?",
+      "options": [
+        "Jessica Ennis",
+        "Denise Lewis",
+        "Kelly Holmes",
+        "Paula Radcliffe"
+      ],
+      "answer": "Jessica Ennis"
+    },
+    {
+      "category": "Sport",
+      "question": "In which year did Sir Alex Ferguson retire as Manchester United manager?",
+      "options": [
+        "2013",
+        "2009",
+        "2011",
+        "2016"
+      ],
+      "answer": "2013"
+    },
+    {
+      "category": "Sport",
+      "question": "In snooker, how many points is the pink ball worth?",
+      "options": [
+        "6",
+        "7",
+        "5",
+        "4"
+      ],
+      "answer": "6"
+    },
+    {
+      "category": "Sport",
+      "question": "Who captained England's Lionesses when they won Euro 2022?",
+      "options": [
+        "Leah Williamson",
+        "Lucy Bronze",
+        "Ellen White",
+        "Steph Houghton"
+      ],
+      "answer": "Leah Williamson"
+    },
+    {
+      "category": "Sport",
+      "question": "Which London football club plays at Craven Cottage?",
+      "options": [
+        "Fulham",
+        "Brentford",
+        "Crystal Palace",
+        "Millwall"
+      ],
+      "answer": "Fulham"
+    },
+    {
+      "category": "Sport",
+      "question": "Which boxer was known for saying 'Know what I mean, Harry?'",
+      "options": [
+        "Frank Bruno",
+        "Henry Cooper",
+        "Chris Eubank",
+        "Lennox Lewis"
+      ],
+      "answer": "Frank Bruno"
+    },
+    {
+      "category": "Sport",
+      "question": "In which sport was Phil Taylor known as 'The Power'?",
+      "options": [
+        "Darts",
+        "Snooker",
+        "Boxing",
+        "Weightlifting"
+      ],
+      "answer": "Darts"
+    },
+    {
+      "category": "Film & TV",
+      "question": "What was the Trotters' local pub in Only Fools and Horses?",
+      "options": [
+        "The Nag's Head",
+        "The Feathers",
+        "The Winchester",
+        "The Phoenix"
+      ],
+      "answer": "The Nag's Head"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which darts-themed game show did Jim Bowen present?",
+      "options": [
+        "Bullseye",
+        "Big Break",
+        "Treble Top",
+        "Strike It Lucky"
+      ],
+      "answer": "Bullseye"
+    },
+    {
+      "category": "Film & TV",
+      "question": "In Gavin and Stacey, which Welsh town is Stacey from?",
+      "options": [
+        "Barry",
+        "Swansea",
+        "Llandudno",
+        "Newport"
+      ],
+      "answer": "Barry"
+    },
+    {
+      "category": "Film & TV",
+      "question": "In Gavin and Stacey, which Essex town is Gavin from?",
+      "options": [
+        "Billericay",
+        "Basildon",
+        "Brentwood",
+        "Romford"
+      ],
+      "answer": "Billericay"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Who played Jim, the dad, in The Royle Family?",
+      "options": [
+        "Ricky Tomlinson",
+        "Warren Clarke",
+        "Peter Kay",
+        "Timothy Spall"
+      ],
+      "answer": "Ricky Tomlinson"
+    },
+    {
+      "category": "Film & TV",
+      "question": "In which town was Ricky Gervais's sitcom The Office set?",
+      "options": [
+        "Slough",
+        "Swindon",
+        "Reading",
+        "Croydon"
+      ],
+      "answer": "Slough"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which of The Inbetweeners drives a little yellow Fiat?",
+      "options": [
+        "Simon",
+        "Will",
+        "Jay",
+        "Neil"
+      ],
+      "answer": "Simon"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Who was Paul Hollywood's first fellow judge on The Great British Bake Off?",
+      "options": [
+        "Mary Berry",
+        "Prue Leith",
+        "Delia Smith",
+        "Nigella Lawson"
+      ],
+      "answer": "Mary Berry"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Who first presented Strictly Come Dancing with Tess Daly?",
+      "options": [
+        "Bruce Forsyth",
+        "Terry Wogan",
+        "Des O'Connor",
+        "Vernon Kay"
+      ],
+      "answer": "Bruce Forsyth"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which Dad's Army character kept shouting 'Don't panic!'?",
+      "options": [
+        "Corporal Jones",
+        "Private Pike",
+        "Sergeant Wilson",
+        "Private Frazer"
+      ],
+      "answer": "Corporal Jones"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which soap is set in Walford?",
+      "options": [
+        "EastEnders",
+        "Hollyoaks",
+        "Coronation Street",
+        "Brookside"
+      ],
+      "answer": "EastEnders"
+    },
+    {
+      "category": "Film & TV",
+      "question": "What sort of car does Mr Bean drive?",
+      "options": [
+        "A Mini",
+        "A Reliant Robin",
+        "A Morris Minor",
+        "A Ford Fiesta"
+      ],
+      "answer": "A Mini"
+    },
+    {
+      "category": "Film & TV",
+      "question": "What was Daniel Craig's first James Bond film?",
+      "options": [
+        "Casino Royale",
+        "Skyfall",
+        "Quantum of Solace",
+        "Spectre"
+      ],
+      "answer": "Casino Royale"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Who starred alongside Hugh Grant in Notting Hill?",
+      "options": [
+        "Julia Roberts",
+        "Andie MacDowell",
+        "Renée Zellweger",
+        "Emma Thompson"
+      ],
+      "answer": "Julia Roberts"
+    },
+    {
+      "category": "Film & TV",
+      "question": "What colour is Thunderbird 2?",
+      "options": [
+        "Green",
+        "Blue",
+        "Red",
+        "Yellow"
+      ],
+      "answer": "Green"
+    },
+    {
+      "category": "Film & TV",
+      "question": "On The Chase, what is Anne Hegerty's nickname?",
+      "options": [
+        "The Governess",
+        "The Vixen",
+        "The Headmistress",
+        "The Duchess"
+      ],
+      "answer": "The Governess"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Who was the original presenter of Who Wants to Be a Millionaire?",
+      "options": [
+        "Chris Tarrant",
+        "Noel Edmonds",
+        "Jeremy Clarkson",
+        "Les Dennis"
+      ],
+      "answer": "Chris Tarrant"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Who played the Dowager Countess in Downton Abbey?",
+      "options": [
+        "Maggie Smith",
+        "Judi Dench",
+        "Penelope Wilton",
+        "Joan Collins"
+      ],
+      "answer": "Maggie Smith"
+    },
+    {
+      "category": "Film & TV",
+      "question": "Which police unit hunts bent coppers in Line of Duty?",
+      "options": [
+        "AC-12",
+        "CO-19",
+        "MI5",
+        "The Sweeney"
+      ],
+      "answer": "AC-12"
+    },
+    {
+      "category": "Music",
+      "question": "In Pulp's hit 'Common People', which country did the girl come from?",
+      "options": [
+        "Greece",
+        "Italy",
+        "France",
+        "Spain"
+      ],
+      "answer": "Greece"
+    },
+    {
+      "category": "Music",
+      "question": "Which Spice Girl was Melanie Chisholm?",
+      "options": [
+        "Sporty",
+        "Scary",
+        "Baby",
+        "Ginger"
+      ],
+      "answer": "Sporty"
+    },
+    {
+      "category": "Music",
+      "question": "Who was the Beatles' drummer before Ringo Starr?",
+      "options": [
+        "Pete Best",
+        "Stuart Sutcliffe",
+        "Brian Epstein",
+        "Keith Moon"
+      ],
+      "answer": "Pete Best"
+    },
+    {
+      "category": "Music",
+      "question": "What was the title of Adele's first album?",
+      "options": [
+        "19",
+        "21",
+        "25",
+        "30"
+      ],
+      "answer": "19"
+    },
+    {
+      "category": "Music",
+      "question": "Who sang the 1997 hit 'Angels'?",
+      "options": [
+        "Robbie Williams",
+        "Gary Barlow",
+        "Ronan Keating",
+        "George Michael"
+      ],
+      "answer": "Robbie Williams"
+    },
+    {
+      "category": "Music",
+      "question": "In which year was Live Aid?",
+      "options": [
+        "1985",
+        "1982",
+        "1988",
+        "1990"
+      ],
+      "answer": "1985"
+    },
+    {
+      "category": "Music",
+      "question": "Who wrote and first sang 'Sweet Caroline'?",
+      "options": [
+        "Neil Diamond",
+        "Barry Manilow",
+        "Tom Jones",
+        "Tony Christie"
+      ],
+      "answer": "Neil Diamond"
+    },
+    {
+      "category": "Music",
+      "question": "'You'll Never Walk Alone' comes from which musical?",
+      "options": [
+        "Carousel",
+        "Oklahoma!",
+        "South Pacific",
+        "The Sound of Music"
+      ],
+      "answer": "Carousel"
+    },
+    {
+      "category": "Music",
+      "question": "Which singer was born Reginald Dwight?",
+      "options": [
+        "Elton John",
+        "Cliff Richard",
+        "Sting",
+        "Billy Idol"
+      ],
+      "answer": "Elton John"
+    },
+    {
+      "category": "Music",
+      "question": "In which British town did ABBA win Eurovision in 1974?",
+      "options": [
+        "Brighton",
+        "Harrogate",
+        "Blackpool",
+        "Bournemouth"
+      ],
+      "answer": "Brighton"
+    },
+    {
+      "category": "Music",
+      "question": "Which festival is held at Worthy Farm in Somerset?",
+      "options": [
+        "Glastonbury",
+        "Reading",
+        "Download",
+        "Creamfields"
+      ],
+      "answer": "Glastonbury"
+    },
+    {
+      "category": "Music",
+      "question": "Which Sheffield band had the 1981 Christmas number one with 'Don't You Want Me'?",
+      "options": [
+        "The Human League",
+        "Heaven 17",
+        "ABC",
+        "Def Leppard"
+      ],
+      "answer": "The Human League"
+    },
+    {
+      "category": "Music",
+      "question": "Which band are best known for 'Rockin' All Over the World'?",
+      "options": [
+        "Status Quo",
+        "Slade",
+        "Dire Straits",
+        "T. Rex"
+      ],
+      "answer": "Status Quo"
+    },
+    {
+      "category": "Music",
+      "question": "Which rapper wore a Banksy stab vest to headline Glastonbury in 2019?",
+      "options": [
+        "Stormzy",
+        "Dizzee Rascal",
+        "Skepta",
+        "Tinie Tempah"
+      ],
+      "answer": "Stormzy"
+    },
+    {
+      "category": "Music",
+      "question": "Which Amy Winehouse album includes 'Rehab'?",
+      "options": [
+        "Back to Black",
+        "Frank",
+        "Rockferry",
+        "Lioness"
+      ],
+      "answer": "Back to Black"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What is Welsh laverbread made from?",
+      "options": [
+        "Seaweed",
+        "Oats",
+        "Leeks",
+        "Potatoes"
+      ],
+      "answer": "Seaweed"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "On which date is Burns Night, when haggis is traditionally eaten?",
+      "options": [
+        "25 January",
+        "30 November",
+        "31 December",
+        "1 March"
+      ],
+      "answer": "25 January"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which Leicestershire town is famous for its pork pies?",
+      "options": [
+        "Melton Mowbray",
+        "Loughborough",
+        "Hinckley",
+        "Market Harborough"
+      ],
+      "answer": "Melton Mowbray"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which fruit goes into a traditional Eton mess?",
+      "options": [
+        "Strawberries",
+        "Raspberries",
+        "Cherries",
+        "Peaches"
+      ],
+      "answer": "Strawberries"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What are the 'spots' in a spotted dick?",
+      "options": [
+        "Currants",
+        "Cherries",
+        "Chocolate chips",
+        "Prunes"
+      ],
+      "answer": "Currants"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "In 1991, a tribunal decided which snack was a cake, not a biscuit?",
+      "options": [
+        "Jaffa Cakes",
+        "Wagon Wheels",
+        "Fig Rolls",
+        "Tunnock's Caramel Wafers"
+      ],
+      "answer": "Jaffa Cakes",
+      "fact": "It mattered because chocolate biscuits are taxed and cakes are not.",
+      "gem": true
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What pokes out of the crust of a Cornish stargazy pie?",
+      "options": [
+        "Fish heads",
+        "Leeks",
+        "Sausages",
+        "Crab claws"
+      ],
+      "answer": "Fish heads"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What kind of peas are used to make mushy peas?",
+      "options": [
+        "Marrowfat",
+        "Petits pois",
+        "Sugar snap",
+        "Black-eyed"
+      ],
+      "answer": "Marrowfat"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "In which city was Guinness first brewed?",
+      "options": [
+        "Dublin",
+        "Cork",
+        "Belfast",
+        "Galway"
+      ],
+      "answer": "Dublin"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which fish goes into the Scottish soup Cullen skink?",
+      "options": [
+        "Smoked haddock",
+        "Salmon",
+        "Mackerel",
+        "Trout"
+      ],
+      "answer": "Smoked haddock"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which little fish is an ingredient of Worcestershire sauce?",
+      "options": [
+        "Anchovies",
+        "Sardines",
+        "Whitebait",
+        "Sprats"
+      ],
+      "answer": "Anchovies"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "Which British city is the home of the balti?",
+      "options": [
+        "Birmingham",
+        "Bradford",
+        "Leicester",
+        "Glasgow"
+      ],
+      "answer": "Birmingham"
+    },
+    {
+      "category": "Food & Drink",
+      "question": "What is cooked in the batter of a toad in the hole?",
+      "options": [
+        "Sausages",
+        "Bacon",
+        "Mushrooms",
+        "Eggs"
+      ],
+      "answer": "Sausages"
+    },
+    {
+      "category": "Books & Art",
+      "question": "In which Roald Dahl book is Miss Trunchbull the headmistress?",
+      "options": [
+        "Matilda",
+        "The Witches",
+        "The Twits",
+        "Esio Trot"
+      ],
+      "answer": "Matilda"
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which of these authors wrote Wuthering Heights?",
+      "options": [
+        "Emily Brontë",
+        "Charlotte Brontë",
+        "Anne Brontë",
+        "Jane Austen"
+      ],
+      "answer": "Emily Brontë"
+    },
+    {
+      "category": "Books & Art",
+      "question": "In which county is Shakespeare's home town, Stratford-upon-Avon?",
+      "options": [
+        "Warwickshire",
+        "Worcestershire",
+        "Oxfordshire",
+        "Gloucestershire"
+      ],
+      "answer": "Warwickshire"
+    },
+    {
+      "category": "Books & Art",
+      "question": "From which country did Paddington Bear come?",
+      "options": [
+        "Peru",
+        "Brazil",
+        "Chile",
+        "Mexico"
+      ],
+      "answer": "Peru"
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which Dickens novel is set in London and Paris?",
+      "options": [
+        "A Tale of Two Cities",
+        "Bleak House",
+        "Hard Times",
+        "Little Dorrit"
+      ],
+      "answer": "A Tale of Two Cities"
+    },
+    {
+      "category": "Books & Art",
+      "question": "According to the title of his first secret diary, how old is Adrian Mole?",
+      "options": [
+        "13¾",
+        "12½",
+        "14¼",
+        "15¾"
+      ],
+      "answer": "13¾"
+    },
+    {
+      "category": "Books & Art",
+      "question": "In Harry Potter, which position does Harry play at Quidditch?",
+      "options": [
+        "Seeker",
+        "Keeper",
+        "Beater",
+        "Chaser"
+      ],
+      "answer": "Seeker"
+    },
+    {
+      "category": "Books & Art",
+      "question": "Which TV presenter wrote The Thursday Murder Club?",
+      "options": [
+        "Richard Osman",
+        "Graham Norton",
+        "Ben Shephard",
+        "Dermot O'Leary"
+      ],
+      "answer": "Richard Osman"
+    },
+    {
+      "category": "Books & Art",
+      "question": "In Shakespeare's play, Hamlet is the prince of which country?",
+      "options": [
+        "Denmark",
+        "Scotland",
+        "Norway",
+        "Italy"
+      ],
+      "answer": "Denmark"
+    },
+    {
+      "category": "Books & Art",
+      "question": "On which street did Sherlock Holmes live?",
+      "options": [
+        "Baker Street",
+        "Fleet Street",
+        "Harley Street",
+        "Regent Street"
+      ],
+      "answer": "Baker Street"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the most expensive property on a London Monopoly board?",
+      "options": [
+        "Mayfair",
+        "Park Lane",
+        "Bond Street",
+        "Oxford Street"
+      ],
+      "answer": "Mayfair"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In Cockney rhyming slang, what is a 'dog and bone'?",
+      "options": [
+        "A phone",
+        "A home",
+        "A loan",
+        "A comb"
+      ],
+      "answer": "A phone"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does the MOT in MOT test stand for?",
+      "options": [
+        "Ministry of Transport",
+        "Mechanics of Transport",
+        "Motor Operation Test",
+        "Motorists' Official Test"
+      ],
+      "answer": "Ministry of Transport"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "On British traffic lights, what comes straight after red on its own?",
+      "options": [
+        "Red and amber",
+        "Green",
+        "Amber on its own",
+        "Flashing amber"
+      ],
+      "answer": "Red and amber"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which supermarket uses the slogan 'Every little helps'?",
+      "options": [
+        "Tesco",
+        "Asda",
+        "Morrisons",
+        "Sainsbury's"
+      ],
+      "answer": "Tesco"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which shop was famously 'Never Knowingly Undersold'?",
+      "options": [
+        "John Lewis",
+        "Debenhams",
+        "Argos",
+        "Boots"
+      ],
+      "answer": "John Lewis"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which high street name began as a penny stall in a Leeds market?",
+      "options": [
+        "Marks & Spencer",
+        "Boots",
+        "WHSmith",
+        "Next"
+      ],
+      "answer": "Marks & Spencer"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which shop, famous for its pick 'n' mix, closed its last UK stores in January 2009?",
+      "options": [
+        "Woolworths",
+        "BHS",
+        "C&A",
+        "Blockbuster"
+      ],
+      "answer": "Woolworths"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "For cars, what is the national speed limit on a single carriageway road?",
+      "options": [
+        "60 mph",
+        "50 mph",
+        "70 mph",
+        "40 mph"
+      ],
+      "answer": "60 mph"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many are in a baker's dozen?",
+      "options": [
+        "13",
+        "12",
+        "14",
+        "10"
+      ],
+      "answer": "13"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Strictly speaking, what is Big Ben?",
+      "options": [
+        "The bell",
+        "The clock",
+        "The tower",
+        "The architect"
+      ],
+      "answer": "The bell"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the name of the Prime Minister's country house?",
+      "options": [
+        "Chequers",
+        "Balmoral",
+        "Sandringham",
+        "Chartwell"
+      ],
+      "answer": "Chequers"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the name of the royal family's Scottish holiday castle?",
+      "options": [
+        "Balmoral",
+        "Glamis",
+        "Stirling",
+        "Eilean Donan"
+      ],
+      "answer": "Balmoral"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which car company makes the Corsa and the Astra?",
+      "options": [
+        "Vauxhall",
+        "Ford",
+        "Peugeot",
+        "Renault"
+      ],
+      "answer": "Vauxhall"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which artist is on the back of the Bank of England £20 note?",
+      "options": [
+        "J. M. W. Turner",
+        "John Constable",
+        "L. S. Lowry",
+        "William Hogarth"
+      ],
+      "answer": "J. M. W. Turner"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In old money, what was a 'bob'?",
+      "options": [
+        "A shilling",
+        "A penny",
+        "A pound",
+        "A farthing"
+      ],
+      "answer": "A shilling"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What colour are post boxes in the Republic of Ireland?",
+      "options": [
+        "Green",
+        "Red",
+        "Blue",
+        "Yellow"
+      ],
+      "answer": "Green"
+    }
+  ]
+}

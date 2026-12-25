@@ -98,7 +98,8 @@ public final class Game {
             "logoPacks", new JSONArray(Arrays.asList("food-drink", "shops-supermarkets", "tv-film-entertainment", "tech-apps", "cars-travel", "fashion-sport", "money-phones-services", "famous-brands")), // the logo quiz
             "logoQuestionCount", 15,
             "answerDuringReading", true,
-            "selectedPacks", Js.arr(java.util.Arrays.asList("pub-quiz-tough", "christmas-crackers", "pub-quiz-brainteasers", "pub-quiz-warmup", "christmas-hard")),
+            "selectedPacks", Js.arr(java.util.Arrays.asList("pub-quiz-local", "pub-quiz-warmup", "pub-quiz-tough", "christmas-crackers")),
+            "ukMix", true,          // the easier, more British mix of 1.9.4 has been offered (see the constructor)
             "christmasPacks", true, // the three packs new in 1.9.0 have been offered (see the constructor)
             "toughPack", true,      // the harder pub quiz has been offered (see the constructor)
             "lanHost", "");
@@ -138,6 +139,7 @@ public final class Game {
 
     static final class GQ {
         String id, pack, category, question, fact;
+        boolean gem, tell; // gem: an interesting fact. tell: the quizmaster reads it out this time
         List<String> options;
         int answer;
         Packs.Song song;   // music quiz
@@ -206,6 +208,16 @@ public final class Game {
                 Js.put(settings, "selectedPacks", Js.arr(new ArrayList<>(ids)));
                 Js.put(settings, "answerDuringReading", true);
                 Js.put(settings, "christmasPacks", true);
+                saveSettings();
+            }
+            // Once only: the hardest two packs are unticked and the British pub quiz pack ticked. They can be ticked again in Settings.
+            if (!saved.optBoolean("ukMix") && saved.optJSONArray("selectedPacks") != null) {
+                List<String> had = Js.strings(settings.optJSONArray("selectedPacks"));
+                Set<String> ids = new LinkedHashSet<>();
+                for (String id : had) if (id.startsWith("pub-quiz-")) ids.add("pub-quiz-local");
+                for (String id : had) if (!"pub-quiz-brainteasers".equals(id)) ids.add("christmas-hard".equals(id) ? "christmas-crackers" : id);
+                Js.put(settings, "selectedPacks", Js.arr(new ArrayList<>(ids)));
+                Js.put(settings, "ukMix", true);
                 saveSettings();
             }
         } catch (Exception ignored) {}
@@ -422,7 +434,7 @@ public final class Game {
     private void prefetchQuestion(int i) {
         if (i < 0 || i >= questions.size()) return;
         GQ q = questions.get(i);
-        prefetchSpeech(Lines.join(questionSpeech(q, i, questions.size()), answerSpeech(q, i), on("readFacts") && q.song == null ? Lines.plain(q.fact) : ""));
+        prefetchSpeech(Lines.join(questionSpeech(q, i, questions.size()), answerSpeech(q, i), on("readFacts") && q.tell ? Lines.plain(q.fact) : ""));
     }
 
     // ---------------------------------------------------------------- transitions
@@ -434,7 +446,7 @@ public final class Game {
         for (int i = 0; i < r.q.options.size(); i++) order.add(i);
         if (!keepOrder) shuffle(order);
         GQ g = new GQ();
-        g.id = r.id; g.pack = r.pack; g.category = r.q.category; g.question = r.q.question; g.fact = r.q.fact; g.song = r.q.song; g.picture = r.q.picture;
+        g.id = r.id; g.pack = r.pack; g.category = r.q.category; g.question = r.q.question; g.fact = r.q.fact; g.gem = r.q.gem; g.song = r.q.song; g.picture = r.q.picture;
         g.options = new ArrayList<>();
         for (int i : order) g.options.add(r.q.options.get(i));
         g.answer = order.indexOf(r.q.answer);
@@ -541,6 +553,9 @@ public final class Game {
         int count = Math.max(1, Math.min(Js.intOr(s(countKeyFor(wantMode)), 20), unique.size()));
         questions = new ArrayList<>();
         for (Packs.Ref r : ordered.subList(0, count)) questions.add(toGQ(r));
+        // Now and then the quizmaster reads out a good fact: one or two in a game of twenty, never close together.
+        int next = 1 + rnd.nextInt(3);
+        for (int i = 0; i < questions.size(); i++) { GQ q = questions.get(i); q.tell = i >= next && q.gem && q.song == null; if (q.tell) next = i + 5 + rnd.nextInt(3); }
         spares = new ArrayList<>();
         if (music || pics || mix) for (Packs.Ref r : ordered.subList(count, ordered.size())) if (r.q.song != null || r.q.picture != null) spares.add(toGQ(r));
         // Look this game's clips up first, in playing order (ahead of any background look-ups).
@@ -698,7 +713,7 @@ public final class Game {
 
         String text = answerSpeech(q, qIndex);
         if (on("banter")) for (String x : remarks(q, right, wrong, counts, leader, runs)) text = Lines.join(text, "~" + x);
-        if (on("readFacts") && q.fact != null && !q.fact.isEmpty() && q.song == null) text = Lines.join(text, Lines.plain(q.fact));
+        if (on("readFacts") && q.tell) text = Lines.join(text, Lines.plain(q.fact));
         setSpeech("r" + qIndex, text);
         if (on("autoAdvance")) schedule(this::afterReveal, on("voiceEnabled") ? 40000 : 9000);
         if (rnd.nextBoolean()) elfLoose(1500);
