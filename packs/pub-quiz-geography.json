@@ -1,0 +1,972 @@
+{
+  "id": "pub-quiz-geography",
+  "name": "Pub Quiz: Geography",
+  "emoji": "🌍",
+  "description": "Rivers, capitals, counties and islands, at home and abroad.",
+  "author": "Built in",
+  "questions": [
+    {
+      "category": "Geography",
+      "question": "Which river flows through Newcastle?",
+      "options": [
+        "Tyne",
+        "Tees",
+        "Wear",
+        "Humber"
+      ],
+      "answer": "Tyne"
+    },
+    {
+      "category": "Geography",
+      "question": "Which river flows through Glasgow?",
+      "options": [
+        "Clyde",
+        "Forth",
+        "Tay",
+        "Dee"
+      ],
+      "answer": "Clyde"
+    },
+    {
+      "category": "Geography",
+      "question": "Which river flows through Cardiff?",
+      "options": [
+        "Taff",
+        "Severn",
+        "Wye",
+        "Usk"
+      ],
+      "answer": "Taff"
+    },
+    {
+      "category": "Geography",
+      "question": "Which river flows through Liverpool to the sea?",
+      "options": [
+        "Mersey",
+        "Dee",
+        "Ribble",
+        "Trent"
+      ],
+      "answer": "Mersey"
+    },
+    {
+      "category": "Geography",
+      "question": "Which river runs through Shrewsbury, Worcester and Gloucester?",
+      "options": [
+        "Severn",
+        "Avon",
+        "Wye",
+        "Trent"
+      ],
+      "answer": "Severn"
+    },
+    {
+      "category": "Geography",
+      "question": "Which river runs through Norwich?",
+      "options": [
+        "Wensum",
+        "Cam",
+        "Ouse",
+        "Orwell"
+      ],
+      "answer": "Wensum"
+    },
+    {
+      "category": "Geography",
+      "question": "Which bridge links Hull's side of the river with Lincolnshire?",
+      "options": [
+        "Humber Bridge",
+        "Tyne Bridge",
+        "Severn Bridge",
+        "Forth Bridge"
+      ],
+      "answer": "Humber Bridge",
+      "fact": "It was the longest single-span suspension bridge in the world when it opened in 1981.",
+      "gem": true
+    },
+    {
+      "category": "Geography",
+      "question": "What is the largest lake in England?",
+      "options": [
+        "Windermere",
+        "Ullswater",
+        "Derwentwater",
+        "Coniston Water"
+      ],
+      "answer": "Windermere"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the largest lake in the United Kingdom?",
+      "options": [
+        "Lough Neagh",
+        "Loch Lomond",
+        "Windermere",
+        "Loch Ness"
+      ],
+      "answer": "Lough Neagh",
+      "fact": "It's in Northern Ireland, and is big enough to fit every one of England's lakes inside.",
+      "gem": true
+    },
+    {
+      "category": "Geography",
+      "question": "Which Scottish loch holds the most water?",
+      "options": [
+        "Loch Ness",
+        "Loch Lomond",
+        "Loch Awe",
+        "Loch Tay"
+      ],
+      "answer": "Loch Ness",
+      "fact": "It holds more water than all the lakes in England and Wales put together.",
+      "gem": true
+    },
+    {
+      "category": "Geography",
+      "question": "What is the highest mountain in Wales?",
+      "options": [
+        "Snowdon",
+        "Pen y Fan",
+        "Cadair Idris",
+        "Tryfan"
+      ],
+      "answer": "Snowdon"
+    },
+    {
+      "category": "Geography",
+      "question": "In which country is Ben Nevis?",
+      "options": [
+        "Scotland",
+        "Wales",
+        "England",
+        "Northern Ireland"
+      ],
+      "answer": "Scotland"
+    },
+    {
+      "category": "Geography",
+      "question": "Which hills are known as the backbone of England?",
+      "options": [
+        "The Pennines",
+        "The Cotswolds",
+        "The Chilterns",
+        "The Malverns"
+      ],
+      "answer": "The Pennines"
+    },
+    {
+      "category": "Geography",
+      "question": "Which county is Land's End in?",
+      "options": [
+        "Cornwall",
+        "Devon",
+        "Dorset",
+        "Pembrokeshire"
+      ],
+      "answer": "Cornwall"
+    },
+    {
+      "category": "Geography",
+      "question": "Which county are the White Cliffs of Dover in?",
+      "options": [
+        "Kent",
+        "Sussex",
+        "Essex",
+        "Hampshire"
+      ],
+      "answer": "Kent"
+    },
+    {
+      "category": "Geography",
+      "question": "Which county is the Peak District mostly in?",
+      "options": [
+        "Derbyshire",
+        "Staffordshire",
+        "Cheshire",
+        "Nottinghamshire"
+      ],
+      "answer": "Derbyshire"
+    },
+    {
+      "category": "Geography",
+      "question": "Which county town is home to the Magna Carta copy kept in its castle, and a famous cathedral on a hill?",
+      "options": [
+        "Lincoln",
+        "Durham",
+        "York",
+        "Exeter"
+      ],
+      "answer": "Lincoln"
+    },
+    {
+      "category": "Geography",
+      "question": "Which English city has streets called the Shambles?",
+      "options": [
+        "York",
+        "Chester",
+        "Bath",
+        "Oxford"
+      ],
+      "answer": "York"
+    },
+    {
+      "category": "Geography",
+      "question": "Which English city is famous for its Rows of covered shops?",
+      "options": [
+        "Chester",
+        "Lincoln",
+        "Durham",
+        "Norwich"
+      ],
+      "answer": "Chester"
+    },
+    {
+      "category": "Geography",
+      "question": "Which city is home to Clifton Suspension Bridge?",
+      "options": [
+        "Bristol",
+        "Bath",
+        "Newcastle",
+        "Exeter"
+      ],
+      "answer": "Bristol"
+    },
+    {
+      "category": "Geography",
+      "question": "What stretch of water separates the Isle of Wight from the mainland?",
+      "options": [
+        "The Solent",
+        "The Wash",
+        "Menai Strait",
+        "The Minch"
+      ],
+      "answer": "The Solent"
+    },
+    {
+      "category": "Geography",
+      "question": "Which Welsh island does the Menai Bridge lead to?",
+      "options": [
+        "Anglesey",
+        "Bardsey",
+        "Skomer",
+        "Caldey"
+      ],
+      "answer": "Anglesey"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of the Isle of Man?",
+      "options": [
+        "Douglas",
+        "Ramsey",
+        "Peel",
+        "Castletown"
+      ],
+      "answer": "Douglas"
+    },
+    {
+      "category": "Geography",
+      "question": "Which group of islands is furthest north in Britain?",
+      "options": [
+        "Shetland",
+        "Orkney",
+        "Outer Hebrides",
+        "Farne Islands"
+      ],
+      "answer": "Shetland"
+    },
+    {
+      "category": "Geography",
+      "question": "Which island is home to Tobermory, with its colourful houses?",
+      "options": [
+        "Mull",
+        "Skye",
+        "Arran",
+        "Islay"
+      ],
+      "answer": "Mull"
+    },
+    {
+      "category": "Geography",
+      "question": "Which natural wonder in Northern Ireland is made of about 40,000 stone columns?",
+      "options": [
+        "Giant's Causeway",
+        "Cheddar Gorge",
+        "Fingal's Cave",
+        "Durdle Door"
+      ],
+      "answer": "Giant's Causeway"
+    },
+    {
+      "category": "Geography",
+      "question": "Which is the most southerly city in England?",
+      "options": [
+        "Truro",
+        "Plymouth",
+        "Exeter",
+        "Portsmouth"
+      ],
+      "answer": "Truro"
+    },
+    {
+      "category": "Geography",
+      "question": "Which is Scotland's most northerly city?",
+      "options": [
+        "Inverness",
+        "Aberdeen",
+        "Dundee",
+        "Perth"
+      ],
+      "answer": "Inverness"
+    },
+    {
+      "category": "Geography",
+      "question": "Which motorway runs around London?",
+      "options": [
+        "M25",
+        "M1",
+        "M4",
+        "M40"
+      ],
+      "answer": "M25"
+    },
+    {
+      "category": "Geography",
+      "question": "Which motorway links London and South Wales?",
+      "options": [
+        "M4",
+        "M5",
+        "M3",
+        "M40"
+      ],
+      "answer": "M4"
+    },
+    {
+      "category": "Geography",
+      "question": "Which motorway links Birmingham and Exeter?",
+      "options": [
+        "M5",
+        "M4",
+        "M6",
+        "M42"
+      ],
+      "answer": "M5"
+    },
+    {
+      "category": "Geography",
+      "question": "Which old Roman road is much of the A5?",
+      "options": [
+        "Watling Street",
+        "Ermine Street",
+        "Fosse Way",
+        "Akeman Street"
+      ],
+      "answer": "Watling Street"
+    },
+    {
+      "category": "Geography",
+      "question": "Which two places does the A1 link?",
+      "options": [
+        "London and Edinburgh",
+        "London and Glasgow",
+        "London and Newcastle",
+        "Dover and York"
+      ],
+      "answer": "London and Edinburgh"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Brazil?",
+      "options": [
+        "Brasília",
+        "Rio de Janeiro",
+        "São Paulo",
+        "Salvador"
+      ],
+      "answer": "Brasília"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Switzerland?",
+      "options": [
+        "Bern",
+        "Zurich",
+        "Geneva",
+        "Basel"
+      ],
+      "answer": "Bern"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Hungary?",
+      "options": [
+        "Budapest",
+        "Bucharest",
+        "Prague",
+        "Vienna"
+      ],
+      "answer": "Budapest"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Romania?",
+      "options": [
+        "Bucharest",
+        "Budapest",
+        "Sofia",
+        "Belgrade"
+      ],
+      "answer": "Bucharest"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Bulgaria?",
+      "options": [
+        "Sofia",
+        "Bucharest",
+        "Skopje",
+        "Tirana"
+      ],
+      "answer": "Sofia"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Croatia?",
+      "options": [
+        "Zagreb",
+        "Split",
+        "Dubrovnik",
+        "Ljubljana"
+      ],
+      "answer": "Zagreb"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Malta?",
+      "options": [
+        "Valletta",
+        "Sliema",
+        "Nicosia",
+        "Palermo"
+      ],
+      "answer": "Valletta"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Cyprus?",
+      "options": [
+        "Nicosia",
+        "Paphos",
+        "Limassol",
+        "Larnaca"
+      ],
+      "answer": "Nicosia"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Finland?",
+      "options": [
+        "Helsinki",
+        "Stockholm",
+        "Tallinn",
+        "Oslo"
+      ],
+      "answer": "Helsinki"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Egypt?",
+      "options": [
+        "Cairo",
+        "Alexandria",
+        "Luxor",
+        "Tripoli"
+      ],
+      "answer": "Cairo"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Kenya?",
+      "options": [
+        "Nairobi",
+        "Mombasa",
+        "Kampala",
+        "Lagos"
+      ],
+      "answer": "Nairobi"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Morocco?",
+      "options": [
+        "Rabat",
+        "Marrakesh",
+        "Casablanca",
+        "Fez"
+      ],
+      "answer": "Rabat"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Thailand?",
+      "options": [
+        "Bangkok",
+        "Phuket",
+        "Hanoi",
+        "Manila"
+      ],
+      "answer": "Bangkok"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of South Korea?",
+      "options": [
+        "Seoul",
+        "Busan",
+        "Pyongyang",
+        "Tokyo"
+      ],
+      "answer": "Seoul"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Argentina?",
+      "options": [
+        "Buenos Aires",
+        "Santiago",
+        "Montevideo",
+        "Lima"
+      ],
+      "answer": "Buenos Aires"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Peru?",
+      "options": [
+        "Lima",
+        "Quito",
+        "La Paz",
+        "Bogotá"
+      ],
+      "answer": "Lima"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Cuba?",
+      "options": [
+        "Havana",
+        "Kingston",
+        "San Juan",
+        "Nassau"
+      ],
+      "answer": "Havana"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Jamaica?",
+      "options": [
+        "Kingston",
+        "Montego Bay",
+        "Bridgetown",
+        "Port of Spain"
+      ],
+      "answer": "Kingston"
+    },
+    {
+      "category": "Geography",
+      "question": "Which is the largest country in South America?",
+      "options": [
+        "Brazil",
+        "Argentina",
+        "Peru",
+        "Colombia"
+      ],
+      "answer": "Brazil"
+    },
+    {
+      "category": "Geography",
+      "question": "Which is the largest country in Africa by area?",
+      "options": [
+        "Algeria",
+        "Sudan",
+        "Egypt",
+        "Nigeria"
+      ],
+      "answer": "Algeria"
+    },
+    {
+      "category": "Geography",
+      "question": "Which African country has the most people?",
+      "options": [
+        "Nigeria",
+        "Egypt",
+        "Ethiopia",
+        "South Africa"
+      ],
+      "answer": "Nigeria"
+    },
+    {
+      "category": "Geography",
+      "question": "Which country does Greenland belong to?",
+      "options": [
+        "Denmark",
+        "Norway",
+        "Iceland",
+        "Canada"
+      ],
+      "answer": "Denmark"
+    },
+    {
+      "category": "Geography",
+      "question": "Which country owns the Balearic Islands, including Majorca?",
+      "options": [
+        "Spain",
+        "Italy",
+        "Portugal",
+        "France"
+      ],
+      "answer": "Spain"
+    },
+    {
+      "category": "Geography",
+      "question": "Which country does Madeira belong to?",
+      "options": [
+        "Portugal",
+        "Spain",
+        "France",
+        "Morocco"
+      ],
+      "answer": "Portugal"
+    },
+    {
+      "category": "Geography",
+      "question": "Which of these is not one of the Canary Islands?",
+      "options": [
+        "Ibiza",
+        "Tenerife",
+        "Lanzarote",
+        "Fuerteventura"
+      ],
+      "answer": "Ibiza"
+    },
+    {
+      "category": "Geography",
+      "question": "Which Greek island is the largest?",
+      "options": [
+        "Crete",
+        "Rhodes",
+        "Corfu",
+        "Kos"
+      ],
+      "answer": "Crete"
+    },
+    {
+      "category": "Geography",
+      "question": "Which country is Transylvania in?",
+      "options": [
+        "Romania",
+        "Hungary",
+        "Bulgaria",
+        "Slovakia"
+      ],
+      "answer": "Romania"
+    },
+    {
+      "category": "Geography",
+      "question": "Which two countries share the Iberian Peninsula?",
+      "options": [
+        "Spain and Portugal",
+        "Italy and France",
+        "Norway and Sweden",
+        "Greece and Turkey"
+      ],
+      "answer": "Spain and Portugal"
+    },
+    {
+      "category": "Geography",
+      "question": "Which mountains separate France and Spain?",
+      "options": [
+        "The Pyrenees",
+        "The Alps",
+        "The Dolomites",
+        "The Apennines"
+      ],
+      "answer": "The Pyrenees"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the highest mountain in Africa?",
+      "options": [
+        "Kilimanjaro",
+        "Mount Kenya",
+        "Table Mountain",
+        "Mount Toubkal"
+      ],
+      "answer": "Kilimanjaro"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the longest river in South America?",
+      "options": [
+        "The Amazon",
+        "The Orinoco",
+        "The Paraná",
+        "The Plate"
+      ],
+      "answer": "The Amazon"
+    },
+    {
+      "category": "Geography",
+      "question": "Which river runs through Rome?",
+      "options": [
+        "The Tiber",
+        "The Arno",
+        "The Po",
+        "The Ebro"
+      ],
+      "answer": "The Tiber"
+    },
+    {
+      "category": "Geography",
+      "question": "Which river flows through the Grand Canyon?",
+      "options": [
+        "Colorado",
+        "Mississippi",
+        "Missouri",
+        "Rio Grande"
+      ],
+      "answer": "Colorado"
+    },
+    {
+      "category": "Geography",
+      "question": "Which waterfall lies between Zambia and Zimbabwe?",
+      "options": [
+        "Victoria Falls",
+        "Angel Falls",
+        "Niagara Falls",
+        "Iguazu Falls"
+      ],
+      "answer": "Victoria Falls"
+    },
+    {
+      "category": "Geography",
+      "question": "Which is the largest ocean?",
+      "options": [
+        "Pacific",
+        "Atlantic",
+        "Indian",
+        "Arctic"
+      ],
+      "answer": "Pacific"
+    },
+    {
+      "category": "Geography",
+      "question": "Which sea lies between Britain and Denmark?",
+      "options": [
+        "North Sea",
+        "Baltic Sea",
+        "Irish Sea",
+        "Norwegian Sea"
+      ],
+      "answer": "North Sea"
+    },
+    {
+      "category": "Geography",
+      "question": "Which sea do you float in easily because it's so salty?",
+      "options": [
+        "Dead Sea",
+        "Red Sea",
+        "Black Sea",
+        "Caspian Sea"
+      ],
+      "answer": "Dead Sea"
+    },
+    {
+      "category": "Geography",
+      "question": "Which canal links the Mediterranean and the Red Sea?",
+      "options": [
+        "Suez Canal",
+        "Panama Canal",
+        "Corinth Canal",
+        "Kiel Canal"
+      ],
+      "answer": "Suez Canal"
+    },
+    {
+      "category": "Geography",
+      "question": "Which strait separates Spain and Morocco?",
+      "options": [
+        "Strait of Gibraltar",
+        "Bosphorus",
+        "Strait of Messina",
+        "Bering Strait"
+      ],
+      "answer": "Strait of Gibraltar"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the world's largest hot desert?",
+      "options": [
+        "Sahara",
+        "Gobi",
+        "Kalahari",
+        "Arabian"
+      ],
+      "answer": "Sahara"
+    },
+    {
+      "category": "Geography",
+      "question": "Which US state is known as the Lone Star State?",
+      "options": [
+        "Texas",
+        "Alaska",
+        "Arizona",
+        "Oklahoma"
+      ],
+      "answer": "Texas"
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of the US state of Hawaii?",
+      "options": [
+        "Honolulu",
+        "Hilo",
+        "Waikiki",
+        "Pearl City"
+      ],
+      "answer": "Honolulu"
+    },
+    {
+      "category": "Geography",
+      "question": "Which Great Lake shares its name with a Canadian province?",
+      "options": [
+        "Ontario",
+        "Erie",
+        "Huron",
+        "Superior"
+      ],
+      "answer": "Ontario"
+    },
+    {
+      "category": "Geography",
+      "question": "Which city is home to Table Mountain?",
+      "options": [
+        "Cape Town",
+        "Durban",
+        "Johannesburg",
+        "Nairobi"
+      ],
+      "answer": "Cape Town"
+    },
+    {
+      "category": "Geography",
+      "question": "Which country's biggest cities include Mumbai, Delhi and Chennai?",
+      "options": [
+        "India",
+        "Pakistan",
+        "Sri Lanka",
+        "Bangladesh"
+      ],
+      "answer": "India"
+    },
+    {
+      "category": "Geography",
+      "question": "Which country used to be called Ceylon?",
+      "options": [
+        "Sri Lanka",
+        "Myanmar",
+        "Thailand",
+        "Malaysia"
+      ],
+      "answer": "Sri Lanka"
+    },
+    {
+      "category": "Geography",
+      "question": "Which country used to be called Persia?",
+      "options": [
+        "Iran",
+        "Iraq",
+        "Turkey",
+        "Syria"
+      ],
+      "answer": "Iran"
+    },
+    {
+      "category": "Geography",
+      "question": "Which European city is known for its canals and gondolas?",
+      "options": [
+        "Venice",
+        "Amsterdam",
+        "Bruges",
+        "Florence"
+      ],
+      "answer": "Venice"
+    },
+    {
+      "category": "Geography",
+      "question": "Which city has the Brandenburg Gate?",
+      "options": [
+        "Berlin",
+        "Munich",
+        "Vienna",
+        "Cologne"
+      ],
+      "answer": "Berlin"
+    },
+    {
+      "category": "Geography",
+      "question": "Which country has a maple leaf on its flag?",
+      "options": [
+        "Canada",
+        "Japan",
+        "Lebanon",
+        "Norway"
+      ],
+      "answer": "Canada"
+    },
+    {
+      "category": "Geography",
+      "question": "Which volcano destroyed Pompeii?",
+      "options": [
+        "Vesuvius",
+        "Etna",
+        "Stromboli",
+        "Krakatoa"
+      ],
+      "answer": "Vesuvius"
+    },
+    {
+      "category": "Geography",
+      "question": "Which ski resort country has the canton of Valais and the Matterhorn?",
+      "options": [
+        "Switzerland",
+        "Austria",
+        "France",
+        "Slovenia"
+      ],
+      "answer": "Switzerland"
+    },
+    {
+      "category": "Geography",
+      "question": "Which London borough does the Prime Meridian line run through?",
+      "options": [
+        "Greenwich",
+        "Camden",
+        "Westminster",
+        "Islington"
+      ],
+      "answer": "Greenwich"
+    },
+    {
+      "category": "Geography",
+      "question": "Which desert covers much of Botswana?",
+      "options": [
+        "Kalahari",
+        "Namib",
+        "Sahara",
+        "Gobi"
+      ],
+      "answer": "Kalahari"
+    }
+  ]
+}

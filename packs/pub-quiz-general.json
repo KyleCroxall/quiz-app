@@ -1,0 +1,1164 @@
+{
+  "id": "pub-quiz-general",
+  "name": "Pub Quiz: General Knowledge",
+  "emoji": "🧠",
+  "description": "Bingo calls, rhyming slang, wedding anniversaries and everything else a pub quiz throws at you.",
+  "author": "Built in",
+  "questions": [
+    {
+      "category": "General Knowledge",
+      "question": "How many sides does a pound coin have?",
+      "options": [
+        "Twelve",
+        "Ten",
+        "Eight",
+        "Fourteen"
+      ],
+      "answer": "Twelve"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Who is on the back of the plastic £50 note?",
+      "options": [
+        "Alan Turing",
+        "Isaac Newton",
+        "James Watt",
+        "Charles Dickens"
+      ],
+      "answer": "Alan Turing"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In slang, how much is a \"pony\"?",
+      "options": [
+        "£25",
+        "£10",
+        "£50",
+        "£100"
+      ],
+      "answer": "£25"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In slang, how much is a \"score\"?",
+      "options": [
+        "£20",
+        "£10",
+        "£50",
+        "£100"
+      ],
+      "answer": "£20"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In cockney rhyming slang, what are \"apples and pears\"?",
+      "options": [
+        "Stairs",
+        "Chairs",
+        "Bears",
+        "Hairs"
+      ],
+      "answer": "Stairs"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In cockney rhyming slang, what is a \"dog and bone\"?",
+      "options": [
+        "Phone",
+        "Loan",
+        "Stone",
+        "Home"
+      ],
+      "answer": "Phone"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In cockney rhyming slang, what is your \"boat race\"?",
+      "options": [
+        "Face",
+        "Case",
+        "Place",
+        "Lace"
+      ],
+      "answer": "Face"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In cockney rhyming slang, what are \"mince pies\"?",
+      "options": [
+        "Eyes",
+        "Lies",
+        "Thighs",
+        "Ties"
+      ],
+      "answer": "Eyes"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In cockney rhyming slang, what is a \"ruby\"?",
+      "options": [
+        "Curry",
+        "Pint",
+        "Wedding",
+        "Lorry"
+      ],
+      "answer": "Curry"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In bingo, what number is \"legs eleven\"?",
+      "options": [
+        "11",
+        "10",
+        "77",
+        "7"
+      ],
+      "answer": "11"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In bingo, what number is \"Kelly's eye\"?",
+      "options": [
+        "1",
+        "9",
+        "4",
+        "8"
+      ],
+      "answer": "1"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In bingo, what number is \"clickety-click\"?",
+      "options": [
+        "66",
+        "55",
+        "33",
+        "77"
+      ],
+      "answer": "66"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many cards are there in each suit of a pack?",
+      "options": [
+        "13",
+        "12",
+        "14",
+        "10"
+      ],
+      "answer": "13"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which king in a pack of cards has no moustache?",
+      "options": [
+        "King of Hearts",
+        "King of Spades",
+        "King of Clubs",
+        "King of Diamonds"
+      ],
+      "answer": "King of Hearts"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many tiles are there in an English Scrabble set?",
+      "options": [
+        "100",
+        "98",
+        "120",
+        "80"
+      ],
+      "answer": "100"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In Scrabble, how many points is the letter Q worth?",
+      "options": [
+        "10",
+        "8",
+        "5",
+        "4"
+      ],
+      "answer": "10"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In chess, which piece moves in an L shape?",
+      "options": [
+        "Knight",
+        "Bishop",
+        "Rook",
+        "Queen"
+      ],
+      "answer": "Knight"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In Cluedo, what is the vicar's name?",
+      "options": [
+        "Reverend Green",
+        "Reverend White",
+        "Reverend Black",
+        "Reverend Brown"
+      ],
+      "answer": "Reverend Green"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many people take part in a standard game of bridge?",
+      "options": [
+        "Four",
+        "Two",
+        "Three",
+        "Six"
+      ],
+      "answer": "Four"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is a baby hare called?",
+      "options": [
+        "Leveret",
+        "Kit",
+        "Cub",
+        "Joey"
+      ],
+      "answer": "Leveret"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is a female fox called?",
+      "options": [
+        "Vixen",
+        "Sow",
+        "Doe",
+        "Bitch"
+      ],
+      "answer": "Vixen"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is a baby swan called?",
+      "options": [
+        "Cygnet",
+        "Gosling",
+        "Duckling",
+        "Squab"
+      ],
+      "answer": "Cygnet"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is a male swan called?",
+      "options": [
+        "Cob",
+        "Drake",
+        "Gander",
+        "Tom"
+      ],
+      "answer": "Cob"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which animal lives in a drey?",
+      "options": [
+        "Squirrel",
+        "Badger",
+        "Otter",
+        "Fox"
+      ],
+      "answer": "Squirrel"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which animal lives in a sett?",
+      "options": [
+        "Badger",
+        "Fox",
+        "Hare",
+        "Otter"
+      ],
+      "answer": "Badger"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which animal lives in a holt?",
+      "options": [
+        "Otter",
+        "Squirrel",
+        "Rabbit",
+        "Mole"
+      ],
+      "answer": "Otter"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which British bird is famous for laying eggs in other birds' nests?",
+      "options": [
+        "Cuckoo",
+        "Magpie",
+        "Starling",
+        "Jay"
+      ],
+      "answer": "Cuckoo"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many legs does a lobster have, counting its claws?",
+      "options": [
+        "Ten",
+        "Eight",
+        "Six",
+        "Twelve"
+      ],
+      "answer": "Ten"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which is the only mammal that can truly fly?",
+      "options": [
+        "Bat",
+        "Flying squirrel",
+        "Sugar glider",
+        "Flying lemur"
+      ],
+      "answer": "Bat"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What do you call a female donkey?",
+      "options": [
+        "Jenny",
+        "Mare",
+        "Jill",
+        "Nanny"
+      ],
+      "answer": "Jenny"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the national animal of Scotland?",
+      "options": [
+        "Unicorn",
+        "Stag",
+        "Lion",
+        "Wildcat"
+      ],
+      "answer": "Unicorn"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which flower is the emblem of Wales, along with the leek?",
+      "options": [
+        "Daffodil",
+        "Rose",
+        "Thistle",
+        "Shamrock"
+      ],
+      "answer": "Daffodil"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Who is the patron saint of Wales?",
+      "options": [
+        "St David",
+        "St Patrick",
+        "St Andrew",
+        "St George"
+      ],
+      "answer": "St David"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "On what date is Bonfire Night?",
+      "options": [
+        "5 November",
+        "31 October",
+        "11 November",
+        "1 November"
+      ],
+      "answer": "5 November"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is traditionally eaten on Shrove Tuesday?",
+      "options": [
+        "Pancakes",
+        "Hot cross buns",
+        "Simnel cake",
+        "Fish"
+      ],
+      "answer": "Pancakes"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many weeks are there in a year?",
+      "options": [
+        "52",
+        "50",
+        "54",
+        "48"
+      ],
+      "answer": "52"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many days does September have?",
+      "options": [
+        "30",
+        "31",
+        "29",
+        "28"
+      ],
+      "answer": "30"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which month was named after Julius Caesar?",
+      "options": [
+        "July",
+        "June",
+        "August",
+        "January"
+      ],
+      "answer": "July"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the birthstone for July?",
+      "options": [
+        "Ruby",
+        "Emerald",
+        "Sapphire",
+        "Diamond"
+      ],
+      "answer": "Ruby"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What gift is traditional for a 25th wedding anniversary?",
+      "options": [
+        "Silver",
+        "Gold",
+        "Ruby",
+        "Pearl"
+      ],
+      "answer": "Silver"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What gift is traditional for a 60th wedding anniversary?",
+      "options": [
+        "Diamond",
+        "Gold",
+        "Platinum",
+        "Sapphire"
+      ],
+      "answer": "Diamond"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which star sign is the twins?",
+      "options": [
+        "Gemini",
+        "Pisces",
+        "Libra",
+        "Virgo"
+      ],
+      "answer": "Gemini"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which star sign comes first in the zodiac?",
+      "options": [
+        "Aries",
+        "Capricorn",
+        "Aquarius",
+        "Taurus"
+      ],
+      "answer": "Aries"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which star sign is somebody born on Christmas Day?",
+      "options": [
+        "Capricorn",
+        "Sagittarius",
+        "Aquarius",
+        "Scorpio"
+      ],
+      "answer": "Capricorn"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the Roman numeral for 100?",
+      "options": [
+        "C",
+        "M",
+        "D",
+        "L"
+      ],
+      "answer": "C"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is 15 per cent of 200?",
+      "options": [
+        "30",
+        "15",
+        "25",
+        "35"
+      ],
+      "answer": "30"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many degrees are there in a right angle?",
+      "options": [
+        "90",
+        "180",
+        "45",
+        "360"
+      ],
+      "answer": "90"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many inches are there in a yard?",
+      "options": [
+        "36",
+        "12",
+        "24",
+        "48"
+      ],
+      "answer": "36"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many pounds are there in a stone?",
+      "options": [
+        "14",
+        "16",
+        "12",
+        "10"
+      ],
+      "answer": "14"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many ounces are there in a pound?",
+      "options": [
+        "16",
+        "14",
+        "12",
+        "20"
+      ],
+      "answer": "16"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many pints are there in a gallon?",
+      "options": [
+        "8",
+        "6",
+        "10",
+        "4"
+      ],
+      "answer": "8"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many furlongs are there in a mile?",
+      "options": [
+        "8",
+        "6",
+        "10",
+        "4"
+      ],
+      "answer": "8"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many bottles of champagne are in a magnum?",
+      "options": [
+        "Two",
+        "Four",
+        "One",
+        "Six"
+      ],
+      "answer": "Two"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What spirit is in a Bloody Mary?",
+      "options": [
+        "Vodka",
+        "Gin",
+        "Whisky",
+        "Rum"
+      ],
+      "answer": "Vodka"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What do you mix with gin to make a gin and it?",
+      "options": [
+        "Vermouth",
+        "Tonic",
+        "Lemonade",
+        "Ginger ale"
+      ],
+      "answer": "Vermouth"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which fruit is used to make cider?",
+      "options": [
+        "Apples",
+        "Pears",
+        "Plums",
+        "Grapes"
+      ],
+      "answer": "Apples"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What drink is made from fermented pears?",
+      "options": [
+        "Perry",
+        "Mead",
+        "Cider",
+        "Sherry"
+      ],
+      "answer": "Perry"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is mead made from?",
+      "options": [
+        "Honey",
+        "Barley",
+        "Apples",
+        "Hops"
+      ],
+      "answer": "Honey"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which vegetable is the main ingredient of sauerkraut?",
+      "options": [
+        "Cabbage",
+        "Cauliflower",
+        "Turnip",
+        "Onion"
+      ],
+      "answer": "Cabbage"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which cheese is traditionally used on a pizza?",
+      "options": [
+        "Mozzarella",
+        "Cheddar",
+        "Feta",
+        "Edam"
+      ],
+      "answer": "Mozzarella"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which town is Britain's famous pork pie associated with?",
+      "options": [
+        "Melton Mowbray",
+        "Bakewell",
+        "Cumberland",
+        "Eccles"
+      ],
+      "answer": "Melton Mowbray"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is black pudding mainly made from?",
+      "options": [
+        "Blood",
+        "Liver",
+        "Kidney",
+        "Beef"
+      ],
+      "answer": "Blood"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What colour is the \"stop\" light on a traffic light?",
+      "options": [
+        "Red",
+        "Amber",
+        "Green",
+        "Blue"
+      ],
+      "answer": "Red"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What shape is a \"give way\" sign in the UK?",
+      "options": [
+        "Upside-down triangle",
+        "Octagon",
+        "Circle",
+        "Square"
+      ],
+      "answer": "Upside-down triangle"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the national speed limit for cars on a UK motorway?",
+      "options": [
+        "70 mph",
+        "60 mph",
+        "80 mph",
+        "75 mph"
+      ],
+      "answer": "70 mph"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does the \"BBC\" stand for?",
+      "options": [
+        "British Broadcasting Corporation",
+        "British Broadcasting Company",
+        "Britain's Best Channel",
+        "British Broadcast Centre"
+      ],
+      "answer": "British Broadcasting Corporation"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does VAT stand for?",
+      "options": [
+        "Value Added Tax",
+        "Variable Average Tax",
+        "Very Annoying Tax",
+        "Value Assessed Tariff"
+      ],
+      "answer": "Value Added Tax"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does DIY stand for?",
+      "options": [
+        "Do It Yourself",
+        "Do It Yesterday",
+        "Done In Years",
+        "Design It Yourself"
+      ],
+      "answer": "Do It Yourself"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does PIN stand for?",
+      "options": [
+        "Personal Identification Number",
+        "Private Internet Number",
+        "Postal Index Number",
+        "Personal Internet Name"
+      ],
+      "answer": "Personal Identification Number"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does RSPCA protect?",
+      "options": [
+        "Animals",
+        "Children",
+        "Birds only",
+        "Buildings"
+      ],
+      "answer": "Animals"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does the \"S\" in RSPB stand for?",
+      "options": [
+        "Society",
+        "Service",
+        "Safety",
+        "Sanctuary"
+      ],
+      "answer": "Society"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does a numismatist collect?",
+      "options": [
+        "Coins",
+        "Stamps",
+        "Medals",
+        "Matchboxes"
+      ],
+      "answer": "Coins"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does a tegestologist collect?",
+      "options": [
+        "Beer mats",
+        "Teaspoons",
+        "Postcards",
+        "Buttons"
+      ],
+      "answer": "Beer mats"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is arachnophobia a fear of?",
+      "options": [
+        "Spiders",
+        "Snakes",
+        "Heights",
+        "Clowns"
+      ],
+      "answer": "Spiders"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is claustrophobia a fear of?",
+      "options": [
+        "Small spaces",
+        "Open spaces",
+        "Heights",
+        "The dark"
+      ],
+      "answer": "Small spaces"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is coulrophobia a fear of?",
+      "options": [
+        "Clowns",
+        "Cows",
+        "Colours",
+        "Clocks"
+      ],
+      "answer": "Clowns"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does an ornithologist study?",
+      "options": [
+        "Birds",
+        "Bones",
+        "Insects",
+        "Fish"
+      ],
+      "answer": "Birds"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does a cooper make?",
+      "options": [
+        "Barrels",
+        "Horseshoes",
+        "Arrows",
+        "Saddles"
+      ],
+      "answer": "Barrels"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does a fletcher make?",
+      "options": [
+        "Arrows",
+        "Candles",
+        "Barrels",
+        "Bows"
+      ],
+      "answer": "Arrows"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does a milliner make?",
+      "options": [
+        "Hats",
+        "Gloves",
+        "Shoes",
+        "Flour"
+      ],
+      "answer": "Hats"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does a farrier do?",
+      "options": [
+        "Shoes horses",
+        "Shears sheep",
+        "Thatches roofs",
+        "Mends clocks"
+      ],
+      "answer": "Shoes horses"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does a chandler traditionally make?",
+      "options": [
+        "Candles",
+        "Chairs",
+        "Chains",
+        "Cheese"
+      ],
+      "answer": "Candles"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which language has the most native speakers?",
+      "options": [
+        "Mandarin Chinese",
+        "English",
+        "Spanish",
+        "Hindi"
+      ],
+      "answer": "Mandarin Chinese"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "In which language is \"danke\" thank you?",
+      "options": [
+        "German",
+        "Dutch",
+        "Swedish",
+        "Polish"
+      ],
+      "answer": "German"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What does \"RSVP\" ask you to do?",
+      "options": [
+        "Reply",
+        "Dress smartly",
+        "Bring a bottle",
+        "Arrive on time"
+      ],
+      "answer": "Reply"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which sense do you lose with anosmia?",
+      "options": [
+        "Smell",
+        "Hearing",
+        "Sight",
+        "Taste"
+      ],
+      "answer": "Smell"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How many strings does a violin have?",
+      "options": [
+        "Four",
+        "Five",
+        "Six",
+        "Three"
+      ],
+      "answer": "Four"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What are the three primary colours of paint taught at school?",
+      "options": [
+        "Red, yellow and blue",
+        "Red, green and blue",
+        "Red, white and blue",
+        "Orange, green and purple"
+      ],
+      "answer": "Red, yellow and blue"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which colour is at the top of a rainbow?",
+      "options": [
+        "Red",
+        "Violet",
+        "Blue",
+        "Yellow"
+      ],
+      "answer": "Red"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which knot is known as a sailor's best friend and is easy to undo?",
+      "options": [
+        "Bowline",
+        "Granny knot",
+        "Slip knot",
+        "Sheepshank"
+      ],
+      "answer": "Bowline"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the name of the clock tower that holds Big Ben?",
+      "options": [
+        "Elizabeth Tower",
+        "Victoria Tower",
+        "St Stephen's Tower",
+        "Clock House"
+      ],
+      "answer": "Elizabeth Tower"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which birds are said to protect the Tower of London?",
+      "options": [
+        "Ravens",
+        "Swans",
+        "Eagles",
+        "Pigeons"
+      ],
+      "answer": "Ravens"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What are the guards at the Tower of London nicknamed?",
+      "options": [
+        "Beefeaters",
+        "Bluecoats",
+        "Redcaps",
+        "Bobbies"
+      ],
+      "answer": "Beefeaters"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which house number is the Chancellor's on Downing Street?",
+      "options": [
+        "11",
+        "10",
+        "12",
+        "9"
+      ],
+      "answer": "11"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the name of the Prime Minister's weekly grilling in Parliament?",
+      "options": [
+        "Prime Minister's Questions",
+        "Question Time",
+        "The Budget",
+        "The King's Speech"
+      ],
+      "answer": "Prime Minister's Questions"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "How often must a UK TV licence be renewed?",
+      "options": [
+        "Every year",
+        "Every month",
+        "Every two years",
+        "Every five years"
+      ],
+      "answer": "Every year"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which number do you ring for non-emergency police in the UK?",
+      "options": [
+        "101",
+        "111",
+        "999",
+        "105"
+      ],
+      "answer": "101"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which number do you ring for non-emergency medical help in most of the UK?",
+      "options": [
+        "111",
+        "101",
+        "118",
+        "112"
+      ],
+      "answer": "111"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "At what age can you legally buy alcohol in the UK?",
+      "options": [
+        "18",
+        "16",
+        "17",
+        "21"
+      ],
+      "answer": "18"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "At what age can you start learning to drive a car in the UK?",
+      "options": [
+        "17",
+        "16",
+        "18",
+        "15"
+      ],
+      "answer": "17"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which bird is on the logo of Barclays?",
+      "options": [
+        "Eagle",
+        "Swan",
+        "Robin",
+        "Dove"
+      ],
+      "answer": "Eagle"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "What is the name for a word that reads the same backwards?",
+      "options": [
+        "Palindrome",
+        "Anagram",
+        "Acronym",
+        "Synonym"
+      ],
+      "answer": "Palindrome"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which word completes the saying \"A stitch in time saves...\"?",
+      "options": [
+        "Nine",
+        "Ten",
+        "Time",
+        "Seven"
+      ],
+      "answer": "Nine"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which word completes the saying \"Too many cooks spoil the...\"?",
+      "options": [
+        "Broth",
+        "Pudding",
+        "Stew",
+        "Soup"
+      ],
+      "answer": "Broth"
+    },
+    {
+      "category": "General Knowledge",
+      "question": "Which word completes the saying \"People in glass houses shouldn't throw...\"?",
+      "options": [
+        "Stones",
+        "Balls",
+        "Parties",
+        "Bricks"
+      ],
+      "answer": "Stones"
+    }
+  ]
+}

@@ -1,0 +1,948 @@
+{
+  "id": "pub-quiz-history",
+  "name": "Pub Quiz: History",
+  "emoji": "👑",
+  "description": "Kings, queens, battles and burnt cakes, from the Romans to the nineties.",
+  "author": "Built in",
+  "questions": [
+    {
+      "category": "History",
+      "question": "Who won the Battle of Hastings?",
+      "options": [
+        "William the Conqueror",
+        "Harold Godwinson",
+        "Harald Hardrada",
+        "Edward the Confessor"
+      ],
+      "answer": "William the Conqueror"
+    },
+    {
+      "category": "History",
+      "question": "Which survey of England did William the Conqueror order?",
+      "options": [
+        "The Domesday Book",
+        "The Magna Carta",
+        "The Anglo-Saxon Chronicle",
+        "The Book of Kells"
+      ],
+      "answer": "The Domesday Book"
+    },
+    {
+      "category": "History",
+      "question": "Which king sealed the Magna Carta?",
+      "options": [
+        "King John",
+        "Richard I",
+        "Henry III",
+        "Edward I"
+      ],
+      "answer": "King John"
+    },
+    {
+      "category": "History",
+      "question": "Which king was known as the Lionheart?",
+      "options": [
+        "Richard I",
+        "Richard III",
+        "Henry II",
+        "Edward I"
+      ],
+      "answer": "Richard I",
+      "fact": "He spent only about six months of his ten-year reign in England.",
+      "gem": true
+    },
+    {
+      "category": "History",
+      "question": "At which battle was Richard III killed?",
+      "options": [
+        "Bosworth",
+        "Naseby",
+        "Towton",
+        "Agincourt"
+      ],
+      "answer": "Bosworth"
+    },
+    {
+      "category": "History",
+      "question": "Which king won the Battle of Agincourt?",
+      "options": [
+        "Henry V",
+        "Henry IV",
+        "Edward III",
+        "Henry VIII"
+      ],
+      "answer": "Henry V"
+    },
+    {
+      "category": "History",
+      "question": "Which two houses fought the Wars of the Roses?",
+      "options": [
+        "Lancaster and York",
+        "Tudor and Stuart",
+        "Windsor and Hanover",
+        "Norman and Saxon"
+      ],
+      "answer": "Lancaster and York"
+    },
+    {
+      "category": "History",
+      "question": "Who was the first Tudor king?",
+      "options": [
+        "Henry VII",
+        "Henry VIII",
+        "Edward VI",
+        "Richard III"
+      ],
+      "answer": "Henry VII"
+    },
+    {
+      "category": "History",
+      "question": "How many of Henry VIII's wives were beheaded?",
+      "options": [
+        "Two",
+        "One",
+        "Three",
+        "Four"
+      ],
+      "answer": "Two"
+    },
+    {
+      "category": "History",
+      "question": "Which of Henry VIII's wives was the mother of Edward VI?",
+      "options": [
+        "Jane Seymour",
+        "Anne Boleyn",
+        "Catherine Parr",
+        "Anne of Cleves"
+      ],
+      "answer": "Jane Seymour"
+    },
+    {
+      "category": "History",
+      "question": "Which flagship of Henry VIII sank in the Solent?",
+      "options": [
+        "The Mary Rose",
+        "The Golden Hind",
+        "HMS Victory",
+        "The Ark Royal"
+      ],
+      "answer": "The Mary Rose"
+    },
+    {
+      "category": "History",
+      "question": "Which fleet did England see off in 1588?",
+      "options": [
+        "The Spanish Armada",
+        "The French fleet",
+        "The Dutch fleet",
+        "The Viking fleet"
+      ],
+      "answer": "The Spanish Armada"
+    },
+    {
+      "category": "History",
+      "question": "What was Sir Francis Drake said to be playing as the Armada approached?",
+      "options": [
+        "Bowls",
+        "Cards",
+        "Chess",
+        "Tennis"
+      ],
+      "answer": "Bowls"
+    },
+    {
+      "category": "History",
+      "question": "Who was the first Stuart king of England?",
+      "options": [
+        "James I",
+        "Charles I",
+        "Charles II",
+        "James II"
+      ],
+      "answer": "James I"
+    },
+    {
+      "category": "History",
+      "question": "Which king was executed in 1649?",
+      "options": [
+        "Charles I",
+        "James I",
+        "Charles II",
+        "James II"
+      ],
+      "answer": "Charles I"
+    },
+    {
+      "category": "History",
+      "question": "Who ruled as Lord Protector after the Civil War?",
+      "options": [
+        "Oliver Cromwell",
+        "Thomas Cromwell",
+        "Thomas Fairfax",
+        "John Pym"
+      ],
+      "answer": "Oliver Cromwell"
+    },
+    {
+      "category": "History",
+      "question": "Which side were the Roundheads on in the English Civil War?",
+      "options": [
+        "Parliament",
+        "The King",
+        "The Scots",
+        "The French"
+      ],
+      "answer": "Parliament"
+    },
+    {
+      "category": "History",
+      "question": "In which street did the Great Fire of London start?",
+      "options": [
+        "Pudding Lane",
+        "Fleet Street",
+        "Baker Street",
+        "Drury Lane"
+      ],
+      "answer": "Pudding Lane"
+    },
+    {
+      "category": "History",
+      "question": "Who designed St Paul's Cathedral after the Great Fire?",
+      "options": [
+        "Christopher Wren",
+        "Inigo Jones",
+        "John Nash",
+        "Nicholas Hawksmoor"
+      ],
+      "answer": "Christopher Wren"
+    },
+    {
+      "category": "History",
+      "question": "Which diarist buried his Parmesan cheese during the Great Fire?",
+      "options": [
+        "Samuel Pepys",
+        "John Evelyn",
+        "James Boswell",
+        "Daniel Defoe"
+      ],
+      "answer": "Samuel Pepys"
+    },
+    {
+      "category": "History",
+      "question": "Which disease swept London in 1665?",
+      "options": [
+        "The plague",
+        "Cholera",
+        "Smallpox",
+        "Typhoid"
+      ],
+      "answer": "The plague"
+    },
+    {
+      "category": "History",
+      "question": "Who sailed the Endeavour to Australia in 1770?",
+      "options": [
+        "James Cook",
+        "Francis Drake",
+        "Abel Tasman",
+        "Walter Raleigh"
+      ],
+      "answer": "James Cook"
+    },
+    {
+      "category": "History",
+      "question": "Which highwayman was hanged at York in 1739?",
+      "options": [
+        "Dick Turpin",
+        "Claude Duval",
+        "Jack Sheppard",
+        "Rob Roy"
+      ],
+      "answer": "Dick Turpin"
+    },
+    {
+      "category": "History",
+      "question": "What was the name of Dick Turpin's horse, in legend?",
+      "options": [
+        "Black Bess",
+        "Silver",
+        "Copenhagen",
+        "Marengo"
+      ],
+      "answer": "Black Bess"
+    },
+    {
+      "category": "History",
+      "question": "What was Bonnie Prince Charlie's final defeat?",
+      "options": [
+        "Culloden",
+        "Bannockburn",
+        "Prestonpans",
+        "Falkirk"
+      ],
+      "answer": "Culloden"
+    },
+    {
+      "category": "History",
+      "question": "Who won the Battle of Bannockburn?",
+      "options": [
+        "Robert the Bruce",
+        "William Wallace",
+        "Edward II",
+        "Rob Roy"
+      ],
+      "answer": "Robert the Bruce"
+    },
+    {
+      "category": "History",
+      "question": "Which king was said to have been inspired by a spider?",
+      "options": [
+        "Robert the Bruce",
+        "Macbeth",
+        "Alfred the Great",
+        "King Canute"
+      ],
+      "answer": "Robert the Bruce"
+    },
+    {
+      "category": "History",
+      "question": "Who won the Battle of Trafalgar but died in it?",
+      "options": [
+        "Horatio Nelson",
+        "Duke of Wellington",
+        "Francis Drake",
+        "John Jellicoe"
+      ],
+      "answer": "Horatio Nelson"
+    },
+    {
+      "category": "History",
+      "question": "In which year was the Battle of Trafalgar?",
+      "options": [
+        "1805",
+        "1815",
+        "1795",
+        "1825"
+      ],
+      "answer": "1805"
+    },
+    {
+      "category": "History",
+      "question": "In which year was the Battle of Waterloo?",
+      "options": [
+        "1815",
+        "1805",
+        "1825",
+        "1854"
+      ],
+      "answer": "1815"
+    },
+    {
+      "category": "History",
+      "question": "Who led the British army at Waterloo?",
+      "options": [
+        "Duke of Wellington",
+        "Lord Nelson",
+        "Lord Raglan",
+        "Duke of Marlborough"
+      ],
+      "answer": "Duke of Wellington"
+    },
+    {
+      "category": "History",
+      "question": "On which island did Napoleon die?",
+      "options": [
+        "St Helena",
+        "Elba",
+        "Corsica",
+        "Malta"
+      ],
+      "answer": "St Helena"
+    },
+    {
+      "category": "History",
+      "question": "Which war was the Charge of the Light Brigade in?",
+      "options": [
+        "The Crimean War",
+        "The Boer War",
+        "The Napoleonic Wars",
+        "The Zulu War"
+      ],
+      "answer": "The Crimean War"
+    },
+    {
+      "category": "History",
+      "question": "Who was Queen Victoria's husband?",
+      "options": [
+        "Prince Albert",
+        "Prince George",
+        "Prince Edward",
+        "Prince Leopold"
+      ],
+      "answer": "Prince Albert"
+    },
+    {
+      "category": "History",
+      "question": "For how many years did Queen Victoria reign?",
+      "options": [
+        "63",
+        "50",
+        "70",
+        "45"
+      ],
+      "answer": "63"
+    },
+    {
+      "category": "History",
+      "question": "Which building held the Great Exhibition of 1851?",
+      "options": [
+        "The Crystal Palace",
+        "Alexandra Palace",
+        "The Royal Albert Hall",
+        "Olympia"
+      ],
+      "answer": "The Crystal Palace"
+    },
+    {
+      "category": "History",
+      "question": "Who built the Great Western Railway and the SS Great Britain?",
+      "options": [
+        "Isambard Kingdom Brunel",
+        "George Stephenson",
+        "Thomas Telford",
+        "Robert Stephenson"
+      ],
+      "answer": "Isambard Kingdom Brunel",
+      "fact": "He once got a coin stuck in his windpipe for weeks, and was strapped to a board and shaken to get it out.",
+      "gem": true
+    },
+    {
+      "category": "History",
+      "question": "What was the name of George and Robert Stephenson's famous 1829 locomotive?",
+      "options": [
+        "Rocket",
+        "Mallard",
+        "Flying Scotsman",
+        "Puffing Billy"
+      ],
+      "answer": "Rocket"
+    },
+    {
+      "category": "History",
+      "question": "What was the first stamp called?",
+      "options": [
+        "Penny Black",
+        "Penny Red",
+        "Twopenny Blue",
+        "Penny Farthing"
+      ],
+      "answer": "Penny Black"
+    },
+    {
+      "category": "History",
+      "question": "Who founded the modern police force in London in 1829?",
+      "options": [
+        "Robert Peel",
+        "William Pitt",
+        "Benjamin Disraeli",
+        "William Gladstone"
+      ],
+      "answer": "Robert Peel"
+    },
+    {
+      "category": "History",
+      "question": "In which part of London did Jack the Ripper strike?",
+      "options": [
+        "Whitechapel",
+        "Soho",
+        "Camden",
+        "Brixton"
+      ],
+      "answer": "Whitechapel"
+    },
+    {
+      "category": "History",
+      "question": "What were women who campaigned for the vote with direct action called?",
+      "options": [
+        "Suffragettes",
+        "Land Girls",
+        "Chartists",
+        "Luddites"
+      ],
+      "answer": "Suffragettes"
+    },
+    {
+      "category": "History",
+      "question": "Who was the first woman to take her seat as an MP?",
+      "options": [
+        "Nancy Astor",
+        "Margaret Thatcher",
+        "Constance Markievicz",
+        "Barbara Castle"
+      ],
+      "answer": "Nancy Astor"
+    },
+    {
+      "category": "History",
+      "question": "From which English port did the Titanic set off?",
+      "options": [
+        "Southampton",
+        "Liverpool",
+        "Portsmouth",
+        "Plymouth"
+      ],
+      "answer": "Southampton"
+    },
+    {
+      "category": "History",
+      "question": "Who led the doomed expedition to the South Pole in 1912?",
+      "options": [
+        "Captain Scott",
+        "Ernest Shackleton",
+        "Roald Amundsen",
+        "Edmund Hillary"
+      ],
+      "answer": "Captain Scott"
+    },
+    {
+      "category": "History",
+      "question": "Whose ship Endurance was crushed by Antarctic ice?",
+      "options": [
+        "Ernest Shackleton",
+        "Captain Scott",
+        "James Cook",
+        "John Franklin"
+      ],
+      "answer": "Ernest Shackleton"
+    },
+    {
+      "category": "History",
+      "question": "In which city was Archduke Franz Ferdinand shot?",
+      "options": [
+        "Sarajevo",
+        "Vienna",
+        "Belgrade",
+        "Berlin"
+      ],
+      "answer": "Sarajevo"
+    },
+    {
+      "category": "History",
+      "question": "In which year did the First World War end?",
+      "options": [
+        "1918",
+        "1919",
+        "1917",
+        "1916"
+      ],
+      "answer": "1918"
+    },
+    {
+      "category": "History",
+      "question": "Whose face was on the \"Your Country Needs You\" poster?",
+      "options": [
+        "Lord Kitchener",
+        "Lloyd George",
+        "George V",
+        "Winston Churchill"
+      ],
+      "answer": "Lord Kitchener"
+    },
+    {
+      "category": "History",
+      "question": "Who was Prime Minister at the end of the First World War?",
+      "options": [
+        "David Lloyd George",
+        "Herbert Asquith",
+        "Stanley Baldwin",
+        "Winston Churchill"
+      ],
+      "answer": "David Lloyd George"
+    },
+    {
+      "category": "History",
+      "question": "Which discovery did Howard Carter make in 1922?",
+      "options": [
+        "Tutankhamun's tomb",
+        "The Rosetta Stone",
+        "Machu Picchu",
+        "Troy"
+      ],
+      "answer": "Tutankhamun's tomb"
+    },
+    {
+      "category": "History",
+      "question": "Which king gave up the throne in 1936?",
+      "options": [
+        "Edward VIII",
+        "George V",
+        "George VI",
+        "Edward VII"
+      ],
+      "answer": "Edward VIII"
+    },
+    {
+      "category": "History",
+      "question": "Who did Edward VIII give up the throne to marry?",
+      "options": [
+        "Wallis Simpson",
+        "Freda Dudley Ward",
+        "Grace Kelly",
+        "Camilla Shand"
+      ],
+      "answer": "Wallis Simpson"
+    },
+    {
+      "category": "History",
+      "question": "Which country's invasion led Britain to declare war in 1939?",
+      "options": [
+        "Poland",
+        "France",
+        "Belgium",
+        "Austria"
+      ],
+      "answer": "Poland"
+    },
+    {
+      "category": "History",
+      "question": "What was the code name for the D-Day landings?",
+      "options": [
+        "Operation Overlord",
+        "Operation Dynamo",
+        "Operation Market Garden",
+        "Operation Sea Lion"
+      ],
+      "answer": "Operation Overlord"
+    },
+    {
+      "category": "History",
+      "question": "What was the code name for the Dunkirk evacuation?",
+      "options": [
+        "Operation Dynamo",
+        "Operation Overlord",
+        "Operation Barbarossa",
+        "Operation Chastise"
+      ],
+      "answer": "Operation Dynamo"
+    },
+    {
+      "category": "History",
+      "question": "On which date was D-Day?",
+      "options": [
+        "6 June 1944",
+        "8 May 1945",
+        "1 September 1939",
+        "15 August 1945"
+      ],
+      "answer": "6 June 1944"
+    },
+    {
+      "category": "History",
+      "question": "What was the Women's Land Army recruited to do?",
+      "options": [
+        "Farm work",
+        "Fly planes",
+        "Drive tanks",
+        "Nurse soldiers"
+      ],
+      "answer": "Farm work"
+    },
+    {
+      "category": "History",
+      "question": "Which plane carried the bouncing bombs of the Dambusters?",
+      "options": [
+        "Lancaster",
+        "Spitfire",
+        "Wellington",
+        "Mosquito"
+      ],
+      "answer": "Lancaster"
+    },
+    {
+      "category": "History",
+      "question": "Who invented the bouncing bomb?",
+      "options": [
+        "Barnes Wallis",
+        "R. J. Mitchell",
+        "Frank Whittle",
+        "Alan Turing"
+      ],
+      "answer": "Barnes Wallis"
+    },
+    {
+      "category": "History",
+      "question": "What date was VE Day?",
+      "options": [
+        "8 May 1945",
+        "6 June 1944",
+        "15 August 1945",
+        "11 November 1945"
+      ],
+      "answer": "8 May 1945"
+    },
+    {
+      "category": "History",
+      "question": "Who became Prime Minister after the 1945 election?",
+      "options": [
+        "Clement Attlee",
+        "Winston Churchill",
+        "Anthony Eden",
+        "Harold Macmillan"
+      ],
+      "answer": "Clement Attlee"
+    },
+    {
+      "category": "History",
+      "question": "In which year was the NHS founded?",
+      "options": [
+        "1948",
+        "1945",
+        "1951",
+        "1938"
+      ],
+      "answer": "1948"
+    },
+    {
+      "category": "History",
+      "question": "Which minister founded the NHS?",
+      "options": [
+        "Aneurin Bevan",
+        "Ernest Bevin",
+        "Clement Attlee",
+        "Herbert Morrison"
+      ],
+      "answer": "Aneurin Bevan"
+    },
+    {
+      "category": "History",
+      "question": "In which year was the Queen's coronation?",
+      "options": [
+        "1953",
+        "1952",
+        "1951",
+        "1956"
+      ],
+      "answer": "1953"
+    },
+    {
+      "category": "History",
+      "question": "Who was the first person to climb Everest, with Tenzing Norgay?",
+      "options": [
+        "Edmund Hillary",
+        "George Mallory",
+        "Chris Bonington",
+        "Ranulph Fiennes"
+      ],
+      "answer": "Edmund Hillary"
+    },
+    {
+      "category": "History",
+      "question": "In which year did food rationing end in Britain?",
+      "options": [
+        "1954",
+        "1945",
+        "1948",
+        "1960"
+      ],
+      "answer": "1954"
+    },
+    {
+      "category": "History",
+      "question": "Which ship brought Caribbean migrants to Britain in 1948?",
+      "options": [
+        "Empire Windrush",
+        "Queen Mary",
+        "Cutty Sark",
+        "Canberra"
+      ],
+      "answer": "Empire Windrush"
+    },
+    {
+      "category": "History",
+      "question": "Which Prime Minister said \"most of our people have never had it so good\"?",
+      "options": [
+        "Harold Macmillan",
+        "Harold Wilson",
+        "Edward Heath",
+        "Anthony Eden"
+      ],
+      "answer": "Harold Macmillan"
+    },
+    {
+      "category": "History",
+      "question": "Who stole £2.6 million from a mail train in 1963?",
+      "options": [
+        "The Great Train Robbers",
+        "The Krays",
+        "The Hatton Garden gang",
+        "The Richardsons"
+      ],
+      "answer": "The Great Train Robbers"
+    },
+    {
+      "category": "History",
+      "question": "In which year did Neil Armstrong walk on the moon?",
+      "options": [
+        "1969",
+        "1967",
+        "1971",
+        "1965"
+      ],
+      "answer": "1969"
+    },
+    {
+      "category": "History",
+      "question": "Which islands did Argentina invade in 1982?",
+      "options": [
+        "The Falklands",
+        "The Canaries",
+        "Bermuda",
+        "The Galápagos"
+      ],
+      "answer": "The Falklands"
+    },
+    {
+      "category": "History",
+      "question": "Who was released from prison in South Africa in 1990?",
+      "options": [
+        "Nelson Mandela",
+        "Desmond Tutu",
+        "Steve Biko",
+        "F. W. de Klerk"
+      ],
+      "answer": "Nelson Mandela"
+    },
+    {
+      "category": "History",
+      "question": "Which Prime Minister was in office for the handover of Hong Kong?",
+      "options": [
+        "Tony Blair",
+        "John Major",
+        "Margaret Thatcher",
+        "Gordon Brown"
+      ],
+      "answer": "Tony Blair"
+    },
+    {
+      "category": "History",
+      "question": "What did the Romans call York?",
+      "options": [
+        "Eboracum",
+        "Deva",
+        "Londinium",
+        "Lindum"
+      ],
+      "answer": "Eboracum"
+    },
+    {
+      "category": "History",
+      "question": "Which queen of the Iceni rebelled against the Romans?",
+      "options": [
+        "Boudica",
+        "Cleopatra",
+        "Matilda",
+        "Guinevere"
+      ],
+      "answer": "Boudica"
+    },
+    {
+      "category": "History",
+      "question": "On which date was Julius Caesar murdered?",
+      "options": [
+        "15 March",
+        "1 April",
+        "25 December",
+        "21 June"
+      ],
+      "answer": "15 March"
+    },
+    {
+      "category": "History",
+      "question": "Which queen had affairs with Julius Caesar and Mark Antony?",
+      "options": [
+        "Cleopatra",
+        "Nefertiti",
+        "Boudica",
+        "Helen of Troy"
+      ],
+      "answer": "Cleopatra"
+    },
+    {
+      "category": "History",
+      "question": "Which people used longships to raid Britain?",
+      "options": [
+        "Vikings",
+        "Romans",
+        "Normans",
+        "Celts"
+      ],
+      "answer": "Vikings"
+    },
+    {
+      "category": "History",
+      "question": "Which tapestry shows the Norman conquest?",
+      "options": [
+        "The Bayeux Tapestry",
+        "The Overlord Embroidery",
+        "The Hunting Tapestry",
+        "The Lady and the Unicorn"
+      ],
+      "answer": "The Bayeux Tapestry"
+    },
+    {
+      "category": "History",
+      "question": "What began in 1789 with the storming of the Bastille?",
+      "options": [
+        "The French Revolution",
+        "The Russian Revolution",
+        "The Hundred Years' War",
+        "The Reign of Napoleon"
+      ],
+      "answer": "The French Revolution"
+    },
+    {
+      "category": "History",
+      "question": "Which American document was signed in 1776?",
+      "options": [
+        "Declaration of Independence",
+        "The Constitution",
+        "Bill of Rights",
+        "Gettysburg Address"
+      ],
+      "answer": "Declaration of Independence"
+    },
+    {
+      "category": "History",
+      "question": "What did protesters throw into Boston Harbour in 1773?",
+      "options": [
+        "Tea",
+        "Sugar",
+        "Cotton",
+        "Gunpowder"
+      ],
+      "answer": "Tea"
+    },
+    {
+      "category": "History",
+      "question": "Which US President was shot at the theatre?",
+      "options": [
+        "Abraham Lincoln",
+        "John F. Kennedy",
+        "James Garfield",
+        "William McKinley"
+      ],
+      "answer": "Abraham Lincoln"
+    },
+    {
+      "category": "History",
+      "question": "Which building did the Romans use for gladiator fights in Rome?",
+      "options": [
+        "The Colosseum",
+        "The Pantheon",
+        "The Forum",
+        "The Parthenon"
+      ],
+      "answer": "The Colosseum"
+    }
+  ]
+}

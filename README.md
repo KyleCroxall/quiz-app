@@ -66,7 +66,7 @@ Put `.mp3` files in the **`music`** folder. Then pick "My music folder" or a sin
 
 ## Question packs
 
-Built-in packs are in `packs/`: **Pub Quiz: Down the Local** (139), **Pub Quiz: Warm-Up** (178), **Pub Quiz: A Bit Harder** (179), **Christmas Crackers** (153), **Pub Quiz Classics** (292), **Pub Quiz: Proper Hard** (256), **Christmas: Know It All** (75) and **Family Fun** (73). Questions aren't repeated across games until you've used them all. You can reset this in Settings → Game.
+Built-in packs are in `packs/`: **Pub Quiz: Down the Local** (139), **Pub Quiz: Films** (111), **Pub Quiz: Geography** (87), **Pub Quiz: History** (85), **Pub Quiz: General Knowledge** (105), **Pub Quiz: Warm-Up** (178), **Pub Quiz: A Bit Harder** (179), **Christmas Crackers** (153), **Pub Quiz Classics** (292), **Pub Quiz: Proper Hard** (256), **Christmas: Know It All** (75) and **Family Fun** (73). Questions aren't repeated across games until you've used them all. You can reset this in Settings → Game.
 
 To add more, use Settings → Question packs → **Import pack…** or drop files into `packs/imported/` and press Reload.
 

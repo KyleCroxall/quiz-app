@@ -1,0 +1,1242 @@
+{
+  "id": "pub-quiz-films",
+  "name": "Pub Quiz: Films",
+  "emoji": "🎬",
+  "description": "Bond, British classics, blockbusters and cartoons. No popcorn required.",
+  "author": "Built in",
+  "questions": [
+    {
+      "category": "Films",
+      "question": "Which actor played James Bond in Skyfall?",
+      "options": [
+        "Daniel Craig",
+        "Pierce Brosnan",
+        "Timothy Dalton",
+        "Roger Moore"
+      ],
+      "answer": "Daniel Craig"
+    },
+    {
+      "category": "Films",
+      "question": "Who was the first actor to play James Bond in the official film series?",
+      "options": [
+        "Sean Connery",
+        "Roger Moore",
+        "George Lazenby",
+        "David Niven"
+      ],
+      "answer": "Sean Connery"
+    },
+    {
+      "category": "Films",
+      "question": "Which actor played James Bond only once, in On Her Majesty's Secret Service?",
+      "options": [
+        "George Lazenby",
+        "Timothy Dalton",
+        "Roger Moore",
+        "Sean Connery"
+      ],
+      "answer": "George Lazenby",
+      "fact": "He was an Australian model with hardly any acting experience.",
+      "gem": true
+    },
+    {
+      "category": "Films",
+      "question": "In The Full Monty, which city do the men come from?",
+      "options": [
+        "Sheffield",
+        "Leeds",
+        "Hull",
+        "Manchester"
+      ],
+      "answer": "Sheffield"
+    },
+    {
+      "category": "Films",
+      "question": "In which film does a Yorkshire boy train a kestrel?",
+      "options": [
+        "Kes",
+        "Billy Elliot",
+        "Brassed Off",
+        "The Railway Children"
+      ],
+      "answer": "Kes"
+    },
+    {
+      "category": "Films",
+      "question": "In Billy Elliot, what does Billy give up to do ballet?",
+      "options": [
+        "Boxing",
+        "Football",
+        "Rugby",
+        "Judo"
+      ],
+      "answer": "Boxing"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Bridget Jones?",
+      "options": [
+        "Renée Zellweger",
+        "Kate Winslet",
+        "Gwyneth Paltrow",
+        "Emma Thompson"
+      ],
+      "answer": "Renée Zellweger",
+      "fact": "She worked at a London publisher to practise her accent, and nobody there recognised her.",
+      "gem": true
+    },
+    {
+      "category": "Films",
+      "question": "In Notting Hill, what kind of shop does Hugh Grant's character run?",
+      "options": [
+        "A bookshop",
+        "A record shop",
+        "A flower shop",
+        "A café"
+      ],
+      "answer": "A bookshop"
+    },
+    {
+      "category": "Films",
+      "question": "Who plays the film star Anna Scott in Notting Hill?",
+      "options": [
+        "Julia Roberts",
+        "Andie MacDowell",
+        "Sandra Bullock",
+        "Meg Ryan"
+      ],
+      "answer": "Julia Roberts"
+    },
+    {
+      "category": "Films",
+      "question": "Who directed Trainspotting and Slumdog Millionaire?",
+      "options": [
+        "Danny Boyle",
+        "Guy Ritchie",
+        "Ken Loach",
+        "Richard Curtis"
+      ],
+      "answer": "Danny Boyle"
+    },
+    {
+      "category": "Films",
+      "question": "Which city is Trainspotting mainly set in?",
+      "options": [
+        "Edinburgh",
+        "Glasgow",
+        "Aberdeen",
+        "Dundee"
+      ],
+      "answer": "Edinburgh"
+    },
+    {
+      "category": "Films",
+      "question": "Which Guy Ritchie film was Vinnie Jones's first?",
+      "options": [
+        "Lock, Stock and Two Smoking Barrels",
+        "Snatch",
+        "RocknRolla",
+        "Layer Cake"
+      ],
+      "answer": "Lock, Stock and Two Smoking Barrels"
+    },
+    {
+      "category": "Films",
+      "question": "In The Italian Job, which cars are used in the getaway?",
+      "options": [
+        "Minis",
+        "Fiats",
+        "Jaguars",
+        "Land Rovers"
+      ],
+      "answer": "Minis"
+    },
+    {
+      "category": "Films",
+      "question": "Who starred as Charlie Croker in the original Italian Job?",
+      "options": [
+        "Michael Caine",
+        "Roger Moore",
+        "Oliver Reed",
+        "Terence Stamp"
+      ],
+      "answer": "Michael Caine"
+    },
+    {
+      "category": "Films",
+      "question": "Which film includes the line \"Infamy! Infamy! They've all got it in for me!\"?",
+      "options": [
+        "Carry On Cleo",
+        "Carry On Camping",
+        "Carry On Doctor",
+        "Carry On Up the Khyber"
+      ],
+      "answer": "Carry On Cleo"
+    },
+    {
+      "category": "Films",
+      "question": "In Monty Python and the Holy Grail, what do the Knights Who Say \"Ni!\" demand?",
+      "options": [
+        "A shrubbery",
+        "A rabbit",
+        "A coconut",
+        "A herring"
+      ],
+      "answer": "A shrubbery"
+    },
+    {
+      "category": "Films",
+      "question": "Which Monty Python film ends with Always Look on the Bright Side of Life?",
+      "options": [
+        "Life of Brian",
+        "The Meaning of Life",
+        "The Holy Grail",
+        "And Now for Something Completely Different"
+      ],
+      "answer": "Life of Brian",
+      "fact": "George Harrison paid for it, because he wanted to see the film.",
+      "gem": true
+    },
+    {
+      "category": "Films",
+      "question": "Which zombie comedy stars Simon Pegg and Nick Frost?",
+      "options": [
+        "Shaun of the Dead",
+        "28 Days Later",
+        "Dead Snow",
+        "Zombieland"
+      ],
+      "answer": "Shaun of the Dead"
+    },
+    {
+      "category": "Films",
+      "question": "In Hot Fuzz, what bird keeps escaping?",
+      "options": [
+        "A swan",
+        "A goose",
+        "A peacock",
+        "A duck"
+      ],
+      "answer": "A swan"
+    },
+    {
+      "category": "Films",
+      "question": "Which pub do the friends hide in during Shaun of the Dead?",
+      "options": [
+        "The Winchester",
+        "The Slaughtered Lamb",
+        "The Queen Vic",
+        "The Nag's Head"
+      ],
+      "answer": "The Winchester"
+    },
+    {
+      "category": "Films",
+      "question": "What is the name of the pub in An American Werewolf in London?",
+      "options": [
+        "The Slaughtered Lamb",
+        "The Winchester",
+        "The Black Swan",
+        "The Prancing Pony"
+      ],
+      "answer": "The Slaughtered Lamb"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Freddie Mercury in Bohemian Rhapsody?",
+      "options": [
+        "Rami Malek",
+        "Ben Whishaw",
+        "Sacha Baron Cohen",
+        "Taron Egerton"
+      ],
+      "answer": "Rami Malek"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Elton John in Rocketman?",
+      "options": [
+        "Taron Egerton",
+        "Rami Malek",
+        "Richard Madden",
+        "Jamie Bell"
+      ],
+      "answer": "Taron Egerton"
+    },
+    {
+      "category": "Films",
+      "question": "Who won an Oscar for playing King George VI in The King's Speech?",
+      "options": [
+        "Colin Firth",
+        "Geoffrey Rush",
+        "Hugh Grant",
+        "Ralph Fiennes"
+      ],
+      "answer": "Colin Firth"
+    },
+    {
+      "category": "Films",
+      "question": "Which queen did Olivia Colman play in The Favourite?",
+      "options": [
+        "Queen Anne",
+        "Queen Victoria",
+        "Mary I",
+        "Elizabeth I"
+      ],
+      "answer": "Queen Anne"
+    },
+    {
+      "category": "Films",
+      "question": "For which film did Judi Dench win an Oscar, despite being on screen for about eight minutes?",
+      "options": [
+        "Shakespeare in Love",
+        "Mrs Brown",
+        "Iris",
+        "Chocolat"
+      ],
+      "answer": "Shakespeare in Love"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Winston Churchill in Darkest Hour?",
+      "options": [
+        "Gary Oldman",
+        "Brian Cox",
+        "Timothy Spall",
+        "Albert Finney"
+      ],
+      "answer": "Gary Oldman"
+    },
+    {
+      "category": "Films",
+      "question": "Which 2017 Christopher Nolan film is about an evacuation from a French beach?",
+      "options": [
+        "Dunkirk",
+        "Atonement",
+        "1917",
+        "The Longest Day"
+      ],
+      "answer": "Dunkirk"
+    },
+    {
+      "category": "Films",
+      "question": "Which war film has soldiers whistling Colonel Bogey?",
+      "options": [
+        "The Bridge on the River Kwai",
+        "The Great Escape",
+        "The Dam Busters",
+        "Zulu"
+      ],
+      "answer": "The Bridge on the River Kwai"
+    },
+    {
+      "category": "Films",
+      "question": "Who jumps a motorbike towards a fence in The Great Escape?",
+      "options": [
+        "Steve McQueen",
+        "James Garner",
+        "Charles Bronson",
+        "Richard Attenborough"
+      ],
+      "answer": "Steve McQueen",
+      "fact": "The big jump was actually done by his friend, the stuntman Bud Ekins.",
+      "gem": true
+    },
+    {
+      "category": "Films",
+      "question": "Which 1964 war film is set at Rorke's Drift?",
+      "options": [
+        "Zulu",
+        "Khartoum",
+        "Gunga Din",
+        "Waterloo"
+      ],
+      "answer": "Zulu"
+    },
+    {
+      "category": "Films",
+      "question": "Which film stars Peter O'Toole crossing the desert as a British officer?",
+      "options": [
+        "Lawrence of Arabia",
+        "The English Patient",
+        "Ice Cold in Alex",
+        "Khartoum"
+      ],
+      "answer": "Lawrence of Arabia"
+    },
+    {
+      "category": "Films",
+      "question": "In Psycho, what is the name of the motel owner?",
+      "options": [
+        "Norman Bates",
+        "Jack Torrance",
+        "Michael Myers",
+        "Hannibal Lecter"
+      ],
+      "answer": "Norman Bates"
+    },
+    {
+      "category": "Films",
+      "question": "Which hotel is The Shining set in?",
+      "options": [
+        "The Overlook Hotel",
+        "The Bates Motel",
+        "The Grand Budapest Hotel",
+        "The Continental"
+      ],
+      "answer": "The Overlook Hotel"
+    },
+    {
+      "category": "Films",
+      "question": "Who directed The Shining, A Clockwork Orange and 2001: A Space Odyssey?",
+      "options": [
+        "Stanley Kubrick",
+        "Ridley Scott",
+        "Francis Ford Coppola",
+        "Roman Polanski"
+      ],
+      "answer": "Stanley Kubrick"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Hannibal Lecter in The Silence of the Lambs?",
+      "options": [
+        "Anthony Hopkins",
+        "Jeremy Irons",
+        "Ben Kingsley",
+        "Ian McKellen"
+      ],
+      "answer": "Anthony Hopkins"
+    },
+    {
+      "category": "Films",
+      "question": "In The Silence of the Lambs, which wine does Lecter have with liver and fava beans?",
+      "options": [
+        "Chianti",
+        "Merlot",
+        "Rioja",
+        "Claret"
+      ],
+      "answer": "Chianti"
+    },
+    {
+      "category": "Films",
+      "question": "What is the name of the computer in 2001: A Space Odyssey?",
+      "options": [
+        "HAL 9000",
+        "Skynet",
+        "Mother",
+        "Deep Thought"
+      ],
+      "answer": "HAL 9000"
+    },
+    {
+      "category": "Films",
+      "question": "Which spaceship do the crew travel on in Alien?",
+      "options": [
+        "Nostromo",
+        "Discovery",
+        "Event Horizon",
+        "Serenity"
+      ],
+      "answer": "Nostromo"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Ripley in Alien?",
+      "options": [
+        "Sigourney Weaver",
+        "Linda Hamilton",
+        "Jamie Lee Curtis",
+        "Carrie Fisher"
+      ],
+      "answer": "Sigourney Weaver"
+    },
+    {
+      "category": "Films",
+      "question": "Who directed Alien, Gladiator and Blade Runner?",
+      "options": [
+        "Ridley Scott",
+        "James Cameron",
+        "Tony Scott",
+        "Peter Weir"
+      ],
+      "answer": "Ridley Scott"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Maximus in Gladiator?",
+      "options": [
+        "Russell Crowe",
+        "Mel Gibson",
+        "Gerard Butler",
+        "Brad Pitt"
+      ],
+      "answer": "Russell Crowe"
+    },
+    {
+      "category": "Films",
+      "question": "Which British actor died while Gladiator was being filmed?",
+      "options": [
+        "Oliver Reed",
+        "Richard Harris",
+        "Alan Bates",
+        "Peter Finch"
+      ],
+      "answer": "Oliver Reed"
+    },
+    {
+      "category": "Films",
+      "question": "Which Mel Gibson film is about William Wallace?",
+      "options": [
+        "Braveheart",
+        "Rob Roy",
+        "The Patriot",
+        "Outlaw King"
+      ],
+      "answer": "Braveheart"
+    },
+    {
+      "category": "Films",
+      "question": "How many Oscars did Titanic win?",
+      "options": [
+        "11",
+        "9",
+        "7",
+        "14"
+      ],
+      "answer": "11"
+    },
+    {
+      "category": "Films",
+      "question": "What is the name of the necklace in Titanic?",
+      "options": [
+        "The Heart of the Ocean",
+        "The Star of the Sea",
+        "The Eye of the Storm",
+        "The Blue Moon"
+      ],
+      "answer": "The Heart of the Ocean"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Rose in Titanic?",
+      "options": [
+        "Kate Winslet",
+        "Kate Beckinsale",
+        "Keira Knightley",
+        "Helena Bonham Carter"
+      ],
+      "answer": "Kate Winslet"
+    },
+    {
+      "category": "Films",
+      "question": "Who directed Titanic and Avatar?",
+      "options": [
+        "James Cameron",
+        "Steven Spielberg",
+        "Peter Jackson",
+        "Michael Bay"
+      ],
+      "answer": "James Cameron"
+    },
+    {
+      "category": "Films",
+      "question": "What is the name of the moon in Avatar?",
+      "options": [
+        "Pandora",
+        "Endor",
+        "Titan",
+        "Arrakis"
+      ],
+      "answer": "Pandora"
+    },
+    {
+      "category": "Films",
+      "question": "In Back to the Future, what speed must the DeLorean reach?",
+      "options": [
+        "88 miles per hour",
+        "77 miles per hour",
+        "99 miles per hour",
+        "100 miles per hour"
+      ],
+      "answer": "88 miles per hour"
+    },
+    {
+      "category": "Films",
+      "question": "What year does Marty first travel back to in Back to the Future?",
+      "options": [
+        "1955",
+        "1945",
+        "1965",
+        "1885"
+      ],
+      "answer": "1955"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Doc Brown in Back to the Future?",
+      "options": [
+        "Christopher Lloyd",
+        "Bill Murray",
+        "Dan Aykroyd",
+        "Jeff Goldblum"
+      ],
+      "answer": "Christopher Lloyd"
+    },
+    {
+      "category": "Films",
+      "question": "In Ghostbusters, what giant figure attacks New York?",
+      "options": [
+        "The Stay Puft Marshmallow Man",
+        "King Kong",
+        "The Statue of Liberty",
+        "Godzilla"
+      ],
+      "answer": "The Stay Puft Marshmallow Man"
+    },
+    {
+      "category": "Films",
+      "question": "What does E.T. want to do?",
+      "options": [
+        "Phone home",
+        "Go to school",
+        "Ride a horse",
+        "See the sea"
+      ],
+      "answer": "Phone home"
+    },
+    {
+      "category": "Films",
+      "question": "What sweets does Elliott use to tempt E.T.?",
+      "options": [
+        "Reese's Pieces",
+        "M&M's",
+        "Smarties",
+        "Skittles"
+      ],
+      "answer": "Reese's Pieces",
+      "fact": "M&M's were asked first, but turned it down. Reese's sales shot up.",
+      "gem": true
+    },
+    {
+      "category": "Films",
+      "question": "What is Indiana Jones afraid of?",
+      "options": [
+        "Snakes",
+        "Spiders",
+        "Rats",
+        "Heights"
+      ],
+      "answer": "Snakes"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Indiana Jones's father?",
+      "options": [
+        "Sean Connery",
+        "Christopher Plummer",
+        "Richard Harris",
+        "Michael Caine"
+      ],
+      "answer": "Sean Connery",
+      "fact": "Connery was only twelve years older than Harrison Ford.",
+      "gem": true
+    },
+    {
+      "category": "Films",
+      "question": "Who is Luke Skywalker's father?",
+      "options": [
+        "Darth Vader",
+        "Obi-Wan Kenobi",
+        "Emperor Palpatine",
+        "Han Solo"
+      ],
+      "answer": "Darth Vader"
+    },
+    {
+      "category": "Films",
+      "question": "What is the name of Han Solo's ship?",
+      "options": [
+        "Millennium Falcon",
+        "Star Destroyer",
+        "Enterprise",
+        "Slave One"
+      ],
+      "answer": "Millennium Falcon"
+    },
+    {
+      "category": "Films",
+      "question": "Which British actor played Obi-Wan Kenobi in the first Star Wars film?",
+      "options": [
+        "Alec Guinness",
+        "Peter Cushing",
+        "Christopher Lee",
+        "Laurence Olivier"
+      ],
+      "answer": "Alec Guinness"
+    },
+    {
+      "category": "Films",
+      "question": "What kind of creature is Chewbacca?",
+      "options": [
+        "A Wookiee",
+        "An Ewok",
+        "A Hutt",
+        "A Jawa"
+      ],
+      "answer": "A Wookiee"
+    },
+    {
+      "category": "Films",
+      "question": "Who wrote the music for Star Wars, Jaws and E.T.?",
+      "options": [
+        "John Williams",
+        "Hans Zimmer",
+        "John Barry",
+        "Ennio Morricone"
+      ],
+      "answer": "John Williams"
+    },
+    {
+      "category": "Films",
+      "question": "Who wrote the music for many of the early James Bond films, as well as Born Free?",
+      "options": [
+        "John Barry",
+        "John Williams",
+        "Hans Zimmer",
+        "Henry Mancini"
+      ],
+      "answer": "John Barry"
+    },
+    {
+      "category": "Films",
+      "question": "Who sang the Bond theme Live and Let Die?",
+      "options": [
+        "Paul McCartney and Wings",
+        "Duran Duran",
+        "Tom Jones",
+        "Elton John"
+      ],
+      "answer": "Paul McCartney and Wings"
+    },
+    {
+      "category": "Films",
+      "question": "Which band sang the Bond theme A View to a Kill?",
+      "options": [
+        "Duran Duran",
+        "A-ha",
+        "Spandau Ballet",
+        "The Police"
+      ],
+      "answer": "Duran Duran"
+    },
+    {
+      "category": "Films",
+      "question": "In Harry Potter, who played Professor Snape?",
+      "options": [
+        "Alan Rickman",
+        "Gary Oldman",
+        "Jason Isaacs",
+        "David Thewlis"
+      ],
+      "answer": "Alan Rickman"
+    },
+    {
+      "category": "Films",
+      "question": "Who took over as Dumbledore after Richard Harris died?",
+      "options": [
+        "Michael Gambon",
+        "Ian McKellen",
+        "Jim Broadbent",
+        "Timothy Spall"
+      ],
+      "answer": "Michael Gambon"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Hagrid in the Harry Potter films?",
+      "options": [
+        "Robbie Coltrane",
+        "Brian Blessed",
+        "Brendan Gleeson",
+        "John Rhys-Davies"
+      ],
+      "answer": "Robbie Coltrane"
+    },
+    {
+      "category": "Films",
+      "question": "Which country were The Lord of the Rings films made in?",
+      "options": [
+        "New Zealand",
+        "Australia",
+        "Ireland",
+        "Canada"
+      ],
+      "answer": "New Zealand"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Gandalf in The Lord of the Rings?",
+      "options": [
+        "Ian McKellen",
+        "Christopher Lee",
+        "Patrick Stewart",
+        "Derek Jacobi"
+      ],
+      "answer": "Ian McKellen"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Mary Poppins in the 1964 film?",
+      "options": [
+        "Julie Andrews",
+        "Audrey Hepburn",
+        "Angela Lansbury",
+        "Deborah Kerr"
+      ],
+      "answer": "Julie Andrews"
+    },
+    {
+      "category": "Films",
+      "question": "Which actor's cockney accent in Mary Poppins is often voted one of the worst ever?",
+      "options": [
+        "Dick Van Dyke",
+        "Rex Harrison",
+        "Gene Kelly",
+        "Danny Kaye"
+      ],
+      "answer": "Dick Van Dyke"
+    },
+    {
+      "category": "Films",
+      "question": "What is the family's surname in The Sound of Music?",
+      "options": [
+        "Von Trapp",
+        "Von Strudel",
+        "Von Bismarck",
+        "Von Brandt"
+      ],
+      "answer": "Von Trapp"
+    },
+    {
+      "category": "Films",
+      "question": "In which film does Olivia Newton-John play Sandy?",
+      "options": [
+        "Grease",
+        "Xanadu",
+        "Footloose",
+        "Hairspray"
+      ],
+      "answer": "Grease"
+    },
+    {
+      "category": "Films",
+      "question": "What are the lads' gang called in Grease?",
+      "options": [
+        "The T-Birds",
+        "The Jets",
+        "The Sharks",
+        "The Greasers"
+      ],
+      "answer": "The T-Birds"
+    },
+    {
+      "category": "Films",
+      "question": "Who has the time of her life in Dirty Dancing?",
+      "options": [
+        "Baby",
+        "Sandy",
+        "Penny",
+        "Vivian"
+      ],
+      "answer": "Baby"
+    },
+    {
+      "category": "Films",
+      "question": "Who starred as Johnny in Dirty Dancing?",
+      "options": [
+        "Patrick Swayze",
+        "Kevin Bacon",
+        "John Travolta",
+        "Richard Gere"
+      ],
+      "answer": "Patrick Swayze"
+    },
+    {
+      "category": "Films",
+      "question": "Which film stars Whoopi Goldberg as a singer hiding in a convent?",
+      "options": [
+        "Sister Act",
+        "Ghost",
+        "Nunsense",
+        "The Color Purple"
+      ],
+      "answer": "Sister Act"
+    },
+    {
+      "category": "Films",
+      "question": "Which band's songs feature in Mamma Mia!?",
+      "options": [
+        "ABBA",
+        "Queen",
+        "The Bee Gees",
+        "Boney M"
+      ],
+      "answer": "ABBA"
+    },
+    {
+      "category": "Films",
+      "question": "Which James Bond sings, rather badly, in Mamma Mia!?",
+      "options": [
+        "Pierce Brosnan",
+        "Roger Moore",
+        "Daniel Craig",
+        "Timothy Dalton"
+      ],
+      "answer": "Pierce Brosnan"
+    },
+    {
+      "category": "Films",
+      "question": "What is the lion's name at the start of The Lion King, before Simba becomes king?",
+      "options": [
+        "Mufasa",
+        "Scar",
+        "Aslan",
+        "Zazu"
+      ],
+      "answer": "Mufasa"
+    },
+    {
+      "category": "Films",
+      "question": "Which British actor voiced Scar in The Lion King?",
+      "options": [
+        "Jeremy Irons",
+        "Rowan Atkinson",
+        "Alan Rickman",
+        "Patrick Stewart"
+      ],
+      "answer": "Jeremy Irons"
+    },
+    {
+      "category": "Films",
+      "question": "What kind of fish is Nemo?",
+      "options": [
+        "A clownfish",
+        "A goldfish",
+        "An angelfish",
+        "A pufferfish"
+      ],
+      "answer": "A clownfish"
+    },
+    {
+      "category": "Films",
+      "question": "What is the name of the boy who owns Woody in Toy Story?",
+      "options": [
+        "Andy",
+        "Sid",
+        "Bonnie",
+        "Danny"
+      ],
+      "answer": "Andy"
+    },
+    {
+      "category": "Films",
+      "question": "Who voices Woody in Toy Story?",
+      "options": [
+        "Tom Hanks",
+        "Tim Allen",
+        "Billy Crystal",
+        "Robin Williams"
+      ],
+      "answer": "Tom Hanks"
+    },
+    {
+      "category": "Films",
+      "question": "What sort of animal is Baloo in The Jungle Book?",
+      "options": [
+        "A bear",
+        "A panther",
+        "A tiger",
+        "An orangutan"
+      ],
+      "answer": "A bear"
+    },
+    {
+      "category": "Films",
+      "question": "What was Disney's first full-length animated film?",
+      "options": [
+        "Snow White and the Seven Dwarfs",
+        "Pinocchio",
+        "Bambi",
+        "Cinderella"
+      ],
+      "answer": "Snow White and the Seven Dwarfs"
+    },
+    {
+      "category": "Films",
+      "question": "In which film do Wallace and Gromit first go to the moon for cheese?",
+      "options": [
+        "A Grand Day Out",
+        "The Wrong Trousers",
+        "A Close Shave",
+        "A Matter of Loaf and Death"
+      ],
+      "answer": "A Grand Day Out"
+    },
+    {
+      "category": "Films",
+      "question": "What is the name of the penguin in The Wrong Trousers?",
+      "options": [
+        "Feathers McGraw",
+        "Pingu",
+        "Preston",
+        "Shaun"
+      ],
+      "answer": "Feathers McGraw"
+    },
+    {
+      "category": "Films",
+      "question": "Which film company made Chicken Run?",
+      "options": [
+        "Aardman",
+        "Pixar",
+        "DreamWorks",
+        "Disney"
+      ],
+      "answer": "Aardman"
+    },
+    {
+      "category": "Films",
+      "question": "Where does Paddington come from, in the films and books?",
+      "options": [
+        "Peru",
+        "Brazil",
+        "Mexico",
+        "Bolivia"
+      ],
+      "answer": "Peru"
+    },
+    {
+      "category": "Films",
+      "question": "Which actor plays the villain Phoenix Buchanan in Paddington 2?",
+      "options": [
+        "Hugh Grant",
+        "Hugh Bonneville",
+        "Colin Firth",
+        "Peter Capaldi"
+      ],
+      "answer": "Hugh Grant"
+    },
+    {
+      "category": "Films",
+      "question": "What is the name of Shrek's kingdom next door, home to Fiona's parents?",
+      "options": [
+        "Far Far Away",
+        "Never Never Land",
+        "Arendelle",
+        "Genovia"
+      ],
+      "answer": "Far Far Away"
+    },
+    {
+      "category": "Films",
+      "question": "Who plays Willy Wonka in the 1971 film?",
+      "options": [
+        "Gene Wilder",
+        "Johnny Depp",
+        "Dick Van Dyke",
+        "Peter Sellers"
+      ],
+      "answer": "Gene Wilder"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Inspector Clouseau in the original Pink Panther films?",
+      "options": [
+        "Peter Sellers",
+        "David Niven",
+        "Spike Milligan",
+        "Steve Martin"
+      ],
+      "answer": "Peter Sellers"
+    },
+    {
+      "category": "Films",
+      "question": "Which actor said \"You're gonna need a bigger boat\" in Jaws?",
+      "options": [
+        "Roy Scheider",
+        "Robert Shaw",
+        "Richard Dreyfuss",
+        "Gene Hackman"
+      ],
+      "answer": "Roy Scheider"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Rick in Casablanca?",
+      "options": [
+        "Humphrey Bogart",
+        "Cary Grant",
+        "Clark Gable",
+        "James Stewart"
+      ],
+      "answer": "Humphrey Bogart"
+    },
+    {
+      "category": "Films",
+      "question": "Which British classic is mostly set around a railway station tea room?",
+      "options": [
+        "Brief Encounter",
+        "The 39 Steps",
+        "The Lady Vanishes",
+        "Passport to Pimlico"
+      ],
+      "answer": "Brief Encounter"
+    },
+    {
+      "category": "Films",
+      "question": "Which film stars Jenny Agutter waving red petticoats at a train?",
+      "options": [
+        "The Railway Children",
+        "The Titfield Thunderbolt",
+        "Swallows and Amazons",
+        "The Go-Between"
+      ],
+      "answer": "The Railway Children"
+    },
+    {
+      "category": "Films",
+      "question": "In The Matrix, what colour pill does Neo take?",
+      "options": [
+        "Red",
+        "Blue",
+        "Green",
+        "Yellow"
+      ],
+      "answer": "Red"
+    },
+    {
+      "category": "Films",
+      "question": "Who played the Terminator?",
+      "options": [
+        "Arnold Schwarzenegger",
+        "Sylvester Stallone",
+        "Dolph Lundgren",
+        "Bruce Willis"
+      ],
+      "answer": "Arnold Schwarzenegger"
+    },
+    {
+      "category": "Films",
+      "question": "Who played Rocky Balboa?",
+      "options": [
+        "Sylvester Stallone",
+        "Robert De Niro",
+        "Al Pacino",
+        "Burt Reynolds"
+      ],
+      "answer": "Sylvester Stallone"
+    },
+    {
+      "category": "Films",
+      "question": "What is the first rule of Fight Club?",
+      "options": [
+        "You do not talk about Fight Club",
+        "No shoes, no shirts",
+        "Only two at a time",
+        "Always fight fair"
+      ],
+      "answer": "You do not talk about Fight Club"
+    },
+    {
+      "category": "Films",
+      "question": "In Forrest Gump, what is life like?",
+      "options": [
+        "A box of chocolates",
+        "A game of chess",
+        "A long run",
+        "A bowl of cherries"
+      ],
+      "answer": "A box of chocolates"
+    },
+    {
+      "category": "Films",
+      "question": "Which prison film stars Tim Robbins and Morgan Freeman?",
+      "options": [
+        "The Shawshank Redemption",
+        "The Green Mile",
+        "Escape from Alcatraz",
+        "Papillon"
+      ],
+      "answer": "The Shawshank Redemption"
+    },
+    {
+      "category": "Films",
+      "question": "Which film studio's logo is a roaring lion?",
+      "options": [
+        "MGM",
+        "Paramount",
+        "Universal",
+        "Warner Bros."
+      ],
+      "answer": "MGM"
+    },
+    {
+      "category": "Films",
+      "question": "What are the famous British film awards called?",
+      "options": [
+        "BAFTAs",
+        "BRITs",
+        "Oliviers",
+        "Emmys"
+      ],
+      "answer": "BAFTAs"
+    },
+    {
+      "category": "Films",
+      "question": "Which studio near London is home to most James Bond films?",
+      "options": [
+        "Pinewood",
+        "Elstree",
+        "Ealing",
+        "Shepperton"
+      ],
+      "answer": "Pinewood"
+    },
+    {
+      "category": "Films",
+      "question": "Which 2023 film stars Margot Robbie as a famous doll?",
+      "options": [
+        "Barbie",
+        "M3GAN",
+        "Babylon",
+        "Poor Things"
+      ],
+      "answer": "Barbie"
+    },
+    {
+      "category": "Films",
+      "question": "Which Christopher Nolan film came out on the same day as Barbie?",
+      "options": [
+        "Oppenheimer",
+        "Tenet",
+        "Interstellar",
+        "Dunkirk"
+      ],
+      "answer": "Oppenheimer"
+    },
+    {
+      "category": "Films",
+      "question": "Which actor played Oppenheimer?",
+      "options": [
+        "Cillian Murphy",
+        "Robert Downey Jr.",
+        "Matt Damon",
+        "Tom Hardy"
+      ],
+      "answer": "Cillian Murphy"
+    }
+  ]
+}

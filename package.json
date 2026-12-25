@@ -1,6 +1,6 @@
 {
   "name": "christmas-quiz",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "description": "TV + phones Christmas family quiz",
   "main": "server.js",
   "scripts": {
