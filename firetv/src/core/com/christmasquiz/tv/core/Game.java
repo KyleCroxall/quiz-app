@@ -117,7 +117,7 @@ public final class Game {
     private static final java.util.regex.Pattern RUDE = java.util.regex.Pattern.compile(
         "[a-z]*(fuck|shit|cunt|bitch|bastard|wank|twat|bollock|whore|slag|nigg|fag)[a-z]*|\\b(dick|prick|piss|pissed|arse|arsehole|cock|tits)\\b",
         java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static String cleanChat(String text) {
+    static String cleanChat(String text) {
         String t = (text == null ? "" : text).replaceAll("[\\u0000-\\u001f]", "").replaceAll("\\s+", " ").trim();
         if (t.codePointCount(0, t.length()) > 80) t = t.substring(0, t.offsetByCodePoints(0, 80));
         java.util.regex.Matcher m = RUDE.matcher(t);
@@ -147,18 +147,18 @@ public final class Game {
         long clipWaitUntil; // music quiz: give up waiting for the clip at this time
     }
 
-    private final Map<String, Player> players = new LinkedHashMap<>();
+    final Map<String, Player> players = new LinkedHashMap<>();
     private final Map<String, Set<Conn>> socketsByToken = new LinkedHashMap<>();
     private final Set<Conn> hosts = new LinkedHashSet<>();
     private final Set<Conn> lobbyless = new LinkedHashSet<>();
 
     // ---------------------------------------------------------------- game state
-    private String phase = "lobby"; // lobby | intro | reading | answering | reveal | scores | final
+    String phase = "lobby"; // lobby | intro | reading | answering | reveal | scores | final
     private List<GQ> questions = new ArrayList<>();
     private int qIndex = -1;
-    private long openAt, shownAt, deadline;
-    private int timeLimit = 20;
-    private boolean paused;
+    long openAt, shownAt, deadline;
+    int timeLimit = 20;
+    boolean paused;
     private long pausedAt, pausedRemaining;
     private ScheduledFuture<?> timer;
     private Runnable timerFn;
@@ -168,6 +168,7 @@ public final class Game {
     private JSONObject speech; // { key, text, voice }
     private Set<String> speechDone = new HashSet<>();
     private String qrUrl = "", qrData = "";
+    private final Sketch sketch;
     private String mode = "quiz"; // quiz | music | pictures
     private List<GQ> spares = new ArrayList<>(); // music/picture quiz: stand-ins for songs or pictures that can't be found
 
@@ -181,6 +182,7 @@ public final class Game {
         this.pictures = new Pictures(env);
         pictures.onFound(() -> post(() -> { if ("reading".equals(phase) || "lobby".equals(phase)) broadcast(); }));
         this.port = port;
+        this.sketch = new Sketch(this, env);
         File data = env.dataDir();
         data.mkdirs();
         settingsFile = new File(data, "settings.json");
@@ -249,7 +251,7 @@ public final class Game {
 
     // ---------------------------------------------------------------- settings helpers
     private Object s(String k) { return settings.opt(k); }
-    private boolean on(String k) { return Js.truthy(s(k)); }
+    boolean on(String k) { return Js.truthy(s(k)); }
     private String str(String k) { return Js.str(s(k)); }
     private List<String> selectedPacks() { return Js.strings(settings.optJSONArray("selectedPacks")); }
     private List<String> musicPacks() { JSONArray a = settings.optJSONArray("musicPacks"); return a == null ? new ArrayList<String>() : Js.strings(a); }
@@ -312,14 +314,14 @@ public final class Game {
     }
 
     // ---------------------------------------------------------------- timers
-    private void clearTimer() {
+    void clearTimer() {
         if (timer != null) timer.cancel(false);
         timer = null;
         timerFn = null;
         timerGen++;
     }
 
-    private void schedule(final Runnable fn, long ms) {
+    void schedule(final Runnable fn, long ms) {
         clearTimer();
         timerFn = fn;
         timerAt = now() + ms;
@@ -354,7 +356,7 @@ public final class Game {
         return 0;
     }
 
-    private List<Player> connectedPlayers() {
+    List<Player> connectedPlayers() {
         List<Player> out = new ArrayList<>();
         for (Player p : players.values()) if (p.connected) out.add(p);
         return out;
@@ -385,7 +387,7 @@ public final class Game {
         return Js.hex(b);
     }
 
-    private void setSpeech(String key, String text) {
+    void setSpeech(String key, String text) {
         speech = text != null ? Js.o("key", key, "text", text, "voice", on("voiceEnabled")) : null;
         prefetchSpeech(text);
     }
@@ -426,7 +428,7 @@ public final class Game {
         return lines.say("answer", turn(i), "a", (q.picture != null ? q.picture.name : q.options.get(q.answer)).replaceAll("[.!]+$", ""));
     }
 
-    private void prefetchSpeech(String text) {
+    void prefetchSpeech(String text) {
         if (text == null || text.isEmpty() || !on("voiceEnabled")) return;
         for (String[] x : Lines.pieces(text, str("voiceRate"))) tts.prefetch(x[0], str("voice"), x[1]);
     }
@@ -779,7 +781,7 @@ public final class Game {
         broadcast();
     }
 
-    private void finish() {
+    void finish() {
         clearTimer();
         phase = "final";
         List<Player> list = sortedPlayers();
@@ -807,9 +809,10 @@ public final class Game {
         return quip(key, "name", nameList(names(level(list, list.get(i)))), "pts", pts(list.get(i).score));
     }
 
-    private void backToLobby() {
+    void backToLobby() {
         clearTimer();
         phase = "lobby";
+        sketch.stop();
         qIndex = -1;
         questions = new ArrayList<>();
         paused = false;
@@ -818,6 +821,11 @@ public final class Game {
         lineSeed = new java.util.Random().nextInt(1000);
         prefetchIntros();
         broadcast();
+    }
+
+    /** Sketchy Santa takes over the TV and the phones. */
+    void sketchBegins() {
+        phase = "sketch"; mode = "sketch"; qIndex = -1; questions = new ArrayList<>(); paused = false; speechDone = new HashSet<>(); fameDone = false; reveal = null; leaderId = null;
     }
 
     private void hostNext() {
@@ -830,6 +838,7 @@ public final class Game {
             case "reveal": afterReveal(); break;
             case "scores": nextQuestion(); break;
             case "final": backToLobby(); break;
+            case "sketch": sketch.next(); break;
         }
     }
 
@@ -850,7 +859,7 @@ public final class Game {
         if (!paused) return;
         long shift = now() - pausedAt;
         paused = false;
-        if ("answering".equals(phase) || "intro".equals(phase)) { deadline += shift; openAt += shift; }
+        if ("answering".equals(phase) || "intro".equals(phase) || "sketch".equals(phase)) { deadline += shift; openAt += shift; }
         if ("answering".equals(phase) || "reading".equals(phase)) { shownAt += shift; for (Player p : players.values()) if (p.answer != null) p.answeredAt += shift; }
         if (timerFn != null) schedule(timerFn, pausedRemaining);
         broadcast();
@@ -860,6 +869,7 @@ public final class Game {
     private void speechFinished(String key) {
         if (speech == null || key == null || !key.equals(speech.optString("key")) || speechDone.contains(key)) return;
         speechDone.add(key);
+        if ("sketch".equals(phase)) { sketch.speechDone(key); return; }
         if (key.equals("intro") && "intro".equals(phase)) { if (introWaiting) schedule(this::nextQuestion, 300); }
         else if (key.equals(askKey) && "reading".equals(phase)) schedule(this::openAnswers, 250);
         else if (key.equals("r" + qIndex) && "reveal".equals(phase) && on("autoAdvance")) schedule(this::afterReveal, currentQ() != null && currentQ().song != null ? 6500 : on("voiceEnabled") ? 1200 : 3000); // let the song play on a while
@@ -989,7 +999,7 @@ public final class Game {
             "phase", phase, "paused", paused, "serverNow", now(),
             "settings", settings, "joinUrl", url, "qr", "lobby".equals(phase) ? qrFor(url) : "", "wifi", wifiName(), "weather", weather.current(), "fame", on("hallOfFame") && "lobby".equals(phase) ? fame.view() : null, // the QR picture only shows in the lobby
             "players", ps,
-            "question", questionView(),
+            "question", questionView(), "sketch", sketch.hostView(),
             "correct", rev && q != null ? (Object) q.answer : null,
             "fact", rev && q != null ? q.fact : "",
             "reveal", rev ? reveal : null,
@@ -1022,7 +1032,7 @@ public final class Game {
             "you", you,
             "playerCount", sorted.size(),
             "chat", on("chat") && CHAT_PHASES.contains(phase),
-            "question", questionView(),
+            "question", questionView(), "sketch", sketch.playerView(p), "mode", mode,
             "correct", rev && q != null ? (Object) q.answer : null,
             "fact", rev && q != null ? q.fact : "",
             "deadline", deadline, "timeLimit", timeLimit,
@@ -1055,7 +1065,7 @@ public final class Game {
         for (Conn c : lobbyless) c.emit("look", look);
     }
 
-    private void toHosts(String event, Object data) {
+    void toHosts(String event, Object data) {
         for (Conn c : hosts) c.emit(event, data);
     }
 
@@ -1073,6 +1083,7 @@ public final class Game {
 
     // Nobody left to wait for: on to the answer.
     private void checkAllAnswered() {
+        if ("sketch".equals(phase)) { sketch.check(); return; }
         if (!acceptingAnswers()) return;
         List<Player> live = connectedPlayers();
         if (live.isEmpty()) return;
@@ -1178,6 +1189,11 @@ public final class Game {
                 reply(ack, Js.o("ok", true));
                 return;
             }
+            case "player:sketch": {
+                Player p = conn.token == null ? null : players.get(conn.token);
+                reply(ack, p == null ? Js.o("ok", false) : sketch.act(p, d));
+                return;
+            }
             case "player:elf": {
                 Player p = conn.token == null ? null : players.get(conn.token);
                 if (p == null || elfId == 0 || Js.intOr(d.opt("id"), -1) != elfId || !p.id.equals(elfPlayer)) { reply(ack, Js.o("ok", false)); return; }
@@ -1217,7 +1233,7 @@ public final class Game {
         // --- host controls
         if (!conn.host) return;
         switch (event) {
-            case "host:start": reply(ack, startGame(Js.str(d.opt("mode")))); break;
+            case "host:start": reply(ack, "sketch".equals(Js.str(d.opt("mode"))) ? sketch.start() : startGame(Js.str(d.opt("mode")))); break;
             case "host:next": hostNext(); break;
             case "host:pause": if (paused) resume(); else pause(); break;
             case "host:end": backToLobby(); break;

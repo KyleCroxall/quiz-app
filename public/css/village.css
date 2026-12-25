@@ -135,8 +135,8 @@ body.tv .s-q .fall { visibility: hidden !important; } /* nothing to steal power 
 #row { z-index: 2000; /* in front of the villagers, whose order is how far down the street they are */ position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
 #quiet { position: absolute; left: 0; width: 1920px; top: 782px; text-align: center; opacity: 0; transition: opacity .4s; }
 #quiet b { display: inline-block; padding: 12px 40px 14px; border-radius: 18px; background: #c4363a; color: #fff4df; font-size: 38px; line-height: 1.15; font-weight: 900; box-shadow: inset 0 -5px 0 rgba(60, 8, 24, .3), 0 8px 18px rgba(30, 22, 84, .4); }
-#village .card { position: absolute; top: 880px; width: 236px; height: 140px; padding: 0; border: 0; border-radius: 14px; background: var(--cream); color: var(--ink); font: 900 33px/1 var(--body-font); cursor: pointer; pointer-events: auto; transition: transform .28s cubic-bezier(.3, 1.5, .5, 1); will-change: transform; }
-#village .card svg { display: block; width: 236px; height: 92px; border-radius: 14px 14px 0 0; }
+#village .card { position: absolute; top: 880px; width: 204px; height: 140px; padding: 0; border: 0; border-radius: 14px; background: var(--cream); color: var(--ink); font: 900 29px/1 var(--body-font); white-space: nowrap; cursor: pointer; pointer-events: auto; transition: transform .28s cubic-bezier(.3, 1.5, .5, 1); will-change: transform; }
+#village .card svg { display: block; width: 204px; height: 92px; border-radius: 14px 14px 0 0; }
 #village .card span { display: block; line-height: 46px; }
 #village .card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 14px; box-shadow: 0 16px 30px 4px rgba(30, 22, 84, .6); opacity: 0; transition: opacity .16s; }
 #village .card::after { content: ""; position: absolute; inset: 0; border-radius: 14px; background: rgba(52, 44, 104, .3); transition: opacity .16s; } /* the rest sit back a little, so the chosen one stands out without a frame */

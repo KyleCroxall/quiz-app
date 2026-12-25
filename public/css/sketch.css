@@ -1,0 +1,20 @@
+/* Sketchy Santa on the phones */
+body.sketching { overscroll-behavior: none; }
+.skp { display: flex; flex-direction: column; gap: .5em; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.skp-top { text-align: center; line-height: 1.15; } .skp-top small { display: block; opacity: .85; font-weight: 700; } .skp-top b { font-size: 1.35em; }
+.skp .ptimer, .skq .ptimer { margin: 0; width: 100%; }
+.skp-paper { align-self: center; width: min(100%, calc(100dvh - 21.5em)); min-width: 15em; aspect-ratio: 1; padding: .5em; border-radius: .5em; background: linear-gradient(135deg, #e9bd5b, #a8742a 45%, #f0cd78 55%, #9a6722); box-shadow: 0 .4em 1.1em rgba(0, 0, 0, .35); }
+.skp-paper canvas { display: block; width: 100%; height: 100%; background: #fffdf6; touch-action: none; border-radius: .15em; }
+.skp-paper.small { width: min(78%, 20em); margin: .6em auto; }
+.skp-paints { display: grid; grid-template-columns: repeat(10, 1fr); gap: .3em; }
+.skp-paints button { aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px rgba(255, 255, 255, .55); font-size: 1em; line-height: 1; transition: transform .15s; }
+.skp-paints button.sel { transform: scale(1.18); box-shadow: 0 0 0 3px #fff, 0 .25em .6em rgba(0, 0, 0, .45); }
+.skp-tools { display: flex; gap: .35em; }
+.skp-tools button { flex: 1; min-width: 0; height: 2.7em; padding: 0; border: 0; border-radius: .7em; background: #4b4880; color: #fff; font: inherit; font-weight: 800; display: grid; place-items: center; white-space: nowrap; }
+.skp-tools button.wide { flex: 2.6; font-size: .88em; height: auto; } .skp-tools button.sel { background: #fff4df; }
+.skp-tools i { width: var(--b); height: var(--b); border-radius: 50%; background: currentColor; } .skp-tools .sel i { background: #2b2140; }
+.skp-done { width: 100%; }
+.skq form { display: grid; gap: .7em; width: 100%; margin-top: .8em; } .skq input { width: 100%; box-sizing: border-box; padding: .8em .9em; border: 0; border-radius: .8em; background: #fff4df; color: #2b2140; font-family: inherit; font-size: 1.15em; font-weight: 700; }
+.skq-list { display: grid; gap: .6em; margin-top: .9em; }
+.skq-list button { padding: .85em 1em; border: 0; border-radius: .9em; background: #fff4df; color: #2b2140; font: inherit; text-align: left; box-shadow: inset 0 -.25em 0 rgba(80, 50, 20, .18); }
+.skq-list button b { font-size: 1.12em; } .skq-list button small { display: block; opacity: .75; } .skq-list button:disabled { background: #c9bfc6; color: #4a3d58; } .skq-list button.mine, .skq-list button.mine:disabled { background: #ffd05a; color: #2b2140; }

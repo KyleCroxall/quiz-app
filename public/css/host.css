@@ -372,6 +372,7 @@ body[data-screen="q"] .chat-feed, body[data-screen="intro"] .chat-feed { display
 @keyframes st-spin { 0% { transform: scale(0) rotate(-180deg); opacity: 0; } 25% { transform: scale(1.25) rotate(15deg); opacity: 1; } 35% { transform: scale(1) rotate(0); } 80% { transform: scale(1) rotate(0); opacity: 1; } 100% { transform: scale(1.6) rotate(0); opacity: 0; } }
 
 /* the lobby's Settings button: a proper button, like the Start buttons */
+.start-row .sketch-start { background: linear-gradient(135deg, #7c2338, #c98434); color: #fff; }
 .start-row .settings-start { background: linear-gradient(135deg, #546e7a, #263238); color: #fff; }
 
 /* weather under the lobby title */

@@ -523,6 +523,7 @@ function nudge(at) {
 const acceptingAnswers = () => game.phase === 'answering' || (game.phase === 'reading' && settings.answerDuringReading);
 // Nobody left to wait for: on to the answer.
 function revealIfAllIn() {
+  if (game.phase === 'sketch') return sketch.check();
   if (!acceptingAnswers()) return;
   const live = connectedPlayers();
   if (live.length && live.every((x) => x.answer != null)) schedule(revealAnswer, 500);
@@ -649,8 +650,16 @@ function finish() {
   broadcast();
 }
 
+// ---------------------------------------------------------------- Sketchy Santa (lib/sketch.js)
+const sketch = require('./lib/sketch')({
+  game, players, connected: connectedPlayers, clearTimer, schedule, setSpeech, broadcast, finish, backToLobby,
+  clean: (t) => cleanChat(t), join: L.join, plain: L.plain, prefetch: prefetchSpeech, auto: () => settings.autoAdvance,
+  answered: (id) => io.to('hosts').emit('fx', { type: 'answered', id }),
+});
+
 function backToLobby() {
   clearTimer();
+  sketch.stop();
   game.phase = 'lobby';
   game.qIndex = -1;
   game.questions = [];
@@ -672,6 +681,7 @@ function hostNext() {
     case 'reveal': return afterReveal();
     case 'scores': return nextQuestion();
     case 'final': return backToLobby();
+    case 'sketch': return sketch.next();
   }
 }
 
@@ -686,7 +696,7 @@ function resume() {
   if (!game.paused) return;
   const shift = Date.now() - game.pausedAt;
   game.paused = false;
-  if (game.phase === 'answering' || game.phase === 'intro') { game.deadline += shift; game.openAt += shift; }
+  if (['answering', 'intro', 'sketch'].includes(game.phase)) { game.deadline += shift; game.openAt += shift; }
   if (game.phase === 'answering' || game.phase === 'reading') { game.shownAt += shift; for (const p of players.values()) if (p.answer != null) p.answeredAt += shift; }
   if (game.timerFn) schedule(game.timerFn, game.pausedRemaining);
   broadcast();
@@ -696,6 +706,7 @@ function resume() {
 function speechFinished(key) {
   if (!game.speech || game.speech.key !== key || game.speechDone.has(key)) return;
   game.speechDone.add(key);
+  if (game.phase === 'sketch') return sketch.speechDone(key);
   if (key === 'intro' && game.phase === 'intro') { if (game.introWaiting) schedule(nextQuestion, 300); }
   else if (key === game.askKey && game.phase === 'reading') schedule(openAnswers, 250);
   else if (key === `r${game.qIndex}` && game.phase === 'reveal' && settings.autoAdvance) schedule(afterReveal, currentQ()?.song ? 6500 : settings.voiceEnabled ? 1200 : 3000); // let the song play on a while
@@ -770,7 +781,7 @@ async function hostView() {
     phase: game.phase, paused: game.paused, serverNow: Date.now(),
     settings, joinUrl: url, qr: game.phase === 'lobby' ? await qrFor(url) : '', wifi: wifiName, weather: weather.current(), fame: settings.hallOfFame !== false && game.phase === 'lobby' ? fame.view() : null, // the QR picture only shows in the lobby
     players: sortedPlayers().map((p) => publicPlayer(p, reveal)),
-    question: questionView(),
+    question: questionView(), sketch: sketch.hostView(),
     correct: reveal && q ? q.answer : null,
     fact: reveal && q ? q.fact : '',
     reveal: reveal ? game.reveal : null,
@@ -801,13 +812,13 @@ function playerView(p) {
   const q = currentQ();
   const list = sortedPlayers();
   return {
-    phase: game.phase, paused: game.paused, serverNow: Date.now(),
+    phase: game.phase, mode: game.mode, paused: game.paused, serverNow: Date.now(),
     look: lookSettings(),
     canAnswer: acceptingAnswers() && !game.paused,
     you: { ...publicPlayer(p, true), answer: p.answer },
     playerCount: list.length,
     chat: settings.chat !== false && CHAT_PHASES.includes(game.phase),
-    question: questionView(),
+    question: questionView(), sketch: sketch.playerView(p),
     correct: reveal && q ? q.answer : null,
     fact: reveal && q ? q.fact : '',
     deadline: game.deadline, timeLimit: game.timeLimit,
@@ -910,6 +921,12 @@ io.on('connection', (socket) => {
     ack?.({ ok: true });
   });
 
+  socket.on('player:sketch', (d, ack) => {
+    const p = players.get(socket.data.token);
+    const reply = typeof ack === 'function' ? ack : () => {};
+    if (p) sketch.act(p, d && typeof d === 'object' ? d : {}, reply); else reply({ ok: false });
+  });
+
   socket.on('player:elf', ({ id } = {}, ack) => {
     const p = players.get(socket.data.token);
     if (!p || !elf || elf.id !== id || elf.player !== p.id) return ack?.({ ok: false });
@@ -949,7 +966,7 @@ io.on('connection', (socket) => {
   });
   // Phones can change the look and music any time, but not what the game is made of while one is running.
   const adminLocked = () => socket.data.admin && game.phase !== 'lobby';
-  socket.on('host:start', hostOnly((o, ack) => { const r = startGame(o && MODES[o.mode] ? o.mode : 'quiz'); ack?.(r); }));
+  socket.on('host:start', hostOnly((o, ack) => { const r = o && o.mode === 'sketch' ? sketch.start() : startGame(o && MODES[o.mode] ? o.mode : 'quiz'); ack?.(r); }));
   socket.on('host:next', hostOnly(() => hostNext()));
   socket.on('host:pause', hostOnly(() => (game.paused ? resume() : pause())));
   socket.on('host:end', hostOnly(() => backToLobby()));

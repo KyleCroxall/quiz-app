@@ -129,6 +129,7 @@
     if (q) key += ':' + q.index;
     if (S.phase === 'answering' || S.phase === 'reading') key += you.answered ? ':locked' : S.canAnswer ? ':open' : ':wait';
     if (S.phase === 'lobby') key += ':' + you.avatar + you.name + S.playerCount;
+    if (S.phase === 'sketch') { key = Sketch.key(S); Sketch.update(S); } else if (viewKey.startsWith('sketch')) Sketch.stop();
     if (key === viewKey) return;
     const prevKey = viewKey;
     viewKey = key;
@@ -142,6 +143,7 @@
       case 'reveal': return reveal(prevKey);
       case 'scores': return scores();
       case 'final': return final();
+      case 'sketch': return Sketch.render(view, S, { socket, buzz, store, now: () => Date.now() + offset });
     }
   }
 
@@ -283,14 +285,14 @@
     return `<div class="lb">${(S.leaderboard || []).map((p, i) => `<div class="${p.id === S.you.id ? 'me' : ''}" style="animation-delay:${i * .07}s"><span class="r">${p.rank}</span><span>${esc(p.avatar)}</span><span class="n">${esc(p.name)}</span><span>${p.score.toLocaleString()}</span></div>`).join('')}</div>`;
   }
   function scores() {
-    view.innerHTML = `<div class="center view-in"><div class="huge">🏆</div><h1 class="ph">You're ${ordinal(S.you.rank)}</h1><p class="muted">${S.you.score.toLocaleString()} ${S.you.score === 1 ? 'point' : 'points'} · ${S.you.correctCount} correct</p>${board()}</div>`;
+    view.innerHTML = `<div class="center view-in"><div class="huge">🏆</div><h1 class="ph">You're ${ordinal(S.you.rank)}</h1><p class="muted">${S.you.score.toLocaleString()} ${S.you.score === 1 ? 'point' : 'points'} · ${S.you.correctCount} ${S.mode === 'sketch' ? 'spotted' : 'correct'}</p>${board()}</div>`;
     mountChat(view.querySelector('.center'));
   }
   function final() {
     const r = S.you.rank;
     const medal = r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : '🎄';
     const msg = r === 1 ? 'You won! Merry Christmas, champ!' : r <= 3 ? 'On the podium – brilliant!' : 'Well played – Merry Christmas!';
-    view.innerHTML = `<div class="center view-in"><div class="huge">${medal}</div><div class="place">${ordinal(r)}</div><h1 class="ph" style="font-size:1.6em">${msg}</h1><p class="muted">${S.you.score.toLocaleString()} ${S.you.score === 1 ? 'point' : 'points'} · ${S.you.correctCount} correct</p>${board()}</div>`;
+    view.innerHTML = `<div class="center view-in"><div class="huge">${medal}</div><div class="place">${ordinal(r)}</div><h1 class="ph" style="font-size:1.6em">${msg}</h1><p class="muted">${S.you.score.toLocaleString()} ${S.you.score === 1 ? 'point' : 'points'} · ${S.you.correctCount} ${S.mode === 'sketch' ? 'spotted' : 'correct'}</p>${board()}</div>`;
     mountChat(view.querySelector('.center'));
     if (r <= 3) { setTimeout(() => Look.Confetti.burst({ x: .5, y: .25, count: 200 }), 14000); setTimeout(() => buzz([100, 80, 100, 80, 300]), 14000); }
   }

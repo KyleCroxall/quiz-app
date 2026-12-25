@@ -134,6 +134,16 @@
   function trackStats() {
     if (S.phase === 'intro' && prev?.phase !== 'intro') { stats = new Map(); firstIn = null; }
     if (S.phase === 'reading' && prev?.phase !== 'reading') firstIn = null;
+    if (S.phase === 'sketch') {
+      if (prev?.phase !== 'sketch') stats = new Map();
+      if (S.sketch.step !== 'truth' || prev?.sketch?.step === 'truth') return;
+      for (const o of S.sketch.options) {
+        const by = S.players.find((p) => p.name === o.by);
+        if (o.real) stat(S.sketch.artist.id).art = (stat(S.sketch.artist.id).art || 0) + o.voters.length;
+        else { if (by) stat(by.id).fibs = (stat(by.id).fibs || 0) + o.voters.length; for (const id of o.voters) stat(id).had = (stat(id).had || 0) + 1; }
+      }
+      return;
+    }
     if (S.phase !== 'reveal' || prev?.phase === 'reveal') return;
     for (const p of S.players) {
       const x = stat(p.id);
@@ -253,7 +263,7 @@
     const done = () => emit('host:speechDone', { key: sp.key });
     if (!sp.voice) {
       stopSpeech();
-      const ms = sp.key.startsWith('q') ? Math.min(9000, Math.max(3000, sp.text.length * 40)) : sp.key === 'intro' ? 3000 : 2500;
+      const ms = sp.key.startsWith('q') ? Math.min(9000, Math.max(3000, sp.text.length * 40)) : sp.key === 'intro' ? 3000 : sp.key.startsWith('sk-r') ? 4500 : 2500;
       setTimeout(done, ms);
       return;
     }
@@ -273,7 +283,7 @@
       arrivals = [];
     });
   }
-  let Lines = { greet: ['Welcome, {name}!'], idle: [] }, greeted = Math.floor(Math.random() * 50), idled = Math.floor(Math.random() * 50);
+  let Lines = { greet: ['Welcome, {name}!'], idle: [] }, greeted = Math.floor(Math.random() * 50), idled = Math.floor(Math.random() * 1000);
   fetch('/lines.json').then((r) => r.json()).then((l) => { Lines = l; }).catch(() => {});
   // While everyone's waiting in the lobby, the quizmaster pipes up now and then.
   let lobbyQuietSince = Date.now();
@@ -294,6 +304,8 @@
     if (Music.mood) Music.mood(V && key.startsWith('q') ? 'question' : null);
     if (fresh && window.Tune) Tune.unmount();
     if (V) { if (fresh) app.innerHTML = ''; V.screen(S, fresh); }
+    if (S.phase === 'sketch') { if (fresh) app.innerHTML = ''; return SketchTV.show(S, now); }
+    SketchTV.hide();
     if (S.phase === 'lobby') return V ? (app.innerHTML = '') : fresh ? buildLobby() : updateLobby();
     if (S.phase === 'intro') return fresh && buildIntro();
     if (key.startsWith('q')) { if (fresh) buildQuestion(); return updateQuestion(); }
@@ -324,6 +336,7 @@
               <button class="btn music-start" data-start-music>🎵 Start music quiz</button>
               <button class="btn picture-start" data-start-pictures>📸 Start picture quiz</button>
               <button class="btn logo-start" data-start-logos>🏷️ Start logo quiz</button>
+              <button class="btn sketch-start" data-start-sketch>🎨 Play Sketchy Santa</button>
               <button class="btn settings-start" data-open-settings>⚙️ Settings</button>
               <span class="hint">or press <kbd>Space</kbd></span>
             </div>
@@ -339,6 +352,7 @@
     app.querySelector('[data-start-music]').onclick = () => openPicker('music');
     app.querySelector('[data-start-pictures]').onclick = () => openPicker('pictures');
     app.querySelector('[data-start-logos]').onclick = () => openPicker('logos');
+    app.querySelector('[data-start-sketch]').onclick = () => start('sketch');
     app.querySelector('[data-open-settings]').onclick = openSettings;
     app.querySelector('[data-players]').addEventListener('click', (e) => {
       const b = e.target.closest('[data-kick]');
@@ -750,7 +764,7 @@
 
   // ---------------------------------------------------------------- controls
   function start(mode = 'quiz') {
-    if (!S.players.length && !confirm('Nobody has joined yet. Start anyway?')) return;
+    if (mode !== 'sketch' && !S.players.length && !confirm('Nobody has joined yet. Start anyway?')) return;
     Music.unlock();
     emit('host:start', { mode }, (r) => r?.error && Look.toast(r.error, 4000));
   }

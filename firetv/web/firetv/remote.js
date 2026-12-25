@@ -131,7 +131,7 @@
       var score = main + cross * 2;
       if (score < bestScore) { bestScore = score; best = el; }
     });
-    if (!best && cur.matches('#village .card') && (dir === 'left' || dir === 'right')) best = list.filter(function (el) { return el.matches('#village .card'); })[dir === 'right' ? 0 : 6]; // round the end, as on the laptop
+    if (!best && cur.matches('#village .card') && (dir === 'left' || dir === 'right')) { var row = list.filter(function (el) { return el.matches('#village .card'); }); best = row[dir === 'right' ? 0 : row.length - 1]; } // round the end, as on the laptop
     if (best) focusEl(best);
   }
 

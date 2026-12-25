@@ -22,6 +22,10 @@ A multiple-choice family quiz. The laptop (plugged into the TV) is the big scree
 
 With **Auto-advance** on (the default), the quiz runs itself and nobody needs to touch the laptop.
 
+## Sketchy Santa (not a quiz)
+
+For 3 players or more. Everyone secretly draws something silly on their phone. The drawings go up on the TV one at a time, everyone else makes up a title for each, and then they all vote for the real one. 1,000 points for spotting it, 500 to the artist for everyone who does, and 500 for each person your fake title fools.
+
 ## Settings (⚙️ on the TV)
 
 - **Look & text**: the TV design (Classic or Christmas village), 6 themes, heading and question fonts (including Grandstander, Emilys Candy, Cherry Bomb One and Baloo 2), TV text size, default phone text size, snow, fairy lights, quiz title.
