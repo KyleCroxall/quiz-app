@@ -137,7 +137,7 @@ window.Music = (() => {
     const next = () => {
       if (stopped || !list.length) return;
       fileAudio.src = '/music/' + encodeURIComponent(list[i++ % list.length]);
-      fileAudio.play().catch(() => {});
+      if (!hushed) fileAudio.play().catch(() => {});
     };
     fileAudio.addEventListener('ended', next);
     fetch('/api/music').then((r) => r.json()).then((files) => {
@@ -150,6 +150,11 @@ window.Music = (() => {
 
   // Which deck should be heard: the chosen track, or the quiet bed while a question is up.
   function settle(secs) {
+    if (hushed) { // nobody can hear it: stop altogether, so all the device's effort goes on the song clip
+      if (current && current.deck) current.deck.hold(secs);
+      if (bed) bed.hold(secs);
+      return;
+    }
     const hush2 = moodNow === 'question' && current && current.deck && current.id !== 'quiet';
     if (hush2) {
       current.deck.hold(secs);
@@ -191,7 +196,7 @@ window.Music = (() => {
     if (fileAudio) fileAudio.volume = volume * level();
   }
 
-  // hushed: silent while a song clip plays in a music round.
+  // hushed: stopped while a song clip plays in a music round, then carries on from the same note.
   let hushed = false;
   function level() { return (hushed ? 0 : ducked ? 0.3 : 1) * (fileAudio && moodNow === 'question' ? 0.55 : 1); }
   function duckFor(on) {
@@ -203,7 +208,8 @@ window.Music = (() => {
     if (hushed === !!on) return;
     hushed = !!on;
     if (duck) duck.gain.setTargetAtTime(level(), ctx.currentTime, on ? 0.2 : 1);
-    if (fileAudio) fileAudio.volume = volume * level();
+    if (fileAudio) { fileAudio.volume = volume * level(); if (on) fileAudio.pause(); else if (fileAudio.src) fileAudio.play().catch(() => {}); }
+    if (ctx) settle(on ? 0.8 : 1);
   }
 
   // ---------- little sound effects. Each is recorded once in the background; until then it's played live.

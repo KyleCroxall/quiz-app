@@ -26,21 +26,26 @@
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).getPropertyValue('--bg2').trim() || '#2b0609';
     document.body.classList.toggle('village', look.design === 'village');
     document.title = look.title;
+    Home.fit();
   }
   const buzz = (pattern) => { if (prefs().buzz && navigator.vibrate) try { navigator.vibrate(pattern); } catch {} };
 
   Pals.init({ store, buzz, on: () => prefs().pals, emit: (...a) => socket.emit(...a) }); // characters that pop up now and then
+  // Your own house in the lobby, mischief for the TV, and the post (the village design only)
+  Home.init({ store, buzz, emit: (...a) => socket.emit(...a), snow: () => !!(look && look.snow && prefs().snow), face: setFace, album: (el) => Pals.album(el),
+    chat: (el) => { if (!S.chat) { if (chatEl) chatEl.remove(); } else if (!el.firstChild) mountChat(el); } });
+  function setFace(a) { avatar = a; store.set('avatar', a); socket.emit('player:update', { avatar: a }); }
 
   // ---------------------------------------------------------------- connection
   socket.on('connect', () => {
     document.getElementById('offline').classList.add('hidden');
     socket.emit('player:hello');
-    if (token) socket.emit('player:resume', { token }, (r) => { if (r.ok) joined = true; else { token = null; store.set('token', null); showJoin(); } });
+    if (token) socket.emit('player:resume', { token, house: Home.house() }, (r) => { if (r.ok) { joined = true; Home.resend(); } else { token = null; store.set('token', null); showJoin(); } });
     else showJoin();
   });
   socket.on('disconnect', () => document.getElementById('offline').classList.remove('hidden'));
   socket.on('look', (l) => { look = l; applyLook(); if (!joined && viewKey === 'join') renderQuick(); });
-  socket.on('kicked', () => { token = null; store.set('token', null); joined = false; S = null; Pals.stop(); Look.toast('You were removed from the game'); showJoin(); });
+  socket.on('kicked', () => { token = null; store.set('token', null); joined = false; S = null; Pals.stop(); Home.stop(); Look.toast('You were removed from the game'); showJoin(); });
   socket.on('state', (s) => {
     offset = s.serverNow - Date.now();
     const old = S;
@@ -53,9 +58,10 @@
     document.getElementById('meScore').textContent = s.you.score.toLocaleString();
     document.getElementById('pausedP').classList.toggle('hidden', !s.paused);
     render(old);
+    Home.state(s);
     Pals.state(s);
   });
-  socket.on('fx', (fx) => Pals.fx(fx));
+  socket.on('fx', (fx) => { Pals.fx(fx); Home.fx(fx); });
 
   // ---------------------------------------------------------------- join
   function showJoin() {
@@ -89,7 +95,7 @@
       if (!name) { view.querySelector('#name').focus(); return Look.toast('Pop your name in first 🙂'); }
       store.set('name', name);
       store.set('avatar', avatar);
-      socket.emit('player:join', { name, avatar }, (r) => {
+      socket.emit('player:join', { name, avatar, house: Home.house() }, (r) => {
         if (!r.ok) return Look.toast(r.error || 'Could not join');
         token = r.token;
         store.set('token', token);
@@ -122,13 +128,14 @@
   }
 
   // ---------------------------------------------------------------- views
+  const village = () => S.look.design === 'village';
   function render(old) {
     const q = S.question;
     const you = S.you;
     let key = S.phase;
     if (q) key += ':' + q.index;
     if (S.phase === 'answering' || S.phase === 'reading') key += you.answered ? ':locked' : S.canAnswer ? ':open' : ':wait';
-    if (S.phase === 'lobby') key += ':' + you.avatar + you.name + S.playerCount;
+    if (S.phase === 'lobby') key += village() ? ':village' : ':' + you.avatar + you.name + S.playerCount; // (the village's lobby is never redrawn: Home keeps it up to date)
     if (S.phase === 'sketch') { key = Sketch.key(S); Sketch.update(S); } else if (viewKey.startsWith('sketch')) Sketch.stop();
     if (key === viewKey) return;
     const prevKey = viewKey;
@@ -188,6 +195,7 @@
   }
 
   function lobby() {
+    if (village()) return Home.lobby(view, S);
     view.innerHTML = `
       <div class="center view-in">
         <div class="huge">${esc(S.you.avatar)}</div>
@@ -205,9 +213,7 @@
     view.querySelector('#avs').onclick = (e) => {
       const b = e.target.closest('[data-av]');
       if (!b) return;
-      avatar = b.dataset.av;
-      store.set('avatar', avatar);
-      socket.emit('player:update', { avatar });
+      setFace(b.dataset.av);
       buzz(10);
     };
   }
@@ -286,6 +292,7 @@
   }
   function scores() {
     view.innerHTML = `<div class="center view-in"><div class="huge">🏆</div><h1 class="ph">You're ${ordinal(S.you.rank)}</h1><p class="muted">${S.you.score.toLocaleString()} ${S.you.score === 1 ? 'point' : 'points'} · ${S.you.correctCount} ${S.mode === 'sketch' ? 'spotted' : 'correct'}</p>${board()}</div>`;
+    Home.compact(view.querySelector('.center'), S);
     mountChat(view.querySelector('.center'));
   }
   function final() {
@@ -293,6 +300,7 @@
     const medal = r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : '🎄';
     const msg = r === 1 ? 'You won! Merry Christmas, champ!' : r <= 3 ? 'On the podium – brilliant!' : 'Well played – Merry Christmas!';
     view.innerHTML = `<div class="center view-in"><div class="huge">${medal}</div><div class="place">${ordinal(r)}</div><h1 class="ph" style="font-size:1.6em">${msg}</h1><p class="muted">${S.you.score.toLocaleString()} ${S.you.score === 1 ? 'point' : 'points'} · ${S.you.correctCount} ${S.mode === 'sketch' ? 'spotted' : 'correct'}</p>${board()}</div>`;
+    Home.compact(view.querySelector('.center'), S);
     mountChat(view.querySelector('.center'));
     if (r <= 3) { setTimeout(() => Look.Confetti.burst({ x: .5, y: .25, count: 200 }), 14000); setTimeout(() => buzz([100, 80, 100, 80, 300]), 14000); }
   }
@@ -336,7 +344,7 @@
       if (b.dataset.reset !== undefined) { ['scale', 'font', 'contrast'].forEach((k) => store.set(k, k === 'contrast' ? false : null)); store.set('snow', true); applyLook(); el.remove(); openSettings(); }
       if (b.dataset.rename !== undefined) { const n = el.querySelector('#rename').value.trim(); if (n) { store.set('name', n); socket.emit('player:update', { name: n }); Look.toast('Name updated'); } }
       if (b.dataset.leave !== undefined && confirm('Leave the game? Your score will be lost.')) {
-        socket.emit('player:leave'); token = null; store.set('token', null); joined = false; S = null; Pals.stop(); el.remove(); viewKey = ''; showJoin();
+        socket.emit('player:leave'); token = null; store.set('token', null); joined = false; S = null; Pals.stop(); Home.stop(); el.remove(); viewKey = ''; showJoin();
       }
     };
     el.querySelector('#font').onchange = (e) => { store.set('font', e.target.value); applyLook(); };

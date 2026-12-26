@@ -111,6 +111,7 @@ final class Sketch {
         if (live.size() < MIN_PLAYERS || prompts.isEmpty()) return Js.o("error", line("few", 0));
         List<String> left = new ArrayList<>(prompts); left.removeAll(used);
         deck = shuffled(left); hands = new LinkedHashMap<>(); rounds = new ArrayList<>(); turn = -1;
+        g.dropGone();
         for (Game.Player p : g.players.values()) { p.score = 0; p.streak = 0; p.correctCount = 0; p.catches = 0; p.answer = null; p.lastGain = 0; p.lastCorrect = null; }
         for (Game.Player p : live) { Hand h = new Hand(); h.prompt = deal(); hands.put(p.id, h); }
         g.sketchBegins();

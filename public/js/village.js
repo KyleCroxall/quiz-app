@@ -38,7 +38,7 @@ window.Village = (() => {
  <div id="race"><h2></h2><div id="lanes"></div><div id="restline"></div></div>
  <div id="fin"><h2></h2><p></p><div class="plaque" id="pl2"></div><div class="plaque" id="pl3"></div><div id="aw"></div><div id="finfoot"><span></span><button data-again tabindex="0">Back to the village</button></div></div>
  <div id="ui"><h1></h1><div id="wx"></div><div id="champ"></div></div>
- <div id="row"><div id="quiet"><b>The village is quiet. Scan the code to move in!</b></div><div id="cards"></div><div id="foot"><span id="info"></span></div></div>
+ <div id="row"><div id="quiet"><b>The village is quiet. Scan the code to move in!</b></div><div id="cards"></div><div id="meter">✨ Christmas magic ✨<div><i></i></div></div><div id="foot"><span id="info"></span></div></div>
 </div></div>`;
 
   // ---------------------------------------------------------------- painting (once)
@@ -238,44 +238,20 @@ const sled=(col,run,c,nose)=>`<svg viewBox="0 0 330 104"><path d="M112 52Q150 60
 
   // ---------------------------------------------------------------- houses
 const PAL=[['#c4574f','#5b2f4c','#2f6b5b'],['#e0a354','#6a3c4a','#a33a44'],['#4f8a8b','#38406f','#e6b35a'],['#d98b7d','#4d3768','#3c5f8f'],['#7d79b8','#403463','#d98b52'],['#e8d3b0','#81413f','#38645c']];
-const win=(x,y,w,h)=>[`<rect x="${x-4}" y="${y-4}" width="${w+8}" height="${h+8}" rx="3" fill="#fff4df"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#2d2a55"/>`,`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffd27a"/><rect x="${x}" y="${y+h*.55}" width="${w}" height="${h*.45}" fill="#ffb454"/>`,`<path d="M${x+w/2} ${y}v${h}M${x} ${y+h*.48}h${w}" stroke="#fff4df" stroke-width="4"/><path d="M${x-8} ${y+h+7}q${w/2+8}-9 ${w+16} 0v5h-${w+16}z" fill="#eef0fb"/>`];
-// a candle, a little tree, a stocking or a cat: every house has something different on its sills
-const SILL=[(x,y)=>`<path d="M${x-3} ${y}v-11h6v11z" fill="#fff4df"/><circle cx="${x}" cy="${y-15}" r="10" fill="#ff9d3a" opacity=".35"/><path d="M${x} ${y-22}q5 6 0 10-5-4 0-10z" fill="#ff7a2e"/>`,(x,y)=>`<path d="M${x} ${y-24}l10 22h-20z" fill="#1f5a4c"/><circle cx="${x-3}" cy="${y-7}" r="2" fill="#ff7d6e"/><circle cx="${x+3}" cy="${y-12}" r="2" fill="#8fd6ff"/><circle cx="${x}" cy="${y-25}" r="3" fill="#fff4df"/>`,(x,y)=>`<path d="M${x-8} ${y}q-2-13 5-14l0-7 4 4 4-4 1 9q-2 3-3 4 5 2 4 8z" fill="#2b2140"/>`,(x,y)=>`<path d="M${x-5} ${y-26}h9v13l7 5q2 6-5 6-11-1-11-8z" fill="#d8443f"/><path d="M${x-7} ${y-29}h13v6h-13z" fill="#fff4df"/>`];
-const door=(x,y,col)=>`<path d="M${x-5} 300v-${300-y}q0-22 23-22t23 22v${300-y}z" fill="#fff4df"/><path d="M${x} 300v-${298-y}q0-18 18-18t18 18v${298-y}z" fill="${col}"/><circle cx="${x+18}" cy="${y+18}" r="9" fill="none" stroke="#2f7a55" stroke-width="6"/><circle cx="${x+18}" cy="${y+27}" r="3.5" fill="#e2453f"/><circle cx="${x+30}" cy="${y+46}" r="2.6" fill="#ffcf6b"/>`;
-const T=[ // [body, roof, windows, door x/y, face x/y, chimney x/y, top of roof]
- {b:'M22 150H178V300H22z M22 152L100 62l78 90z',r:'M6 164L100 52l94 112-14 10L100 78 20 174z',s:'M100 46L4 160q-4 12 8 12 8 0 12-10 8 8 16-6 10 4 16-10l44-50 44 50q8 14 16 8 8 16 16 8 4 12 12 10 12-2 6-14z',w:[[36,196,34,42],[130,196,34,42]],d:[82,238],f:[70,112],c:[138,62],t:46},
- {b:'M34 118H166V300H34z M34 120V96H56V72H78V50H122V72H144V96H166V120z',r:'M28 100h28V76h22V54h44v22h22v24h28v-12h-20V64h-22V40H70v24H48v24H28z',s:'M66 42q4-14 34-13t34 13q0 8-34 6-34 2-34-6zM44 66q2-9 14-8 12 0 12 8zM130 66q0-8 12-8t14 8zM24 90q2-9 12-9t12 9zM152 90q0-9 12-9t12 9z',w:[[50,150,32,36],[118,150,32,36],[50,216,28,40],[122,216,28,40]],d:[82,238],f:[70,72],c:null,t:30},
- {b:'M14 186H186V300H14z M66 190V140L100 106l34 34V190z',r:'M0 198L38 128H162L200 198z',s:'M38 122H162q10 0 15 10l22 54q4 12-8 12-8 0-12-8-10 10-20 0-10 8-22 2l-37-44-37 44q-12 6-22-2-10 10-20 0-4 8-12 8-12 0-8-12l22-54q5-10 15-10z',dorm:'M72 196V154L100 124l28 30V196z',w:[[30,220,38,40],[132,220,38,40]],d:[82,244],f:[70,148],c:[146,96],t:110}];
-function house(i,p){const t=T[i%3],[wall,roof,dc]=PAL[i%6];let sill='',lit='',bars='';t.w.forEach(w=>{const q=win(...w);sill+=q[0];lit+=q[1];bars+=q[2]});const[fx,fy]=t.f;
- const ch=t.c?`<path d="M${t.c[0]} ${t.c[1]}h28v70h-28z" fill="#8a4a48"/><path d="M${t.c[0]-5} ${t.c[1]+2}q2-14 19-14t19 14q-3 7-19 6-16 1-19-6z" fill="#eef0fb"/>`:'';
- const star=p.wins?`<g class="champ" transform="translate(100 ${t.t-14})"><circle r="38" fill="#ffcf6b" opacity=".22"/><path fill="#ffcf6b" d="M0-26l8 17 18 2-13 13 3 18-16-9-16 9 3-18-13-13 18-2z"/></g>`:'';
- return`<div class="rise" style="--roof:${t.t}px"><svg viewBox="0 0 200 360"><g class="lit"><ellipse cx="100" cy="312" rx="112" ry="24" fill="#ffcf8a" opacity=".5"/></g>${ch}<path d="${t.b}" fill="${wall}"/><path d="M100 300V${t.t+44}l${i%3==1?'22 0V72H144V96H166V300z':i%3==2?'0 90H186V300z':'78 90V300z'}" fill="#231a48" opacity=".17"/><path d="${t.r}" fill="${roof}"/>${t.dorm?`<path d="${t.dorm}" fill="${wall}"/>`:''}<path d="${t.s}" fill="#eef0fb"/>${sill}<circle cx="${fx+30}" cy="${fy+30}" r="33" fill="#fff4df"/><circle cx="${fx+30}" cy="${fy+30}" r="28" fill="#2d2a55"/><g class="lit">${lit}<circle cx="${fx+30}" cy="${fy+30}" r="28" fill="#ffc766"/></g>${t.w.map(([x,y,w,h],j)=>SILL[(i+j*(j>1?1:2)+(j>1?1:0))%4](x+w*(j%2?.7:.3),y+h)).join('')}${bars}${door(t.d[0],t.d[1],dc)}${p.decor||''}<path d="M4 302q18-12 38-5 14-7 30 0h56q16-7 30 0 20-7 38 5 0 7-96 7T4 302z" fill="#f4f4fd"/>${star}</svg><div class="face1" style="left:${fx}px;top:${fy}px">${p.a}</div>${t.c?`<div class="puff" style="left:${t.c[0]+2}px;top:${t.c[1]-32}px"></div><div class="puff" style="left:${t.c[0]+2}px;top:${t.c[1]-32}px"></div>`:''}<div class="plate"><em>${p.n}</em>${p.wins?`<i>★${p.wins}</i>`:''}</div></div>`}
+  // (how a house is drawn, and everything you can do to it: house.js, which the phones use too)
 
   // Every right answer adds a light to your house, and the garden fills up as you go. It stays up until the next game.
   const BULBS = ['#ffcf6b', '#ff7d6e', '#8fe0b0', '#8fd6ff'];
   const bulb = (x, y, i, r = 5.5) => `<circle cx="${x}" cy="${y}" r="${r * 2}" fill="${BULBS[i % 4]}" opacity=".28"/><circle cx="${x}" cy="${y}" r="${r}" fill="${BULBS[i % 4]}"/>`;
-  // n lights spread along a line of points
-  function string(pts, n, max, r) {
-    const seg = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1])), len = seg.reduce((a, b) => a + b, 0);
-    let out = '';
-    for (let i = 0; i < Math.min(n, max); i++) {
-      let d = len * (i + .5) / max, k = 0;
-      while (k < seg.length - 1 && d > seg[k]) d -= seg[k++];
-      const t = d / seg[k];
-      out += bulb((pts[k][0] + (pts[k + 1][0] - pts[k][0]) * t).toFixed(1), (pts[k][1] + (pts[k + 1][1] - pts[k][1]) * t).toFixed(1), i, r);
-    }
-    return out;
-  }
-  const EAVES = [[[12, 172], [100, 70], [188, 172]], [[30, 108], [62, 84], [84, 62], [116, 62], [138, 84], [170, 108]], [[8, 204], [44, 142], [156, 142], [192, 204]]];
   const cane = (x, f) => `<g transform="translate(${x} 0) scale(${f} 1)"><path d="M0 302V262q0-13 11-13t11 11" fill="none" stroke="#fff4df" stroke-width="8" stroke-linecap="round"/><path d="M0 302V262q0-13 11-13t11 11" fill="none" stroke="#d8443f" stroke-width="8" stroke-dasharray="7 8"/></g>`;
-  function decorate(type, right, total) {
+  function decorate(t, right, total) {
     if (!right) return '';
     const f = right / Math.max(total, 4);
-    return string(EAVES[type], right, 14)
+    return House.string(t.e, right, 14)
       + (f >= .2 ? cane(64, -1) + cane(136, 1) : '')
       + (f >= .35 ? '<g transform="translate(14 0)"><circle cx="0" cy="286" r="19" fill="#fff"/><circle cx="0" cy="258" r="13" fill="#fff"/><path d="M-9 247h18v-13H-9z" fill="#2b2140"/><path d="M-14 248h28" stroke="#2b2140" stroke-width="4" stroke-linecap="round"/><path d="M-11 268q11 6 22 0" stroke="#d8443f" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-4" cy="256" r="2" fill="#2b2140"/><circle cx="5" cy="256" r="2" fill="#2b2140"/><path d="M0 260l11 3-11 2z" fill="#f08a34"/></g>' : '')
       + (f >= .5 ? `<g transform="translate(186 0)"><path d="M0 226l24 42h-10l16 32h-60l16-32h-10z" fill="#1f5a4c"/>${bulb(-4, 256, 0, 3.5)}${bulb(7, 272, 1, 3.5)}${bulb(-11, 282, 2, 3.5)}${bulb(10, 291, 3, 3.5)}<circle cx="0" cy="224" r="6" fill="#ffcf6b"/></g>` : '')
-      + (f >= .7 ? string([[74, 300], [74, 236], [100, 212], [126, 236], [126, 300]], 11, 11, 4) : '');
+      + (f >= .7 ? House.string([[74, 300], [74, 236], [100, 212], [126, 236], [126, 300]], 11, 11, 4) : '');
   }
   const here = []; // { id, i, el, gift, p, x }
   let built = 0;
@@ -348,9 +324,9 @@ function house(i,p){const t=T[i%3],[wall,roof,dc]=PAL[i%6];let sill='',lit='',ba
       e.classList.toggle('shut', !open);
     }
   }
-function swag(k){let a='',b='',line='',c=0;const top=here.map((h,i)=>({x:h.x,y:BASE-300*k+(T[h.i%3].t+6)*k}));
+function swag(k){let a='',b='',line='',c=0;const top=here.map((h,i)=>({x:h.x,y:BASE-300*k+(h.look.roofTop+6)*k}));
  [-1,1].forEach(side=>{const pts=[{x:MX,y:433},...top.filter(q=>(q.x-MX)*side>0).sort((m,n)=>(m.x-n.x)*side)];for(let i=1;i<pts.length;i++){const m=pts[i-1],n=pts[i],cx=(m.x+n.x)/2,cy=Math.max(m.y,n.y)+(i==1?34:52);line+=`M${m.x} ${m.y}Q${cx} ${cy} ${n.x} ${n.y}`;const N=Math.max(4,Math.round(Math.abs(n.x-m.x)/30));for(let j=1;j<N;j++){const t=j/N,u=1-t,x=u*u*m.x+2*u*t*cx+t*t*n.x,y=u*u*m.y+2*u*t*cy+t*t*n.y+7,col=['#ffcf6b','#ff7d6e','#8fe0b0','#8fd6ff'][c++%4],g=`<circle cx="${x}" cy="${y}" r="13" fill="${col}" opacity=".25"/><circle cx="${x}" cy="${y}" r="6" fill="${col}"/>`;c%2?a+=g:b+=g}}});
- $('#swag').innerHTML=svgs('0 380 1480 340',`<path d="${line}" stroke="#1c1840" stroke-width="3" fill="none"/>`,a,b)}
+ const html=svgs('0 380 1480 340',`<path d="${line}" stroke="#1c1840" stroke-width="3" fill="none"/>`,a,b);if(html!==swag.now)$('#swag').innerHTML=swag.now=html}
 const GX=[[848,742],[1032,744],[890,756],[990,758],[938,764],[812,760],[1072,762],[866,772],[1012,774],[958,778]];
 function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=document.createElement('div');d.className='gift';d.style.cssText=`left:${x-960+MX}px;top:${y-88}px`;d.innerHTML=`<svg viewBox="0 0 44 44" width="44" height="44" overflow="visible"><path d="M3 14h38v30H3z" fill="${c1}"/><path d="M0 8h44v10H0z" fill="${c1}"/><path d="M0 18h44v4H0z" fill="#231a48" opacity=".25"/><path d="M18 8h8v36h-8z" fill="${c2}"/><path d="M22 8Q6 4 10-4 18-8 22 8 26-8 34-4 38 4 22 8z" fill="none" stroke="${c2}" stroke-width="5"/></svg>`;$('#gifts').append(d);return d}
 
@@ -359,31 +335,97 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     let moved = false;
     for (let i = here.length - 1; i >= 0; i--) {
       if (S.players.some((p) => p.id === here[i].id)) continue;
-      const h = here.splice(i, 1)[0];
+      const h = here.splice(i, 1)[0]; h.left = true;
       h.el.classList.add('gone'); if (h.gift) h.gift.remove();
       setTimeout(() => h.el.remove(), 500);
       moved = true;
     }
     for (const p of S.players) {
       let h = here.find((x) => x.id === p.id);
-      const w = wins.get(p.name) || (h && !S.fame ? h.wins : 0) || 0, right = S.phase === 'lobby' && !p.correctCount ? 0 : p.correctCount || 0, sig = [p.name, p.avatar, w, right].join('|');
+      const w = wins.get(p.name) || (h && !S.fame && S.phase !== 'lobby' ? h.wins : 0) || 0, right = S.phase === 'lobby' && !p.correctCount ? 0 : p.correctCount || 0, sig = [p.name, p.avatar, w, right].join('|'), want = p.house || '';
       if (!h) {
         const el = document.createElement('div');
         el.className = 'house'; el.style.transition = 'none';
         if (!TV) { el.title = `Remove ${p.name}`; el.onclick = () => S.phase === 'lobby' && confirm(`Remove ${p.name} from the game?`) && api.emit('host:kick', { id: p.id }); }
         $('#houses').append(el);
-        h = { id: p.id, i: built++, el, sig: '' };
+        h = { id: p.id, i: built++, el, sig: '', design: want }; h.look = House.look(want, h.i);
         const used = new Set(here.map((x) => x.g)); let g = 0; while (used.has(g)) g++;
         h.g = g; h.gift = gift(g, h.i);
         here.push(h); moved = true;
       }
-      if (h.sig !== sig) { h.el.innerHTML = house(h.i, { n: esc(p.name), a: esc(p.avatar), wins: w, decor: decorate(h.i % 3, right, S.total) }); if (h.sig) h.el.classList.add('built'); h.sig = sig; h.wins = w; moved = true; }
-      h.p = p;
-      h.el.classList.toggle('off', !p.connected);
+      h.want = want; h.p = p; h.wins = w; h.right = right;
+      const alter = want !== h.design && !h.busy;
+      if (alter && screenName === 'lobby' && !calm && !document.hidden && h.sig === sig) { renovate(h); continue; } // (somebody's decorating: that's worth watching)
+      if (h.sig !== sig || alter) { if (alter) h.design = want; redraw(h); if (h.sig) h.el.classList.add('built'); h.sig = sig; moved = true; }
     }
+    here.forEach((h) => h.el.classList.toggle('off', !h.p.connected));
     if (moved) { clearTimeout(settle); settle = setTimeout(() => root.querySelectorAll('.house, .gift').forEach((e) => e.classList.add('set')), 2600); // built: stop holding its animations
       layout(); root.offsetWidth; here.forEach((h) => { h.el.style.transition = ''; }); }
     return moved;
+  }
+
+  function redraw(h, omit) {
+    h.look = House.look(h.design, h.i);
+    h.el.innerHTML = House.draw(h.design, { n: esc(h.p.name), a: esc(h.p.avatar), wins: h.wins, decor: h.right ? () => decorate(h.look.t, h.right, S.total) : null, omit }, h.i);
+  }
+  // Somebody has changed their house from their phone. Lights and paint just happen, with a bounce. Anything that has to be put up
+  // is put up properly: an elf comes out of the front door, there's a cloud of snow and some banging, and the new thing drops into place.
+  const BITS = ['top', 'left', 'right', 'garden', 'aerial', 'decor'];
+  let builders = 0;
+  const squash = (h, much = 1) => { const r = h.el.querySelector('.rise'); if (r) r.animate([{ transform: 'none' }, { transform: `scale(${1 + .08 * much},${1 - .12 * much})`, offset: .25 }, { transform: `scale(${1 - .04 * much},${1 + .07 * much})`, offset: .55 }, { transform: 'none' }], { duration: 480, easing: 'ease-out' }); };
+  // On the Fire TV it's one house at a time: the others wait their turn, and then jump straight to whatever they've been changed to by now.
+  let queue = [], turnAt = 0, turnT = 0;
+  function renovate(h) { if (!TV) return build(h); if (!queue.includes(h)) queue.push(h); if (!turnT) nextTurn(); }
+  function nextTurn() {
+    turnT = 0; queue = screenName === 'lobby' ? queue.filter((h) => !h.left && !h.busy && h.want !== h.design) : []; if (!queue.length) return;
+    const ms = turnAt - Date.now(); if (ms > 0) { turnT = setTimeout(nextTurn, ms); return; }
+    turnAt = Date.now() + 1000; build(queue.shift()); if (queue.length) turnT = setTimeout(nextTurn, 1000);
+  }
+  // Nobody's moved, so there's no need to measure the whole street again: the name stays where it was.
+  function touchUp(h, omit) {
+    const plate = h.el.querySelector('.plate'), css = plate && plate.style.cssText, bare = plate && plate.classList.contains('bare'), roof = h.look.roofTop;
+    redraw(h, omit); h.el.classList.add('built');
+    const now = h.el.querySelector('.plate'); if (!css || !now) return layout(); now.style.cssText = css; now.classList.toggle('bare', bare);
+    if (h.look.roofTop !== roof) swag(zoom);
+  }
+  function build(h) {
+    const was = House.look(h.design, h.i), to = House.look(h.want, h.i), bit = BITS.find((k) => to[k] && to[k] !== was[k] && (k !== 'decor' || (to[k] & ~was[k])));
+    const swap = (omit) => { h.design = h.want; touchUp(h, omit); if ((omit && !TV) || ['glow', 'lights', 'windows'].some((k) => was[k] !== to[k])) { h.el.classList.add('relit'); later(() => h.el.classList.remove('relit'), 900); } };
+    const again = () => { h.busy = false; if (!h.left && h.want !== h.design) { if (screenName === 'lobby') renovate(h); else { swap(); } } };
+    if (!bit) { swap(); squash(h); api.sfx('answered'); return; }
+    h.busy = true;
+    const L = to, z = zoom, X = { left: L.X(L.t.l) - 17, right: L.X(200 - L.t.l) + 17, garden: 156, aerial: L.X(L.t.a[0]) }[bit] || 100 + L.dx, Y = { top: L.Y(L.t.t) + 8, aerial: L.Y(L.t.a[1]), garden: 306, decor: 220 }[bit] || 300;
+    const place = () => {
+      if (h.left) return; if (screenName !== 'lobby') return again();
+      // more than one thing may have changed since: the elf only carries one, the rest is done under cover of the cloud
+      const now = House.look(h.want, h.i); if (!now[bit]) { swap(); squash(h); return again(); }
+      cloud(h.x + (X - 100) * z, BASE - 300 * z + (Y - (bit === 'left' || bit === 'right' ? 45 : 15)) * z, z); swap(bit);
+      const d = document.createElement('div'); d.className = 'newbit'; d.innerHTML = House.draw(h.design, { only: bit }, h.i); d.style.transformOrigin = `${X}px ${Y}px`;
+      const r = h.el.querySelector('.rise'); if (bit === 'left' || bit === 'right' || bit === 'aerial') r.prepend(d); else r.insertBefore(d, r.querySelector('.face1'));
+      const f = bit === 'left' || bit === 'right' ? ['scale(1,0)', 'scale(.9,1.2)', 'scale(1.06,.9)'] : bit === 'decor' ? ['scale(.1)', 'scale(1.15)', 'scale(.95)'] : ['translateY(-190px) scale(.9)', 'translateY(0) scale(1.18,.78)', 'translateY(-16px) scale(.95,1.08)'];
+      wait(d.animate([{ transform: f[0], opacity: .3 }, { transform: f[1], opacity: 1, offset: .5 }, { transform: f[2], opacity: 1, offset: .75 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: 'ease-out', fill: 'both' })).then(() => { if (h.left) return; if (h.el.contains(d)) { d.style.willChange = 'auto'; d.getAnimations().forEach((a) => a.cancel()); } again(); }); // (it can stay as it is until the next change)
+      later(() => { squash(h, .7); api.sfx('answered'); if (window.Magic) Magic.glitter(h.x + (X - 100) * z, BASE - 300 * z + Y * z - 20, 8, 80); }, 300);
+    };
+    if (!window.Crowd || !Crowd.actor || builders > (TV ? 0 : 1) || visiting || queue.length) return place();
+    builders++;
+    let up = false; const giveUp = setTimeout(() => { if (!up) { up = true; builders--; place(); } }, 2500); // (the elf is busy: it goes up without)
+    Crowd.actor(['Pip the elf', 'Juniper the elf'][h.i % 2], .62 * Math.max(.8, z), $('#crowdDoor'), (e) => {
+      if (up || h.left || screenName !== 'lobby') { e.end(); if (!up) { up = true; clearTimeout(giveUp); builders--; again(); } return; }
+      up = true; clearTimeout(giveUp); let done = false; e.done = () => { if (!done) { done = true; builders--; if (h.busy && !placed) again(); } }; let placed = false;
+      const door = h.x + (L.dx) * z, side = bit === 'left' ? -1 : bit === 'right' || bit === 'garden' ? 1 : h.i % 2 ? 1 : -1, spot = door + side * (bit === 'garden' ? 26 : 74) * z;
+      e.el.style.zIndex = 9; e.at(door, 704); e.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
+      e.to(spot, () => { e.face(-side); e.clip('cheer'); // bang bang bang
+        [0, 260, 520].forEach((ms) => e.wait(ms, () => squash(h, .25)));
+        e.wait(760, () => { placed = true; place(); });
+        e.wait(1700, () => { e.clip('wave'); });
+        e.wait(2500, () => e.to(door, () => { e.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); e.wait(220, e.end); }, 1.9));
+      }, 1.9);
+    });
+  }
+  const PUFF = '<svg viewBox="0 0 100 100"><path fill="#fff" d="M24 78Q4 78 6 60 8 46 22 46 20 24 40 22 54 8 68 24 88 22 86 44 98 52 92 66 86 80 72 76 60 90 46 80 34 88 24 78z"/><path fill="#cfd0ee" d="M24 78Q4 78 6 60q20 14 44 10 26 4 42-10 0 20-20 16-12 14-26 4-12 8-22-2z"/></svg>';
+  function cloud(x, y, z = 1) {
+    for (let i = 0; i < (TV ? 3 : 5); i++) { const s = (90 + i * 14) * z, d = thing(PUFF, x + (i - (TV ? 1 : 2)) * 30 * z, y + (i % 2) * 18 * z, s);
+      wait(d.animate([{ transform: 'scale(.1)', opacity: 1 }, { transform: `scale(1.1) rotate(${i * 20 - 30}deg)`, opacity: 1, offset: .35 }, { transform: `translate(${(i - 1.5) * 26}px,-34px) scale(1.35) rotate(${i * 30 - 40}deg)`, opacity: 0 }], { duration: 900 + i * 60, easing: 'ease-out', fill: 'both' })).then(() => d.remove()); }
   }
 
   // ---------------------------------------------------------------- the menu
@@ -504,19 +546,26 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     if (!active || calm || screenName !== 'lobby' || document.hidden) return;
     if (blocked()) { quietSince = Date.now(); return; }
     if (held) { if (held !== 'home' && !visiting && Date.now() - quietSince > 1500) visit(held); return; }
-    if (!visiting && Date.now() > nextVisit && Date.now() - quietSince > 25000) visit();
+    if (!visiting && Date.now() > nextVisit && Date.now() - quietSince > 25000 && !round && !builders && !(window.Magic && Magic.on())) visit();
   }, 3000);
   // On a slow TV, thin the crowd out rather than let it stutter: time the frames now and then and ease off (or back up) a step.
   // The TV starts with a smaller crowd and earns the rest; once it has struggled, it waits a few minutes before trying more again.
   let level = TV ? 1 : 2, slow = 0, quick = 0, most = 2, retry = 0;
-  const crowd = () => { if (window.Folk && Folk.limit) Folk.limit(level); if (window.Town && Town.limit) Town.limit(level); if (window.Crowd) Crowd.limit(Math.max(1, level)); /* (never an empty street) */ if (window.Land) Land.limit(level); root.classList.toggle('lite', level < 1); };
+  const crowd = () => { if (window.Folk && Folk.limit) Folk.limit(level); if (window.Town && Town.limit) Town.limit(level); if (window.Crowd) Crowd.limit(Math.max(1, level)); /* (never an empty street) */ if (window.Land) Land.limit(level); if (window.Magic) Magic.limit(level); root.classList.toggle('lite', level < 1); };
+  // Questions keep their villagers too, unless a Fire TV can barely keep up (twice running): then the street empties
+  // for the questions, so the song or picture gets the power, and fills again on every other screen and in the next lobby.
+  let tired = 0;
   function gauge() {
-    if (!active || screenName !== 'lobby' || document.hidden || blocked()) return;
+    const asking = TV && screenName === 'q' && tired < 2;
+    if (!active || !(asking || screenName === 'lobby') || document.hidden || blocked()) return;
+    const was = screenName;
     let n = 0; const t0 = performance.now();
     requestAnimationFrame(function f(t) {
       n++;
       if (t - t0 < 2000) return requestAnimationFrame(f);
       const fps = n * 1000 / (t - t0);
+      if (screenName !== was) return; // (changing screens is always a bit slow: that doesn't count)
+      if (asking) { tired = fps < 20 ? tired + 1 : 0; if (tired > 1) folk('question'); return; }
       slow = fps < (TV ? 46 : 36) ? slow + 1 : 0; quick = fps > 54 ? quick + 1 : 0;
       if (level > 0 && (slow >= (TV ? 1 : 2) || fps < 22)) { level--; most = level; slow = quick = 0; clearTimeout(retry); retry = setTimeout(() => { most = Math.min(2, most + 1); }, 180000); }
       else if (quick >= 3 && level < most) { level++; quick = 0; }
@@ -525,7 +574,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
   }
   if (!calm) { setInterval(gauge, 10000); if (TV) setTimeout(gauge, 5000); }
   const sceneOf = () => ({ lobby: 'lobby', q: 'question', scores: 'scores', final: 'final' }[screenName] || 'off');
-  const folk = (scene) => { if (window.Folk) Folk.scene(scene); if (window.Town) Town.scene(scene === 'lobby' ? 'lobby' : 'off'); if (window.Crowd) Crowd.scene(scene); if (window.Land) Land.scene(scene); };
+  const folk = (scene) => { if (scene === 'question' && tired > 1) scene = 'off'; if (scene === 'lobby') tired = 0; if (window.Folk) Folk.scene(scene); if (window.Town) Town.scene(scene === 'lobby' ? 'lobby' : 'off'); if (window.Crowd) Crowd.scene(scene); if (window.Land) Land.scene(scene); if (window.Magic) Magic.scene(scene); };
 
   // Stickers from the phones do things in the village: snowballs, fireworks, presents. The rest puff out of your chimney.
   const wait = (a) => new Promise((r) => { a.onfinish = a.oncancel = r; });
@@ -541,7 +590,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     d.firstChild.animate([{ transform: 'translateY(0) rotate(0)', easing: 'cubic-bezier(.2,.7,.5,1)' }, { transform: `translateY(${-high}px) rotate(${spin / 2}deg)`, offset: .5, easing: 'cubic-bezier(.5,0,.8,.3)' }, { transform: `translateY(${dy}px) rotate(${spin}deg)` }], { duration: ms, fill: 'forwards' });
     return wait(d.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${dx}px)` }], { duration: ms, fill: 'forwards' }));
   }
-  const roofY = (h) => BASE - 300 * zoom + (T[h.i % 3].t + 30) * zoom;
+  const roofY = (h) => BASE - 300 * zoom + (h.look.roofTop + 30) * zoom;
   const shake = (h) => { const r = h.el.querySelector('.rise'); if (r) r.animate([0, -3, 3, -2, 2, 0].map((a) => ({ transform: `rotate(${a}deg)` })), { duration: 420 }); };
   const SPLAT = '<svg viewBox="0 0 100 100"><path fill="#fff" d="M50 14c9 0 11 12 18 14s17-6 21 2-6 14-5 21 13 12 8 20-17 1-23 6-6 17-16 17-9-13-16-16-18 6-23-2 7-13 6-20S7 44 11 36s16 0 23-5 7-17 16-17z"/><circle cx="14" cy="80" r="6" fill="#fff"/><circle cx="90" cy="16" r="7" fill="#fff"/><circle cx="84" cy="88" r="5" fill="#fff"/></svg>';
   const present = (i) => { const [c1, , c2] = PAL[i % 6]; return `<svg viewBox="0 -10 44 56" overflow="visible"><path d="M3 14h38v30H3z" fill="${c1}"/><path d="M0 8h44v10H0z" fill="${c1}"/><path d="M0 18h44v4H0z" fill="#231a48" opacity=".25"/><path d="M18 8h8v36h-8z" fill="${c2}"/><path d="M22 8Q6 4 10-4 18-8 22 8 26-8 34-4 38 4 22 8z" fill="none" stroke="${c2}" stroke-width="5"/></svg>`; };
@@ -551,6 +600,23 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     const d = thing(`<img alt="" src="${bangs[Math.floor(Math.random() * bangs.length)]}">`, x, y, size);
     wait(d.animate([{ transform: 'scale(.05)', opacity: 1, easing: 'cubic-bezier(.1,.7,.3,1)' }, { transform: 'scale(1)', opacity: 1, offset: .45 }, { transform: 'translateY(30px) scale(1.06)', opacity: 0 }], { duration: 2000, fill: 'both' })).then(() => d.remove());
   }
+  async function snowball(h, target) {
+    const y = roofY(h), others = here.filter((x) => x !== h), t = target || others[Math.floor(Math.random() * others.length)];
+    const tx = t ? t.x : MX, ty = t ? BASE - 110 * zoom : 520;
+    const ball = thing('<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M8 27q12 12 27-2-4 13-15 13-8 0-12-11z" fill="#c9c8ea"/></svg>', h.x, y, 46);
+    api.sfx('whoosh');
+    await arc(ball, tx - h.x, ty - y, 170 + Math.abs(tx - h.x) * .18, 900);
+    ball.remove();
+    if (t) shake(t);
+    const s = thing(SPLAT, tx, ty, 130);
+    wait(s.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(1.1)', opacity: 1, offset: .08 }, { transform: 'scale(1)', opacity: 1, offset: .7 }, { transform: 'translateY(26px) scale(1,1.15)', opacity: 0 }], { duration: 2600, fill: 'both' })).then(() => s.remove());
+  }
+  async function rocket(h) {
+    const y = roofY(h), up = 190 + Math.random() * 130, r = thing('<svg viewBox="0 0 40 40"><path d="M20 2l7 12v14H13V14z" fill="#d8443f"/><path d="M13 20h14v5H13z" fill="#fff4df"/><path d="M15 29h10l-5 11z" fill="#ffcf6b"/></svg>', h.x, y, 46);
+    api.sfx('whoosh');
+    await wait(r.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${up - y}px)` }], { duration: 750, easing: 'cubic-bezier(.3,.6,.6,1)', fill: 'both' }));
+    r.remove(); bang(h.x, up);
+  }
   async function sticker(fx) {
     if (screenName !== 'lobby' || calm) return false;
     const h = here.find((x) => x.p.name === fx.name);
@@ -558,22 +624,9 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     if (visiting) goHome();
     if ($('#things').children.length > (TV ? 5 : 10)) return true; // busy enough already
     const y = roofY(h);
-    if (fx.sticker === '❄️' || fx.sticker === '⛄') {
-      const others = here.filter((x) => x !== h), t = others[Math.floor(Math.random() * others.length)];
-      const tx = t ? t.x : MX, ty = t ? BASE - 110 * zoom : 520;
-      const ball = thing('<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M8 27q12 12 27-2-4 13-15 13-8 0-12-11z" fill="#c9c8ea"/></svg>', h.x, y, 46);
-      api.sfx('whoosh');
-      await arc(ball, tx - h.x, ty - y, 170 + Math.abs(tx - h.x) * .18, 900);
-      ball.remove();
-      if (t) shake(t);
-      const s = thing(SPLAT, tx, ty, 130);
-      wait(s.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(1.1)', opacity: 1, offset: .08 }, { transform: 'scale(1)', opacity: 1, offset: .7 }, { transform: 'translateY(26px) scale(1,1.15)', opacity: 0 }], { duration: 2600, fill: 'both' })).then(() => s.remove());
-    } else if (['🥳', '🔥', '👏'].includes(fx.sticker)) {
-      const up = 190 + Math.random() * 130, r = thing('<svg viewBox="0 0 40 40"><path d="M20 2l7 12v14H13V14z" fill="#d8443f"/><path d="M13 20h14v5H13z" fill="#fff4df"/><path d="M15 29h10l-5 11z" fill="#ffcf6b"/></svg>', h.x, y, 46);
-      api.sfx('whoosh');
-      await wait(r.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${up - y}px)` }], { duration: 750, easing: 'cubic-bezier(.3,.6,.6,1)', fill: 'both' }));
-      r.remove(); bang(h.x, up);
-    } else if (fx.sticker === '🎁') {
+    if (fx.sticker === '❄️' || fx.sticker === '⛄') await snowball(h, null);
+    else if (['🥳', '🔥', '👏'].includes(fx.sticker)) await rocket(h);
+    else if (fx.sticker === '🎁') {
       const x = MX - 110 + Math.random() * 220, g = thing(`<svg class="chute" viewBox="0 0 60 60"><path d="M2 32Q4 4 30 4t28 28q-7-6-14 0-7-6-14 0-7-6-14 0-7-6-14 0z" fill="#d8443f"/><path d="M16 32L30 58 44 32" stroke="#fff4df" stroke-width="2" fill="none"/></svg>${present(h.i)}`, x, 90, 70);
       await wait(g.animate([{ transform: 'translate(-60px,-160px) rotate(8deg)' }, { transform: 'translate(40px,150px) rotate(-8deg)', offset: .35, easing: 'ease-in-out' }, { transform: 'translate(-30px,420px) rotate(6deg)', offset: .75, easing: 'ease-in-out' }, { transform: 'translate(0,608px) rotate(0)' }], { duration: 3600, fill: 'both' }));
       wait(g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1200, delay: 1500, fill: 'both' })).then(() => g.remove());
@@ -602,6 +655,62 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     const high = 404 - (roofY(h) - 22 * zoom - d.offsetHeight); // keep clear of the title and the champion's name
     if (high > 0) d.style.bottom = `calc(360px - var(--roof) + ${22 - high / zoom}px)`;
     d.onanimationend = (e) => { if (e.target === d) { d.remove(); layout(); } };
+    return true;
+  }
+
+  // ---------------------------------------------------------------- what the phones' own buttons do (home.js)
+  const byId = (id) => here.find((x) => x.id === id), crowded = () => $('#things').children.length > (TV ? 5 : 10);
+  function news(fx) {
+    if (fx.type === 'meter') return meter(fx.v);
+    if (screenName !== 'lobby' || calm || (visiting && held)) return;
+    if (visiting) goHome();
+    const h = byId(fx.from || fx.id);
+    if (fx.type === 'throw') { const to = byId(fx.to); if (h && to && !crowded()) snowball(h, to); }
+    if (fx.type === 'do' && h) {
+      if (fx.what === 'firework' && !crowded()) rocket(h);
+      if (fx.what === 'dance') dance(h);
+      if (fx.what === 'snow' && window.Magic) Magic.play('blizzard');
+    }
+    if (fx.type === 'magic' && window.Magic) { meter(0); Magic.treat(); api.sfx('fanfare'); }
+    if (fx.type === 'gold') { chat({ name: fx.name, text: `I caught a golden ${fx.who}!` }); if (h && window.Magic) { Magic.glitter(h.x, roofY(h), 16, 200, ['#ffcf6b', '#fff4c2', '#ffe08a']); Magic.play('dance'); } if (window.Crowd) Crowd.cheer(true); api.sfx('fanfare'); }
+  }
+  function dance(h) {
+    const r = h.el.querySelector('.rise'); if (!r || !window.Magic) return;
+    Magic.boogie(r);
+    if (!crowded()) ['♪', '♫'].forEach((n, i) => { const e = thing(`<b style="color:${['#ffcf6b', '#ff9dcc'][i]}">${n}</b>`, h.x + (i ? 40 : -40), roofY(h), 70); wait(e.animate([{ transform: 'translateY(20px) rotate(-14deg) scale(.4)', opacity: 0 }, { transform: 'translateY(-40px) rotate(12deg)', opacity: 1, offset: .3 }, { transform: 'translateY(-150px) rotate(-12deg)', opacity: 0 }], { duration: 2400, delay: i * 700, fill: 'both' })).then(() => e.remove()); });
+  }
+  // The Christmas magic everybody is making together. When it's full, something wonderful happens.
+  let shown = 0;
+  function meter(v) { v = Math.max(0, Math.min(1, v || 0)); if (v === shown) return; shown = v; const m = $('#meter'); m.classList.toggle('on', v > 0); m.querySelector('i').style.transform = `scaleX(${v})`; }
+
+  // Postie Paula. Nobody can read a letter until she has actually posted it: posted() is what tells the server.
+  const LETTER = '<svg viewBox="0 0 60 44"><path d="M2 4h56v36H2z" fill="#fff4df"/><path d="M2 4l28 22L58 4M2 40l20-20M58 40L38 20" stroke="#c9b48c" stroke-width="2.500" fill="none"/><circle cx="30" cy="25" r="7" fill="#d8443f"/></svg>';
+  let round = null;
+  function post(fx, posted) {
+    const h = byId(fx.to); if (screenName !== 'lobby' || !h || round) return false;
+    if (calm || !window.Crowd || !Crowd.actor) { Look.toast(`📮 A letter for ${fx.name}!`); posted(); return true; }
+    if (visiting) { if (held) return false; goHome(); }
+    const from = h.x > MX ? 1500 : -70, k = .74 * Math.max(.85, zoom), free = () => { round = null; };
+    round = setTimeout(free, 30000);
+    Crowd.actor('Postie Paula', k, $('#crowdDoor'), (p) => {
+      if (screenName !== 'lobby' || !byId(fx.to)) { clearTimeout(round); free(); return p.end(); }
+      let gave = false; p.done = () => { clearTimeout(round); free(); };
+      const door = () => h.x + h.look.dx * zoom, side = from < h.x ? -1 : 1, brisk = (to) => Math.max(1.5, Math.abs(to - p.x) / (p.s.loops.walk.v * 6)), stride = (v) => { if (p.flick) p.flick.playbackRate = Math.min(2, v * .8); };
+      p.el.style.zIndex = 10; p.at(from, 706);
+      let to = door() + side * 46 * zoom, v = brisk(to);
+      p.to(to, () => {
+        p.clip('wave'); p.say(['Post!', `Letter for ${fx.name}!`, 'Ooh, this one’s heavy!', 'Sign here. Only joking.', 'It came by sledge!'][Math.floor(Math.random() * 5)], 2300);
+        p.wait(900, () => {
+          const e = thing(LETTER, p.x - side * 20 * zoom, 706 - 52 * k, 54);
+          arc(e, door() - p.x + side * 20 * zoom, 14, 46, 620, -side * 20).then(() => {
+            e.remove(); if (gave || h.left) return; gave = true; posted(); shake(h); api.sfx('reveal');
+            const m = thing(LETTER, h.x, roofY(h) - 20, 96); // and up it pops, so the whole room can see who's got mail
+            wait(m.animate([{ transform: 'translateY(40px) scale(.1)', opacity: 0 }, { transform: 'translateY(-34px) scale(1.15) rotate(-8deg)', opacity: 1, offset: .2 }, { transform: 'translateY(-26px) scale(1) rotate(7deg)', opacity: 1, offset: .5 }, { transform: 'translateY(-34px) scale(1) rotate(-6deg)', opacity: 1, offset: .8 }, { transform: 'translateY(-90px) scale(.6)', opacity: 0 }], { duration: 3000, fill: 'both' })).then(() => m.remove());
+          });
+        });
+        p.wait(2700, () => { v = brisk(from); p.to(from, p.end, v); stride(v); });
+      }, v); stride(v);
+    });
     return true;
   }
 
@@ -643,18 +752,24 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     if (text) text.insertAdjacentHTML('beforeend', cap('qcap'));
     app.querySelectorAll('.option').forEach((o) => { o.classList.add('cracker'); o.insertAdjacentHTML('afterbegin', '<i class="ck l"></i><i class="ck r"></i>'); });
     fitQuestion(app);
-    if (document.fonts) document.fonts.ready.then(() => app.querySelector('.question') && fitQuestion(app));
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => app.querySelector('.question') && fitQuestion(app));
   }
   // Long questions and big text settings: shrink a little until it all fits above the houses.
   function fitQuestion(app, again) { // again: the fun fact has just arrived, so carry on from the size it already is
     const el = app.querySelector('.question'), last = app.querySelector('[data-fact]');
-    let f = again ? parseFloat(app.style.getPropertyValue('--fit')) || 1 : 1;
+    const from = again ? parseFloat(app.style.getPropertyValue('--fit')) || 1 : 1;
     const least = .55 / Math.max(1, S.settings.tvScale || 1);
     if (!again) app.style.setProperty('--fit', 1);
-    while (f > least && last.offsetTop + last.offsetHeight > el.clientHeight + 2) { f -= .03; app.style.setProperty('--fit', f.toFixed(2)); }
+    const fits = () => last.offsetTop + last.offsetHeight <= el.clientHeight + 2;
+    if (from <= least || fits()) return;
+    // The biggest size that fits, a step of .03 at a time, found by halving: each try makes the browser lay the page out again.
+    const size = (n) => app.style.setProperty('--fit', (from - .03 * n).toFixed(2));
+    let lo = 1, hi = Math.max(1, Math.ceil((from - least) / .03 - 1e-9));
+    while (lo < hi) { const n = (lo + hi) >> 1; size(n); if (fits()) hi = n; else lo = n + 1; }
+    size(lo);
   }
   // Every player has a little house along the bottom. The lights come on when they've answered.
-  const mini = (p) => { const h = here.find((x) => x.id === p.id), [wall, roof] = PAL[(h ? h.i : 0) % 6];
+  const mini = (p) => { const h = here.find((x) => x.id === p.id), [wall, roof] = h ? h.look.colours : PAL[0];
     return `<svg viewBox="0 0 120 112"><path d="M18 56L60 16l42 40v52H18z" fill="${wall}"/><path d="M60 16l42 40v52H60z" fill="#231a48" opacity=".15"/><path d="M4 58L60 8l56 50-8 8L60 26 12 66z" fill="${roof}"/><path d="M60 2L2 58q-2 9 6 8 6 0 8-7 6 5 11-4l33-30 33 30q5 9 11 4 2 7 8 7 8 1 6-8z" fill="#eef0fb"/><g class="bulbs"></g><circle cx="60" cy="74" r="29" fill="#fff4df"/><circle cx="60" cy="74" r="25" fill="#2d2a55"/></svg><svg class="glow" viewBox="0 0 120 112"><circle cx="60" cy="74" r="25" fill="#ffc766"/><ellipse cx="60" cy="109" rx="56" ry="6" fill="#ffcf8a" opacity=".7"/></svg>`; };
   const STAR = '<svg viewBox="0 0 100 100"><path fill="#ffcf6b" d="M50 0l7 28 18-22-5 28 27-9-20 20 23 5-23 6 20 19-27-8 5 27-18-21-7 27-7-27-18 21 5-27-27 8 20-19-23-6 23-5L3 25l27 9-5-28 18 22z"/><path fill="#fff4df" d="M50 24l4 17 13-9-7 14 17 4-17 4 7 14-13-9-4 17-4-17-13 9 7-14-17-4 17-4-7-14 13 9z"/></svg>';
   function pull() { // the right cracker goes bang
@@ -683,7 +798,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
       }
       const cls = 'vh' + (p.answered ? ' done' : '') + (reveal ? (p.correct ? ' right' : ' wrong') : '');
       if (c.className !== cls) c.className = cls;
-      if (c.dataset.r !== String(p.correctCount)) { c.dataset.r = p.correctCount; c.querySelector('.bulbs').innerHTML = string([[9, 66], [60, 15], [111, 66]], p.correctCount, 12, 4); }
+      if (c.dataset.r !== String(p.correctCount)) { c.dataset.r = p.correctCount; c.querySelector('.bulbs').innerHTML = House.string([[9, 66], [60, 15], [111, 66]], p.correctCount, 12, 4); }
       if (reveal && p.gain && !c.querySelector('.gain')) c.insertAdjacentHTML('beforeend', `<span class="gain">+${nf(p.gain)}</span>`);
     }
     if (reveal && list.some((p) => p.correct)) { if (window.Folk) Folk.cheer(); if (window.Crowd) Crowd.cheer(); }
@@ -702,7 +817,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     const lead0 = S.players.length ? Math.max(...S.players.map(was)) : 0;
     $('#race h2').textContent = q ? `After question ${q.index + 1}` : 'The scores so far';
     $('#lanes').innerHTML = flying.map((p, i) => {
-      const h = here.find((x) => x.id === p.id), c = PAL[(h ? h.i : i) % 6][0];
+      const h = here.find((x) => x.id === p.id), c = h ? h.look.colours[0] : PAL[i % 6][0];
       return `<div class="lane ${lead0 && was(p) === lead0 ? 'lead' : ''}" data-id="${p.id}" style="top:${y0 + i * gap}px;transform:translateX(${X(was(p))}px)"><div class="trail" style="background:linear-gradient(90deg,rgba(${TRAIL[i % 7]},0) 10%,rgba(${TRAIL[i % 7]},.62))"></div><div class="who"><span>${esc(p.name)}</span><b>${nf(was(p))}</b></div><div class="bob" style="animation-delay:-${i * .37}s">${sled(c, '#ffcf6b', '#a8714e', 1)}<i>${esc(p.avatar)}</i></div><svg class="crown" viewBox="0 0 44 36"><path d="M2 8l10 9L22 0l10 17 10-9-5 27H7z" fill="#ffcf6b"/></svg></div>`;
     }).join('');
     $('#restline').textContent = S.players.slice(show).map((p) => `${p.rank}. ${p.name} ${nf(p.score)}`).join('   ');
@@ -766,7 +881,7 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
       if (n > 1) { const el = $('#pl' + n); if (el.innerHTML) { el.classList.add('in'); api.sfx('reveal'); } return; }
       show(3); show(2);
       if (!P.length) return;
-      const w = here.find((h) => h.id === P[0].id), z = tied || !w ? 1.12 : 1.35 / zoom, x = tied || !w ? MX : w.x;
+      const w = here.find((h) => h.id === P[0].id), high = w ? parseFloat(w.el.querySelector('.rise').style.getPropertyValue('--roof')) || 0 : 0, z = tied || !w ? 1.12 : Math.min(1.35, 510 / (372 - high)) / zoom, /* (room for the crown, even on top of a flamingo) */ x = tied || !w ? MX : w.x;
       $('#fin h2').textContent = tied ? "It's a tie!" : `${P[0].name} wins!`;
       fitWinner();
       $('#fin p').textContent = tied ? `${winners.map((p) => p.name).join(' and ')}, on ${pts(P[0])}` : pts(P[0]);
@@ -917,11 +1032,12 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     addEventListener('resize', fit); fit(); pick(0);
     const cr = document.createElement('link'); cr.rel = 'stylesheet'; cr.href = '/css/crackers.css'; document.head.append(cr);
     // The characters and places are extras: the village works without them.
-    if (!calm) for (const n of ['folk', 'town', 'cast', 'crowd', 'places', 'land']) {
+    if (!calm) for (const n of ['folk', 'town', 'cast', 'crowd', 'places', 'land', 'magic']) {
       if (n !== 'cast' && n !== 'land') { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `/css/village-${n}.css`; document.head.append(l); }
       const s = document.createElement('script'); s.async = false; s.src = `/js/village-${n}.js`; document.head.append(s); // (in order: the crowd needs the first two)
-      if (n === 'crowd') { s.onload = () => { Crowd.init({ far: $('#crowdFar'), back: $('#crowdBack'), door: $('#crowdDoor'), front: $('#crowd') }, { tv: TV, rail: LAND.rail, halt: LAND.halt, ctx: () => ({ names: here.map((h) => h.p.name), busy: blocked() || !!root.querySelector('.say') }) }).then(() => { fit(); crowd(); if (active && screenName) folk(sceneOf()); }); }; continue; }
-      if (n === 'land') s.onload = () => { Land.init({ far: $('#crowdFar'), mid: $('#midLife'), hide: $('#midBack'), sky: $('#folkSky'), front: $('#folkFront'), board: $('#board') }, { tv: TV, land: LAND, busy: blocked }); crowd(); if (active && screenName) Land.scene(sceneOf()); };
+      if (n === 'crowd') { s.onload = () => { Crowd.init({ far: $('#crowdFar'), back: $('#crowdBack'), door: $('#crowdDoor'), front: $('#crowd') }, { tv: TV, rail: LAND.rail, halt: LAND.halt, ctx: () => ({ names: here.map((h) => h.p.name), busy: blocked() || !!root.querySelector('.say') || !!(window.Magic && Magic.on()) }) }).then(() => { fit(); crowd(); if (active && screenName) folk(sceneOf()); }); }; continue; }
+      if (n === 'land') s.onload = () => { Land.init({ far: $('#crowdFar'), mid: $('#midLife'), hide: $('#midBack'), sky: $('#folkSky'), front: $('#folkFront'), board: $('#board') }, { tv: TV, land: LAND, busy: () => blocked() || !!(window.Magic && Magic.on()) }); crowd(); if (active && screenName) Land.scene(sceneOf()); };
+      if (n === 'magic') s.onload = () => { Magic.init({ sky: $('#folkSky'), far: $('#crowdFar'), hide: $('#midBack'), back: $('#folkBack'), front: $('#folkFront') }, { tv: TV, ctx: () => ({ names: here.map((h) => h.p.name), houses: here.map((h) => ({ x: h.x, top: roofY(h) - 24 * zoom, el: h.el.querySelector('.rise') })), tree: $('#tree'), font: getComputedStyle($('h1')).fontFamily, sfx: api.sfx, scale: Math.min(innerWidth / 1920, innerHeight / 1080), busy: blocked() || visiting || !!round || !!builders }) }); crowd(); if (active && screenName) Magic.scene(sceneOf()); };
       if (n === 'folk' || n === 'town') s.onload = () => { if (n === 'folk') Folk.init({ back: $('#folkBack'), front: $('#folkFront'), sky: $('#folkSky') }, { tv: TV }); else Town.init($('#town'), { tv: TV, doors: () => here.map((h) => ({ x: h.x, k: zoom })) }); if (active && screenName) folk(sceneOf()); crowd(); };
     }
   }
@@ -933,5 +1049,5 @@ function gift(g,i){if(!GX[g])return null;const[x,y]=GX[g],[c1,,c2]=PAL[i%6],d=do
     if (!yes) folk('off');
   }
 
-  return { init, on, screen, chat, elf, intro, dress, strip, race, finale, press, visit, flick, home: goHome };
+  return { init, on, screen, chat, elf, news, post, meter, intro, dress, strip, race, finale, press, visit, flick, home: goHome };
 })();

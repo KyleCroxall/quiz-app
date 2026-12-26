@@ -10,6 +10,7 @@ window.Tune = (() => {
 
   let el = null, canvas, g2, raf = 0;
   let audio = null, ctx = null, analyser = null, timeData, freqData, routed = false;
+  let wire = null;                   // joins the playing clip to the synthesizer; unplugged when the clip is finished with
   let state = 'idle';                // idle | clip | waiting | reveal
   let clipKey = null, clipUrl = null, startAt = 0, stopTimer = 0, fadeRaf = 0;
   let level = 0, smooth = new Float32Array(BARS), t0 = performance.now();
@@ -35,13 +36,16 @@ window.Tune = (() => {
     canvas = el.querySelector('canvas');
     g2 = canvas.getContext('2d');
     t0 = performance.now();
+    box = null; shown = -1;
     loop();
   }
 
   function unmount() {
     stop();
+    clearTimeout(nap);
     cancelAnimationFrame(raf);
     raf = 0;
+    if (watcher) watcher.disconnect();
     if (el) el.remove();
     el = null;
     state = 'idle';
@@ -98,7 +102,7 @@ window.Tune = (() => {
 
   function route() {
     if (routed || !ctx || noRoute || !audio) return;
-    try { ctx.createMediaElementSource(audio).connect(analyser); routed = true; } catch (_) { noRoute = true; }
+    try { wire = ctx.createMediaElementSource(audio); wire.connect(analyser); routed = true; } catch (_) { noRoute = true; }
   }
 
   function fadeTo(target, ms, then) {
@@ -129,7 +133,9 @@ window.Tune = (() => {
   function stop() {
     clearTimeout(stopTimer);
     cancelAnimationFrame(fadeRaf);
-    if (audio) { audio.pause(); audio.removeAttribute('src'); audio.load(); }
+    if (audio) { audio.onerror = audio.onended = null; audio.pause(); audio.removeAttribute('src'); audio.load(); }
+    if (wire) wire.disconnect(); // straight away, instead of whenever the browser gets round to it
+    wire = null;
     audio = null;
     clipUrl = null;
     routed = false;
@@ -190,16 +196,37 @@ window.Tune = (() => {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   // ---------------------------------------------------------------- the synthesizer
+  // (The canvas is only measured when it changes size: asking on every drawing makes the browser lay the whole page out again.)
+  let box = null, watcher = null, shown = -1, shownAt = 0;
+  function measure() {
+    box = { w: canvas.clientWidth, h: canvas.clientHeight };
+    if (watcher) watcher.disconnect();
+    if (!window.ResizeObserver) return;
+    const c = canvas;
+    watcher = new ResizeObserver(() => { if (c === canvas) box = { w: c.clientWidth, h: c.clientHeight }; });
+    watcher.observe(c);
+  }
   function size() {
+    if (!window.ResizeObserver) measure();
     const dpr = Math.min(window.devicePixelRatio || 1, ENV.maxDpr || 2);
-    const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+    const w = Math.round(box.w * dpr), h = Math.round(box.h * dpr);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     return { w, h, dpr };
   }
 
+  // On a Fire TV drawing this on every frame takes the power the song itself needs, so it's drawn less often:
+  // about 20 times a second while a song plays, 8 while it waits. Each drawing then moves things on further.
+  // (It sleeps in between: even asking for a frame and doing nothing with it makes the browser go over the whole page.)
+  let drawn = 0, nap = 0;
   function loop() {
-    raf = requestAnimationFrame(loop);
-    if (!el || !canvas.clientWidth) return;
+    if (LITE) nap = setTimeout(() => { raf = requestAnimationFrame(loop); }, audio && !audio.paused ? 40 : 110);
+    else raf = requestAnimationFrame(loop);
+    const at = performance.now(), gap = at - drawn;
+    drawn = at;
+    if (!el) return;
+    if (!box) measure();
+    if (!box.w && window.ResizeObserver) return;
+    const steps = LITE ? Math.min(8, gap / 16.7) : 1, ease = (k) => 1 - Math.pow(1 - k, steps);
     const { w, h, dpr } = size();
     const t = (performance.now() - t0) / 1000;
     const live = routed && audio && !audio.paused;
@@ -210,32 +237,39 @@ window.Tune = (() => {
     let target = 0.12;
     if (live) { let sum = 0; for (let i = 0; i < 64; i++) sum += freqData[i]; target = Math.min(1, sum / 64 / 230); }
     else if (playing) target = 0.55 + 0.25 * Math.sin(t * 7) * Math.sin(t * 2.3);
-    level += (target - level) * 0.2;
-    el.style.setProperty('--lvl', level.toFixed(3));
+    level += (target - level) * ease(0.2);
+    if (!LITE || (Math.abs(level - shown) > 0.02 && at - shownAt > 95)) { shown = level; shownAt = at; el.style.setProperty('--lvl', level.toFixed(3)); }
 
     g2.clearRect(0, 0, w, h);
     const mid = h * 0.46;
 
     // Frequency bars along the bottom, red → gold → green, with a snowflake cap on tall bars.
-    const bw = w / BARS;
+    const bw = w / BARS, tops = [];
     for (let i = 0; i < BARS; i++) {
       let v;
       if (live) { const bin = Math.floor(Math.pow(i / BARS, 1.7) * freqData.length * 0.7) + 1; v = freqData[bin] / 255; }
       else v = (playing ? 0.35 : 0.07) * (0.6 + 0.4 * Math.sin(t * 3 + i * 0.6)) * (1 + Math.sin(t * 1.3 + i));
-      smooth[i] += (v - smooth[i]) * 0.35;
+      smooth[i] += (v - smooth[i]) * ease(0.35);
       const bh = Math.max(2 * dpr, smooth[i] * h * 0.42);
-      const col = COLORS[i % 3];
-      g2.fillStyle = col;
-      g2.globalAlpha = 0.85;
       const x = i * bw + bw * 0.18, y = h - bh;
-      g2.fillRect(x, y, bw * 0.64, bh);
-      // candy-cane stripes on the bars
-      g2.globalAlpha = 0.35;
-      g2.fillStyle = '#fff';
-      for (let sy = h - 6 * dpr; sy > y; sy -= 14 * dpr) g2.fillRect(x, sy, bw * 0.64, 3 * dpr);
-      g2.globalAlpha = 1;
-      if (smooth[i] > 0.55 && Math.random() < (LITE ? 0.05 : 0.12)) flakes.push({ x: x + bw * 0.32, y, vy: -(1 + Math.random() * 2) * dpr, life: 1, c: COLORS[(i + 1) % 4] });
+      tops.push(y);
+      if (smooth[i] > 0.55 && Math.random() < (LITE ? 0.05 * steps : 0.12)) flakes.push({ x: x + bw * 0.32, y, vy: -(1 + Math.random() * 2) * dpr, life: 1, c: COLORS[(i + 1) % 4] });
     }
+
+    g2.globalAlpha = 0.85;
+    for (let c = 0; c < 3; c++) {
+      g2.beginPath();
+      for (let i = c; i < BARS; i += 3) g2.rect(i * bw + bw * 0.18, tops[i], bw * 0.64, h - tops[i]);
+      g2.fillStyle = COLORS[c];
+      g2.fill();
+    }
+    // candy-cane stripes on the bars
+    g2.beginPath();
+    for (let i = 0; i < BARS; i++) for (let sy = h - 6 * dpr; sy > tops[i]; sy -= 14 * dpr) g2.rect(i * bw + bw * 0.18, sy, bw * 0.64, 3 * dpr);
+    g2.globalAlpha = 0.35;
+    g2.fillStyle = '#fff';
+    g2.fill();
+    g2.globalAlpha = 1;
 
     // Three glowing waveforms: the song's own wave in three colours, each a little behind the other.
     const N = LITE ? 96 : 180;
@@ -264,7 +298,7 @@ window.Tune = (() => {
     // Little snowflakes and stars float up off the loudest bars.
     for (let i = flakes.length - 1; i >= 0; i--) {
       const f = flakes[i];
-      f.y += f.vy; f.x += Math.sin(t * 3 + i) * 0.4 * dpr; f.life -= 0.012;
+      f.y += f.vy * steps; f.x += Math.sin(t * 3 + i) * 0.4 * dpr * steps; f.life -= 0.012 * steps;
       if (f.life <= 0 || f.y < 0) { flakes.splice(i, 1); continue; }
       g2.globalAlpha = f.life;
       g2.fillStyle = f.c;

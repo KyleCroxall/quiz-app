@@ -46,6 +46,7 @@ const DEFAULT_SETTINGS = {
   design: 'classic',      // how the TV looks: 'classic' or 'village' (the snowy village)
   hallOfFame: true,       // show the podium of most wins this Christmas in the lobby
   pals: true,             // Christmas characters pop up on the phones, and an elf runs from phone to phone
+  palsReset: 0,           // when everyone's albums of friends were last emptied (each phone empties its own when this changes)
   chat: true,             // phones can send messages and stickers to the TV between questions
   weatherPlace: 'Scunthorpe', // town for the weather in the lobby ('' = don't show the weather)
   theme: 'classic',
@@ -280,6 +281,13 @@ function rankOf(p) {
   const list = sortedPlayers();
   return list.findIndex((x) => x.score === p.score) + 1;
 }
+// A new game starts without anyone who left a while ago (a phone that has only gone to sleep keeps its place).
+const GONE_MS = 10 * 60000;
+function dropGone() {
+  for (const [token, p] of players) if (!p.connected && Date.now() - (p.leftAt || 0) > GONE_MS) removePlayer(token);
+}
+// However somebody goes (leaving, kicked, long gone), their post is sorted out too.
+function removePlayer(token) { players.delete(token); socketsByToken.delete(token); postGone(token); }
 function connectedPlayers() {
   return [...players.values()].filter((p) => p.connected);
 }
@@ -434,6 +442,8 @@ function startGame(mode = 'quiz') {
   // Now and then the quizmaster reads out a good fact: one or two in a game of twenty, never close together.
   let next = 1 + Math.floor(Math.random() * 3);
   game.questions.forEach((q, i) => { q.tell = i >= next && q.gem && !q.song; if (q.tell) next = i + 5 + Math.floor(Math.random() * 3); });
+  dropGone();
+  lobbyOver();
   for (const p of players.values()) Object.assign(p, { score: 0, streak: 0, correctCount: 0, catches: 0, answer: null, lastGain: 0, lastCorrect: null });
   game.qIndex = -1;
   game.paused = false;
@@ -652,7 +662,7 @@ function finish() {
 
 // ---------------------------------------------------------------- Sketchy Santa (lib/sketch.js)
 const sketch = require('./lib/sketch')({
-  game, players, connected: connectedPlayers, clearTimer, schedule, setSpeech, broadcast, finish, backToLobby,
+  game, players, dropGone: () => { dropGone(); lobbyOver(); }, connected: connectedPlayers, clearTimer, schedule, setSpeech, broadcast, finish, backToLobby,
   clean: (t) => cleanChat(t), join: L.join, plain: L.plain, prefetch: prefetchSpeech, auto: () => settings.autoAdvance,
   answered: (id) => io.to('hosts').emit('fx', { type: 'answered', id }),
 });
@@ -716,7 +726,7 @@ function speechFinished(key) {
 // ---------------------------------------------------------------- the runaway elf
 // Between questions an elf hops from phone to phone until somebody taps him. The TV hears how it went.
 // Catching him never changes the scores: there's a prize for it at the end instead.
-const ELF_PHASES = ['lobby', 'reveal', 'scores'], ELF_STAYS = 3400;
+const ELF_PHASES = ['lobby', 'reveal', 'scores'], ELF_STAYS = 2500;
 let elf = null, elfTimer = null, elfRuns = 0;
 function elfLoose(delay) {
   if (elf) return; // (already out: he carries on)
@@ -733,13 +743,76 @@ function elfHop(from, hops) {
   for (const s of socketsByToken.get(p.token) || []) s.emit('fx', { type: 'elf', id: elf.id, ms: ELF_STAYS });
   elfTimer = setTimeout(() => elfHop(p.id, hops + 1), ELF_STAYS + 500); // (a little grace for a slow phone)
 }
-setInterval(() => { if (game.phase === 'lobby' && !elf) elfLoose(0); }, 50000).unref();
+setInterval(() => { if (game.phase === 'lobby' && !elf) elfLoose(0); }, 80000).unref();
+
+// ---------------------------------------------------------------- the village: houses, snowballs, magic and the post
+const HOUSE = /^\d{1,2}(\.\d{1,2}){13}$/; // (public/js/house.js knows what the numbers mean)
+const cleanHouse = (h) => (typeof h === 'string' && HOUSE.test(h) ? h : '');
+const GAME_ON = 'A game is on. Back in the lobby you can!';
+const THROW_MS = 2000, DO_MS = 2500, SNOW_MS = 15000, GOLD_MS = 45000;
+const DOINGS = ['dance', 'firework', 'snow'], GOLD_PHASES = ['lobby', 'scores', 'reveal'];
+let lastSnow = 0;
+const toPhones = (p, fx) => { for (const s of socketsByToken.get(p.token) || []) s.emit('fx', fx); };
+function toEveryone(fx) { io.to('hosts').emit('fx', fx); for (const p of players.values()) toPhones(p, fx); }
+
+// The magic meter: everybody taps together, and when it's full the whole village goes off.
+const MAGIC_TAP_MS = 350, MAGIC_REST_MS = 30000, METER_MS = 400;
+let magicCount = 0, magicTill = 0, meterAt = 0, meterTimer = null;
+const magicTarget = () => 50 + 40 * connectedPlayers().length;
+const magicV = () => Math.min(100, Math.floor(100 * magicCount / magicTarget())) / 100; // (rounded down: 1 really is full)
+function sendMeter(now) {
+  if (meterTimer && !now) return; // (one is already on its way, and it'll have the newest number)
+  clearTimeout(meterTimer);
+  const go = () => { meterTimer = null; meterAt = Date.now(); toEveryone({ type: 'meter', v: magicV() }); };
+  const wait = now ? 0 : meterAt + METER_MS - Date.now();
+  if (wait > 0) meterTimer = setTimeout(go, wait); else go();
+}
+
+// The post: a letter waits a while, then Postie Paula walks it to the house on the TV. Only when she's been does
+// the text go to the other phone, and an unsigned letter never says who sent it. The TV is never told either.
+const LETTER_WAIT_MS = 9000, POST_GAP_MS = 2500, POST_LOST_MS = 45000, POST_KEEP_MS = 60000, MAIL_MS = 5000, MAIL_BAG = 3, INBOX = 12;
+let letters = [], lastPost = 0; // letters: oldest first. Once read out, a letter lives in the recipient's inbox
+const undelivered = (l) => l.state === 'waiting' || l.state === 'out';
+function postRound() {
+  const now = Date.now();
+  let news = false;
+  for (const l of letters) if (l.state === 'out' && now - l.outAt >= POST_LOST_MS) { l.state = 'waiting'; news = true; } // (the TV was busy: try again)
+  const kept = letters.filter((l) => undelivered(l) || now - l.doneAt < POST_KEEP_MS);
+  if (kept.length !== letters.length) { letters = kept; news = true; }
+  const tv = [...io.sockets.sockets.values()].some((s) => s.data.host && !s.data.admin); // (an admin phone has no street)
+  if (game.phase === 'lobby' && !game.paused && tv && now - lastPost >= POST_GAP_MS && !letters.some((l) => l.state === 'out')) {
+    const l = letters.find((x) => x.state === 'waiting' && now - x.at >= LETTER_WAIT_MS && players.has(x.to));
+    if (l) { l.state = 'out'; l.outAt = now; io.to('hosts').emit('fx', { type: 'post', id: l.id, to: l.toId, name: l.toName }); news = true; }
+  }
+  if (news) broadcast();
+}
+setInterval(postRound, 1000).unref();
+function posted(id) {
+  const l = letters.find((x) => x.id === id && x.state === 'out'), p = l && players.get(l.to);
+  if (!p) return;
+  l.state = 'delivered'; l.doneAt = lastPost = Date.now();
+  const mail = { id: l.id, from: l.anon ? '' : l.fromName, fromId: l.anon ? '' : l.fromId, text: l.text };
+  p.inbox = [{ ...mail, read: false }, ...(p.inbox || [])].slice(0, INBOX);
+  toPhones(p, { type: 'mail', ...mail });
+  broadcast();
+}
+// Somebody left: their own letters go with them, and letters to them go back to the sender.
+function postGone(token) {
+  letters = letters.filter((l) => l.from !== token);
+  for (const l of letters) if (l.to === token && undelivered(l)) { l.state = 'returned'; l.doneAt = Date.now(); }
+}
+// A game is starting: the meter empties, and a letter on its way goes back in the bag until the next lobby.
+function lobbyOver() {
+  magicCount = 0; clearTimeout(meterTimer); meterTimer = null;
+  for (const l of letters) if (l.state === 'out') l.state = 'waiting';
+}
 
 // ---------------------------------------------------------------- views
 function publicPlayer(p, includeAnswer) {
   return {
     id: p.id, name: p.name, avatar: p.avatar, score: p.score, streak: p.streak, connected: p.connected,
     answered: p.answer != null, rank: rankOf(p), correctCount: p.correctCount, catches: p.catches || 0,
+    house: p.house || '', golds: p.golds || 0,
     ...(includeAnswer ? { answer: p.answer, correct: p.lastCorrect, gain: p.lastGain } : {}),
   };
 }
@@ -747,7 +820,7 @@ const showQuestion = () => ['reading', 'answering', 'reveal'].includes(game.phas
 const pts = (n) => (n === 1 ? '1 point' : `${n} points`);
 const lookSettings = () => ({
   title: settings.title, theme: settings.theme, headingFont: settings.headingFont, bodyFont: settings.bodyFont,
-  phoneScale: settings.phoneScale, snow: settings.snow, lights: settings.lights, design: settings.design, pals: settings.pals !== false,
+  phoneScale: settings.phoneScale, snow: settings.snow, lights: settings.lights, design: settings.design, pals: settings.pals !== false, palsReset: settings.palsReset,
   // Quick game settings on the phone join screen (changeable only before a game starts).
   quick: { scoring: settings.scoring, questionCount: settings.questionCount, timeLimit: settings.timeLimit, open: game.phase === 'lobby' },
 });
@@ -782,6 +855,7 @@ async function hostView() {
     settings, joinUrl: url, qr: game.phase === 'lobby' ? await qrFor(url) : '', wifi: wifiName, weather: weather.current(), fame: settings.hallOfFame !== false && game.phase === 'lobby' ? fame.view() : null, // the QR picture only shows in the lobby
     players: sortedPlayers().map((p) => publicPlayer(p, reveal)),
     question: questionView(), sketch: sketch.hostView(),
+    magic: magicV(),
     correct: reveal && q ? q.answer : null,
     fact: reveal && q ? q.fact : '',
     reveal: reveal ? game.reveal : null,
@@ -805,7 +879,7 @@ const CHAT_STICKERS = ['🎅', '🎄', '😂', '🔥', '👏', '❄️', '🎁',
 const CHAT_PHASES = ['lobby', 'scores', 'final'];
 // A family quiz on the telly: the worst words become a little tree.
 const RUDE = /[a-z]*(fuck|shit|cunt|bitch|bastard|wank|twat|bollock|whore|slag|nigg|fag)[a-z]*|\b(dick|prick|piss|pissed|arse|arsehole|cock|tits)\b/gi;
-const cleanChat = (text) => String(text || '').replace(/[\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80).replace(RUDE, (w) => (/scunthorpe/i.test(w) ? w : '🎄')); // (not the town!)
+const cleanChat = (text) => [...String(text || '').replace(/[\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim()].slice(0, 80).join('').replace(RUDE, (w) => (/scunthorpe/i.test(w) ? w : '🎄')); // (not the town!)
 
 function playerView(p) {
   const reveal = game.phase === 'reveal';
@@ -819,6 +893,10 @@ function playerView(p) {
     playerCount: list.length,
     chat: settings.chat !== false && CHAT_PHASES.includes(game.phase),
     question: questionView(), sketch: sketch.playerView(p),
+    magic: magicV(),
+    // The rest of the street, to throw snowballs at and write to.
+    others: CHAT_PHASES.includes(game.phase) ? [...players.values()].filter((x) => x !== p).map((x) => ({ id: x.id, name: x.name, avatar: x.avatar, house: x.house || '', connected: x.connected })) : null,
+    post: { out: letters.filter((l) => l.from === p.token).map((l) => ({ id: l.id, to: l.toId, name: l.toName, state: l.state, at: l.at })), in: p.inbox || [] },
     correct: reveal && q ? q.answer : null,
     fact: reveal && q ? q.fact : '',
     deadline: game.deadline, timeLimit: game.timeLimit,
@@ -861,12 +939,12 @@ io.on('connection', (socket) => {
   socket.on('host:hello', () => { socket.join('hosts'); socket.data.host = true; broadcast(); });
   socket.on('player:hello', () => { socket.join('lobbyless'); socket.emit('look', lookSettings()); });
 
-  socket.on('player:resume', ({ token } = {}, ack) => {
-    if (token && players.has(token)) { attach(socket, token); broadcast(); ack?.({ ok: true }); }
+  socket.on('player:resume', ({ token, house } = {}, ack) => {
+    if (token && players.has(token)) { attach(socket, token); players.get(token).house ||= cleanHouse(house); broadcast(); ack?.({ ok: true }); }
     else ack?.({ ok: false });
   });
 
-  socket.on('player:join', ({ name, avatar } = {}, ack) => {
+  socket.on('player:join', ({ name, avatar, house } = {}, ack) => {
     name = cleanName(name);
     if (!name) return ack?.({ ok: false, error: 'Please enter a name' });
     const taken = new Set([...players.values()].map((p) => p.name.toLowerCase()));
@@ -876,7 +954,7 @@ io.on('connection', (socket) => {
     players.set(token, {
       token, id: crypto.randomBytes(4).toString('hex'), name: finalName, avatar: String(avatar || '🎅').slice(0, 8),
       score: 0, streak: 0, correctCount: 0, answer: null, answeredAt: 0, lastGain: 0, lastCorrect: null,
-      connected: true, joinedAt: Date.now(),
+      connected: true, joinedAt: Date.now(), house: cleanHouse(house), golds: 0,
     });
     attach(socket, token);
     io.to('hosts').emit('fx', { type: 'join', name: finalName, avatar });
@@ -937,9 +1015,92 @@ io.on('connection', (socket) => {
     broadcast();
   });
 
+  // --- the village: things to do with the phone while the street is on the TV
+  const villager = (fn) => (d, ack) => {
+    const p = players.get(socket.data.token), reply = typeof ack === 'function' ? ack : () => {};
+    if (p) fn(p, d && typeof d === 'object' ? d : {}, reply, (error) => reply(error ? { ok: false, error } : { ok: false })); else reply({ ok: false });
+  };
+  const inLobby = (fn) => villager((p, d, reply, no) => (game.phase === 'lobby' ? fn(p, d, reply, no) : no(GAME_ON)));
+  const playerById = (id) => [...players.values()].find((x) => x.id === id);
+
+  socket.on('player:house', inLobby((p, d, reply, no) => {
+    const house = cleanHouse(d.house);
+    if (!house) return no();
+    p.house = house;
+    reply({ ok: true });
+    broadcast();
+  }));
+
+  // A snowball at somebody's house: the TV shows it fly, and it splats on their phone.
+  socket.on('player:throw', inLobby((p, d, reply, no) => {
+    const to = playerById(d.to), now = Date.now();
+    if (!to || to === p) return no();
+    if (!to.connected) return no(`${to.name} isn’t here just now.`);
+    if (now - (p.lastThrow || 0) < THROW_MS) return no('Still making the next snowball…');
+    p.lastThrow = now;
+    io.to('hosts').emit('fx', { type: 'throw', from: p.id, to: to.id });
+    toPhones(to, { type: 'splat', id: p.id, name: p.name });
+    reply({ ok: true });
+  }));
+
+  socket.on('player:do', inLobby((p, d, reply, no) => {
+    const now = Date.now();
+    if (!DOINGS.includes(d.what)) return no();
+    if (now - (p.lastDo || 0) < DO_MS) return no('Get your breath back first! 🎅');
+    if (d.what === 'snow') { if (now - lastSnow < SNOW_MS) return no('It’s still settling!'); lastSnow = now; }
+    p.lastDo = now;
+    io.to('hosts').emit('fx', { type: 'do', id: p.id, name: p.name, what: d.what });
+    reply({ ok: true });
+  }));
+
+  socket.on('player:magic', inLobby((p, d, reply, no) => {
+    const now = Date.now();
+    if (!Number.isInteger(d.n) || d.n < 1) return no();
+    if (now < magicTill) return reply({ ok: false, wait: magicTill - now });
+    if (now - (p.lastMagic || 0) < MAGIC_TAP_MS) return no();
+    p.lastMagic = now;
+    magicCount += Math.min(d.n, 6);
+    const full = magicCount >= magicTarget();
+    if (full) { magicCount = 0; magicTill = now + MAGIC_REST_MS; toEveryone({ type: 'magic', name: p.name }); }
+    sendMeter(full);
+    reply({ ok: true, v: magicV() });
+  }));
+
+  // A rare golden villager, caught on somebody's phone.
+  socket.on('player:gold', villager((p, d, reply, no) => {
+    const who = [...cleanChat(d.who)].slice(0, 40).join('').trim(), now = Date.now();
+    if (!who || !GOLD_PHASES.includes(game.phase) || now - (p.lastGold || 0) < GOLD_MS) return no();
+    p.lastGold = now;
+    p.golds = (p.golds || 0) + 1;
+    io.to('hosts').emit('fx', { type: 'gold', id: p.id, name: p.name, who });
+    reply({ ok: true, golds: p.golds });
+    broadcast();
+  }));
+
+  socket.on('player:mail', villager((p, d, reply, no) => {
+    if (settings.chat === false) return no('Messages are turned off.');
+    if (!CHAT_PHASES.includes(game.phase)) return no('You can post letters between questions.');
+    const to = playerById(d.to), text = cleanChat(d.text), now = Date.now();
+    if (!to || to === p || !text) return no();
+    if (now - (p.lastMail || 0) < MAIL_MS) return no('Let the ink dry first! 🎅');
+    if (letters.filter((l) => l.from === p.token && undelivered(l)).length >= MAIL_BAG) return no('Postie Paula’s bag is full! Wait for one to arrive.');
+    p.lastMail = now;
+    letters.push({ id: crypto.randomBytes(6).toString('hex'), from: p.token, fromId: p.id, fromName: p.name, to: to.token, toId: to.id, toName: to.name, text, anon: !!d.anon, state: 'waiting', at: now });
+    reply({ ok: true });
+    broadcast();
+  }));
+
+  socket.on('player:mailRead', villager((p, d, reply, no) => {
+    const l = (p.inbox || []).find((x) => x.id === d.id);
+    if (!l) return no();
+    l.read = true;
+    reply({ ok: true });
+    broadcast();
+  }));
+
   socket.on('player:leave', () => {
     const token = socket.data.token;
-    if (token) { players.delete(token); socketsByToken.delete(token); revealIfAllIn(); broadcast(); }
+    if (token) { removePlayer(token); revealIfAllIn(); broadcast(); }
   });
 
   // --- host controls
@@ -971,12 +1132,12 @@ io.on('connection', (socket) => {
   socket.on('host:pause', hostOnly(() => (game.paused ? resume() : pause())));
   socket.on('host:end', hostOnly(() => backToLobby()));
   socket.on('host:speechDone', hostOnly(({ key } = {}) => speechFinished(key)));
+  socket.on('host:posted', hostOnly((d) => posted(d?.id))); // the postman on the TV has been
   socket.on('host:kick', hostOnly(({ id } = {}) => {
     for (const [token, p] of players) {
       if (p.id === id) {
-        players.delete(token);
         for (const s of socketsByToken.get(token) || []) s.emit('kicked');
-        socketsByToken.delete(token);
+        removePlayer(token);
       }
     }
     revealIfAllIn();
@@ -1005,7 +1166,7 @@ io.on('connection', (socket) => {
     set?.delete(socket);
     if (set && set.size === 0) {
       const p = players.get(token);
-      if (p) p.connected = false;
+      if (p) { p.connected = false; p.leftAt = Date.now(); }
       // Last remaining answer may now complete the round.
       revealIfAllIn();
       broadcast();

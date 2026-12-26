@@ -39,14 +39,21 @@ Each phone also has its own ⚙️ for text size, font, high contrast, snow and 
 
 The TV has two designs. **Classic** is the original and the default. To try the other, go to Settings → Look & text → **TV design** and pick **Christmas village**. You can switch back whenever you like, and nothing else changes.
 
-- Everyone who joins gets their own house on a snowy street. The regulars (Norman, Brenda, PC Holly and friends) wander past, stop for a chat and turn out to cheer the winner, and there's a sledging hill, a skating pond and a steam train. Now and then the TV drops in on the frozen pond, Santa's workshop or the reindeer stable.
+- Everyone who joins gets their own house on a snowy street. The regulars (Norman, Brenda, PC Holly and friends) wander past, stop for a chat and turn out to cheer the winner, and there's a sledging hill, a skating pond and a steam train. Now and then the TV drops in on the frozen pond, Santa's workshop or the reindeer stable, and every minute or so something enormous happens: Santa and the whole team fly over, a star whale swims past, a giant leans over the hills, there's a balloon parade, or an elf is fired out of a cannon.
 - Answers are Christmas crackers, on the TV and on the phones. Each has its own colour, pattern and ornament, and the right one goes bang.
 - Houses light up as people answer and gain decorations with each right answer. The scores are a sleigh race, and the winner gets fireworks and a delivery from Santa.
 - Some stickers do things to the village: ❄️ throws a snowball, 🥳 sets off a firework and 🎁 drops a present.
 
+### Things to do on your phone in the village lobby
+
+- **Do up your house.** It's on your phone, and whatever you change goes up on the TV: shape, colours, patterns, lights, something daft on the roof, aerials, extensions, the garden and Christmas decorations. Tap a window to switch its light on or off. Your phone remembers your house for next time. It can only be changed in the lobby.
+- **Send a letter** to another player, signed or anonymous. Postie Paula delivers it on the TV, and it can't be read until she has. Meanwhile you can follow it on a not very reliable tracking page. If a game is on, it waits until everyone's back in the lobby.
+- **Throw a snowball** at somebody's house, make yours dance, let off a firework or shake up some snow.
+- **Ring the bell** together to fill the Christmas magic meter. When it's full, look at the TV.
+
 ## Characters on the phones
 
-In both designs, villagers and Christmas characters pop up on everyone's phones with something to say, but never while someone is choosing an answer. Tap one and they join that phone's album of friends.
+In both designs, villagers and Christmas characters pop up on everyone's phones with something to say, but never while someone is choosing an answer. Catch one and they join that phone's album of friends, but be quick: they duck, dodge and pretend to be somewhere else, and a rare few are golden. To empty everyone's albums, use **Reset everyone's friends** in Settings → Game.
 
 Between questions a cheeky elf runs from phone to phone. Tap him in time and the TV hears about it. Catching him doesn't change the scores, but in the village design there's an **Elf catcher** award at the end.
 

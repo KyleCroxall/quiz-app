@@ -100,7 +100,7 @@ window.Crowd = (function () {
   function pet(p) {
     var o = p.o || {};
     function fig(st) { var d = T.dog(st, 0, { ride: 1, c: p.pet }); d.T = o.T || 480; if (o.drag) o.drag(st, d); return d; }
-    return { box: [p.left || -72, -74, 66, 9], clips: {
+    return { box: [p.left || -72, p.tall || -74, p.right || 66, 9], clips: {
       walk: function (st) { var d = fig(st); d.walk(0, 6, d.half(), d.T); d.tail.wag(0, d.T / 4, 16, { r: 22 }, { r: -14 }); return { n: WALK(), t0: d.T, dur: d.T, v: d.speed() }; },
       stand: function (st) { fig(st).head.set({ r: -8 }); return { n: 1, t0: 0, dur: 1000 }; },
       wave: function (st) { var d = fig(st); d.head.set({ r: -14 }); d.tail.wag(0, 95, 8, { r: 26 }, { r: -16 }); d.bob.wag(0, 190, 4, { r: -3 }, { r: 0 }); return { n: 6, t0: 0, dur: 380 }; },
@@ -117,7 +117,7 @@ window.Crowd = (function () {
         if (hop) g.go(k, D / 4, { y: -12 }).go(k + D / 4, D / 4, { y: 0 }); else g.go(0, 1, { r: 0 }).wag(1, D / 4, 16, { r: 3, y: -2 }, { r: -3, y: 0 });
       });
     }
-    return { box: [-84, -74, 84, 8], clips: {
+    return { box: [-84, -88, 84, 8], clips: {
       walk: function (st) { all(st, 420); return { n: WALK(), t0: 421, dur: 420, v: 92 }; }, stand: function (st) { all(st, 400, 1); return { n: 1, t0: 0, dur: 1000 }; },
       wave: function (st) { all(st, 480, 1); return { n: 8, t0: 0, dur: 620 }; }, cheer: function (st) { all(st, 420, 1); return { n: 8, t0: 0, dur: 520 }; }
     } };
@@ -192,8 +192,8 @@ window.Crowd = (function () {
   var FOLK = [
     { n: 'Pip the elf', make: function () { return folk(function (g, x) { return F.elf(g, x, { k: 0 }); }, { step: 'elf' }); }, say: ["I'm on my break.", "Shh. You haven't seen me.", 'Forty thousand to wrap. By hand.', 'The big man has no idea about the glitter.', "It's elf and safety gone mad.", toYou('$? Checking the list. Oh dear.', 'Checking the list. Oh dear.')] },
     { n: 'Juniper the elf', make: function () { return folk(function (g, x) { return F.elf(g, x, { k: 2 }); }, { step: 'elf' }); }, say: ['Who ordered the drum kit?', 'The big man says hurry up!', "It's not the size, it's the bells.", 'Pip said he would do the ribbons. Pip lied.', 'Eleven months of nothing. Then THIS.', toYou('$ asked for WHAT?', 'Somebody asked for WHAT?')] },
-    { n: 'Flake', make: function () { return hopper(F.snowman, [-76, -222, 78, 12]); }, say: ['Is it me, or is it warm?', "I've got a carrot nose for this.", 'Nobody mention summer.', 'I used to be a puddle. We all did.', 'Whose scarf is this? Mine now.', toYou('Do you like my eyes, $? They are coal.', 'Do you like my eyes? They are coal.')] },
-    { n: 'Waddles', make: function () { return folk(F.penguin, { step: 'penguin', box: [-50, -136, 56, 11] }); }, say: ['Wrong pole.', 'Got any fish?', 'I dressed up specially.', 'It is a bit warm for me here.', 'I took a wrong turn at Norway.', toYou('Are you a penguin, $? Shame.', 'Any other penguins? Shame.')] },
+    { n: 'Flake', make: function () { return hopper(F.snowman, [-76, -228, 78, 12]); }, say: ['Is it me, or is it warm?', "I've got a carrot nose for this.", 'Nobody mention summer.', 'I used to be a puddle. We all did.', 'Whose scarf is this? Mine now.', toYou('Do you like my eyes, $? They are coal.', 'Do you like my eyes? They are coal.')] },
+    { n: 'Waddles', make: function () { return folk(F.penguin, { step: 'penguin', box: [-66, -140, 62, 11] }); }, say: ['Wrong pole.', 'Got any fish?', 'I dressed up specially.', 'It is a bit warm for me here.', 'I took a wrong turn at Norway.', toYou('Are you a penguin, $? Shame.', 'Any other penguins? Shame.')] },
     { n: 'Snap', make: function () { return folk(F.ginger, { step: 'ginger', box: [-66, -160, 70, 11] }); }, say: ["You can't catch me!", 'Do not dunk me.', 'Has anyone seen my button?', 'Winston made me. I made a run for it.', 'It is not a limp. Somebody nibbled me.', toYou('I can see you licking your lips, $.', 'I can see you licking your lips.')] },
     { n: 'Rudolph', make: function () { return folk(F.reindeer, { box: [-82, -196, 124, 11] }); }, say: ['Warming up for tonight.', 'Yes, it really glows.', 'Any carrots going?', 'The others are very supportive now.', 'I do the fog. Dasher does the parking.', toYou('I know where you live, $. Obviously.', 'I know where everyone lives. Obviously.')] }
   ];

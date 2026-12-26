@@ -30,6 +30,7 @@
     applyDesign();
     applyLook();
     applyMusic();
+    scoresReset();
     trackStats();
     render();
     handleSpeech();
@@ -54,6 +55,11 @@
     if (fx.type === 'answered') Music.sfx('answered');
     if (fx.type === 'chat') showChat(fx);
     if (fx.type === 'elf') elfNews(fx);
+    if (V && ['throw', 'do', 'meter', 'magic', 'gold'].includes(fx.type)) V.news(fx);
+    if (fx.type === 'post') { // a letter: it only counts as delivered once it's been seen going through the door
+      const posted = () => emit('host:posted', { id: fx.id });
+      let tries = 0; (function go() { if (S?.phase !== 'lobby' || tries++ > 12) return; if (V) { if (!V.post(fx, posted)) setTimeout(go, 3000); } else { Look.toast(`📮 A letter for ${fx.name}!`); posted(); } })();
+    }
   });
 
   // Messages and stickers sent from phones: bubbles at the bottom right (a few at a time), stickers float up the screen.
@@ -113,11 +119,12 @@
       if (villageLoading) return;
       villageLoading = true;
       const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/css/village.css';
-      const js = document.createElement('script'); js.src = '/js/village.js';
-      const ready = () => { if (villageReady || !window.Village || !css.sheet) return; villageReady = true; Village.init({ emit, start, openPicker, openSettings, sfx: (n) => Music.sfx(n), state: () => S, now }); applyDesign(); applyLook(); render(); };
-      js.onload = css.onload = ready;
-      js.onerror = css.onerror = () => { css.remove(); js.remove(); setTimeout(() => { villageLoading = false; }, 5000); }; // Classic carries on; it tries again later
-      document.head.append(css, js);
+      const js = document.createElement('script'); js.src = '/js/village.js'; js.async = false;
+      const hs = document.createElement('script'); hs.src = '/js/house.js'; hs.async = false; // (the houses: the phones use this file too)
+      const ready = () => { if (villageReady || !window.Village || !window.House || !css.sheet) return; villageReady = true; Village.init({ emit, start, openPicker, openSettings, sfx: (n) => Music.sfx(n), state: () => S, now }); applyDesign(); applyLook(); render(); };
+      js.onload = hs.onload = css.onload = ready;
+      js.onerror = hs.onerror = css.onerror = () => { css.remove(); js.remove(); hs.remove(); setTimeout(() => { villageLoading = false; }, 5000); }; // Classic carries on; it tries again later
+      document.head.append(css, hs, js);
       return;
     }
     const next = want ? window.Village : null; // (only set up once it has fully loaded)
@@ -127,6 +134,12 @@
     if (villageReady) Village.on(want);
     app.innerHTML = '';
     screenKey = ''; // draw the current screen again in the new design
+  }
+  // Somebody pressed "Reset everyone's scores": forget the old ones, and draw the leaderboard again if it's up.
+  function scoresReset() {
+    if (!prev || prev.phase !== S.phase || !prev.players.some((p) => p.score) || !S.players.length || S.players.some((p) => p.score)) return;
+    boardScores = new Map(); boardOrder = []; stats = new Map();
+    if (S.phase === 'scores') screenKey = '';
   }
   // Counts for the awards at the end (village design).
   let stats = new Map(), firstIn = null;
@@ -467,7 +480,8 @@
   }
 
   // ---- question / reveal
-  let timerRaf = null, lastTick = null;
+  const ENV = window.QuizEnv || {};
+  let timerRaf = null, timerNap = 0, lastTick = null;
   function buildQuestion() {
     const q = S.question;
     app.innerHTML = `
@@ -497,6 +511,7 @@
     if (V) V.dress(app);
     Music.sfx('whoosh');
     lastTick = null;
+    clearTimeout(timerNap);
     cancelAnimationFrame(timerRaf);
     timerLoop();
   }
@@ -521,7 +536,9 @@
       el.classList.remove('low', 'listen');
       if (num.textContent !== '✓') { num.textContent = '✓'; bar.setAttribute('stroke-dashoffset', '276.5'); }
     }
-    timerRaf = requestAnimationFrame(timerLoop);
+    // Ten times a second is plenty on a Fire TV: every frame makes it go over the whole page again.
+    if (ENV.tv) timerNap = setTimeout(() => { timerRaf = requestAnimationFrame(timerLoop); }, 85);
+    else timerRaf = requestAnimationFrame(timerLoop);
   }
 
   function updateQuestion() {

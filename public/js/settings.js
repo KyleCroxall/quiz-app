@@ -117,6 +117,7 @@ window.Settings = (() => {
         ${(s.scoring || 'speed') === 'speed' ? field('Speed bonus', toggle('speedBonus', s.speedBonus), 'On: 500–1000 points depending on speed. Off: 1000 for every right answer (the streak bonus still applies).') : ''}
         ${field('Question history', `<div class="row"><span>${state.usedCount} questions already asked (they won’t repeat until all are used)</span><button class="btn ghost" data-act="reset-used">Reset</button></div>`)}
         ${field('Scores', `<button class="btn ghost" data-act="reset-scores">Reset everyone’s scores</button>`)}
+        ${field('Friends on the phones', `<button class="btn ghost" data-act="reset-friends">Reset everyone’s friends</button>`, 'Empties every phone’s album of the characters they’ve met. A phone that’s off or away is emptied when it next joins.')}
         ${field('Hall of fame', `<div class="row">${toggle('hallOfFame', s.hallOfFame !== false)}<button class="btn ghost" data-act="reset-fame">Start again</button></div>`, 'A podium in the lobby of who has won the most games this Christmas (games with two or more players). It starts fresh each Christmas.')}`;
       case 'packs': {
         const sel = new Set(s.selectedPacks);
@@ -258,7 +259,17 @@ window.Settings = (() => {
       case 'test-voice': return window.Host?.speak(`Hello! I'm your quizmaster for ${state.settings.title}. Question one: what do you call a reindeer with no eyes? No idea!`);
       case 'reset-used': await fetch('/api/used/reset', { method: 'POST' }); return Look.toast('Question history cleared');
       case 'reset-fame': if (confirm('Clear the hall of fame (everyone’s wins this Christmas)?')) { await fetch('/api/fame/reset', { method: 'POST' }); Look.toast('Hall of fame cleared'); } return;
-      case 'reset-scores': if (confirm('Reset all scores to zero?')) window.Host?.emit('host:resetScores'); return;
+      case 'reset-scores': {
+        if (!confirm('Reset everyone’s scores to zero?')) return;
+        window.Host?.emit('host:resetScores');
+        // The lobby's podium counts games won, not points, so it's kept unless they want that gone too.
+        const podium = state.settings.hallOfFame !== false && (state.phase !== 'lobby' || state.fame);
+        const both = podium && confirm('Clear the Christmas champions podium too (everyone’s wins)?');
+        if (both) await fetch('/api/fame/reset', { method: 'POST' });
+        if (state.phase === 'final') window.Host?.emit('host:end'); // that game's over: back to the lobby
+        return Look.toast(both ? 'Scores and champions cleared' : 'Everyone’s back to zero');
+      }
+      case 'reset-friends': if (confirm('Empty everyone’s album of friends? They’ll have to meet them all again.')) { send({ palsReset: Date.now() }); Look.toast('Everyone’s friends have been reset'); } return;
       case 'reload-packs': await fetch('/api/packs/reload', { method: 'POST' }); return Look.toast('Packs reloaded');
       case 'prepare-pictures': await fetch('/api/pictures/prepare', { method: 'POST' }); return Look.toast('Checking the photos in the background…');
       case 'prepare-songs': await fetch('/api/songs/prepare', { method: 'POST' }); return Look.toast('Finding the song clips in the background…');

@@ -63,6 +63,7 @@ public final class Game {
             "design", "classic",    // how the TV looks: "classic" or "village" (the snowy village)
             "hallOfFame", true,     // show the podium of most wins this Christmas in the lobby
             "pals", true,           // Christmas characters pop up on the phones, and an elf runs from phone to phone
+            "palsReset", 0,         // when everyone's albums of friends were last emptied (each phone empties its own when this changes)
             "chat", true,           // phones can send messages and stickers to the TV between questions
             "weatherPlace", "Scunthorpe", // town for the weather in the lobby ("" = don't show it)
             "theme", "classic",
@@ -118,7 +119,7 @@ public final class Game {
         "[a-z]*(fuck|shit|cunt|bitch|bastard|wank|twat|bollock|whore|slag|nigg|fag)[a-z]*|\\b(dick|prick|piss|pissed|arse|arsehole|cock|tits)\\b",
         java.util.regex.Pattern.CASE_INSENSITIVE);
     static String cleanChat(String text) {
-        String t = (text == null ? "" : text).replaceAll("[\\u0000-\\u001f]", "").replaceAll("\\s+", " ").trim();
+        String t = (text == null ? "" : text).replaceAll("[\\u0000-\\u001f]", "").replaceAll("[\\s\\p{Z}\\ufeff]+", " ").trim();
         if (t.codePointCount(0, t.length()) > 80) t = t.substring(0, t.offsetByCodePoints(0, 80));
         java.util.regex.Matcher m = RUDE.matcher(t);
         StringBuffer out = new StringBuffer();
@@ -128,11 +129,12 @@ public final class Game {
     }
 
     static final class Player {
-        long lastChat;
-        String token, id, name, avatar;
-        int score, streak, correctCount, lastGain, catches;
+        long lastChat, lastThrow, lastDo, lastMagic, lastGold, lastMail;
+        String token, id, name, avatar, house = "";
+        int score, streak, correctCount, lastGain, catches, golds;
+        List<JSONObject> inbox = new ArrayList<>(); // letters the postman has brought, newest first
         Integer answer;
-        long answeredAt, joinedAt;
+        long answeredAt, joinedAt, leftAt;
         Boolean lastCorrect;
         boolean connected;
     }
@@ -188,7 +190,8 @@ public final class Game {
         settingsFile = new File(data, "settings.json");
         usedFile = new File(data, "used-questions.json");
         fame = new Fame(data);
-        exec.scheduleAtFixedRate(() -> { try { if ("lobby".equals(phase) && elfId == 0) elfLoose(0); } catch (Exception ignored) {} }, 50, 50, TimeUnit.SECONDS);
+        exec.scheduleAtFixedRate(() -> { try { if ("lobby".equals(phase) && elfId == 0) elfLoose(0); } catch (Exception ignored) {} }, 80, 80, TimeUnit.SECONDS);
+        exec.scheduleWithFixedDelay(() -> { try { postRound(); } catch (Throwable t) { env.log("Post error: " + t); } }, 1000, 1000, TimeUnit.MILLISECONDS);
         lines = new Lines(env);
         settings = Js.copy(defaults);
         try {
@@ -356,6 +359,13 @@ public final class Game {
         return 0;
     }
 
+    // A new game starts without anyone who left a while ago (a phone that has only gone to sleep keeps its place).
+    private static final long GONE_MS = 10 * 60000;
+    void dropGone() {
+        for (Player p : new ArrayList<>(players.values())) if (!p.connected && now() - p.leftAt > GONE_MS) removePlayer(p.token);
+    }
+    // However somebody goes (leaving, kicked, long gone), their post is sorted out too.
+    private void removePlayer(String token) { players.remove(token); socketsByToken.remove(token); postGone(token); }
     List<Player> connectedPlayers() {
         List<Player> out = new ArrayList<>();
         for (Player p : players.values()) if (p.connected) out.add(p);
@@ -564,6 +574,8 @@ public final class Game {
         for (int i = questions.size() - 1; i >= 0; i--) if (questions.get(i).song != null) songs.resolve(questions.get(i).song, true);
         for (GQ g : questions) if (g.picture != null && !g.picture.direct()) pictures.resolve(g.picture, true);
         mode = wantMode;
+        dropGone();
+        lobbyOver();
         for (Player p : players.values()) { p.score = 0; p.streak = 0; p.correctCount = 0; p.catches = 0; p.answer = null; p.lastGain = 0; p.lastCorrect = null; }
         qIndex = -1;
         paused = false;
@@ -825,6 +837,7 @@ public final class Game {
 
     /** Sketchy Santa takes over the TV and the phones. */
     void sketchBegins() {
+        lobbyOver();
         phase = "sketch"; mode = "sketch"; qIndex = -1; questions = new ArrayList<>(); paused = false; speechDone = new HashSet<>(); fameDone = false; reveal = null; leaderId = null;
     }
 
@@ -881,7 +894,7 @@ public final class Game {
     // Between questions an elf hops from phone to phone until somebody taps him. The TV hears how it went.
     // Catching him never changes the scores: there's a prize for it at the end instead.
     private static final List<String> ELF_PHASES = Arrays.asList("lobby", "reveal", "scores");
-    private static final int ELF_STAYS = 3400;
+    private static final int ELF_STAYS = 2500;
     private int elfRuns, elfId; // elfId 0: he isn't on anybody's phone
     private String elfPlayer;
     private ScheduledFuture<?> elfTimer;
@@ -905,9 +918,198 @@ public final class Game {
         elfTimer = exec.schedule(() -> elfHop(p.id, hops + 1), ELF_STAYS + 500, TimeUnit.MILLISECONDS); // (a little grace for a slow phone)
     }
 
+    // ---------------------------------------------------------------- the village: houses, snowballs, magic and the post
+    private static final Pattern HOUSE = Pattern.compile("[0-9]{1,2}(\\.[0-9]{1,2}){13}"); // (public/js/house.js knows what the numbers mean)
+    private static String cleanHouse(Object h) { return h instanceof String && HOUSE.matcher((String) h).matches() ? (String) h : ""; }
+    private static final String GAME_ON = "A game is on. Back in the lobby you can!";
+    private static final long THROW_MS = 2000, DO_MS = 2500, SNOW_MS = 15000, GOLD_MS = 45000;
+    private static final List<String> DOINGS = Arrays.asList("dance", "firework", "snow"), GOLD_PHASES = Arrays.asList("lobby", "scores", "reveal");
+    private long lastSnow;
+    private void toPhones(Player p, JSONObject fx) {
+        Set<Conn> set = socketsByToken.get(p.token);
+        if (set != null) for (Conn c : set) c.emit("fx", fx);
+    }
+    private void toEveryone(JSONObject fx) { toHosts("fx", fx); for (Player p : players.values()) toPhones(p, fx); }
+
+    // The magic meter: everybody taps together, and when it's full the whole village goes off.
+    private static final long MAGIC_TAP_MS = 350, MAGIC_REST_MS = 30000, METER_MS = 400;
+    private int magicCount;
+    private long magicTill, meterAt;
+    private ScheduledFuture<?> meterTimer;
+    private int magicTarget() { return 50 + 40 * connectedPlayers().size(); }
+    private double magicV() { return Math.min(100, 100 * magicCount / magicTarget()) / 100.0; } // (rounded down: 1 really is full)
+    private void sendMeter(boolean now) {
+        if (meterTimer != null && !now) return; // (one is already on its way, and it'll have the newest number)
+        stopMeter();
+        long wait = now ? 0 : meterAt + METER_MS - now();
+        if (wait > 0) meterTimer = exec.schedule(this::meterGo, wait, TimeUnit.MILLISECONDS); else meterGo();
+    }
+    private void meterGo() { meterTimer = null; meterAt = now(); toEveryone(Js.o("type", "meter", "v", magicV())); }
+    private void stopMeter() { if (meterTimer != null) meterTimer.cancel(false); meterTimer = null; }
+
+    // The post: a letter waits a while, then Postie Paula walks it to the house on the TV. Only when she's been does
+    // the text go to the other phone, and an unsigned letter never says who sent it. The TV is never told either.
+    private static final long LETTER_WAIT_MS = 9000, POST_GAP_MS = 2500, POST_LOST_MS = 45000, POST_KEEP_MS = 60000, MAIL_MS = 5000;
+    private static final int MAIL_BAG = 3, INBOX = 12;
+    private static final class Letter {
+        String id, from, fromId, fromName, to, toId, toName, text, state = "waiting"; // waiting | out | delivered | returned
+        boolean anon;
+        long at, outAt, doneAt;
+        boolean undelivered() { return "waiting".equals(state) || "out".equals(state); }
+    }
+    private final List<Letter> letters = new ArrayList<>(); // oldest first. Once read out, a letter lives in the recipient's inbox
+    private long lastPost;
+    private void postRound() {
+        long now = now();
+        boolean news = false, out = false, tv = false;
+        for (Iterator<Letter> it = letters.iterator(); it.hasNext(); ) {
+            Letter l = it.next();
+            if ("out".equals(l.state) && now - l.outAt >= POST_LOST_MS) { l.state = "waiting"; news = true; } // (the TV was busy: try again)
+            if (!l.undelivered() && now - l.doneAt >= POST_KEEP_MS) { it.remove(); news = true; }
+            if ("out".equals(l.state)) out = true;
+        }
+        for (Conn c : hosts) if (!c.admin) tv = true; // (an admin phone has no street)
+        if ("lobby".equals(phase) && !paused && tv && now - lastPost >= POST_GAP_MS && !out) for (Letter l : letters) {
+            if (!"waiting".equals(l.state) || now - l.at < LETTER_WAIT_MS || !players.containsKey(l.to)) continue;
+            l.state = "out"; l.outAt = now;
+            toHosts("fx", Js.o("type", "post", "id", l.id, "to", l.toId, "name", l.toName));
+            news = true;
+            break;
+        }
+        if (news) broadcast();
+    }
+    private void posted(Object id) {
+        for (Letter l : letters) {
+            Player p = l.id.equals(id) && "out".equals(l.state) ? players.get(l.to) : null;
+            if (p == null) continue;
+            l.state = "delivered"; l.doneAt = lastPost = now();
+            String from = l.anon ? "" : l.fromName, fromId = l.anon ? "" : l.fromId;
+            p.inbox.add(0, Js.o("id", l.id, "from", from, "fromId", fromId, "text", l.text, "read", false));
+            if (p.inbox.size() > INBOX) p.inbox.remove(INBOX);
+            toPhones(p, Js.o("type", "mail", "id", l.id, "from", from, "fromId", fromId, "text", l.text));
+            broadcast();
+            return;
+        }
+    }
+    // Somebody left: their own letters go with them, and letters to them go back to the sender.
+    private void postGone(String token) {
+        for (Iterator<Letter> it = letters.iterator(); it.hasNext(); ) {
+            Letter l = it.next();
+            if (l.from.equals(token)) it.remove();
+            else if (l.to.equals(token) && l.undelivered()) { l.state = "returned"; l.doneAt = now(); }
+        }
+    }
+    // A game is starting: the meter empties, and a letter on its way goes back in the bag until the next lobby.
+    private void lobbyOver() {
+        magicCount = 0; stopMeter();
+        for (Letter l : letters) if ("out".equals(l.state)) l.state = "waiting";
+    }
+    private JSONObject postView(Player p) {
+        JSONArray out = new JSONArray();
+        for (Letter l : letters) if (l.from.equals(p.token)) out.put(Js.o("id", l.id, "to", l.toId, "name", l.toName, "state", l.state, "at", l.at));
+        return Js.o("out", out, "in", Js.arr(p.inbox));
+    }
+    private Player playerById(Object id) { for (Player p : players.values()) if (p.id.equals(id)) return p; return null; }
+
+    /** Things to do with the phone while the street is on the TV. */
+    private void villager(Player p, String event, JSONObject d, Conn.Ack ack) {
+        long now = now();
+        boolean lobby = "lobby".equals(phase);
+        switch (event) {
+            case "player:house": {
+                if (!lobby) { no(ack, GAME_ON); return; }
+                String house = cleanHouse(d.opt("house"));
+                if (house.isEmpty()) { no(ack, null); return; }
+                p.house = house;
+                reply(ack, Js.o("ok", true));
+                broadcast();
+                return;
+            }
+            case "player:throw": {
+                // A snowball at somebody's house: the TV shows it fly, and it splats on their phone.
+                if (!lobby) { no(ack, GAME_ON); return; }
+                Player to = playerById(d.opt("to"));
+                if (to == null || to == p) { no(ack, null); return; }
+                if (!to.connected) { no(ack, to.name + " isn’t here just now."); return; }
+                if (now - p.lastThrow < THROW_MS) { no(ack, "Still making the next snowball…"); return; }
+                p.lastThrow = now;
+                toHosts("fx", Js.o("type", "throw", "from", p.id, "to", to.id));
+                toPhones(to, Js.o("type", "splat", "id", p.id, "name", p.name));
+                reply(ack, Js.o("ok", true));
+                return;
+            }
+            case "player:do": {
+                if (!lobby) { no(ack, GAME_ON); return; }
+                Object what = d.opt("what");
+                if (!DOINGS.contains(what)) { no(ack, null); return; }
+                if (now - p.lastDo < DO_MS) { no(ack, "Get your breath back first! 🎅"); return; }
+                if ("snow".equals(what)) { if (now - lastSnow < SNOW_MS) { no(ack, "It’s still settling!"); return; } lastSnow = now; }
+                p.lastDo = now;
+                toHosts("fx", Js.o("type", "do", "id", p.id, "name", p.name, "what", what));
+                reply(ack, Js.o("ok", true));
+                return;
+            }
+            case "player:magic": {
+                if (!lobby) { no(ack, GAME_ON); return; }
+                Integer n = Js.wholeNumber(d.opt("n"));
+                if (n == null || n < 1) { no(ack, null); return; }
+                if (now < magicTill) { reply(ack, Js.o("ok", false, "wait", magicTill - now)); return; }
+                if (now - p.lastMagic < MAGIC_TAP_MS) { no(ack, null); return; }
+                p.lastMagic = now;
+                magicCount += Math.min(n, 6);
+                boolean full = magicCount >= magicTarget();
+                if (full) { magicCount = 0; magicTill = now + MAGIC_REST_MS; toEveryone(Js.o("type", "magic", "name", p.name)); }
+                sendMeter(full);
+                reply(ack, Js.o("ok", true, "v", magicV()));
+                return;
+            }
+            case "player:gold": {
+                // A rare golden villager, caught on somebody's phone.
+                String who = cleanChat(Js.str(d.opt("who")));
+                if (who.codePointCount(0, who.length()) > 40) who = who.substring(0, who.offsetByCodePoints(0, 40)).trim();
+                if (who.isEmpty() || !GOLD_PHASES.contains(phase) || now - p.lastGold < GOLD_MS) { no(ack, null); return; }
+                p.lastGold = now;
+                p.golds++;
+                toHosts("fx", Js.o("type", "gold", "id", p.id, "name", p.name, "who", who));
+                reply(ack, Js.o("ok", true, "golds", p.golds));
+                broadcast();
+                return;
+            }
+            case "player:mail": {
+                if (!on("chat")) { no(ack, "Messages are turned off."); return; }
+                if (!CHAT_PHASES.contains(phase)) { no(ack, "You can post letters between questions."); return; }
+                Player to = playerById(d.opt("to"));
+                String text = cleanChat(Js.str(d.opt("text")));
+                if (to == null || to == p || text.isEmpty()) { no(ack, null); return; }
+                if (now - p.lastMail < MAIL_MS) { no(ack, "Let the ink dry first! 🎅"); return; }
+                int bag = 0;
+                for (Letter l : letters) if (l.from.equals(p.token) && l.undelivered()) bag++;
+                if (bag >= MAIL_BAG) { no(ack, "Postie Paula’s bag is full! Wait for one to arrive."); return; }
+                p.lastMail = now;
+                Letter l = new Letter();
+                l.id = randomHex(6); l.from = p.token; l.fromId = p.id; l.fromName = p.name; l.to = to.token; l.toId = to.id; l.toName = to.name;
+                l.text = text; l.anon = Js.truthy(d.opt("anon")); l.at = now;
+                letters.add(l);
+                reply(ack, Js.o("ok", true));
+                broadcast();
+                return;
+            }
+            case "player:mailRead":
+                for (JSONObject l : p.inbox) if (l.opt("id").equals(d.opt("id"))) {
+                    Js.put(l, "read", true);
+                    reply(ack, Js.o("ok", true));
+                    broadcast();
+                    return;
+                }
+                no(ack, null);
+        }
+    }
+    private static void no(Conn.Ack ack, String error) { reply(ack, error == null ? Js.o("ok", false) : Js.o("ok", false, "error", error)); }
+
     private JSONObject publicPlayer(Player p, boolean includeAnswer, List<Player> sorted) {
         JSONObject j = Js.o("id", p.id, "name", p.name, "avatar", p.avatar, "score", p.score, "streak", p.streak, "connected", p.connected,
-                "answered", p.answer != null, "rank", rankOf(p, sorted), "correctCount", p.correctCount, "catches", p.catches);
+                "answered", p.answer != null, "rank", rankOf(p, sorted), "correctCount", p.correctCount, "catches", p.catches,
+                "house", p.house, "golds", p.golds);
         if (includeAnswer) { Js.put(j, "answer", p.answer); Js.put(j, "correct", p.lastCorrect); Js.put(j, "gain", p.lastGain); }
         return j;
     }
@@ -918,7 +1120,7 @@ public final class Game {
 
     private JSONObject lookSettings() {
         return Js.o("title", s("title"), "theme", s("theme"), "headingFont", s("headingFont"), "bodyFont", s("bodyFont"),
-                "phoneScale", s("phoneScale"), "snow", s("snow"), "lights", s("lights"), "design", s("design"), "pals", on("pals"),
+                "phoneScale", s("phoneScale"), "snow", s("snow"), "lights", s("lights"), "design", s("design"), "pals", on("pals"), "palsReset", s("palsReset"),
                 // Quick game settings on the phone join screen (changeable only before a game starts).
                 "quick", Js.o("scoring", s("scoring"), "questionCount", s("questionCount"), "timeLimit", s("timeLimit"), "open", "lobby".equals(phase)));
     }
@@ -1000,6 +1202,7 @@ public final class Game {
             "settings", settings, "joinUrl", url, "qr", "lobby".equals(phase) ? qrFor(url) : "", "wifi", wifiName(), "weather", weather.current(), "fame", on("hallOfFame") && "lobby".equals(phase) ? fame.view() : null, // the QR picture only shows in the lobby
             "players", ps,
             "question", questionView(), "sketch", sketch.hostView(),
+            "magic", magicV(),
             "correct", rev && q != null ? (Object) q.answer : null,
             "fact", rev && q != null ? q.fact : "",
             "reveal", rev ? reveal : null,
@@ -1025,6 +1228,11 @@ public final class Game {
             board = new JSONArray();
             for (int i = 0; i < Math.min(10, sorted.size()); i++) board.put(publicPlayer(sorted.get(i), false, sorted));
         }
+        JSONArray others = null; // the rest of the street, to throw snowballs at and write to
+        if (CHAT_PHASES.contains(phase)) {
+            others = new JSONArray();
+            for (Player x : players.values()) if (x != p) others.put(Js.o("id", x.id, "name", x.name, "avatar", x.avatar, "house", x.house, "connected", x.connected));
+        }
         return Js.o(
             "phase", phase, "paused", paused, "serverNow", now(),
             "look", lookSettings(),
@@ -1033,6 +1241,7 @@ public final class Game {
             "playerCount", sorted.size(),
             "chat", on("chat") && CHAT_PHASES.contains(phase),
             "question", questionView(), "sketch", sketch.playerView(p), "mode", mode,
+            "magic", magicV(), "others", others, "post", postView(p),
             "correct", rev && q != null ? (Object) q.answer : null,
             "fact", rev && q != null ? q.fact : "",
             "deadline", deadline, "timeLimit", timeLimit,
@@ -1121,8 +1330,13 @@ public final class Game {
 
             case "player:resume": {
                 String token = Js.str(d.opt("token"));
-                if (!token.isEmpty() && players.containsKey(token)) { attach(conn, token); broadcast(); reply(ack, Js.o("ok", true)); }
-                else reply(ack, Js.o("ok", false));
+                if (!token.isEmpty() && players.containsKey(token)) {
+                    attach(conn, token);
+                    Player p = players.get(token);
+                    if (p.house.isEmpty()) p.house = cleanHouse(d.opt("house"));
+                    broadcast();
+                    reply(ack, Js.o("ok", true));
+                } else reply(ack, Js.o("ok", false));
                 return;
             }
             case "player:join": {
@@ -1138,7 +1352,7 @@ public final class Game {
                 p.token = token; p.id = randomHex(4); p.name = finalName;
                 String av = Js.truthy(d.opt("avatar")) ? Js.str(d.opt("avatar")) : "🎅";
                 p.avatar = av.length() > 8 ? av.substring(0, 8) : av;
-                p.connected = true; p.joinedAt = now();
+                p.connected = true; p.joinedAt = now(); p.house = cleanHouse(d.opt("house"));
                 players.put(token, p);
                 attach(conn, token);
                 toHosts("fx", Js.o("type", "join", "name", finalName, "avatar", d.opt("avatar")));
@@ -1205,9 +1419,14 @@ public final class Game {
                 broadcast();
                 return;
             }
+            case "player:house": case "player:throw": case "player:do": case "player:magic": case "player:gold": case "player:mail": case "player:mailRead": {
+                Player p = conn.token == null ? null : players.get(conn.token);
+                if (p == null) no(ack, null); else villager(p, event, d, ack);
+                return;
+            }
             case "player:leave": {
                 String token = conn.token;
-                if (token != null) { players.remove(token); socketsByToken.remove(token); checkAllAnswered(); broadcast(); }
+                if (token != null) { removePlayer(token); checkAllAnswered(); broadcast(); }
                 return;
             }
             case "player:quickSettings": {
@@ -1238,14 +1457,14 @@ public final class Game {
             case "host:pause": if (paused) resume(); else pause(); break;
             case "host:end": backToLobby(); break;
             case "host:speechDone": speechFinished(Js.str(d.opt("key"))); break;
+            case "host:posted": posted(d.opt("id")); break; // the postman on the TV has been
             case "host:kick": {
                 String id = Js.str(d.opt("id"));
-                for (Iterator<Map.Entry<String, Player>> it = players.entrySet().iterator(); it.hasNext(); ) {
-                    Map.Entry<String, Player> e = it.next();
-                    if (!e.getValue().id.equals(id)) continue;
-                    it.remove();
-                    Set<Conn> set = socketsByToken.remove(e.getKey());
+                Player p = playerById(id);
+                if (p != null) {
+                    Set<Conn> set = socketsByToken.get(p.token);
                     if (set != null) for (Conn c : set) c.emit("kicked", null);
+                    removePlayer(p.token);
                 }
                 checkAllAnswered();
                 broadcast();
@@ -1301,7 +1520,7 @@ public final class Game {
         if (set != null) set.remove(conn);
         if (set != null && set.isEmpty()) {
             Player p = players.get(token);
-            if (p != null) p.connected = false;
+            if (p != null) { p.connected = false; p.leftAt = now(); }
             // Last remaining answer may now complete the round.
             checkAllAnswered();
             broadcast();
