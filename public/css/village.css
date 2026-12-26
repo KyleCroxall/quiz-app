@@ -7,6 +7,7 @@
 #village .layer { position: absolute; left: 0; top: 0; will-change: transform; }
 #village canvas.layer { display: block; }
 #village .folk { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+#village #crowdBack { z-index: 0; } /* behind the houses, however high the numbers of the people in it (they are how far down the street they are) */
 #skyNight, #far .night, #mid .night { opacity: 0; transition: opacity 1.2s; }
 .night #skyNight, .night #far .night, .night #mid .night { opacity: 1; }
 /* each hill is one thing that moves: its day picture, its night picture, and whatever lives on it (so a train can't leave its rails) */

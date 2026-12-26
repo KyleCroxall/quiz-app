@@ -974,7 +974,7 @@ window.Town = (function () {
   /* ---------- the stage and the timetable ---------- */
   var STORIES = ORDER.filter(function (n) { return !INFO[n].veh; }), VEHICLES = ORDER.filter(function (n) { return INFO[n].veh; });
   /* the pavement side is behind, vehicles run down the middle, the near side is in front */
-  var LANE = { far: 826, road: 850, near: 868 };
+  var LANE = { far: 840, road: 856, near: 872 };
   var layer = null, lanes = null, tv = false, dead = true, scene = 'off', level = 2, timer = 0, live = [], queue = [], vqueue = [], last = '', vlast = '', nextAt = 0, vehAt = 0, want = 3, doors = null;
 
   /* how many moving parts each one takes [normally, on a TV stick] */

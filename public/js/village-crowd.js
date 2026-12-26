@@ -275,9 +275,9 @@ window.Crowd = (function () {
   var talking = 0;
   function quiet() { return performance.now() > talking + 1500; }
 
-  /* ---------- who walks where. Lanes: behind the houses, past the doors, along the road ---------- */
+  /* ---------- who walks where. Lanes: behind the houses and along the road (never across the front of a house: only the postie and the elf go up to a door) ---------- */
   var LANES = {
-    lobby: { back: { l: 'back', y: 676, k: .48 }, door: { l: 'door', y: 703, k: .6 }, far: { l: 'front', y: 832, k: .82, talk: 1 }, near: { l: 'front', y: 874, k: .9 } },
+    lobby: { back: { l: 'back', y: 676, k: .48 }, far: { l: 'front', y: 846, k: .82, talk: 1 }, near: { l: 'front', y: 878, k: .9 } },
     question: { far: { l: 'front', y: 906, k: .74 } },
     scores: {}, final: { far: { l: 'front', y: 884, k: .9 } }
   };
@@ -315,7 +315,7 @@ window.Crowd = (function () {
     var p = o.who, set = LANES[scene], names = Object.keys(set), n, ln;
     if (!p) p = deal(); else take(p.n); if (!p || out4(p) && !o.who) return;
     var use = {}; names.forEach(function (k) { use[k] = 0; }); out.forEach(function (b) { if (b.lane) use[b.lane]++; });
-    var pref = scene === 'lobby' ? ['back', 'door', 'far', 'near'] : names;
+    var pref = scene === 'lobby' ? ['back', 'far', 'near'] : names;
     n = o.lane || pref.slice().sort(function (a, b) { return use[a] - use[b] + (Math.random() - .5) * 1.4; })[0]; ln = set[n];
     if (p.say && chance(.7) && set.far && set.far.talk && use.far < 3) { n = o.lane || 'far'; ln = set[n]; }
     /* nobody sets off on somebody else's heels, or strolls on while there's a crowd by the pond */
@@ -368,7 +368,7 @@ window.Crowd = (function () {
   function hillPath(step) { /* faster as it goes, then a long run-out behind the houses */
     var f = [], n = HILL.length, i, x, y, r, last = n - 1;
     for (i = 0; i < n; i++) { x = HILL[i][0]; y = HILL[i][1]; r = i < last ? Math.atan2(HILL[i + 1][1] - y, HILL[i + 1][0] - x) / RAD - 180 : 0; f.push({ transform: 'translate(' + x + 'px,' + (y + 4) + 'px) rotate(' + r2(r < -180 ? r + 360 : r) + 'deg)', offset: .62 * Math.pow(i / last, .72) }); }
-    f.push({ transform: 'translate(' + step + 'px,726px) rotate(0deg)', offset: 1 }); f[last].easing = 'cubic-bezier(.15,.55,.4,1)'; return f;
+    f.push({ transform: 'translate(' + step + 'px,692px) rotate(0deg)', offset: 1 }); f[last].easing = 'cubic-bezier(.15,.55,.4,1)'; return f;
   }
   function sledger(o) {
     var kind = pick(['kid', 'kid', 'two', 'two', 'penguin']), k = .56, key = 'hill' + (Math.random() * (tv ? 2 : 4) | 0), crew = hillWho[key] || (hillWho[key] = [T.who(pick(['boy', 'girl'])), T.who(pick(['man', 'woman', 'oldman']))]);
@@ -382,7 +382,7 @@ window.Crowd = (function () {
         if (kind === 'penguin') return;
         /* and back up they go */
         sprite(key + 'up' + kind, k, function () { return puller(kind === 'two' ? crew[1] : crew[0], kind === 'two' ? crew[0] : null); }, function (s2) {
-          var u = new Body(s2, layers.back, 4), v = s2.loops.walk.v, f = [{ transform: 'translate(' + end + 'px,724px)', offset: 0 }], tot = 0, i, px = end, py = 724, seg = []; u.hill = 1;
+          var u = new Body(s2, layers.back, 4), v = s2.loops.walk.v, f = [{ transform: 'translate(' + end + 'px,690px)', offset: 0 }], tot = 0, i, px = end, py = 690, seg = []; u.hill = 1;
           for (i = HILL.length - 1; i >= 0; i--) { tot += Math.hypot(HILL[i][0] - px, HILL[i][1] - py); px = HILL[i][0]; py = HILL[i][1]; seg.push([px, py, tot]); }
           seg.forEach(function (q) { f.push({ transform: 'translate(' + q[0] + 'px,' + (q[1] + 3) + 'px)', offset: Math.min(1, q[2] / tot) }); });
           u.face(1).clip('walk'); u.move(f, tot / v * 1000).onfinish = function () { u.end(); };
